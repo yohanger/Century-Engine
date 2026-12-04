@@ -1,0 +1,186 @@
+{
+  "counts": {
+    "tests": 17,
+    "failed": 0,
+    "passed": 17,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 17,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 22.556855,
+  "cases": [
+    {
+      "name": "OBJ retains UVs without explicit normals",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 9,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.886048,
+      "error": null
+    },
+    {
+      "name": "OBJ without UVs remains valid",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 10,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.453003,
+      "error": null
+    },
+    {
+      "name": "UV seams preserve separate indices",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.29212,
+      "error": null
+    },
+    {
+      "name": "negative vertex and UV indices",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 12,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.252521,
+      "error": null
+    },
+    {
+      "name": "MTL libraries and repeated material groups",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 13,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.292461,
+      "error": null
+    },
+    {
+      "name": "MTL parses scalar and map channels",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 14,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.519502,
+      "error": null
+    },
+    {
+      "name": "MTL resolves relative assets",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.43808,
+      "error": null
+    },
+    {
+      "name": "ambiguous basename is not guessed",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.168584,
+      "error": null
+    },
+    {
+      "name": "external and traversal paths rejected",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.374534,
+      "error": null
+    },
+    {
+      "name": "slots distinguish same-name materials and retain shared identity",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.646784,
+      "error": null
+    },
+    {
+      "name": "original remains authoritative without override",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.264538,
+      "error": null
+    },
+    {
+      "name": "local seed preserves scalar values and MTL texture IDs",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.386172,
+      "error": null
+    },
+    {
+      "name": "per-node slots are independently serialized and reset",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.306452,
+      "error": null
+    },
+    {
+      "name": "shared material reference takes precedence",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.240572,
+      "error": null
+    },
+    {
+      "name": "material resource serialization preserves only valid map IDs",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.179751,
+      "error": null
+    },
+    {
+      "name": "native texture channels respect color space and clear on removal",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.261164,
+      "error": null
+    },
+    {
+      "name": "legacy material untouched by native texture synchronization",
+      "file": "/tmp/ce_integral_runner/scripts/test-imported-model-materials.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.094974,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "scope": "Mezcla real de dos AnimationClip, 32 huesos por instancia, 90 frames de calentamiento, 240 mediciones, 1/16/64/128 instancias. Mismo script, Node/Three y máquina; mediciones secuenciales después del QA. Baseline exacto de Codex recuperado, no Century sin AnimationTree. Tiempo CPU JS de setValue y tick, heap/RSS muestreados tras GC; no medición de GPU, VRAM, FPS, asignaciones exactas ni latencia integral del motor. No se acredita mejora de rendimiento.",
+  "command": "node --expose-gc scripts/benchmark-animation-tree.mjs",
+  "baselineCodex": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "arch": "x64",
+    "results": [
+      {
+        "instances": 1,
+        "bonesPerInstance": 32,
+        "frames": 240,
+        "initMs": 2.3714339999999936,
+        "medianFrameMs": 0.008422999999993408,
+        "p95FrameMs": 0.03408199999999795,
+        "disposeMs": 0.41482499999999334,
+        "heapLiveDelta": 307536,
+        "heapAfterDelta": 288968,
+        "rssLiveDelta": 7864320
+      },
+      {
+        "instances": 16,
+        "bonesPerInstance": 32,
+        "frames": 240,
+        "initMs": 5.8142019999999945,
+        "medianFrameMs": 0.06722100000001774,
+        "p95FrameMs": 0.19851999999998782,
+        "disposeMs": 0.6968809999999905,
+        "heapLiveDelta": 1610296,
+        "heapAfterDelta": 1071904,
+        "rssLiveDelta": 10747904
+      },
+      {
+        "instances": 64,
+        "bonesPerInstance": 32,
+        "frames": 240,
+        "initMs": 22.341203000000007,
+        "medianFrameMs": 0.2040869999999586,
+        "p95FrameMs": 0.42665300000001594,
+        "disposeMs": 2.33535999999998,
+        "heapLiveDelta": 5071056,
+        "heapAfterDelta": 3083368,
+        "rssLiveDelta": 14680064
+      },
+      {
+        "instances": 128,
+        "bonesPerInstance": 32,
+        "frames": 240,
+        "initMs": 47.32976500000001,
+        "medianFrameMs": 0.4202730000000088,
+        "p95FrameMs": 0.6198339999999689,
+        "disposeMs": 3.2155070000000023,
+        "heapLiveDelta": 8125352,
+        "heapAfterDelta": 4226968,
+        "rssLiveDelta": 27394048
+      }
+    ]
+  },
+  "after": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "arch": "x64",
+    "results": [
+      {
+        "instances": 1,
+        "bonesPerInstance": 32,
+        "frames": 240,
+        "initMs": 2.6049759999999935,
+        "medianFrameMs": 0.009343999999998687,
+        "p95FrameMs": 0.025768999999996822,
+        "disposeMs": 0.43955300000000364,
+        "heapLiveDelta": 349272,
+        "heapAfterDelta": 330144,
+        "rssLiveDelta": 8126464
+      },
+      {
+        "instances": 16,
+        "bonesPerInstance": 32,
+        "frames": 240,
+        "initMs": 7.468767,
+        "medianFrameMs": 0.08595900000000256,
+        "p95FrameMs": 0.2211640000000017,
+        "disposeMs": 0.6164289999999824,
+        "heapLiveDelta": 1661528,
+        "heapAfterDelta": 1109824,
+        "rssLiveDelta": 12713984
+      },
+      {
+        "instances": 64,
+        "bonesPerInstance": 32,
+        "frames": 240,
+        "initMs": 21.128575000000012,
+        "medianFrameMs": 0.21629599999999982,
+        "p95FrameMs": 0.3779299999999921,
+        "disposeMs": 2.4078499999999963,
+        "heapLiveDelta": 5135448,
+        "heapAfterDelta": 3143800,
+        "rssLiveDelta": 14155776
+      },
+      {
+        "instances": 128,
+        "bonesPerInstance": 32,
+        "frames": 240,
+        "initMs": 32.59046999999998,
+        "medianFrameMs": 0.48776599999996506,
+        "p95FrameMs": 0.8226699999999028,
+        "disposeMs": 2.54405399999996,
+        "heapLiveDelta": 8153680,
+        "heapAfterDelta": 4254120,
+        "rssLiveDelta": 27787264
+      }
+    ]
+  }
+}

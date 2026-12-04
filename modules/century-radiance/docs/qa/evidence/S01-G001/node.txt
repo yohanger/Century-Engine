@@ -1,0 +1,238 @@
+
+> @century/radiance@0.0.2-s01 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> @century/radiance@0.0.2-s01 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> @century/radiance@0.0.2-s01 clean
+> node tools/Clean.mjs
+
+TAP version 13
+# Subtest: inventory excludes generated outputs and detects additions, changes, deletions and duplicates
+ok 1 - inventory excludes generated outputs and detects additions, changes, deletions and duplicates
+  ---
+  duration_ms: 18.941276
+  type: 'test'
+  ...
+# Subtest: boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports
+ok 2 - boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports
+  ---
+  duration_ms: 22.163612
+  type: 'test'
+  ...
+# Subtest: browser discovery respects an explicit executable and rejects missing paths
+ok 3 - browser discovery respects an explicit executable and rejects missing paths
+  ---
+  duration_ms: 1.467417
+  type: 'test'
+  ...
+# Subtest: lifecycle is idempotent, resettable, and disposable
+ok 4 - lifecycle is idempotent, resettable, and disposable
+  ---
+  duration_ms: 2.383174
+  type: 'test'
+  ...
+# Subtest: context loss is observable and restoration reinitializes resources
+ok 5 - context loss is observable and restoration reinitializes resources
+  ---
+  duration_ms: 2.775614
+  type: 'test'
+  ...
+# Subtest: worker channel recovery is explicit and never replays transferred requests
+ok 6 - worker channel recovery is explicit and never replays transferred requests
+  ---
+  duration_ms: 17.91307
+  type: 'test'
+  ...
+# Subtest: reset while context is lost prevents unsolicited restoration
+ok 7 - reset while context is lost prevents unsolicited restoration
+  ---
+  duration_ms: 0.632061
+  type: 'test'
+  ...
+# Subtest: frame metrics use observed intervals and distinguish CPU submission
+ok 8 - frame metrics use observed intervals and distinguish CPU submission
+  ---
+  duration_ms: 3.343649
+  type: 'test'
+  ...
+# Subtest: operation log is bounded, snapshot independent and clearable
+ok 9 - operation log is bounded, snapshot independent and clearable
+  ---
+  duration_ms: 0.230687
+  type: 'test'
+  ...
+# Subtest: diagnostic JSON preserves nested values and unavailable measurements
+ok 10 - diagnostic JSON preserves nested values and unavailable measurements
+  ---
+  duration_ms: 0.225018
+  type: 'test'
+  ...
+# Subtest: copy uses the complete text and propagates fallback failure
+ok 11 - copy uses the complete text and propagates fallback failure
+  ---
+  duration_ms: 0.822076
+  type: 'test'
+  ...
+# Subtest: root entry targets the real playground and build preserves both validation entries
+ok 12 - root entry targets the real playground and build preserves both validation entries
+  ---
+  duration_ms: 8.075664
+  type: 'test'
+  ...
+# Subtest: shared geometry creates one BLAS, immutable consumer copies and separate instances
+ok 13 - shared geometry creates one BLAS, immutable consumer copies and separate instances
+  ---
+  duration_ms: 3.561326
+  type: 'test'
+  ...
+# Subtest: ray query matches independent exhaustive world-space intersections across 400 deterministic rays
+ok 14 - ray query matches independent exhaustive world-space intersections across 400 deterministic rays
+  ---
+  duration_ms: 82.40439
+  type: 'test'
+  ...
+# Subtest: negative and nonuniform scale, rotation around Y, world distance, parallel ray and max distance
+ok 15 - negative and nonuniform scale, rotation around Y, world distance, parallel ray and max distance
+  ---
+  duration_ms: 1.386185
+  type: 'test'
+  ...
+# Subtest: moving a primitive refits ancestors without rebuilding BLAS/TLAS or static revision
+ok 16 - moving a primitive refits ancestors without rebuilding BLAS/TLAS or static revision
+  ---
+  duration_ms: 5.995967
+  type: 'test'
+  ...
+# Subtest: bounds queries match exhaustive AABB tests and observe removal/reinsertion
+ok 17 - bounds queries match exhaustive AABB tests and observe removal/reinsertion
+  ---
+  duration_ms: 6.751874
+  type: 'test'
+  ...
+# Subtest: regions are lazy, subdivision occupied-only, bounded LRU and selective invalidation
+ok 18 - regions are lazy, subdivision occupied-only, bounded LRU and selective invalidation
+  ---
+  duration_ms: 1.353706
+  type: 'test'
+  ...
+# Subtest: geometry edits replace only affected BLAS, material edits do not change spatial tree
+ok 19 - geometry edits replace only affected BLAS, material edits do not change spatial tree
+  ---
+  duration_ms: 0.67824
+  type: 'test'
+  ...
+# Subtest: invalid input is rejected atomically and references must be released before resources
+ok 20 - invalid input is rejected atomically and references must be released before resources
+  ---
+  duration_ms: 1.135537
+  type: 'test'
+  ...
+# Subtest: real Worker builds geometry, returns typed binary and reports monotonic progress
+ok 21 - real Worker builds geometry, returns typed binary and reports monotonic progress
+  ---
+  duration_ms: 133.802219
+  type: 'test'
+  ...
+# Subtest: real Worker cancellation keeps the previous geometry and prevents stale publication
+ok 22 - real Worker cancellation keeps the previous geometry and prevents stale publication
+  ---
+  duration_ms: 48.68205
+  type: 'test'
+  ...
+# Subtest: reset cancels publication, clears owned registry resources, and allows reuse
+ok 23 - reset cancels publication, clears owned registry resources, and allows reuse
+  ---
+  duration_ms: 69.670219
+  type: 'test'
+  ...
+# Subtest: malformed Worker tree packet cannot replace a valid BLAS
+ok 24 - malformed Worker tree packet cannot replace a valid BLAS
+  ---
+  duration_ms: 0.859904
+  type: 'test'
+  ...
+# Subtest: CenturyRadiance owns scene lifetime without making geometry dependent on WebGL
+ok 25 - CenturyRadiance owns scene lifetime without making geometry dependent on WebGL
+  ---
+  duration_ms: 0.877169
+  type: 'test'
+  ...
+# Subtest: binary Worker BLAS with multiple branches matches synchronous construction
+ok 26 - binary Worker BLAS with multiple branches matches synchronous construction
+  ---
+  duration_ms: 67.322858
+  type: 'test'
+  ...
+# Subtest: WebGL2 backend allocates, reports, resets, and releases owned resources
+ok 27 - WebGL2 backend allocates, reports, resets, and releases owned resources
+  ---
+  duration_ms: 2.28073
+  type: 'test'
+  ...
+# Subtest: consumer bindings survive successful initialization
+ok 28 - consumer bindings survive successful initialization
+  ---
+  duration_ms: 0.441714
+  type: 'test'
+  ...
+# Subtest: consumer bindings survive failed initialization
+ok 29 - consumer bindings survive failed initialization
+  ---
+  duration_ms: 0.574424
+  type: 'test'
+  ...
+# Subtest: exception during target allocation releases owned objects
+ok 30 - exception during target allocation releases owned objects
+  ---
+  duration_ms: 0.232299
+  type: 'test'
+  ...
+# Subtest: worker transfers ownership and returns deterministic result
+ok 31 - worker transfers ownership and returns deterministic result
+  ---
+  duration_ms: 51.024222
+  type: 'test'
+  ...
+# Subtest: worker cancellation rejects and releases the request
+ok 32 - worker cancellation rejects and releases the request
+  ---
+  duration_ms: 36.883391
+  type: 'test'
+  ...
+# Subtest: channel error rejects all in-flight jobs and terminates once
+ok 33 - channel error rejects all in-flight jobs and terminates once
+  ---
+  duration_ms: 1.041556
+  type: 'test'
+  ...
+# Subtest: silent endpoint times out and invalid limits are rejected before transfer
+ok 34 - silent endpoint times out and invalid limits are rejected before transfer
+  ---
+  duration_ms: 15.342694
+  type: 'test'
+  ...
+# Subtest: dispose settles pending requests and failed post marks the channel terminal
+ok 35 - dispose settles pending requests and failed post marks the channel terminal
+  ---
+  duration_ms: 0.534554
+  type: 'test'
+  ...
+# Subtest: malformed response fails the channel without orphaning a promise
+ok 36 - malformed response fails the channel without orphaning a promise
+  ---
+  duration_ms: 18.49853
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 662.840154

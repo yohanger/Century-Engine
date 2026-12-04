@@ -1,0 +1,12 @@
+Input ZIP SHA-256: 0abf97d26b4d3bbede56342cc39b4c745165169b52c7fe6a2efe8c11ca1296ec
+Git commit: 57e4a2b2b0d8138093cbed4b5ef2f6d274b11d74
+Original source manifest Git blob SHA-1: 50f2bbb80884d59a13eee4f5a5c8d4405a777a85
+CRC: PASS; 46/46 source entries match original SHA-256 and byte length. 75 absent generated entries (68 dist, 7 build).
+Node v22.16.0; npm 10.9.2; system TypeScript 5.8.3; local @types/node 25.1.0; Chromium 144.0.7559.96 Linux.
+Exact npm ci --ignore-scripts failed, registry.npmjs.org EAI_AGAIN. No lockfile changes.
+Offline validation used installed TypeScript and @types/node via temporary symlinks in node_modules. No dependencies or generated outputs included in delivery.
+Boundary analyzer PASS with system compiler. Core tsc --noEmit PASS. ESM and declarations built with system compiler.
+Browser QA source typechecked in isolation with system compiler; full tsconfig.browser.json including Three.js Playground was not verified.
+Browser QA native ESM alternative emitted by tsc; temporary generated HTML and worker URL used .js instead of .ts. Vite build NOT VERIFIED.
+Chromium runner timed out. Playwright diagnostic: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at local QA HTTP URL. Runner stderr also showed EGL initialization errors. No browser report received. No WebGL2 runtime test pass claimed.
+Public package import: @century/radiance => CenturyRadiance, RadianceError, RadianceWorkerClient, WebGL2Backend, asRadianceError. @century/radiance/worker => RadianceWorkerClient. PASS with offline build.

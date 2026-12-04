@@ -1,0 +1,176 @@
+{
+  "counts": {
+    "tests": 16,
+    "failed": 0,
+    "passed": 16,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 16,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 25.265225,
+  "cases": [
+    {
+      "name": "CORR-01 · Un único editor y sin acoplamiento de ventanas",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.118916,
+      "error": null
+    },
+    {
+      "name": "CORR-02 · Barra principal legible sin desplazamiento horizontal",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.572613,
+      "error": null
+    },
+    {
+      "name": "CORR-03 · Todas las acciones de nodos siguen disponibles",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.242566,
+      "error": null
+    },
+    {
+      "name": "CORR-04 · Lienzo dominante, rail y consola independiente",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.305471,
+      "error": null
+    },
+    {
+      "name": "CORR-05 · Tarjetas nodales profesionales con puertos y previews reales",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.281694,
+      "error": null
+    },
+    {
+      "name": "CORR-06 · Aristas Bézier y puertos conservan autoridad de topología",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 51,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.139851,
+      "error": null
+    },
+    {
+      "name": "CORR-07 · Inspector muestra editor real del nodo seleccionado",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 59,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.247773,
+      "error": null
+    },
+    {
+      "name": "CORR-08 · Propiedades globales y de nodos tienen contextos distintos",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 68,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.14606,
+      "error": null
+    },
+    {
+      "name": "CORR-09 · Preview no se superpone al lienzo y adapta su tamaño",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 73,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.482798,
+      "error": null
+    },
+    {
+      "name": "CORR-10 · Preview usa materiales y texturas reales, no texturas ficticias",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 81,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.598622,
+      "error": null
+    },
+    {
+      "name": "CORR-11 · Preview conserva el modo Post y limpia recursos WebGL",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 90,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.242485,
+      "error": null
+    },
+    {
+      "name": "CORR-12 · Preview usa iluminación de estudio y escena real",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 98,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.129776,
+      "error": null
+    },
+    {
+      "name": "CORR-13 · Errores y GLSL siguen en el panel inferior",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 104,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.080442,
+      "error": null
+    },
+    {
+      "name": "CORR-14 · No se introducen nodos/propiedades nuevas en schema",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 110,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.402039,
+      "error": null
+    },
+    {
+      "name": "CORR-15 · Responsive diseñado sin scroll en toolbar",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 120,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.218209,
+      "error": null
+    },
+    {
+      "name": "CORR-16 · Rutas de edición continúan usando el grafo del proyecto",
+      "file": "/tmp/ce_integral_runner/scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+      "line": 127,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.269266,
+      "error": null
+    }
+  ]
+}

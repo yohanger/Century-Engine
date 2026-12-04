@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Verifica horneado, persistencia e índices de dibujo en el Editor real. -->
+<html><head><meta charset="utf-8"></head><body><div id="viewport" style="width:640px;height:400px"></div><div id="runtime" style="width:640px;height:400px"></div><div id="inspector"></div><pre id="trianghor-consumer-result">Preparando</pre><script type="module">
+import {setup,measure,cleanup,meshOf} from './trianghor-consumer-setup.js'
+import {store,bakeSceneTerrain,clearSceneTerrainBake,cancelSceneTerrainBake,undo,redo,persistNow,openProject,cancelPendingAutosave,buildGamePackage} from '/apps/authoring/store.js'
+import {withTriangHorDraw,triangHorDrawStats,meshBakeCandidates,meshInput} from '/engine/integrations/trianghor/mesh-consumer.js'
+import {createApp,nextTick} from 'vue'
+import ColorInput from '/apps/editor/ui/components/ColorInput.vue'
+import { SceneGraph,createPackageHost,readPackage } from '/engine/runtime/index.js'
+import ScenePanel from '/apps/editor/ui/components/ScenePanel.vue'
+const out=document.querySelector('#trianghor-consumer-result');let editor,app,runtime;const checks=[],bench={};
+function check(name,pass,detail){checks.push({name,pass:!!pass,detail});if(!pass)throw Error(name+': '+JSON.stringify(detail))}
+const ids=['th-static','th-movable','th-stationary'],obj=id=>store.project.objects.find(o=>o.id===id),plans=()=>ids.map(id=>obj(id)?.triangHorBake?.[0]);
+function effective(){return withTriangHorDraw(editor,()=>ids.map(id=>meshOf(editor,id).geometry.index.count/3))}
+try{
+ editor=await setup();bench.before=measure(editor);const originals=ids.map(id=>meshOf(editor,id).geometry),indices=originals.map(g=>Array.from(g.index.array));
+ check('Tres candidatos compatibles',meshBakeCandidates(editor).length===3,meshBakeCandidates(editor).map(c=>c.obj.id));
+ const start=performance.now();const results=await bakeSceneTerrain();bench.bakeMs=performance.now()-start;bench.results=results;check('Horneado real de mallas',results.length===3,results);check('Mallas Static y Movable reducidas',plans().every(p=>p?.triangles<2048),plans().map(p=>p?.triangles));
+ editor._releaseViewDiagnosticLod();bench.after=measure(editor);check('Menos triángulos dibujados',bench.after.drawTriangles<bench.before.drawTriangles,{before:bench.before,after:bench.after});
+ check('Índices originales intactos',ids.every((id,i)=>meshOf(editor,id).geometry===originals[i]&&JSON.stringify(Array.from(originals[i].index.array))===JSON.stringify(indices[i])));check('Plan efectivo durante dibujo',effective().every((n,i)=>n===plans()[i].triangles),effective());
+ const mode=editor.vp.viewMode;for(const v of ['wireframe','triangles','unlit']){editor.vp.viewMode=v;editor.vp._draw();check('Vista '+v+' usa índices efectivos',editor.vp.viewDiagnostics.last.triangles===plans().reduce((n,p)=>n+p.triangles,0),editor.vp.viewDiagnostics.last)}editor.vp.viewMode=mode;
+ const mesh=meshOf(editor,'th-movable'),source=mesh.geometry;let reduced;withTriangHorDraw(editor,()=>{reduced=mesh.geometry});editor.nodes.get('th-movable').position.x+=2;withTriangHorDraw(editor,()=>check('Transformación reutiliza buffers',mesh.geometry===reduced));editor.nodes.get('th-movable').position.x-=2;
+ check('Geometría restaurada tras dibujo',mesh.geometry===source);const pos=source.attributes.position,old=pos.getY(5);pos.setY(5,old+1);pos.needsUpdate=true;check('Cambio de vértice invalida resultado',effective().every(n=>n===2048),effective());pos.setY(5,old);pos.needsUpdate=true;check('Fuente restaurada permite reutilizar plan',effective().every(n=>n<2048),effective());
+ try{withTriangHorDraw(editor,()=>{throw Error('draw error')})}catch(e){check('Excepción restaura geometría',e.message==='draw error'&&mesh.geometry===source)}
+ const prior=JSON.stringify(plans());const aborted=bakeSceneTerrain();cancelSceneTerrainBake();await aborted;check('Cancelación conserva planes',JSON.stringify(plans())===prior&&!store.terrainBakeProgress);
+ check('Restaurar índices',clearSceneTerrainBake()&&plans().every(p=>!p));check('Restauración efectiva',effective().every(n=>n===2048));undo();editor._releaseViewDiagnosticLod();check('Undo restaura horneado',plans().every(Boolean)&&effective().every(n=>n<2048));redo();editor._releaseViewDiagnosticLod();check('Redo restaura fuente',plans().every(p=>!p)&&effective().every(n=>n===2048));undo();
+ app=createApp(ScenePanel);app.component('ColorInput',ColorInput);app.mount('#inspector');await nextTick();check('Inspector reutiliza acción de horneado',document.querySelector('.terrain-bake-actions .primary')?.textContent.includes('Hornear mapa')&&document.querySelector('.terrain-bake-stats')?.textContent.includes('Triángulos'));
+ const projectId=store.project.id;await persistNow();cancelPendingAutosave();check('Reapertura desde persistencia',await openProject(projectId));editor._releaseViewDiagnosticLod();check('Planes restaurados y aplicados',plans().every(Boolean)&&effective().every(n=>n<2048),effective());
+ const beforePlay=JSON.stringify(plans());await editor.player.start();check('Play activo',editor.player.on);check('Play usa planes',effective().every(n=>n<2048),effective());await editor.player.stop();editor._releaseViewDiagnosticLod();check('Stop conserva autoría',JSON.stringify(plans())===beforePlay&&effective().every(n=>n<2048));
+ const {bytes}=await buildGamePackage();const pkg=await readPackage(bytes);const host=createPackageHost({pkg,storage:localStorage});runtime=new SceneGraph(document.querySelector('#runtime'),host);await host.attach(runtime);check('Paquete de juego monta modelos reales',ids.every(id=>meshOf(runtime,id)?.geometry.index.count===6144));check('Runtime del paquete aplica los planes',withTriangHorDraw(runtime,()=>ids.every(id=>meshOf(runtime,id).geometry.index.count/3<2048)));runtime.vp.pipeline.draw();check('Dibujo Runtime usa índices reducidos',triangHorDrawStats(runtime).meshes===3,triangHorDrawStats(runtime));runtime.dispose();runtime=null;
+ out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,checks,benchmark:bench,gl:'WebGL2 Editor, SwiftShader'})
+}catch(e){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,benchmark:bench,error:String(e.stack||e)})}finally{runtime?.dispose();app?.unmount();await cleanup(editor)}
+</script></body></html>

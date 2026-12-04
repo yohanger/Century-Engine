@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "tests": 2,
+    "failed": 2,
+    "passed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 2,
+    "suites": 0
+  },
+  "success": false,
+  "durationMs": 14.893869,
+  "cases": [
+    {
+      "name": "AnimationTree: Editor, GLB esquelético, Events y Runtime",
+      "file": "/tmp/cecont2/scripts/test-animation-tree-electron.mjs",
+      "line": 6,
+      "status": "ENVIRONMENT",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.347718,
+      "error": "[Error [ERR_TEST_FAILURE]: [ENVIRONMENT] Falta Vite; ejecutar npm ci antes del QA] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: Error: [ENVIRONMENT] Falta Vite; ejecutar npm ci antes del QA\n      at qaError (file:///tmp/cecont2/scripts/qa-http-ready.mjs:10:24)\n      at verifyWebGL (file:///tmp/cecont2/scripts/qa-electron-webgl-runner.mjs:160:32)\n      at TestContext.<anonymous> (file:///tmp/cecont2/scripts/test-animation-tree-electron.mjs:8:8)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.start (node:internal/test_runner/test:944:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17) {\n    status: 'ENVIRONMENT',\n    evidence: {},\n    [cause]: undefined\n  }\n}"
+    },
+    {
+      "name": "AnimationTree: gestos de autoría nativos en ambas vistas",
+      "file": "/tmp/cecont2/scripts/test-animation-tree-electron.mjs",
+      "line": 10,
+      "status": "ENVIRONMENT",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.442727,
+      "error": "[Error [ERR_TEST_FAILURE]: [ENVIRONMENT] Falta Vite; ejecutar npm ci antes del QA] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: Error: [ENVIRONMENT] Falta Vite; ejecutar npm ci antes del QA\n      at qaError (file:///tmp/cecont2/scripts/qa-http-ready.mjs:10:24)\n      at verifyWebGL (file:///tmp/cecont2/scripts/qa-electron-webgl-runner.mjs:160:32)\n      at TestContext.<anonymous> (file:///tmp/cecont2/scripts/test-animation-tree-electron.mjs:12:8)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1047:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n      at Test.postRun (node:internal/test_runner/test:1173:19)\n      at Test.run (node:internal/test_runner/test:1101:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {\n    status: 'ENVIRONMENT',\n    evidence: {},\n    [cause]: undefined\n  }\n}"
+    }
+  ]
+}

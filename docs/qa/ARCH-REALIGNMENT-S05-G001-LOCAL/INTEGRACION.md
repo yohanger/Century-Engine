@@ -1,0 +1,17 @@
+# S05-G001 · Iluminación en Century Engine
+
+Fecha 29/11/2026. La implementación se aplica directamente al árbol NATIVE_COMPATIBILITY. El Gate permanece abierto.
+
+| Requisito | Implementación y evidencia |
+|---|---|
+| S09-R01, S09-R04 | La sesión de mundo mantiene los emisores que SceneGraph monta y retira. Renderer aplica la política directa de Radiance durante el dibujo con los objetos Three.js ya montados. La fixture Electron verifica identidad, atenuación, ausencia de emisores duplicados y variación de píxeles al cambiar la visibilidad editorial. Las sombras mantienen la cadencia y resolución existentes. |
+| S09-R02, S09-R03 | La barra principal construye Lightmaps y, cuando la escena tiene receptores móviles, Indirect Lighting Cache en una sola operación con progreso y cancelación. World Settings persiste y aplica la calidad de Lightmass. La fixture Electron confirma que Medium ejecuta 64 rayos y dos rebotes. Build All y las operaciones de entorno siguen pendientes. |
+| S09-R06 | El PBR de Century consume el atlas y sustituye la difusa de luces Static en sus receptores. Los receptores móviles consumen SH L0–L1 del volumen construido. Pierden y recuperan la cobertura al salir y volver al volumen sin lanzar otro Build. El atlas con energía estática reducida a cero cambió los píxeles de la fixture. Restaurar el atlas original recuperó todos los bytes de la imagen. |
+| S09-R07 | El recurso de escena conserva el atlas `century-lightmaps/v1` y, cuando se construye, el volumen `century-indirect-volume/v1` con su huella. El paquete del motor incluye los activos. Runtime vuelve a abrirlos y validarlos sin hornear. La cancelación previa a la publicación conserva ambos recursos y la imagen existente. |
+| S09-R08, S09-R09 | La suite nativa registra 33 verificaciones en Electron y ANGLE D3D11 sobre Intel UHD 605 para Editor, Play y el Runtime lógico. El primer ensayo de Play con otro Runtime en el mismo proceso detectó una referencia de recursos PBR de otro contexto. Se vinculó la configuración PBR al SceneGraph que monta y sincroniza los nodos. La repetición verifica el consumo en Play y la recuperación del mundo editorial al detenerlo. |
+
+La unión de SceneGraph, Renderer y Radiance utiliza la sesión y los adaptadores existentes. La comprobación de geometría y huella se ejecuta al construir, cargar o invalidar los recursos. El movimiento de cámara no solicita un horneado. El receptor Static se comprueba por su geometría, material y transformación mientras el atlas está activo. ILC actualiza la transformación del receptor móvil cuando cambia. Los adaptadores restauran las referencias a materiales y geometrías de autoría después de cada dibujo. El registro directo recorre los emisores montados. La máscara de difusa estática todavía consulta las luces visibles al componer.
+
+La representación en Lightmass de texturas de emisión de Spot, superficies no soportadas por el snapshot, las demás contribuciones ópticas y la aceptación íntegra de S05 siguen pendientes. No se publican paquetes de cierre con esta evidencia.
+
+La prueba final de Electron cancela el Worker una vez que reporta progreso y comprueba la conservación de los dos activos y de todos los píxeles. La compilación del Editor y Runtime terminó con código cero. Las pruebas Node pasaron 139 en el vendor, 11 de integración en el host y 26 de World Settings. Los registros sin procesar se conservan en `evidence/`.

@@ -1,0 +1,376 @@
+{
+  "counts": {
+    "tests": 36,
+    "failed": 0,
+    "passed": 36,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 36,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 30.662047,
+  "cases": [
+    {
+      "name": "SG-01 · material por defecto mantiene surface",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 14,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.05689,
+      "error": null
+    },
+    {
+      "name": "SG-02 · material de la versión anterior no exige target",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.29762,
+      "error": null
+    },
+    {
+      "name": "SG-03 · compilador material conserva surface y GLSL",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.358694,
+      "error": null
+    },
+    {
+      "name": "SG-04 · nuevo destino post es único y crea salida propia",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.159331,
+      "error": null
+    },
+    {
+      "name": "SG-05 · post compila sin errores y lee buffer actual",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.478214,
+      "error": null
+    },
+    {
+      "name": "SG-06 · fragment post ofrece uniform uIntensity y tDiffuse",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.765197,
+      "error": null
+    },
+    {
+      "name": "SG-07 · material legacy sin target mantiene GLSL idéntico",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.275567,
+      "error": null
+    },
+    {
+      "name": "SG-08 · graph post conserva salida tras normalización",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 21,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.221145,
+      "error": null
+    },
+    {
+      "name": "SG-09 · material rechaza destino post en UI (catálogo)",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.270029,
+      "error": null
+    },
+    {
+      "name": "SG-10 · post admite matemáticas y read UV",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.337871,
+      "error": null
+    },
+    {
+      "name": "SG-11 · post limita nodos dependientes de Surface 3D",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.146992,
+      "error": null
+    },
+    {
+      "name": "SG-12 · post rechaza nodos de material conectados",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.262507,
+      "error": null
+    },
+    {
+      "name": "SG-13 · post detecta salida sin conexión",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.119841,
+      "error": null
+    },
+    {
+      "name": "SG-14 · post detecta ciclo",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.235235,
+      "error": null
+    },
+    {
+      "name": "SG-15 · post conserva propiedades uniform sin interpolar en GLSL",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.505214,
+      "error": null
+    },
+    {
+      "name": "SG-16 · nuevo perfil mantiene efecto shader apagado",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.625385,
+      "error": null
+    },
+    {
+      "name": "SG-17 · recurso .profile antiguo sin shader se normaliza",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 30,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.1391,
+      "error": null
+    },
+    {
+      "name": "SG-18 · perfil activo selecciona graph e intensidad",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.177469,
+      "error": null
+    },
+    {
+      "name": "SG-19 · perfil conserva parámetros de shader",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.622351,
+      "error": null
+    },
+    {
+      "name": "SG-20 · perfil apagado no modifica el render",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 33,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.167273,
+      "error": null
+    },
+    {
+      "name": "SG-21 · interpolación mismo programa mantiene continuidad",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 34,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.377651,
+      "error": null
+    },
+    {
+      "name": "SG-22 · mezcla entre dos shaders se atenúa a mitad",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.164359,
+      "error": null
+    },
+    {
+      "name": "SG-23 · entrada desde render sin shader aumenta peso gradualmente",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.155375,
+      "error": null
+    },
+    {
+      "name": "SG-24 · salida de volumen restaura shader anterior",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 37,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.114733,
+      "error": null
+    },
+    {
+      "name": "SG-25 · renderChanged registra cambio de programa",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 38,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.123687,
+      "error": null
+    },
+    {
+      "name": "SG-26 · renderChanged detecta uniforms sin recompilar",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 39,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.21138,
+      "error": null
+    },
+    {
+      "name": "SG-27 · Shader Graph se crea en el registro existente",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 40,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.491192,
+      "error": null
+    },
+    {
+      "name": "SG-28 · ShaderGraphEditor mantiene selección múltiple y caja",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.335076,
+      "error": null
+    },
+    {
+      "name": "SG-29 · ShaderGraphEditor permite copiar subgrafo con aristas",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.308085,
+      "error": null
+    },
+    {
+      "name": "SG-30 · ShaderGraphEditor tiene encuadre y búsqueda de nodos",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 43,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.326504,
+      "error": null
+    },
+    {
+      "name": "SG-31 · Inspector de post muestra shaders disponibles",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.142015,
+      "error": null
+    },
+    {
+      "name": "SG-32 · Render reutiliza ShaderPass oficial",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.178059,
+      "error": null
+    },
+    {
+      "name": "SG-33 · Editor y Player usan misma ruta shader document",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 46,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.113762,
+      "error": null
+    },
+    {
+      "name": "SG-34 · cambios de uniforms no forman parte de clave del pipeline",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.214274,
+      "error": null
+    },
+    {
+      "name": "SG-35 · levelpackage reconoce dependencia de postShader",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 48,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.294355,
+      "error": null
+    },
+    {
+      "name": "SG-36 · se conservan los recursos legacy .profile",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-s02-g001.mjs",
+      "line": 49,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.103056,
+      "error": null
+    }
+  ]
+}

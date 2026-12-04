@@ -1,0 +1,3068 @@
+TAP version 13
+# Subtest: World Settings only assigns map override and navigates to the manager
+ok 1 - World Settings only assigns map override and navigates to the manager
+  ---
+  duration_ms: 1.868319
+  type: 'test'
+  ...
+# Subtest: GameManager shows all persisted player rules directly and keeps inherited values until edit
+ok 2 - GameManager shows all persisted player rules directly and keeps inherited values until edit
+  ---
+  duration_ms: 1.373592
+  type: 'test'
+  ...
+# Subtest: New GameManager stores explicit rules; editing an inherited resource affects that resource only
+ok 3 - New GameManager stores explicit rules; editing an inherited resource affects that resource only
+  ---
+  duration_ms: 4.099574
+  type: 'test'
+  ...
+# Subtest: Scene presentation, player permissions and water defaults have disjoint data contracts
+ok 4 - Scene presentation, player permissions and water defaults have disjoint data contracts
+  ---
+  duration_ms: 0.532934
+  type: 'test'
+  ...
+# Subtest: Changing GameManager does not alter water and scene decoding preserves existing water data
+ok 5 - Changing GameManager does not alter water and scene decoding preserves existing water data
+  ---
+  duration_ms: 0.829993
+  type: 'test'
+  ...
+# Subtest: Native runtime water forces consume independent current; shared water controls keep map scope
+ok 6 - Native runtime water forces consume independent current; shared water controls keep map scope
+  ---
+  duration_ms: 1.441034
+  type: 'test'
+  ...
+# Subtest: Script rules update effective player state, not the resource or water; reset on scene entry
+ok 7 - Script rules update effective player state, not the resource or water; reset on scene entry
+  ---
+  duration_ms: 4.774682
+  type: 'test'
+  ...
+# Subtest: Resolution precedence: explicit map override, project default, base; never first resource
+ok 8 - Resolution precedence: explicit map override, project default, base; never first resource
+  ---
+  duration_ms: 2.961898
+  type: 'test'
+  ...
+# Subtest: Missing references stay visible without creating a resource or using the wrong manager
+ok 9 - Missing references stay visible without creating a resource or using the wrong manager
+  ---
+  duration_ms: 1.070334
+  type: 'test'
+  ...
+# Subtest: Legacy map reference is transferred once to World Settings, without a parallel field
+ok 10 - Legacy map reference is transferred once to World Settings, without a parallel field
+  ---
+  duration_ms: 0.159451
+  type: 'test'
+  ...
+# Subtest: Legacy default rules need no new resource and map presentation is independent
+ok 11 - Legacy default rules need no new resource and map presentation is independent
+  ---
+  duration_ms: 0.475347
+  type: 'test'
+  ...
+# Subtest: Distinct authored gameplay values preserve the shared resource, and equivalent maps reuse the same new resource
+ok 12 - Distinct authored gameplay values preserve the shared resource, and equivalent maps reuse the same new resource
+  ---
+  duration_ms: 0.469007
+  type: 'test'
+  ...
+# Subtest: Map switch resets rules to the selected resource without writing runtime state into authored data
+ok 13 - Map switch resets rules to the selected resource without writing runtime state into authored data
+  ---
+  duration_ms: 0.349176
+  type: 'test'
+  ...
+# Subtest: Round trip of Runtime logical package keeps selection, rules, node references and presentation
+ok 14 - Round trip of Runtime logical package keeps selection, rules, node references and presentation
+  ---
+  duration_ms: 0.646495
+  type: 'test'
+  ...
+# Subtest: World Settings opens through the actual docking registry, not an extra workspace
+ok 15 - World Settings opens through the actual docking registry, not an extra workspace
+  ---
+  duration_ms: 8.999897
+  type: 'test'
+  ...
+# Subtest: Actual state commands assign, edit and delete references without affecting other resources
+ok 16 - Actual state commands assign, edit and delete references without affecting other resources
+  ---
+  duration_ms: 4.112424
+  type: 'test'
+  ...
+# Subtest: Undo and redo restore the actual default, override and player rules together
+ok 17 - Undo and redo restore the actual default, override and player rules together
+  ---
+  duration_ms: 30.246169
+  type: 'test'
+  ...
+# Subtest: G004-01 · cámara activa invisible de GameManager sirve como fuente base al exportar
+ok 18 - G004-01 · cámara activa invisible de GameManager sirve como fuente base al exportar
+  ---
+  duration_ms: 1.951924
+  type: 'test'
+  ...
+# Subtest: G004-02 · cámara inactiva aunque visible no se cuenta como cámara base
+ok 19 - G004-02 · cámara inactiva aunque visible no se cuenta como cámara base
+  ---
+  duration_ms: 0.325251
+  type: 'test'
+  ...
+# Subtest: G004-03 · padre inactivo también invalida la cámara seleccionada
+ok 20 - G004-03 · padre inactivo también invalida la cámara seleccionada
+  ---
+  duration_ms: 0.14579
+  type: 'test'
+  ...
+# Subtest: G004-04 · sin cámara base, el aviso permite adquisición posterior por evento/script/Timeline
+ok 21 - G004-04 · sin cámara base, el aviso permite adquisición posterior por evento/script/Timeline
+  ---
+  duration_ms: 0.134974
+  type: 'test'
+  ...
+# Subtest: G004-05 · no se diagnostica la escena activa del Editor como si fuera la inicial exportada
+ok 22 - G004-05 · no se diagnostica la escena activa del Editor como si fuera la inicial exportada
+  ---
+  duration_ms: 0.30544
+  type: 'test'
+  ...
+# Subtest: G004-06 · el runtime exportado instancia PlayMode y no una segunda autoridad de cámaras
+ok 23 - G004-06 · el runtime exportado instancia PlayMode y no una segunda autoridad de cámaras
+  ---
+  duration_ms: 0.239332
+  type: 'test'
+  ...
+# Subtest: G004-07 · el paquete real conserva los ID Camera3D, nodos inactivos, recursos y pistas
+not ok 24 - G004-07 · el paquete real conserva los ID Camera3D, nodos inactivos, recursos y pistas
+  ---
+  duration_ms: 1.802109
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-camera-orchestration-s15-g004.mjs:67:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find package 'jszip' imported from /tmp/corr2base/src/engine/runtime/package/format.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+    packageResolve (node:internal/modules/esm/resolve:768:81)
+    moduleResolve (node:internal/modules/esm/resolve:854:18)
+    defaultResolve (node:internal/modules/esm/resolve:984:11)
+    ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:643:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:344:14)
+  ...
+# Subtest: G004-08 · cambio de orden de Build mantiene identidad de la escena con GameManager
+not ok 25 - G004-08 · cambio de orden de Build mantiene identidad de la escena con GameManager
+  ---
+  duration_ms: 0.45064
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-camera-orchestration-s15-g004.mjs:99:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find package 'jszip' imported from /tmp/corr2base/src/engine/runtime/package/format.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+    packageResolve (node:internal/modules/esm/resolve:768:81)
+    moduleResolve (node:internal/modules/esm/resolve:854:18)
+    defaultResolve (node:internal/modules/esm/resolve:984:11)
+    ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:643:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:344:14)
+  ...
+# Subtest: G004-09 · el host real hidrata la escena inicial y cambia sin perder referencias de cámara
+not ok 26 - G004-09 · el host real hidrata la escena inicial y cambia sin perder referencias de cámara
+  ---
+  duration_ms: 8.871753
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-camera-orchestration-s15-g004.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find package '@vue/reactivity' imported from /tmp/corr2base/src/engine/runtime/package/host.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+    packageResolve (node:internal/modules/esm/resolve:768:81)
+    moduleResolve (node:internal/modules/esm/resolve:854:18)
+    defaultResolve (node:internal/modules/esm/resolve:984:11)
+    ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    ModuleJob._link (node:internal/modules/esm/module_job:137:49)
+  ...
+# Subtest: G007-01 · First Person genera un solo Prefab visible en Assets/Prefabs
+ok 27 - G007-01 · First Person genera un solo Prefab visible en Assets/Prefabs
+  ---
+  duration_ms: 4.966092
+  type: 'test'
+  ...
+# Subtest: G007-02 · scripts nativos de G004–G006 son recursos editables y no globales
+ok 28 - G007-02 · scripts nativos de G004–G006 son recursos editables y no globales
+  ---
+  duration_ms: 6.253585
+  type: 'test'
+  ...
+# Subtest: G007-03 · el árbol físico es válido y la cápsula queda centrada
+ok 29 - G007-03 · el árbol físico es válido y la cápsula queda centrada
+  ---
+  duration_ms: 0.942241
+  type: 'test'
+  ...
+# Subtest: G007-04 · el Prefab no se instancia automáticamente en la escena
+ok 30 - G007-04 · el Prefab no se instancia automáticamente en la escena
+  ---
+  duration_ms: 0.373914
+  type: 'test'
+  ...
+# Subtest: G007-05 · Empty y Vacío clásico no reciben el prefab ni scripts FPS
+ok 31 - G007-05 · Empty y Vacío clásico no reciben el prefab ni scripts FPS
+  ---
+  duration_ms: 0.698744
+  type: 'test'
+  ...
+# Subtest: G007-06 · dos proyectos no comparten IDs ni instancias mutables
+ok 32 - G007-06 · dos proyectos no comparten IDs ni instancias mutables
+  ---
+  duration_ms: 0.768509
+  type: 'test'
+  ...
+# Subtest: G007-07 · serialización del proyecto conserva IDs, padres y scripts del prefab
+ok 33 - G007-07 · serialización del proyecto conserva IDs, padres y scripts del prefab
+  ---
+  duration_ms: 1.672864
+  type: 'test'
+  ...
+# Subtest: G007-08 · IDs de instancia se pueden remapear sin modificar el recurso maestro
+ok 34 - G007-08 · IDs de instancia se pueden remapear sin modificar el recurso maestro
+  ---
+  duration_ms: 0.595598
+  type: 'test'
+  ...
+# Subtest: G007-09 · se reutiliza instanciación desde Assets y no hay runtime FPS nuevo
+ok 35 - G007-09 · se reutiliza instanciación desde Assets y no hay runtime FPS nuevo
+  ---
+  duration_ms: 0.867489
+  type: 'test'
+  ...
+# Subtest: G007-10 · el template conserva Database e Input Map, sin Spawn temporal
+ok 36 - G007-10 · el template conserva Database e Input Map, sin Spawn temporal
+  ---
+  duration_ms: 1.622026
+  type: 'test'
+  ...
+# <anonymous_script>:35
+#   _managerScene() {
+#   ^^^^^^^^^^^^^
+# SyntaxError: Unexpected identifier '_managerScene'
+#     at new Function (<anonymous>)
+#     at file:///tmp/corr2base/scripts/test-fps-native-player-s16-g007-g003-g004-save-load-integral.mjs:13:16
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-fps-native-player-s16-g007-g003-g004-save-load-integral.mjs
+not ok 5 - scripts/test-fps-native-player-s16-g007-g003-g004-save-load-integral.mjs
+  ---
+  duration_ms: 100.67136
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-fps-native-player-s16-g007-g003-g004-save-load-integral.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# <anonymous_script>:35
+#   _managerScene() {
+#   ^^^^^^^^^^^^^
+# SyntaxError: Unexpected identifier '_managerScene'
+#     at new Function (<anonymous>)
+#     at file:///tmp/corr2base/scripts/test-fps-native-player-s16-g008-integral-legacy-removal.mjs:19:18
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-fps-native-player-s16-g008-integral-legacy-removal.mjs
+not ok 6 - scripts/test-fps-native-player-s16-g008-integral-legacy-removal.mjs
+  ---
+  duration_ms: 69.089531
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-fps-native-player-s16-g008-integral-legacy-removal.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: GM-01: carpeta y extensión oficiales
+ok 39 - GM-01: carpeta y extensión oficiales
+  ---
+  duration_ms: 1.0213
+  type: 'test'
+  ...
+# Subtest: GM-02: defaults sin jugador obligado
+ok 40 - GM-02: defaults sin jugador obligado
+  ---
+  duration_ms: 0.182045
+  type: 'test'
+  ...
+# Subtest: GM-03: acepta los campos persistidos de un recurso
+ok 41 - GM-03: acepta los campos persistidos de un recurso
+  ---
+  duration_ms: 0.332101
+  type: 'test'
+  ...
+# Subtest: GM-04: normaliza valores no válidos sin crear objetos
+ok 42 - GM-04: normaliza valores no válidos sin crear objetos
+  ---
+  duration_ms: 0.154133
+  type: 'test'
+  ...
+# Subtest: GM-05: admite identificador extensible de Player
+ok 43 - GM-05: admite identificador extensible de Player
+  ---
+  duration_ms: 0.167843
+  type: 'test'
+  ...
+# Subtest: GM-06: evita identificadores inseguros de Player
+ok 44 - GM-06: evita identificadores inseguros de Player
+  ---
+  duration_ms: 0.097908
+  type: 'test'
+  ...
+# Subtest: GM-07: resolución por escena, no por primer elemento de la lista
+ok 45 - GM-07: resolución por escena, no por primer elemento de la lista
+  ---
+  duration_ms: 0.186812
+  type: 'test'
+  ...
+# Subtest: GM-08: escena sin GameManager no lo crea
+ok 46 - GM-08: escena sin GameManager no lo crea
+  ---
+  duration_ms: 0.101704
+  type: 'test'
+  ...
+# Subtest: GM-09: referencia rota no genera un recurso fantasma
+ok 47 - GM-09: referencia rota no genera un recurso fantasma
+  ---
+  duration_ms: 1.276766
+  type: 'test'
+  ...
+# Subtest: GM-10: escenario sin escenas no produce excepción
+ok 48 - GM-10: escenario sin escenas no produce excepción
+  ---
+  duration_ms: 0.594577
+  type: 'test'
+  ...
+# Subtest: GM-11: Player none prevalece solamente en escena asignada
+ok 49 - GM-11: Player none prevalece solamente en escena asignada
+  ---
+  duration_ms: 0.419714
+  type: 'test'
+  ...
+# Subtest: GM-12: reglas del proyecto no se pierden al aplicar Player
+ok 50 - GM-12: reglas del proyecto no se pierden al aplicar Player
+  ---
+  duration_ms: 0.222005
+  type: 'test'
+  ...
+# Subtest: GM-13: GameManager sin override hereda Player del proyecto
+ok 51 - GM-13: GameManager sin override hereda Player del proyecto
+  ---
+  duration_ms: 0.231109
+  type: 'test'
+  ...
+# Subtest: GM-14: un perfil borrado no bloquea el juego
+ok 52 - GM-14: un perfil borrado no bloquea el juego
+  ---
+  duration_ms: 0.094703
+  type: 'test'
+  ...
+# Subtest: GM-15: la resolución no modifica el recurso guardado
+ok 53 - GM-15: la resolución no modifica el recurso guardado
+  ---
+  duration_ms: 0.191468
+  type: 'test'
+  ...
+# Subtest: GM-16: los dos proyectos pueden compartir el mismo recurso sin sobrescribirse
+ok 54 - GM-16: los dos proyectos pueden compartir el mismo recurso sin sobrescribirse
+  ---
+  duration_ms: 0.094823
+  type: 'test'
+  ...
+# Subtest: GM-17: JSON conserva identidad, perfil y Player
+ok 55 - GM-17: JSON conserva identidad, perfil y Player
+  ---
+  duration_ms: 0.641488
+  type: 'test'
+  ...
+# Subtest: GM-18: el registro de recursos se integra con allEntries y ensureFs
+ok 56 - GM-18: el registro de recursos se integra con allEntries y ensureFs
+  ---
+  duration_ms: 0.421897
+  type: 'test'
+  ...
+# Subtest: GM-19: las escenas conservan la referencia al recurso fuera de objects
+ok 57 - GM-19: las escenas conservan la referencia al recurso fuera de objects
+  ---
+  duration_ms: 0.202725
+  type: 'test'
+  ...
+# Subtest: GM-20: el proyecto exportado incluye los recursos estructurados
+ok 58 - GM-20: el proyecto exportado incluye los recursos estructurados
+  ---
+  duration_ms: 0.312321
+  type: 'test'
+  ...
+# Subtest: GM-21: Player usa la misma autoridad de GameManager al empezar y cambiar escenas
+ok 59 - GM-21: Player usa la misma autoridad de GameManager al empezar y cambiar escenas
+  ---
+  duration_ms: 0.522948
+  type: 'test'
+  ...
+# Subtest: GM-22: la cámara existente tiene prioridad explícita del recurso y fallback main
+not ok 60 - GM-22: la cámara existente tiene prioridad explícita del recurso y fallback main
+  ---
+  duration_ms: 1.463397
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-game-manager-g001.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /x\.props\?\.main/. Input:
+    
+    '// Cámara del juego (principal / vista de Cámara)\n' +
+      "import * as THREE from 'three'\n" +
+      '\n' +
+      "import { setCameraFov } from '../render/camera-fov.js'\n" +
+      "import { resolveCamera3D } from '../timeline/eval.js'\n" +
+      '\n' +
+      '// Las opciones son por operación; nunca se interpretan como prioridad entre propietarios.\n' +
+      'const cameraScale = new THREE.Vector3()\n' +
+      "const cameraTransition = ({ seconds = 0, ease = 'inOut' } = {}) =>\n" +
+      "  Number.isFinite(seconds) && seconds >= 0 && ['linear', 'inOut'].includes(ease) ? { seconds, ease } : null\n" +
+      'const cameraPoseValid = p => p && Array.isArray(p.pos) && p.pos.length === 3 && p.pos.every(Number.isFinite) &&\n' +
+      '  Number.isFinite(p.fov) && p.fov > 0 && p.fov < 179 && p.quat &&\n' +
+      "  ['x', 'y', 'z', 'w'].every(k => p.quat[k] === undefined || Number.isFinite(p.quat[k]))\n" +
+      "const cameraSnapshot = (cam, profile = '') => ({\n" +
+      '  pos: [cam.position.x, cam.position.y, cam.position.z],\n' +
+      '  quat: cam.quaternion.clone?.() || { ...cam.quaternion },\n' +
+      '  fov: cam.fov, profile,\n' +
+      '})\n' +
+      'const cameraBlendPose = (blend, to, u) => {\n' +
+      "  const t = blend.ease === 'linear' ? u : u * u * (3 - 2 * u)\n" +
+      '  return { pos: blend.from.pos.map((v, i) => v + (to.pos[i] - v) * t),\n' +
+      '    quat: blend.from.quat.clone().slerp(to.quat, t).normalize(),\n' +
+      '    fov: blend.from.fov + (to.fov - blend.from.fov) * t,\n' +
+      '    profile: t < 0.5 ? blend.from.profile : to.profile }\n' +
+      '}\n' +
+      '\n' +
+      '\n' +
+      '/** Selección de la cámara base, compartida por Play y la vista previa editorial. */\n' +
+      'export function resolveMainCamera(objects, nodes, enabled, selected) {\n' +
+      "  const cameras = objects.filter(o => o.type === 'camera' && nodes.has(o.id) && enabled(o))\n" +
+      '  // Una clave de Camera3D.main modifica solo la fuente base.\n' +
+      "  const temporary = cameras.some(o => typeof nodes.get(o.id)?.userData?.timelineMain === 'boolean')\n" +
+      '  if (temporary) {\n' +
+      '    const active = cameras.filter(o => (nodes.get(o.id)?.userData?.timelineMain ?? o.props?.main) === true)\n' +
+      '    return active.length === 1 ? { obj: active[0], node: nodes.get(active[0].id) } : null\n' +
+      '  }\n' +
+      '  const obj = (selected && cameras.find(o => o.id === selected)) || cameras.find(o => o.props?.main)\n' +
+      '  return obj ? { obj, node: nodes.get(obj.id) } : null\n' +
+      '}\n' +
+      '\n' +
+      'export function placeCameraNode(cam, { node, obj }, playerFov) {\n' +
+      '  node.updateWorldMatrix(true, false)\n' +
+      '  node.matrixWorld.decompose(cam.position, cam.quaternion, cameraScale)\n' +
+      '  cam.quaternion.normalize()\n' +
+      '  const timelineFov = node.userData?.timelineFov\n' +
+      '  if (playerFov != null && timelineFov == null) setCameraFov(cam, playerFov)\n' +
+      "  else setCameraFov(cam, Number(timelineFov ?? obj.props.fov) || 70, 'vertical')\n" +
+      '}\n' +
+      '\n' +
+      'export const cameraMethods = {\n' +
+      '  _mainCameraNode() {\n' +
+      '    return resolveMainCamera(this.project.objects, this.ed.nodes, (o) => this._nodeEnabled(o), this._gm?.camera)\n' +
+      '  },\n' +
+      '\n' +
+      '  _viewCamera(cam) {\n' +
+      '    const mc = this._mainCameraNode()\n' +
+      '    if (mc?.node) {\n' +
+      '      const playerCamera = this._nativePlayerId && this._nativePitchCamera()?.id === mc.obj.id\n' +
+      '      placeCameraNode(cam, mc, playerCamera ? this.g.fov : undefined)\n' +
+      '      this._fovOverride = true\n' +
+      '    } else {\n' +
+      '      setCameraFov(cam, this.g.fov)\n' +
+      '      this._fovOverride = false\n' +
+      '      this.player.viewPose(cam)\n' +
+      '    }\n' +
+      '  },\n' +
+      '\n' +
+      '  /** La autoridad pertenece a PlayMode, no a Camera3D ni a Timeline. Una sesión no sobrevive al cambio de escena. */\n' +
+      '  _cameraReset() {\n' +
+      '    this._cameraSource = null\n' +
+      '    this._cameraActive = null\n' +
+      '    this._cameraBlend = null\n' +
+      '    this._cameraLastRaw = null\n' +
+      '    this._cameraDelta = 0\n' +
+      '    this._cameraWarned = new Set()\n' +
+      '  },\n' +
+      '  _cameraWarn(key, message) {\n' +
+      '    if (this._cameraWarned?.has(key)) return\n' +
+      '    ;(this._cameraWarned ??= new Set()).add(key)\n' +
+      "    this.rt.log?.(message, 'warn', 'Camera Orchestration')\n" +
+      '    console.warn(message)\n' +
+      '  },\n' +
+      '  /** Las solicitudes nuevas solo aceptan ID de Camera3D de la escena activa. No modifican datos persistentes. */\n' +
+      '  _cameraResolve(source) {\n' +
+      '    if (!source || source.sceneId !== this.project.activeSceneId) return null\n' +
+      "    const obj = this.project.objects.find(o => o.id === source.id && o.type === 'camera' && this._nodeEnabled(o))\n" +
+      '    if (!obj) return null\n' +
+      "    const pose = resolveCamera3D({ mode: 'camera3d', sceneId: source.sceneId, node: source.id },\n" +
+      '      this.project.activeSceneId, this.project.objects, this.ed.nodes)\n' +
+      '    return cameraPoseValid(pose) ? pose : null\n' +
+      '  },\n' +
+      '  /** Inicia una transición desde la última salida dibujada sin Shake, no desde gameplay. */\n' +
+      '  _cameraBeginBlend(options) {\n' +
+      '    const transition = cameraTransition(options)\n' +
+      '    if (!transition) return false\n' +
+      '    const from = this._cameraLastRaw\n' +
+      "    this._cameraBlend = transition.seconds > 0 && cameraPoseValid(from) && typeof from.quat.clone === 'function'\n" +
+      '      ? { ...transition, from: { ...from, pos: [...from.pos], quat: from.quat.clone() }, elapsed: 0 }\n' +
+      '      : null\n' +
+      '    return true\n' +
+      '  },\n' +
+      '  /** Una solicitud puede adquirir la salida cuando no existe otro propietario activo incompatible. */\n' +
+      '  _cameraAcquire(id, options = {}) {\n' +
+      '    if (!this.on || !cameraTransition(options)) return null\n' +
+      "    const source = { sceneId: this.project.activeSceneId, id: String(id ?? '') }\n" +
+      "    if (!this._cameraResolve(source)) { this._cameraWarn('invalid:' + source.id, `Camera Orchestration: Camera3D no disponible (${source.id || 'sin ID'})`); return null }\n" +
+      "    const occupied = this._cameraSource?.kind === 'request' || !!this.film?.camera || this.tls?.some(r => !r.finished && r.cam)\n" +
+      "    if (occupied) { this._cameraWarn('occupied:' + source.id, `Camera Orchestration: solicitud rechazada para ${source.id}; otra fuente conserva la autoridad`); return null }\n" +
+      "    const previous = this._cameraSource?.kind === 'held' ? { ...this._cameraSource } :\n" +
+      "      this._cameraSource?.kind === 'player' ? { kind: 'player' } :\n" +
+      "      this._cameraSource?.kind === 'pose' ? { ...this._cameraSource } : { kind: 'base' }\n" +
+      '    const token = {}\n' +
+      '    this._cameraBeginBlend(options)\n' +
+      "    this._cameraSource = { kind: 'request', source, token }\n" +
+      '    const self = this\n' +
+      '    return Object.freeze({\n' +
+      '      /** Solo el propietario puede cortar o transicionar a una Camera3D válida de la misma escena. */\n' +
+      '      use(nextId, transition = {}) {\n' +
+      '        if (self._cameraSource?.token !== token || !self.on || !cameraTransition(transition)) return false\n' +
+      "        const next = { sceneId: self.project.activeSceneId, id: String(nextId ?? '') }\n" +
+      '        if (!self._cameraResolve(next)) return false\n' +
+      '        self._cameraBeginBlend(transition)\n' +
+      '        self._cameraSource.source = next\n' +
+      '        return true\n' +
+      '      },\n' +
+      '      /** keep conserva fuente viva; base devuelve control explícitamente; las demás salidas son opt-in. */\n' +
+      "      release({ to = 'keep', cameraId, seconds = 0, ease = 'inOut' } = {}) {\n" +
+      '        if (self._cameraSource?.token !== token || !self.on) return false\n' +
+      "        if (!['keep', 'base', 'camera3d', 'previous', 'player', 'pose'].includes(to)) throw new Error('game.camera: salida no válida')\n" +
+      '        if (!cameraTransition({ seconds, ease })) return false\n' +
+      '        const current = self._cameraSource\n' +
+      '        let next = null\n' +
+      "        if (to === 'keep') next = { kind: 'held', source: current.source }\n" +
+      "        if (to === 'camera3d') {\n" +
+      "          const source = { sceneId: self.project.activeSceneId, id: String(cameraId ?? '') }\n" +
+      '          if (!self._cameraResolve(source)) return false\n' +
+      "          next = { kind: 'held', source }\n" +
+      '        }\n' +
+      "        if (to === 'previous') {\n" +
+      '          next = previous\n' +
+      "          if (next?.kind === 'held' && !self._cameraResolve(next.source)) return false\n" +
+      '        }\n' +
+      "        if (to === 'player') {\n" +
+      '          if (!self.hasPlayer) return false\n' +
+      "          next = { kind: 'player' }\n" +
+      '        }\n' +
+      "        if (to === 'pose') {\n" +
+      '          if (!cameraPoseValid(self._cameraLastRaw)) return false\n' +
+      "          next = { kind: 'pose', pose: self._cameraLastRaw }\n" +
+      '        }\n' +
+      '        // keep durante un blend conserva su progreso a la Camera3D viva.\n' +
+      "        if (to !== 'keep' || !self._cameraBlend) self._cameraBeginBlend({ seconds, ease })\n" +
+      '        self._cameraSource = next\n' +
+      '        return true\n' +
+      '      },\n' +
+      '    })\n' +
+      '  },\n' +
+      '  /** Los comandos de evento usan el lease G002, sin registrar otra autoridad ni crear estados paralelos. */\n' +
+      "  _cameraEventControl({ action, id, to = 'keep', cameraId, seconds = 0, ease = 'inOut', eventId, cameraOwner } = {}) {\n" +
+      "    const owner = eventId != null && eventId !== '' ? `event:${eventId}` : typeof cameraOwner === 'string' && cameraOwner.startsWith('common:') ? cameraOwner : null\n" +
+      '    if (!owner || !this.on || !cameraTransition({ seconds, ease })) return false\n' +
+      '    const current = this._cameraSource\n' +
+      "    const ownLease = current?.kind === 'request' && current.owner === owner ? current.lease : null\n" +
+      "    if (action === 'release') {\n" +
+      '      if (!ownLease) return false\n' +
+      '      return ownLease.release({ to, cameraId, seconds, ease })\n' +
+      '    }\n' +
+      "    if ((action !== 'activate' && action !== 'change') || !id) return false\n" +
+      '    if (ownLease) return ownLease.use(id, { seconds, ease })\n' +
+      "    if (action === 'change') return false\n" +
+      '    const lease = this._cameraAcquire(id, { seconds, ease })\n' +
+      '    if (!lease) return false\n' +
+      '    this._cameraSource.owner = owner\n' +
+      '    this._cameraSource.lease = lease\n' +
+      '    return true\n' +
+      '  },\n' +
+      '  _cameraApi() {\n' +
+      '    const self = this\n' +
+      '    return {\n' +
+      '      acquire: (cameraId, options = {}) => self._cameraAcquire(cameraId, options),\n' +
+      '      get active() { return self._cameraActive ? { ...self._cameraActive } : null },\n' +
+      '    }\n' +
+      '  },\n' +
+      '\n' +
+      '  /** Una decisión única; los blends se resuelven antes de audio, DOF, agua y Shake. */\n' +
+      '  _cameraFrame(cam) {\n' +
+      '    const base = this._mainCameraNode()\n' +
+      "    let active = base?.node ? { kind: 'camera3d', id: base.obj.id } : this.hasPlayer ? { kind: 'player' } : null\n" +
+      '    let profile = base?.obj?.props?.profile || null\n' +
+      '    const timeline = [...(this.tls || [])].reverse().find(r => !r.finished && r.cam)\n' +
+      '    const source = this._cameraSource\n' +
+      '    const pose = source?.source ? this._cameraResolve(source.source) : null\n' +
+      '    if (source?.source && !pose) {\n' +
+      "      this._cameraWarn('lost:' + source.source.id, `Camera Orchestration: se perdió Camera3D ${source.source.id}; se utiliza una fuente disponible`)\n" +
+      '      this._cameraSource = null\n' +
+      '      this._cameraBlend = null\n' +
+      '    }\n' +
+      '    if'... 4352 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Cámara del juego (principal / vista de Cámara)
+    import * as THREE from 'three'
+    
+    import { setCameraFov } from '../render/camera-fov.js'
+    import { resolveCamera3D } from '../timeline/eval.js'
+    
+    // Las opciones son por operación; nunca se interpretan como prioridad entre propietarios.
+    const cameraScale = new THREE.Vector3()
+    const cameraTransition = ({ seconds = 0, ease = 'inOut' } = {}) =>
+      Number.isFinite(seconds) && seconds >= 0 && ['linear', 'inOut'].includes(ease) ? { seconds, ease } : null
+    const cameraPoseValid = p => p && Array.isArray(p.pos) && p.pos.length === 3 && p.pos.every(Number.isFinite) &&
+      Number.isFinite(p.fov) && p.fov > 0 && p.fov < 179 && p.quat &&
+      ['x', 'y', 'z', 'w'].every(k => p.quat[k] === undefined || Number.isFinite(p.quat[k]))
+    const cameraSnapshot = (cam, profile = '') => ({
+      pos: [cam.position.x, cam.position.y, cam.position.z],
+      quat: cam.quaternion.clone?.() || { ...cam.quaternion },
+      fov: cam.fov, profile,
+    })
+    const cameraBlendPose = (blend, to, u) => {
+      const t = blend.ease === 'linear' ? u : u * u * (3 - 2 * u)
+      return { pos: blend.from.pos.map((v, i) => v + (to.pos[i] - v) * t),
+        quat: blend.from.quat.clone().slerp(to.quat, t).normalize(),
+        fov: blend.from.fov + (to.fov - blend.from.fov) * t,
+        profile: t < 0.5 ? blend.from.profile : to.profile }
+    }
+    
+    
+    /** Selección de la cámara base, compartida por Play y la vista previa editorial. */
+    export function resolveMainCamera(objects, nodes, enabled, selected) {
+      const cameras = objects.filter(o => o.type === 'camera' && nodes.has(o.id) && enabled(o))
+      // Una clave de Camera3D.main modifica solo la fuente base.
+      const temporary = cameras.some(o => typeof nodes.get(o.id)?.userData?.timelineMain === 'boolean')
+      if (temporary) {
+        const active = cameras.filter(o => (nodes.get(o.id)?.userData?.timelineMain ?? o.props?.main) === true)
+        return active.length === 1 ? { obj: active[0], node: nodes.get(active[0].id) } : null
+      }
+      const obj = (selected && cameras.find(o => o.id === selected)) || cameras.find(o => o.props?.main)
+      return obj ? { obj, node: nodes.get(obj.id) } : null
+    }
+    
+    export function placeCameraNode(cam, { node, obj }, playerFov) {
+      node.updateWorldMatrix(true, false)
+      node.matrixWorld.decompose(cam.position, cam.quaternion, cameraScale)
+      cam.quaternion.normalize()
+      const timelineFov = node.userData?.timelineFov
+      if (playerFov != null && timelineFov == null) setCameraFov(cam, playerFov)
+      else setCameraFov(cam, Number(timelineFov ?? obj.props.fov) || 70, 'vertical')
+    }
+    
+    export const cameraMethods = {
+      _mainCameraNode() {
+        return resolveMainCamera(this.project.objects, this.ed.nodes, (o) => this._nodeEnabled(o), this._gm?.camera)
+      },
+    
+      _viewCamera(cam) {
+        const mc = this._mainCameraNode()
+        if (mc?.node) {
+          const playerCamera = this._nativePlayerId && this._nativePitchCamera()?.id === mc.obj.id
+          placeCameraNode(cam, mc, playerCamera ? this.g.fov : undefined)
+          this._fovOverride = true
+        } else {
+          setCameraFov(cam, this.g.fov)
+          this._fovOverride = false
+          this.player.viewPose(cam)
+        }
+      },
+    
+      /** La autoridad pertenece a PlayMode, no a Camera3D ni a Timeline. Una sesión no sobrevive al cambio de escena. */
+      _cameraReset() {
+        this._cameraSource = null
+        this._cameraActive = null
+        this._cameraBlend = null
+        this._cameraLastRaw = null
+        this._cameraDelta = 0
+        this._cameraWarned = new Set()
+      },
+      _cameraWarn(key, message) {
+        if (this._cameraWarned?.has(key)) return
+        ;(this._cameraWarned ??= new Set()).add(key)
+        this.rt.log?.(message, 'warn', 'Camera Orchestration')
+        console.warn(message)
+      },
+      /** Las solicitudes nuevas solo aceptan ID de Camera3D de la escena activa. No modifican datos persistentes. */
+      _cameraResolve(source) {
+        if (!source || source.sceneId !== this.project.activeSceneId) return null
+        const obj = this.project.objects.find(o => o.id === source.id && o.type === 'camera' && this._nodeEnabled(o))
+        if (!obj) return null
+        const pose = resolveCamera3D({ mode: 'camera3d', sceneId: source.sceneId, node: source.id },
+          this.project.activeSceneId, this.project.objects, this.ed.nodes)
+        return cameraPoseValid(pose) ? pose : null
+      },
+      /** Inicia una transición desde la última salida dibujada sin Shake, no desde gameplay. */
+      _cameraBeginBlend(options) {
+        const transition = cameraTransition(options)
+        if (!transition) return false
+        const from = this._cameraLastRaw
+        this._cameraBlend = transition.seconds > 0 && cameraPoseValid(from) && typeof from.quat.clone === 'function'
+          ? { ...transition, from: { ...from, pos: [...from.pos], quat: from.quat.clone() }, elapsed: 0 }
+          : null
+        return true
+      },
+      /** Una solicitud puede adquirir la salida cuando no existe otro propietario activo incompatible. */
+      _cameraAcquire(id, options = {}) {
+        if (!this.on || !cameraTransition(options)) return null
+        const source = { sceneId: this.project.activeSceneId, id: String(id ?? '') }
+        if (!this._cameraResolve(source)) { this._cameraWarn('invalid:' + source.id, `Camera Orchestration: Camera3D no disponible (${source.id || 'sin ID'})`); return null }
+        const occupied = this._cameraSource?.kind === 'request' || !!this.film?.camera || this.tls?.some(r => !r.finished && r.cam)
+        if (occupied) { this._cameraWarn('occupied:' + source.id, `Camera Orchestration: solicitud rechazada para ${source.id}; otra fuente conserva la autoridad`); return null }
+        const previous = this._cameraSource?.kind === 'held' ? { ...this._cameraSource } :
+          this._cameraSource?.kind === 'player' ? { kind: 'player' } :
+          this._cameraSource?.kind === 'pose' ? { ...this._cameraSource } : { kind: 'base' }
+        const token = {}
+        this._cameraBeginBlend(options)
+        this._cameraSource = { kind: 'request', source, token }
+        const self = this
+        return Object.freeze({
+          /** Solo el propietario puede cortar o transicionar a una Camera3D válida de la misma escena. */
+          use(nextId, transition = {}) {
+            if (self._cameraSource?.token !== token || !self.on || !cameraTransition(transition)) return false
+            const next = { sceneId: self.project.activeSceneId, id: String(nextId ?? '') }
+            if (!self._cameraResolve(next)) return false
+            self._cameraBeginBlend(transition)
+            self._cameraSource.source = next
+            return true
+          },
+          /** keep conserva fuente viva; base devuelve control explícitamente; las demás salidas son opt-in. */
+          release({ to = 'keep', cameraId, seconds = 0, ease = 'inOut' } = {}) {
+            if (self._cameraSource?.token !== token || !self.on) return false
+            if (!['keep', 'base', 'camera3d', 'previous', 'player', 'pose'].includes(to)) throw new Error('game.camera: salida no válida')
+            if (!cameraTransition({ seconds, ease })) return false
+            const current = self._cameraSource
+            let next = null
+            if (to === 'keep') next = { kind: 'held', source: current.source }
+            if (to === 'camera3d') {
+              const source = { sceneId: self.project.activeSceneId, id: String(cameraId ?? '') }
+              if (!self._cameraResolve(source)) return false
+              next = { kind: 'held', source }
+            }
+            if (to === 'previous') {
+              next = previous
+              if (next?.kind === 'held' && !self._cameraResolve(next.source)) return false
+            }
+            if (to === 'player') {
+              if (!self.hasPlayer) return false
+              next = { kind: 'player' }
+            }
+            if (to === 'pose') {
+              if (!cameraPoseValid(self._cameraLastRaw)) return false
+              next = { kind: 'pose', pose: self._cameraLastRaw }
+            }
+            // keep durante un blend conserva su progreso a la Camera3D viva.
+            if (to !== 'keep' || !self._cameraBlend) self._cameraBeginBlend({ seconds, ease })
+            self._cameraSource = next
+            return true
+          },
+        })
+      },
+      /** Los comandos de evento usan el lease G002, sin registrar otra autoridad ni crear estados paralelos. */
+      _cameraEventControl({ action, id, to = 'keep', cameraId, seconds = 0, ease = 'inOut', eventId, cameraOwner } = {}) {
+        const owner = eventId != null && eventId !== '' ? `event:${eventId}` : typeof cameraOwner === 'string' && cameraOwner.startsWith('common:') ? cameraOwner : null
+        if (!owner || !this.on || !cameraTransition({ seconds, ease })) return false
+        const current = this._cameraSource
+        const ownLease = current?.kind === 'request' && current.owner === owner ? current.lease : null
+        if (action === 'release') {
+          if (!ownLease) return false
+          return ownLease.release({ to, cameraId, seconds, ease })
+        }
+        if ((action !== 'activate' && action !== 'change') || !id) return false
+        if (ownLease) return ownLease.use(id, { seconds, ease })
+        if (action === 'change') return false
+        const lease = this._cameraAcquire(id, { seconds, ease })
+        if (!lease) return false
+        this._cameraSource.owner = owner
+        this._cameraSource.lease = lease
+        return true
+      },
+      _cameraApi() {
+        const self = this
+        return {
+          acquire: (cameraId, options = {}) => self._cameraAcquire(cameraId, options),
+          get active() { return self._cameraActive ? { ...self._cameraActive } : null },
+        }
+      },
+    
+      /** Una decisión única; los blends se resuelven antes de audio, DOF, agua y Shake. */
+      _cameraFrame(cam) {
+        const base = this._mainCameraNode()
+        let active = base?.node ? { kind: 'camera3d', id: base.obj.id } : this.hasPlayer ? { kind: 'player' } : null
+        let profile = base?.obj?.props?.profile || null
+        const timeline = [...(this.tls || [])].reverse().find(r => !r.finished && r.cam)
+        const source = this._cameraSource
+        const pose = source?.source ? this._cameraResolve(source.source) : null
+        if (source?.source && !pose) {
+          this._cameraWarn('lost:' + source.source.id, `Camera Orchestration: se perdió Camera3D ${source.source.id}; se utiliza una fuente disponible`)
+          this._cameraSource = null
+          this._cameraBlend = null
+        }
+        if (this.film?.camera) {
+          if (timeline) this._cameraWarn('film:timeline', 'Camera Orchestration: FilmMaker conserva la vista frente a Timeline durante su sesión')
+          this.film.camera(cam)
+          active = { kind: 'film' }
+          this._tlFov = true
+        } else if (source?.kind === 'request' && pose) {
+          if (timeline) this._cameraWarn('request:timeline', 'Camera Orchestration: Timeline no puede desplazar una solicitud de cámara activa')
+          this._cameraApply(cam, pose)
+          active = { kind: 'camera3d', id: source.source.id, requested: true }
+          profile = pose.profile || null
+          this._tlFov = true
+        } else if (timeline) {
+          this._tlCamera(cam)
+          active = { kind: 'timeline', id: timeline.tl.id }
+          profile = timeline.cam?.profile || null
+        } else if (source?.kind === 'held' && pose) {
+          this._cameraApply(cam, pose)
+          active = { kind: 'camera3d', id: source.source.id, held: true }
+          profile = pose.profile || null
+          this._tlFov = true
+        } else if (source?.kind === 'pose' && source.pose) {
+          this._cameraApply(cam, source.pose)
+          active = { kind: 'pose' }
+          profile = source.pose.profile || null
+          this._tlFov = true
+        } else if (source?.kind === 'player' && this.hasPlayer) {
+          this.player.viewPose(cam)
+          setCameraFov(cam, this.g.fov)
+          active = { kind: 'player' }
+          profile = null
+          this._tlFov = false
+        } else if (source?.kind === 'empty') {
+          active = null
+          this._tlFov = false
+        } else {
+          this._viewCamera(cam)
+          this._tlFov = false
+        }
+        const dest = cameraSnapshot(cam, profile || '')
+        const blend = this._cameraBlend
+        if (blend && active && cameraPoseValid(dest)) {
+          blend.elapsed = Math.min(blend.seconds, blend.elapsed + Math.max(0, this._cameraDelta || 0))
+          const u = blend.elapsed / blend.seconds
+          if (typeof dest.quat?.clone === 'function') {
+            const effective = cameraBlendPose(blend, dest, u)
+            this._cameraApply(cam, effective)
+            profile = effective.profile
+          } else this._cameraBlend = null // solo hay mezcla real con quaternion válido
+          if (u >= 1) this._cameraBlend = null
+        } else if (blend) this._cameraBlend = null
+        this._profCamera(profile, blend ? 0 : undefined)
+        this._cameraLastRaw = active ? cameraSnapshot(cam, profile || '') : null
+        this._cameraActive = active
+        const none = !active
+        if (this.state.noCamera !== none) {
+          this.state.noCamera = none
+          this.dom.style.opacity = none ? '0' : ''
+        }
+        this._waterFx(cam)
+        this._dofFocus(cam)
+      },
+      _cameraApply(cam, pose) {
+        cam.position.set(pose.pos[0], pose.pos[1], pose.pos[2])
+        cam.quaternion.copy(pose.quat)
+        setCameraFov(cam, pose.fov, 'vertical')
+        this._fovOverride = true
+      },
+    
+      /** Enfoque automático de la profundidad de campo: un rayo al centro de la pantalla cada 3 fotogramas (lo que se mira queda nítido). */
+      _dofFocus(cam) {
+        const look = this.ed.vp.look
+        if (!look?.dofPass || !look.cfg.dofAuto) return
+        if ((this._dofN = ((this._dofN || 0) + 1) % 3) !== 1) return
+        const o = cam.getWorldPosition(this._dofO ??= new THREE.Vector3()), d = cam.getWorldDirection(this._dofD ??= new THREE.Vector3())
+        const hit = this._raycast(o.toArray(), d.toArray(), 200)
+        look.setFocusTarget(hit ? hit.distance : 200)
+      },
+    
+      /** Efecto bajo el agua según la CÁMARA (sea la del jugador, la de un evento o una cámara de escena): niebla y color del agua, sonido amortiguado. */
+      _waterFx(cam) {
+        const W = this.water, g = this.g
+        let s = null
+        if (W && !W.empty && g.uwEffect !== false) {
+          s = W.at(cam.position.x, cam.position.z)
+          if (s && cam.position.y >= s.surface - 0.01) s = null
+        }
+        if (!s) {
+          if (this._uwOn) { this._uwOn = false; this.ed.vp.setUnderwater(null); this.audio?.engine?.setMuffle(0) }
+          return
+        }
+        const below = s.surface - cam.position.y, clarity = Math.max(0.5, s.clarity || 6)
+        const k = Math.min(1, below / clarity)
+        const color = (this._uwA ??= new THREE.Color()).set(s.color) // más hondo → más oscuro
+        color.lerp((this._uwB ??= new THREE.Color()).set(s.deepColor), k)
+        this._uwOn = true
+        this.ed.vp.setUnderwater({ color: '#' + color.getHexString(), density: (0.7 / clarity) * (g.uwDensity ?? 1) })
+        this.audio?.engine?.setMuffle(g.uwMuffle ?? 0.75)
+      },
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/corr2base/scripts/test-game-manager-g001.mjs:35:206)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: GM-23: perfil usa la ruta oficial y conserva Spawn como override
+ok 61 - GM-23: perfil usa la ruta oficial y conserva Spawn como override
+  ---
+  duration_ms: 0.171909
+  type: 'test'
+  ...
+# Subtest: GM-24: escenas del paquete exportan la dependencia GameManager
+ok 62 - GM-24: escenas del paquete exportan la dependencia GameManager
+  ---
+  duration_ms: 0.144628
+  type: 'test'
+  ...
+# Subtest: GM-25: importación .levelpackage acepta el recurso y remapea IDs
+ok 63 - GM-25: importación .levelpackage acepta el recurso y remapea IDs
+  ---
+  duration_ms: 0.156986
+  type: 'test'
+  ...
+# Subtest: GM-26: la interfaz ofrece creación, edición y asignación
+ok 64 - GM-26: la interfaz ofrece creación, edición y asignación
+  ---
+  duration_ms: 3.760243
+  type: 'test'
+  ...
+# Subtest: GM-27: borrado limpia referencias en todas las escenas
+ok 65 - GM-27: borrado limpia referencias en todas las escenas
+  ---
+  duration_ms: 0.117277
+  type: 'test'
+  ...
+# Subtest: GM-29: .lfproj exporta GameManager como recurso JSON y no exige binario
+not ok 66 - GM-29: .lfproj exporta GameManager como recurso JSON y no exige binario
+  ---
+  duration_ms: 0.335757
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-game-manager-g001.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /JSON\.stringify\(e\.ref\)/. Input:
+    
+    '// Formato .lfproj: un zip que refleja el sistema de archivos del proyecto.\n' +
+      '//\n' +
+      '//   project.json                       metadatos (ids, escenas, carpetas, ajustes)\n' +
+      '//   Assets/Scenes/Escena 1.scene.json  una escena (objetos, entorno, terreno)\n' +
+      '//   Assets/Models/roca.glb             modelos importados (copia del original)\n' +
+      '//   Assets/Prefabs/Farola.prefab       prefabs (JSON con sus nodos)\n' +
+      '//   Assets/Textures/rock.png           texturas / archivos\n' +
+      '//   Assets/Scripts/puerta.js           scripts JS del proyecto (texto)\n' +
+      '//   Assets/UI/inventario.ui            interfaces del juego (plantilla Vue + script + CSS)\n' +
+      '//\n' +
+      '// Se puede abrir con cualquier gestor de zips y los assets quedan en sus carpetas reales.\n' +
+      "import { strictJson } from '../engine/runtime/numeric-integrity.js'\n" +
+      "import { allEntries, ensureFs, migrateRecord, migrateNodeScripts, PROJECT_VERSION } from './project.js'\n" +
+      "import { upgradeFormat } from '../engine/runtime/format.js'\n" +
+      "import { isSystemUi } from '../engine/runtime/ui/system.js'\n" +
+      "import { normalizeLiquid } from '../engine/runtime/geometry/liquid-containers.js'\n" +
+      "import { validateVfxResource, vfxIndexOf } from '../engine/runtime/vfx/resource.js'\n" +
+      '\n' +
+      "export const FORMAT = 'levelforge-project'\n" +
+      'const entryPath = (e) => `${e.folder}/${e.file}`\n' +
+      '\n' +
+      '/**\n' +
+      ' * @param meta    metadatos del proyecto (sin objects/environment/terrain)\n' +
+      ' * @param scenes  Map(sceneId -> { objects, environment, terrain(serializado) })\n' +
+      ' * @param files   Map(entryId -> Uint8Array|ArrayBuffer) de modelos y assets\n' +
+      ' * @param thumb   dataURL jpeg opcional\n' +
+      ' */\n' +
+      'export async function buildLfproj({ meta, scenes, files, thumb }) {\n' +
+      "  const { default: JSZip } = await import('jszip')\n" +
+      '  const zip = new JSZip()\n' +
+      '  const { thumb: _t, ...clean } = meta\n' +
+      '  clean.prefabs = (meta.prefabs || []).map(({ objects, signalConnections, ...rest }) => rest) // nodos y enlaces viven en su propio .prefab\n' +
+      '  clean.scripts = (meta.scripts || []).map(({ code, ...rest }) => rest) // el código va en su propio archivo .js\n' +
+      '  clean.uis = (meta.uis || []).map(({ code, ...rest }) => rest)\n' +
+      '  clean.shaders = (meta.shaders || []).map(({ code, ...rest }) => rest)\n' +
+      '  // El índice no duplica el cuerpo de cada .vfx; el cuerpo es la fuente canónica.\n' +
+      '  clean.vfx = (meta.vfx || []).map((v) => vfxIndexOf(validateVfxResource(v)))\n' +
+      "  zip.file('project.json', strictJson({ format: FORMAT, version: PROJECT_VERSION, app: 'Century', savedAt: new Date().toISOString(), ...clean }, 'Proyecto', 2))\n" +
+      '  const missing = []\n' +
+      '  for (const e of allEntries(meta)) {\n' +
+      "    if (e.kind === 'scene') {\n" +
+      '      const data = scenes.get(e.id)\n' +
+      '      if (!data) { missing.push(e.file); continue }\n' +
+      '      zip.file(entryPath(e), strictJson(data, e.file))\n' +
+      "    } else if (e.kind === 'prefab') {\n" +
+      '      zip.file(entryPath(e), strictJson({ objects: e.ref.objects || [], signalConnections: e.ref.signalConnections || [] }, e.file))\n' +
+      "    } else if (e.kind === 'vfx') {\n" +
+      '      zip.file(entryPath(e), JSON.stringify(validateVfxResource(e.ref)))\n' +
+      "    } else if (e.kind === 'profile' || e.kind === 'gamemanager' || e.kind === 'material' || e.kind === 'liquid') {\n" +
+      '      zip.file(entryPath(e), strictJson(e.ref, e.file))\n' +
+      "    } else if (e.kind === 'script' || e.kind === 'ui' || e.kind === 'shader') {\n" +
+      "      zip.file(entryPath(e), e.ref.code || '')\n" +
+      '    } else {\n' +
+      '      const bytes = files.get(e.id)\n' +
+      '      if (!bytes) { missing.push(e.file); continue }\n' +
+      '      zip.file(entryPath(e), bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), { binary: true })\n' +
+      '    }\n' +
+      '  }\n' +
+      "  if (thumb && /^data:image\\/jpeg;base64,/.test(thumb)) zip.file('thumb.jpg', thumb.split(',')[1], { base64: true })\n" +
+      "  const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } })\n" +
+      '  return { blob, missing }\n' +
+      '}\n' +
+      '\n' +
+      '/** Lee un .lfproj. Devuelve { meta, scenes: Map, files: Map, thumb }. */\n' +
+      'export async function parseLfproj(buffer) {\n' +
+      "  const { default: JSZip } = await import('jszip')\n" +
+      '  let zip\n' +
+      "  try { zip = await JSZip.loadAsync(buffer) } catch { throw new Error('El archivo no es un zip válido') }\n" +
+      "  const pj = zip.file('project.json')\n" +
+      "  if (!pj) throw new Error('Falta project.json: no es un proyecto de Century')\n" +
+      "  const raw = JSON.parse(await pj.async('string'))\n" +
+      "  if (raw.format !== FORMAT) throw new Error('Formato desconocido: ' + raw.format)\n" +
+      '  const { format, app, savedAt, ...rest } = raw\n' +
+      '  const { meta } = migrateRecord({ ...rest, version: rest.version ?? PROJECT_VERSION, scenes: rest.scenes || [] })\n' +
+      '  ensureFs(meta)\n' +
+      '\n' +
+      '  const scenes = new Map(), files = new Map()\n' +
+      '  const lost = []\n' +
+      '  for (const e of allEntries(meta)) {\n' +
+      '    const f = zip.file(entryPath(e))\n' +
+      '    if (!f) {\n' +
+      "      if (e.kind === 'vfx' || e.kind === 'liquid' || e.kind === 'cinematic') throw new Error(`Falta recurso obligatorio: ${entryPath(e)}`)\n" +
+      '      if (!isSystemUi(e.ref)) lost.push(entryPath(e))\n' +
+      '      continue\n' +
+      '    }\n' +
+      "    if (e.kind === 'scene') scenes.set(e.id, JSON.parse(await f.async('string')))\n" +
+      "    else if (e.kind === 'prefab') {\n" +
+      "      const prefab = JSON.parse(await f.async('string'))\n" +
+      '      e.ref.objects = (prefab.objects || []).map(migrateNodeScripts)\n' +
+      '      e.ref.signalConnections = prefab.signalConnections || []\n' +
+      '    }\n' +
+      "    else if (e.kind === 'vfx') {\n" +
+      "      const resource = validateVfxResource(JSON.parse(await f.async('string')))\n" +
+      '      if (JSON.stringify(vfxIndexOf(resource)) !== JSON.stringify(vfxIndexOf(e.ref))) {\n' +
+      '        throw new Error(`VFX: índice y archivo no coinciden (${entryPath(e)})`)\n' +
+      '      }\n' +
+      '      Object.assign(e.ref, resource)\n' +
+      '    }\n' +
+      "    else if (e.kind === 'liquid') {\n" +
+      "      const data=normalizeLiquid(JSON.parse(await f.async('string')),{resource:true})\n" +
+      '      if (data.id!==e.id || data.name!==e.name || data.folder!==e.folder) throw new Error(`Líquido: índice/archivo incompatible (${entryPath(e)})`)\n' +
+      '      Object.assign(e.ref,data)\n' +
+      '    }\n' +
+      "    else if (e.kind === 'profile' || e.kind === 'gamemanager' || e.kind === 'material') Object.assign(e.ref, JSON.parse(await f.async('string')))\n" +
+      "    else if (e.kind === 'script' || e.kind === 'ui' || e.kind === 'shader') e.ref.code = await f.async('string')\n" +
+      "    else files.set(e.id, await f.async('uint8array'))\n" +
+      '  }\n' +
+      "  if (!meta.scenes.length) throw new Error('El proyecto no tiene escenas')\n" +
+      '  // escenas ausentes → se descartan; modelos/assets ausentes → se quitan del proyecto\n' +
+      '  meta.scenes = meta.scenes.filter((s) => scenes.has(s.id))\n' +
+      '  meta.models = meta.models.filter((m) => files.has(m.id))\n' +
+      '  meta.assets = meta.assets.filter((a) => files.has(a.id))\n' +
+      "  meta.scripts = (meta.scripts || []).filter((c) => typeof c.code === 'string')\n" +
+      "  meta.uis = (meta.uis || []).filter((c) => typeof c.code === 'string')\n" +
+      "  meta.shaders = (meta.shaders || []).filter((c) => typeof c.code === 'string')\n" +
+      '  meta.prefabs = (meta.prefabs || []).filter((f) => Array.isArray(f.objects) && f.objects.length)\n' +
+      "  if (!meta.scenes.length) throw new Error('No se pudo leer ninguna escena')\n" +
+      '  const migration = upgradeFormat(meta) // el código de .ui/.glsl ya está leído: aquí el Runtime sube su formato\n' +
+      '  ensureFs(meta)\n' +
+      "  const t = zip.file('thumb.jpg')\n" +
+      "  const thumb = t ? 'data:image/jpeg;base64,' + (await t.async('base64')) : undefined\n" +
+      '  return { meta, scenes, files, thumb, lost, migration }\n' +
+      '}\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Formato .lfproj: un zip que refleja el sistema de archivos del proyecto.
+    //
+    //   project.json                       metadatos (ids, escenas, carpetas, ajustes)
+    //   Assets/Scenes/Escena 1.scene.json  una escena (objetos, entorno, terreno)
+    //   Assets/Models/roca.glb             modelos importados (copia del original)
+    //   Assets/Prefabs/Farola.prefab       prefabs (JSON con sus nodos)
+    //   Assets/Textures/rock.png           texturas / archivos
+    //   Assets/Scripts/puerta.js           scripts JS del proyecto (texto)
+    //   Assets/UI/inventario.ui            interfaces del juego (plantilla Vue + script + CSS)
+    //
+    // Se puede abrir con cualquier gestor de zips y los assets quedan en sus carpetas reales.
+    import { strictJson } from '../engine/runtime/numeric-integrity.js'
+    import { allEntries, ensureFs, migrateRecord, migrateNodeScripts, PROJECT_VERSION } from './project.js'
+    import { upgradeFormat } from '../engine/runtime/format.js'
+    import { isSystemUi } from '../engine/runtime/ui/system.js'
+    import { normalizeLiquid } from '../engine/runtime/geometry/liquid-containers.js'
+    import { validateVfxResource, vfxIndexOf } from '../engine/runtime/vfx/resource.js'
+    
+    export const FORMAT = 'levelforge-project'
+    const entryPath = (e) => `${e.folder}/${e.file}`
+    
+    /**
+     * @param meta    metadatos del proyecto (sin objects/environment/terrain)
+     * @param scenes  Map(sceneId -> { objects, environment, terrain(serializado) })
+     * @param files   Map(entryId -> Uint8Array|ArrayBuffer) de modelos y assets
+     * @param thumb   dataURL jpeg opcional
+     */
+    export async function buildLfproj({ meta, scenes, files, thumb }) {
+      const { default: JSZip } = await import('jszip')
+      const zip = new JSZip()
+      const { thumb: _t, ...clean } = meta
+      clean.prefabs = (meta.prefabs || []).map(({ objects, signalConnections, ...rest }) => rest) // nodos y enlaces viven en su propio .prefab
+      clean.scripts = (meta.scripts || []).map(({ code, ...rest }) => rest) // el código va en su propio archivo .js
+      clean.uis = (meta.uis || []).map(({ code, ...rest }) => rest)
+      clean.shaders = (meta.shaders || []).map(({ code, ...rest }) => rest)
+      // El índice no duplica el cuerpo de cada .vfx; el cuerpo es la fuente canónica.
+      clean.vfx = (meta.vfx || []).map((v) => vfxIndexOf(validateVfxResource(v)))
+      zip.file('project.json', strictJson({ format: FORMAT, version: PROJECT_VERSION, app: 'Century', savedAt: new Date().toISOString(), ...clean }, 'Proyecto', 2))
+      const missing = []
+      for (const e of allEntries(meta)) {
+        if (e.kind === 'scene') {
+          const data = scenes.get(e.id)
+          if (!data) { missing.push(e.file); continue }
+          zip.file(entryPath(e), strictJson(data, e.file))
+        } else if (e.kind === 'prefab') {
+          zip.file(entryPath(e), strictJson({ objects: e.ref.objects || [], signalConnections: e.ref.signalConnections || [] }, e.file))
+        } else if (e.kind === 'vfx') {
+          zip.file(entryPath(e), JSON.stringify(validateVfxResource(e.ref)))
+        } else if (e.kind === 'profile' || e.kind === 'gamemanager' || e.kind === 'material' || e.kind === 'liquid') {
+          zip.file(entryPath(e), strictJson(e.ref, e.file))
+        } else if (e.kind === 'script' || e.kind === 'ui' || e.kind === 'shader') {
+          zip.file(entryPath(e), e.ref.code || '')
+        } else {
+          const bytes = files.get(e.id)
+          if (!bytes) { missing.push(e.file); continue }
+          zip.file(entryPath(e), bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), { binary: true })
+        }
+      }
+      if (thumb && /^data:image\/jpeg;base64,/.test(thumb)) zip.file('thumb.jpg', thumb.split(',')[1], { base64: true })
+      const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } })
+      return { blob, missing }
+    }
+    
+    /** Lee un .lfproj. Devuelve { meta, scenes: Map, files: Map, thumb }. */
+    export async function parseLfproj(buffer) {
+      const { default: JSZip } = await import('jszip')
+      let zip
+      try { zip = await JSZip.loadAsync(buffer) } catch { throw new Error('El archivo no es un zip válido') }
+      const pj = zip.file('project.json')
+      if (!pj) throw new Error('Falta project.json: no es un proyecto de Century')
+      const raw = JSON.parse(await pj.async('string'))
+      if (raw.format !== FORMAT) throw new Error('Formato desconocido: ' + raw.format)
+      const { format, app, savedAt, ...rest } = raw
+      const { meta } = migrateRecord({ ...rest, version: rest.version ?? PROJECT_VERSION, scenes: rest.scenes || [] })
+      ensureFs(meta)
+    
+      const scenes = new Map(), files = new Map()
+      const lost = []
+      for (const e of allEntries(meta)) {
+        const f = zip.file(entryPath(e))
+        if (!f) {
+          if (e.kind === 'vfx' || e.kind === 'liquid' || e.kind === 'cinematic') throw new Error(`Falta recurso obligatorio: ${entryPath(e)}`)
+          if (!isSystemUi(e.ref)) lost.push(entryPath(e))
+          continue
+        }
+        if (e.kind === 'scene') scenes.set(e.id, JSON.parse(await f.async('string')))
+        else if (e.kind === 'prefab') {
+          const prefab = JSON.parse(await f.async('string'))
+          e.ref.objects = (prefab.objects || []).map(migrateNodeScripts)
+          e.ref.signalConnections = prefab.signalConnections || []
+        }
+        else if (e.kind === 'vfx') {
+          const resource = validateVfxResource(JSON.parse(await f.async('string')))
+          if (JSON.stringify(vfxIndexOf(resource)) !== JSON.stringify(vfxIndexOf(e.ref))) {
+            throw new Error(`VFX: índice y archivo no coinciden (${entryPath(e)})`)
+          }
+          Object.assign(e.ref, resource)
+        }
+        else if (e.kind === 'liquid') {
+          const data=normalizeLiquid(JSON.parse(await f.async('string')),{resource:true})
+          if (data.id!==e.id || data.name!==e.name || data.folder!==e.folder) throw new Error(`Líquido: índice/archivo incompatible (${entryPath(e)})`)
+          Object.assign(e.ref,data)
+        }
+        else if (e.kind === 'profile' || e.kind === 'gamemanager' || e.kind === 'material') Object.assign(e.ref, JSON.parse(await f.async('string')))
+        else if (e.kind === 'script' || e.kind === 'ui' || e.kind === 'shader') e.ref.code = await f.async('string')
+        else files.set(e.id, await f.async('uint8array'))
+      }
+      if (!meta.scenes.length) throw new Error('El proyecto no tiene escenas')
+      // escenas ausentes → se descartan; modelos/assets ausentes → se quitan del proyecto
+      meta.scenes = meta.scenes.filter((s) => scenes.has(s.id))
+      meta.models = meta.models.filter((m) => files.has(m.id))
+      meta.assets = meta.assets.filter((a) => files.has(a.id))
+      meta.scripts = (meta.scripts || []).filter((c) => typeof c.code === 'string')
+      meta.uis = (meta.uis || []).filter((c) => typeof c.code === 'string')
+      meta.shaders = (meta.shaders || []).filter((c) => typeof c.code === 'string')
+      meta.prefabs = (meta.prefabs || []).filter((f) => Array.isArray(f.objects) && f.objects.length)
+      if (!meta.scenes.length) throw new Error('No se pudo leer ninguna escena')
+      const migration = upgradeFormat(meta) // el código de .ui/.glsl ya está leído: aquí el Runtime sube su formato
+      ensureFs(meta)
+      const t = zip.file('thumb.jpg')
+      const thumb = t ? 'data:image/jpeg;base64,' + (await t.async('base64')) : undefined
+      return { meta, scenes, files, thumb, lost, migration }
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/corr2base/scripts/test-game-manager-g001.mjs:41:208)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: GM-30: .lfproj recupera GameManager como recurso estructurado
+ok 67 - GM-30: .lfproj recupera GameManager como recurso estructurado
+  ---
+  duration_ms: 0.118228
+  type: 'test'
+  ...
+# Subtest: GM-28: ningún controlador nuevo ni compositor duplicado
+ok 68 - GM-28: ningún controlador nuevo ni compositor duplicado
+  ---
+  duration_ms: 0.182706
+  type: 'test'
+  ...
+# Subtest: HUB-01 · la plantilla Empty tiene ID nuevo sin secuestrar el legado
+ok 69 - HUB-01 · la plantilla Empty tiene ID nuevo sin secuestrar el legado
+  ---
+  duration_ms: 0.864725
+  type: 'test'
+  ...
+# Subtest: HUB-02 · First Person mantiene el identificador anterior
+ok 70 - HUB-02 · First Person mantiene el identificador anterior
+  ---
+  duration_ms: 0.131037
+  type: 'test'
+  ...
+# Subtest: HUB-03 · blank clásico preserva cámara y sol
+ok 71 - HUB-03 · blank clásico preserva cámara y sol
+  ---
+  duration_ms: 0.116206
+  type: 'test'
+  ...
+# Subtest: HUB-04 · Empty no tiene Spawn, sol, cámara ni contenido
+ok 72 - HUB-04 · Empty no tiene Spawn, sol, cámara ni contenido
+  ---
+  duration_ms: 0.511672
+  type: 'test'
+  ...
+# Subtest: HUB-05 · todas las plantillas declaran tipo Player
+ok 73 - HUB-05 · todas las plantillas declaran tipo Player
+  ---
+  duration_ms: 0.170988
+  type: 'test'
+  ...
+# Subtest: HUB-06 · la Database Empty no incluye protagonista ni muestras
+ok 74 - HUB-06 · la Database Empty no incluye protagonista ni muestras
+  ---
+  duration_ms: 1.34537
+  type: 'test'
+  ...
+# Subtest: HUB-07 · normalizar Empty no inventa un registro de jugador
+ok 75 - HUB-07 · normalizar Empty no inventa un registro de jugador
+  ---
+  duration_ms: 0.68889
+  type: 'test'
+  ...
+# Subtest: HUB-08 · sucesivas normalizaciones conservan ausencia del jugador
+ok 76 - HUB-08 · sucesivas normalizaciones conservan ausencia del jugador
+  ---
+  duration_ms: 0.905656
+  type: 'test'
+  ...
+# Subtest: HUB-09 · runtime Party acepta Database sin jugadores
+ok 77 - HUB-09 · runtime Party acepta Database sin jugadores
+  ---
+  duration_ms: 0.68942
+  type: 'test'
+  ...
+# Subtest: HUB-10 · Database antigua sin player sigue creando el registro legado
+ok 78 - HUB-10 · Database antigua sin player sigue creando el registro legado
+  ---
+  duration_ms: 3.858411
+  type: 'test'
+  ...
+# Subtest: HUB-11 · First Person conserva actor, registro de jugador y grupo
+ok 79 - HUB-11 · First Person conserva actor, registro de jugador y grupo
+  ---
+  duration_ms: 1.163786
+  type: 'test'
+  ...
+# Subtest: HUB-12 · juego Empty no requiere asignaciones de entrada
+ok 80 - HUB-12 · juego Empty no requiere asignaciones de entrada
+  ---
+  duration_ms: 1.294553
+  type: 'test'
+  ...
+# Subtest: HUB-13 · Empty creado tiene cero objetos y terreno desactivado
+ok 81 - HUB-13 · Empty creado tiene cero objetos y terreno desactivado
+  ---
+  duration_ms: 1.641136
+  type: 'test'
+  ...
+# Subtest: HUB-14 · FPS sólo crea sol, conserva Prefab en Assets y bindings originales
+ok 82 - HUB-14 · FPS sólo crea sol, conserva Prefab en Assets y bindings originales
+  ---
+  duration_ms: 0.457039
+  type: 'test'
+  ...
+# Subtest: HUB-15 · plantilla clásica mantiene su cámara principal y terreno
+ok 83 - HUB-15 · plantilla clásica mantiene su cámara principal y terreno
+  ---
+  duration_ms: 0.82916
+  type: 'test'
+  ...
+# Subtest: HUB-16 · proyecto nuevo conserva renderizador seleccionado
+ok 84 - HUB-16 · proyecto nuevo conserva renderizador seleccionado
+  ---
+  duration_ms: 0.332
+  type: 'test'
+  ...
+# Subtest: HUB-17 · creación conserva el ID de plantilla y flags para guardar
+ok 85 - HUB-17 · creación conserva el ID de plantilla y flags para guardar
+  ---
+  duration_ms: 0.233492
+  type: 'test'
+  ...
+# Subtest: HUB-18 · importación y normalización preservan el template antiguo
+ok 86 - HUB-18 · importación y normalización preservan el template antiguo
+  ---
+  duration_ms: 0.198559
+  type: 'test'
+  ...
+# Subtest: HUB-19 · terreno Empty persiste desactivado en el guardado
+ok 87 - HUB-19 · terreno Empty persiste desactivado en el guardado
+  ---
+  duration_ms: 0.097797
+  type: 'test'
+  ...
+# Subtest: HUB-20 · modo sin jugador acepta Database ausente
+not ok 88 - HUB-20 · modo sin jugador acepta Database ausente
+  ---
+  duration_ms: 1.436197
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-hub-templates-s01-g001.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /no hay cámara activa/. Input:
+    
+    '// Cámara del juego (principal / vista de Cámara)\n' +
+      "import * as THREE from 'three'\n" +
+      '\n' +
+      "import { setCameraFov } from '../render/camera-fov.js'\n" +
+      "import { resolveCamera3D } from '../timeline/eval.js'\n" +
+      '\n' +
+      '// Las opciones son por operación; nunca se interpretan como prioridad entre propietarios.\n' +
+      'const cameraScale = new THREE.Vector3()\n' +
+      "const cameraTransition = ({ seconds = 0, ease = 'inOut' } = {}) =>\n" +
+      "  Number.isFinite(seconds) && seconds >= 0 && ['linear', 'inOut'].includes(ease) ? { seconds, ease } : null\n" +
+      'const cameraPoseValid = p => p && Array.isArray(p.pos) && p.pos.length === 3 && p.pos.every(Number.isFinite) &&\n' +
+      '  Number.isFinite(p.fov) && p.fov > 0 && p.fov < 179 && p.quat &&\n' +
+      "  ['x', 'y', 'z', 'w'].every(k => p.quat[k] === undefined || Number.isFinite(p.quat[k]))\n" +
+      "const cameraSnapshot = (cam, profile = '') => ({\n" +
+      '  pos: [cam.position.x, cam.position.y, cam.position.z],\n' +
+      '  quat: cam.quaternion.clone?.() || { ...cam.quaternion },\n' +
+      '  fov: cam.fov, profile,\n' +
+      '})\n' +
+      'const cameraBlendPose = (blend, to, u) => {\n' +
+      "  const t = blend.ease === 'linear' ? u : u * u * (3 - 2 * u)\n" +
+      '  return { pos: blend.from.pos.map((v, i) => v + (to.pos[i] - v) * t),\n' +
+      '    quat: blend.from.quat.clone().slerp(to.quat, t).normalize(),\n' +
+      '    fov: blend.from.fov + (to.fov - blend.from.fov) * t,\n' +
+      '    profile: t < 0.5 ? blend.from.profile : to.profile }\n' +
+      '}\n' +
+      '\n' +
+      '\n' +
+      '/** Selección de la cámara base, compartida por Play y la vista previa editorial. */\n' +
+      'export function resolveMainCamera(objects, nodes, enabled, selected) {\n' +
+      "  const cameras = objects.filter(o => o.type === 'camera' && nodes.has(o.id) && enabled(o))\n" +
+      '  // Una clave de Camera3D.main modifica solo la fuente base.\n' +
+      "  const temporary = cameras.some(o => typeof nodes.get(o.id)?.userData?.timelineMain === 'boolean')\n" +
+      '  if (temporary) {\n' +
+      '    const active = cameras.filter(o => (nodes.get(o.id)?.userData?.timelineMain ?? o.props?.main) === true)\n' +
+      '    return active.length === 1 ? { obj: active[0], node: nodes.get(active[0].id) } : null\n' +
+      '  }\n' +
+      '  const obj = (selected && cameras.find(o => o.id === selected)) || cameras.find(o => o.props?.main)\n' +
+      '  return obj ? { obj, node: nodes.get(obj.id) } : null\n' +
+      '}\n' +
+      '\n' +
+      'export function placeCameraNode(cam, { node, obj }, playerFov) {\n' +
+      '  node.updateWorldMatrix(true, false)\n' +
+      '  node.matrixWorld.decompose(cam.position, cam.quaternion, cameraScale)\n' +
+      '  cam.quaternion.normalize()\n' +
+      '  const timelineFov = node.userData?.timelineFov\n' +
+      '  if (playerFov != null && timelineFov == null) setCameraFov(cam, playerFov)\n' +
+      "  else setCameraFov(cam, Number(timelineFov ?? obj.props.fov) || 70, 'vertical')\n" +
+      '}\n' +
+      '\n' +
+      'export const cameraMethods = {\n' +
+      '  _mainCameraNode() {\n' +
+      '    return resolveMainCamera(this.project.objects, this.ed.nodes, (o) => this._nodeEnabled(o), this._gm?.camera)\n' +
+      '  },\n' +
+      '\n' +
+      '  _viewCamera(cam) {\n' +
+      '    const mc = this._mainCameraNode()\n' +
+      '    if (mc?.node) {\n' +
+      '      const playerCamera = this._nativePlayerId && this._nativePitchCamera()?.id === mc.obj.id\n' +
+      '      placeCameraNode(cam, mc, playerCamera ? this.g.fov : undefined)\n' +
+      '      this._fovOverride = true\n' +
+      '    } else {\n' +
+      '      setCameraFov(cam, this.g.fov)\n' +
+      '      this._fovOverride = false\n' +
+      '      this.player.viewPose(cam)\n' +
+      '    }\n' +
+      '  },\n' +
+      '\n' +
+      '  /** La autoridad pertenece a PlayMode, no a Camera3D ni a Timeline. Una sesión no sobrevive al cambio de escena. */\n' +
+      '  _cameraReset() {\n' +
+      '    this._cameraSource = null\n' +
+      '    this._cameraActive = null\n' +
+      '    this._cameraBlend = null\n' +
+      '    this._cameraLastRaw = null\n' +
+      '    this._cameraDelta = 0\n' +
+      '    this._cameraWarned = new Set()\n' +
+      '  },\n' +
+      '  _cameraWarn(key, message) {\n' +
+      '    if (this._cameraWarned?.has(key)) return\n' +
+      '    ;(this._cameraWarned ??= new Set()).add(key)\n' +
+      "    this.rt.log?.(message, 'warn', 'Camera Orchestration')\n" +
+      '    console.warn(message)\n' +
+      '  },\n' +
+      '  /** Las solicitudes nuevas solo aceptan ID de Camera3D de la escena activa. No modifican datos persistentes. */\n' +
+      '  _cameraResolve(source) {\n' +
+      '    if (!source || source.sceneId !== this.project.activeSceneId) return null\n' +
+      "    const obj = this.project.objects.find(o => o.id === source.id && o.type === 'camera' && this._nodeEnabled(o))\n" +
+      '    if (!obj) return null\n' +
+      "    const pose = resolveCamera3D({ mode: 'camera3d', sceneId: source.sceneId, node: source.id },\n" +
+      '      this.project.activeSceneId, this.project.objects, this.ed.nodes)\n' +
+      '    return cameraPoseValid(pose) ? pose : null\n' +
+      '  },\n' +
+      '  /** Inicia una transición desde la última salida dibujada sin Shake, no desde gameplay. */\n' +
+      '  _cameraBeginBlend(options) {\n' +
+      '    const transition = cameraTransition(options)\n' +
+      '    if (!transition) return false\n' +
+      '    const from = this._cameraLastRaw\n' +
+      "    this._cameraBlend = transition.seconds > 0 && cameraPoseValid(from) && typeof from.quat.clone === 'function'\n" +
+      '      ? { ...transition, from: { ...from, pos: [...from.pos], quat: from.quat.clone() }, elapsed: 0 }\n' +
+      '      : null\n' +
+      '    return true\n' +
+      '  },\n' +
+      '  /** Una solicitud puede adquirir la salida cuando no existe otro propietario activo incompatible. */\n' +
+      '  _cameraAcquire(id, options = {}) {\n' +
+      '    if (!this.on || !cameraTransition(options)) return null\n' +
+      "    const source = { sceneId: this.project.activeSceneId, id: String(id ?? '') }\n" +
+      "    if (!this._cameraResolve(source)) { this._cameraWarn('invalid:' + source.id, `Camera Orchestration: Camera3D no disponible (${source.id || 'sin ID'})`); return null }\n" +
+      "    const occupied = this._cameraSource?.kind === 'request' || !!this.film?.camera || this.tls?.some(r => !r.finished && r.cam)\n" +
+      "    if (occupied) { this._cameraWarn('occupied:' + source.id, `Camera Orchestration: solicitud rechazada para ${source.id}; otra fuente conserva la autoridad`); return null }\n" +
+      "    const previous = this._cameraSource?.kind === 'held' ? { ...this._cameraSource } :\n" +
+      "      this._cameraSource?.kind === 'player' ? { kind: 'player' } :\n" +
+      "      this._cameraSource?.kind === 'pose' ? { ...this._cameraSource } : { kind: 'base' }\n" +
+      '    const token = {}\n' +
+      '    this._cameraBeginBlend(options)\n' +
+      "    this._cameraSource = { kind: 'request', source, token }\n" +
+      '    const self = this\n' +
+      '    return Object.freeze({\n' +
+      '      /** Solo el propietario puede cortar o transicionar a una Camera3D válida de la misma escena. */\n' +
+      '      use(nextId, transition = {}) {\n' +
+      '        if (self._cameraSource?.token !== token || !self.on || !cameraTransition(transition)) return false\n' +
+      "        const next = { sceneId: self.project.activeSceneId, id: String(nextId ?? '') }\n" +
+      '        if (!self._cameraResolve(next)) return false\n' +
+      '        self._cameraBeginBlend(transition)\n' +
+      '        self._cameraSource.source = next\n' +
+      '        return true\n' +
+      '      },\n' +
+      '      /** keep conserva fuente viva; base devuelve control explícitamente; las demás salidas son opt-in. */\n' +
+      "      release({ to = 'keep', cameraId, seconds = 0, ease = 'inOut' } = {}) {\n" +
+      '        if (self._cameraSource?.token !== token || !self.on) return false\n' +
+      "        if (!['keep', 'base', 'camera3d', 'previous', 'player', 'pose'].includes(to)) throw new Error('game.camera: salida no válida')\n" +
+      '        if (!cameraTransition({ seconds, ease })) return false\n' +
+      '        const current = self._cameraSource\n' +
+      '        let next = null\n' +
+      "        if (to === 'keep') next = { kind: 'held', source: current.source }\n" +
+      "        if (to === 'camera3d') {\n" +
+      "          const source = { sceneId: self.project.activeSceneId, id: String(cameraId ?? '') }\n" +
+      '          if (!self._cameraResolve(source)) return false\n' +
+      "          next = { kind: 'held', source }\n" +
+      '        }\n' +
+      "        if (to === 'previous') {\n" +
+      '          next = previous\n' +
+      "          if (next?.kind === 'held' && !self._cameraResolve(next.source)) return false\n" +
+      '        }\n' +
+      "        if (to === 'player') {\n" +
+      '          if (!self.hasPlayer) return false\n' +
+      "          next = { kind: 'player' }\n" +
+      '        }\n' +
+      "        if (to === 'pose') {\n" +
+      '          if (!cameraPoseValid(self._cameraLastRaw)) return false\n' +
+      "          next = { kind: 'pose', pose: self._cameraLastRaw }\n" +
+      '        }\n' +
+      '        // keep durante un blend conserva su progreso a la Camera3D viva.\n' +
+      "        if (to !== 'keep' || !self._cameraBlend) self._cameraBeginBlend({ seconds, ease })\n" +
+      '        self._cameraSource = next\n' +
+      '        return true\n' +
+      '      },\n' +
+      '    })\n' +
+      '  },\n' +
+      '  /** Los comandos de evento usan el lease G002, sin registrar otra autoridad ni crear estados paralelos. */\n' +
+      "  _cameraEventControl({ action, id, to = 'keep', cameraId, seconds = 0, ease = 'inOut', eventId, cameraOwner } = {}) {\n" +
+      "    const owner = eventId != null && eventId !== '' ? `event:${eventId}` : typeof cameraOwner === 'string' && cameraOwner.startsWith('common:') ? cameraOwner : null\n" +
+      '    if (!owner || !this.on || !cameraTransition({ seconds, ease })) return false\n' +
+      '    const current = this._cameraSource\n' +
+      "    const ownLease = current?.kind === 'request' && current.owner === owner ? current.lease : null\n" +
+      "    if (action === 'release') {\n" +
+      '      if (!ownLease) return false\n' +
+      '      return ownLease.release({ to, cameraId, seconds, ease })\n' +
+      '    }\n' +
+      "    if ((action !== 'activate' && action !== 'change') || !id) return false\n" +
+      '    if (ownLease) return ownLease.use(id, { seconds, ease })\n' +
+      "    if (action === 'change') return false\n" +
+      '    const lease = this._cameraAcquire(id, { seconds, ease })\n' +
+      '    if (!lease) return false\n' +
+      '    this._cameraSource.owner = owner\n' +
+      '    this._cameraSource.lease = lease\n' +
+      '    return true\n' +
+      '  },\n' +
+      '  _cameraApi() {\n' +
+      '    const self = this\n' +
+      '    return {\n' +
+      '      acquire: (cameraId, options = {}) => self._cameraAcquire(cameraId, options),\n' +
+      '      get active() { return self._cameraActive ? { ...self._cameraActive } : null },\n' +
+      '    }\n' +
+      '  },\n' +
+      '\n' +
+      '  /** Una decisión única; los blends se resuelven antes de audio, DOF, agua y Shake. */\n' +
+      '  _cameraFrame(cam) {\n' +
+      '    const base = this._mainCameraNode()\n' +
+      "    let active = base?.node ? { kind: 'camera3d', id: base.obj.id } : this.hasPlayer ? { kind: 'player' } : null\n" +
+      '    let profile = base?.obj?.props?.profile || null\n' +
+      '    const timeline = [...(this.tls || [])].reverse().find(r => !r.finished && r.cam)\n' +
+      '    const source = this._cameraSource\n' +
+      '    const pose = source?.source ? this._cameraResolve(source.source) : null\n' +
+      '    if (source?.source && !pose) {\n' +
+      "      this._cameraWarn('lost:' + source.source.id, `Camera Orchestration: se perdió Camera3D ${source.source.id}; se utiliza una fuente disponible`)\n" +
+      '      this._cameraSource = null\n' +
+      '      this._cameraBlend = null\n' +
+      '    }\n' +
+      '    if'... 4352 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Cámara del juego (principal / vista de Cámara)
+    import * as THREE from 'three'
+    
+    import { setCameraFov } from '../render/camera-fov.js'
+    import { resolveCamera3D } from '../timeline/eval.js'
+    
+    // Las opciones son por operación; nunca se interpretan como prioridad entre propietarios.
+    const cameraScale = new THREE.Vector3()
+    const cameraTransition = ({ seconds = 0, ease = 'inOut' } = {}) =>
+      Number.isFinite(seconds) && seconds >= 0 && ['linear', 'inOut'].includes(ease) ? { seconds, ease } : null
+    const cameraPoseValid = p => p && Array.isArray(p.pos) && p.pos.length === 3 && p.pos.every(Number.isFinite) &&
+      Number.isFinite(p.fov) && p.fov > 0 && p.fov < 179 && p.quat &&
+      ['x', 'y', 'z', 'w'].every(k => p.quat[k] === undefined || Number.isFinite(p.quat[k]))
+    const cameraSnapshot = (cam, profile = '') => ({
+      pos: [cam.position.x, cam.position.y, cam.position.z],
+      quat: cam.quaternion.clone?.() || { ...cam.quaternion },
+      fov: cam.fov, profile,
+    })
+    const cameraBlendPose = (blend, to, u) => {
+      const t = blend.ease === 'linear' ? u : u * u * (3 - 2 * u)
+      return { pos: blend.from.pos.map((v, i) => v + (to.pos[i] - v) * t),
+        quat: blend.from.quat.clone().slerp(to.quat, t).normalize(),
+        fov: blend.from.fov + (to.fov - blend.from.fov) * t,
+        profile: t < 0.5 ? blend.from.profile : to.profile }
+    }
+    
+    
+    /** Selección de la cámara base, compartida por Play y la vista previa editorial. */
+    export function resolveMainCamera(objects, nodes, enabled, selected) {
+      const cameras = objects.filter(o => o.type === 'camera' && nodes.has(o.id) && enabled(o))
+      // Una clave de Camera3D.main modifica solo la fuente base.
+      const temporary = cameras.some(o => typeof nodes.get(o.id)?.userData?.timelineMain === 'boolean')
+      if (temporary) {
+        const active = cameras.filter(o => (nodes.get(o.id)?.userData?.timelineMain ?? o.props?.main) === true)
+        return active.length === 1 ? { obj: active[0], node: nodes.get(active[0].id) } : null
+      }
+      const obj = (selected && cameras.find(o => o.id === selected)) || cameras.find(o => o.props?.main)
+      return obj ? { obj, node: nodes.get(obj.id) } : null
+    }
+    
+    export function placeCameraNode(cam, { node, obj }, playerFov) {
+      node.updateWorldMatrix(true, false)
+      node.matrixWorld.decompose(cam.position, cam.quaternion, cameraScale)
+      cam.quaternion.normalize()
+      const timelineFov = node.userData?.timelineFov
+      if (playerFov != null && timelineFov == null) setCameraFov(cam, playerFov)
+      else setCameraFov(cam, Number(timelineFov ?? obj.props.fov) || 70, 'vertical')
+    }
+    
+    export const cameraMethods = {
+      _mainCameraNode() {
+        return resolveMainCamera(this.project.objects, this.ed.nodes, (o) => this._nodeEnabled(o), this._gm?.camera)
+      },
+    
+      _viewCamera(cam) {
+        const mc = this._mainCameraNode()
+        if (mc?.node) {
+          const playerCamera = this._nativePlayerId && this._nativePitchCamera()?.id === mc.obj.id
+          placeCameraNode(cam, mc, playerCamera ? this.g.fov : undefined)
+          this._fovOverride = true
+        } else {
+          setCameraFov(cam, this.g.fov)
+          this._fovOverride = false
+          this.player.viewPose(cam)
+        }
+      },
+    
+      /** La autoridad pertenece a PlayMode, no a Camera3D ni a Timeline. Una sesión no sobrevive al cambio de escena. */
+      _cameraReset() {
+        this._cameraSource = null
+        this._cameraActive = null
+        this._cameraBlend = null
+        this._cameraLastRaw = null
+        this._cameraDelta = 0
+        this._cameraWarned = new Set()
+      },
+      _cameraWarn(key, message) {
+        if (this._cameraWarned?.has(key)) return
+        ;(this._cameraWarned ??= new Set()).add(key)
+        this.rt.log?.(message, 'warn', 'Camera Orchestration')
+        console.warn(message)
+      },
+      /** Las solicitudes nuevas solo aceptan ID de Camera3D de la escena activa. No modifican datos persistentes. */
+      _cameraResolve(source) {
+        if (!source || source.sceneId !== this.project.activeSceneId) return null
+        const obj = this.project.objects.find(o => o.id === source.id && o.type === 'camera' && this._nodeEnabled(o))
+        if (!obj) return null
+        const pose = resolveCamera3D({ mode: 'camera3d', sceneId: source.sceneId, node: source.id },
+          this.project.activeSceneId, this.project.objects, this.ed.nodes)
+        return cameraPoseValid(pose) ? pose : null
+      },
+      /** Inicia una transición desde la última salida dibujada sin Shake, no desde gameplay. */
+      _cameraBeginBlend(options) {
+        const transition = cameraTransition(options)
+        if (!transition) return false
+        const from = this._cameraLastRaw
+        this._cameraBlend = transition.seconds > 0 && cameraPoseValid(from) && typeof from.quat.clone === 'function'
+          ? { ...transition, from: { ...from, pos: [...from.pos], quat: from.quat.clone() }, elapsed: 0 }
+          : null
+        return true
+      },
+      /** Una solicitud puede adquirir la salida cuando no existe otro propietario activo incompatible. */
+      _cameraAcquire(id, options = {}) {
+        if (!this.on || !cameraTransition(options)) return null
+        const source = { sceneId: this.project.activeSceneId, id: String(id ?? '') }
+        if (!this._cameraResolve(source)) { this._cameraWarn('invalid:' + source.id, `Camera Orchestration: Camera3D no disponible (${source.id || 'sin ID'})`); return null }
+        const occupied = this._cameraSource?.kind === 'request' || !!this.film?.camera || this.tls?.some(r => !r.finished && r.cam)
+        if (occupied) { this._cameraWarn('occupied:' + source.id, `Camera Orchestration: solicitud rechazada para ${source.id}; otra fuente conserva la autoridad`); return null }
+        const previous = this._cameraSource?.kind === 'held' ? { ...this._cameraSource } :
+          this._cameraSource?.kind === 'player' ? { kind: 'player' } :
+          this._cameraSource?.kind === 'pose' ? { ...this._cameraSource } : { kind: 'base' }
+        const token = {}
+        this._cameraBeginBlend(options)
+        this._cameraSource = { kind: 'request', source, token }
+        const self = this
+        return Object.freeze({
+          /** Solo el propietario puede cortar o transicionar a una Camera3D válida de la misma escena. */
+          use(nextId, transition = {}) {
+            if (self._cameraSource?.token !== token || !self.on || !cameraTransition(transition)) return false
+            const next = { sceneId: self.project.activeSceneId, id: String(nextId ?? '') }
+            if (!self._cameraResolve(next)) return false
+            self._cameraBeginBlend(transition)
+            self._cameraSource.source = next
+            return true
+          },
+          /** keep conserva fuente viva; base devuelve control explícitamente; las demás salidas son opt-in. */
+          release({ to = 'keep', cameraId, seconds = 0, ease = 'inOut' } = {}) {
+            if (self._cameraSource?.token !== token || !self.on) return false
+            if (!['keep', 'base', 'camera3d', 'previous', 'player', 'pose'].includes(to)) throw new Error('game.camera: salida no válida')
+            if (!cameraTransition({ seconds, ease })) return false
+            const current = self._cameraSource
+            let next = null
+            if (to === 'keep') next = { kind: 'held', source: current.source }
+            if (to === 'camera3d') {
+              const source = { sceneId: self.project.activeSceneId, id: String(cameraId ?? '') }
+              if (!self._cameraResolve(source)) return false
+              next = { kind: 'held', source }
+            }
+            if (to === 'previous') {
+              next = previous
+              if (next?.kind === 'held' && !self._cameraResolve(next.source)) return false
+            }
+            if (to === 'player') {
+              if (!self.hasPlayer) return false
+              next = { kind: 'player' }
+            }
+            if (to === 'pose') {
+              if (!cameraPoseValid(self._cameraLastRaw)) return false
+              next = { kind: 'pose', pose: self._cameraLastRaw }
+            }
+            // keep durante un blend conserva su progreso a la Camera3D viva.
+            if (to !== 'keep' || !self._cameraBlend) self._cameraBeginBlend({ seconds, ease })
+            self._cameraSource = next
+            return true
+          },
+        })
+      },
+      /** Los comandos de evento usan el lease G002, sin registrar otra autoridad ni crear estados paralelos. */
+      _cameraEventControl({ action, id, to = 'keep', cameraId, seconds = 0, ease = 'inOut', eventId, cameraOwner } = {}) {
+        const owner = eventId != null && eventId !== '' ? `event:${eventId}` : typeof cameraOwner === 'string' && cameraOwner.startsWith('common:') ? cameraOwner : null
+        if (!owner || !this.on || !cameraTransition({ seconds, ease })) return false
+        const current = this._cameraSource
+        const ownLease = current?.kind === 'request' && current.owner === owner ? current.lease : null
+        if (action === 'release') {
+          if (!ownLease) return false
+          return ownLease.release({ to, cameraId, seconds, ease })
+        }
+        if ((action !== 'activate' && action !== 'change') || !id) return false
+        if (ownLease) return ownLease.use(id, { seconds, ease })
+        if (action === 'change') return false
+        const lease = this._cameraAcquire(id, { seconds, ease })
+        if (!lease) return false
+        this._cameraSource.owner = owner
+        this._cameraSource.lease = lease
+        return true
+      },
+      _cameraApi() {
+        const self = this
+        return {
+          acquire: (cameraId, options = {}) => self._cameraAcquire(cameraId, options),
+          get active() { return self._cameraActive ? { ...self._cameraActive } : null },
+        }
+      },
+    
+      /** Una decisión única; los blends se resuelven antes de audio, DOF, agua y Shake. */
+      _cameraFrame(cam) {
+        const base = this._mainCameraNode()
+        let active = base?.node ? { kind: 'camera3d', id: base.obj.id } : this.hasPlayer ? { kind: 'player' } : null
+        let profile = base?.obj?.props?.profile || null
+        const timeline = [...(this.tls || [])].reverse().find(r => !r.finished && r.cam)
+        const source = this._cameraSource
+        const pose = source?.source ? this._cameraResolve(source.source) : null
+        if (source?.source && !pose) {
+          this._cameraWarn('lost:' + source.source.id, `Camera Orchestration: se perdió Camera3D ${source.source.id}; se utiliza una fuente disponible`)
+          this._cameraSource = null
+          this._cameraBlend = null
+        }
+        if (this.film?.camera) {
+          if (timeline) this._cameraWarn('film:timeline', 'Camera Orchestration: FilmMaker conserva la vista frente a Timeline durante su sesión')
+          this.film.camera(cam)
+          active = { kind: 'film' }
+          this._tlFov = true
+        } else if (source?.kind === 'request' && pose) {
+          if (timeline) this._cameraWarn('request:timeline', 'Camera Orchestration: Timeline no puede desplazar una solicitud de cámara activa')
+          this._cameraApply(cam, pose)
+          active = { kind: 'camera3d', id: source.source.id, requested: true }
+          profile = pose.profile || null
+          this._tlFov = true
+        } else if (timeline) {
+          this._tlCamera(cam)
+          active = { kind: 'timeline', id: timeline.tl.id }
+          profile = timeline.cam?.profile || null
+        } else if (source?.kind === 'held' && pose) {
+          this._cameraApply(cam, pose)
+          active = { kind: 'camera3d', id: source.source.id, held: true }
+          profile = pose.profile || null
+          this._tlFov = true
+        } else if (source?.kind === 'pose' && source.pose) {
+          this._cameraApply(cam, source.pose)
+          active = { kind: 'pose' }
+          profile = source.pose.profile || null
+          this._tlFov = true
+        } else if (source?.kind === 'player' && this.hasPlayer) {
+          this.player.viewPose(cam)
+          setCameraFov(cam, this.g.fov)
+          active = { kind: 'player' }
+          profile = null
+          this._tlFov = false
+        } else if (source?.kind === 'empty') {
+          active = null
+          this._tlFov = false
+        } else {
+          this._viewCamera(cam)
+          this._tlFov = false
+        }
+        const dest = cameraSnapshot(cam, profile || '')
+        const blend = this._cameraBlend
+        if (blend && active && cameraPoseValid(dest)) {
+          blend.elapsed = Math.min(blend.seconds, blend.elapsed + Math.max(0, this._cameraDelta || 0))
+          const u = blend.elapsed / blend.seconds
+          if (typeof dest.quat?.clone === 'function') {
+            const effective = cameraBlendPose(blend, dest, u)
+            this._cameraApply(cam, effective)
+            profile = effective.profile
+          } else this._cameraBlend = null // solo hay mezcla real con quaternion válido
+          if (u >= 1) this._cameraBlend = null
+        } else if (blend) this._cameraBlend = null
+        this._profCamera(profile, blend ? 0 : undefined)
+        this._cameraLastRaw = active ? cameraSnapshot(cam, profile || '') : null
+        this._cameraActive = active
+        const none = !active
+        if (this.state.noCamera !== none) {
+          this.state.noCamera = none
+          this.dom.style.opacity = none ? '0' : ''
+        }
+        this._waterFx(cam)
+        this._dofFocus(cam)
+      },
+      _cameraApply(cam, pose) {
+        cam.position.set(pose.pos[0], pose.pos[1], pose.pos[2])
+        cam.quaternion.copy(pose.quat)
+        setCameraFov(cam, pose.fov, 'vertical')
+        this._fovOverride = true
+      },
+    
+      /** Enfoque automático de la profundidad de campo: un rayo al centro de la pantalla cada 3 fotogramas (lo que se mira queda nítido). */
+      _dofFocus(cam) {
+        const look = this.ed.vp.look
+        if (!look?.dofPass || !look.cfg.dofAuto) return
+        if ((this._dofN = ((this._dofN || 0) + 1) % 3) !== 1) return
+        const o = cam.getWorldPosition(this._dofO ??= new THREE.Vector3()), d = cam.getWorldDirection(this._dofD ??= new THREE.Vector3())
+        const hit = this._raycast(o.toArray(), d.toArray(), 200)
+        look.setFocusTarget(hit ? hit.distance : 200)
+      },
+    
+      /** Efecto bajo el agua según la CÁMARA (sea la del jugador, la de un evento o una cámara de escena): niebla y color del agua, sonido amortiguado. */
+      _waterFx(cam) {
+        const W = this.water, g = this.g
+        let s = null
+        if (W && !W.empty && g.uwEffect !== false) {
+          s = W.at(cam.position.x, cam.position.z)
+          if (s && cam.position.y >= s.surface - 0.01) s = null
+        }
+        if (!s) {
+          if (this._uwOn) { this._uwOn = false; this.ed.vp.setUnderwater(null); this.audio?.engine?.setMuffle(0) }
+          return
+        }
+        const below = s.surface - cam.position.y, clarity = Math.max(0.5, s.clarity || 6)
+        const k = Math.min(1, below / clarity)
+        const color = (this._uwA ??= new THREE.Color()).set(s.color) // más hondo → más oscuro
+        color.lerp((this._uwB ??= new THREE.Color()).set(s.deepColor), k)
+        this._uwOn = true
+        this.ed.vp.setUnderwater({ color: '#' + color.getHexString(), density: (0.7 / clarity) * (g.uwDensity ?? 1) })
+        this.audio?.engine?.setMuffle(g.uwMuffle ?? 0.75)
+      },
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/corr2base/scripts/test-hub-templates-s01-g001.mjs:109:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HUB-21 · navegación del Hub conserva recientes, importación y borrado seguro
+ok 89 - HUB-21 · navegación del Hub conserva recientes, importación y borrado seguro
+  ---
+  duration_ms: 0.134043
+  type: 'test'
+  ...
+# Subtest: HUB-22 · la creación usa un diálogo del Hub con selector de plantilla
+ok 90 - HUB-22 · la creación usa un diálogo del Hub con selector de plantilla
+  ---
+  duration_ms: 0.110307
+  type: 'test'
+  ...
+# Subtest: HUB-23 · navegador de plantillas preparado para próximos Players
+ok 91 - HUB-23 · navegador de plantillas preparado para próximos Players
+  ---
+  duration_ms: 0.072799
+  type: 'test'
+  ...
+# Subtest: HUB-24 · todos los renderizadores anteriores continúan seleccionables
+ok 92 - HUB-24 · todos los renderizadores anteriores continúan seleccionables
+  ---
+  duration_ms: 0.09252
+  type: 'test'
+  ...
+# Subtest: HUB-25 · Database no muestra Jugador en Empty
+ok 93 - HUB-25 · Database no muestra Jugador en Empty
+  ---
+  duration_ms: 0.074352
+  type: 'test'
+  ...
+# Subtest: HUB-26 · no se cambian identificadores de recursos previos ni registros RPG
+ok 94 - HUB-26 · no se cambian identificadores de recursos previos ni registros RPG
+  ---
+  duration_ms: 0.217077
+  type: 'test'
+  ...
+# Subtest: HUB-27 · crear Empty no altera colecciones del esquema antiguo
+ok 95 - HUB-27 · crear Empty no altera colecciones del esquema antiguo
+  ---
+  duration_ms: 0.415196
+  type: 'test'
+  ...
+# Subtest: RI3-01 · navegar .post → material → GameManager conserva una sola selección de recurso
+ok 96 - RI3-01 · navegar .post → material → GameManager conserva una sola selección de recurso
+  ---
+  duration_ms: 33.204712
+  type: 'test'
+  ...
+# Subtest: RI3-02 · navegación interna GameManager → .post respeta ID sin duplicar datos
+ok 97 - RI3-02 · navegación interna GameManager → .post respeta ID sin duplicar datos
+  ---
+  duration_ms: 7.069986
+  type: 'test'
+  ...
+# Subtest: RI3-03 · los accesos desde Assets, ScenePanel y materiales llegan al dock existente
+ok 98 - RI3-03 · los accesos desde Assets, ScenePanel y materiales llegan al dock existente
+  ---
+  duration_ms: 0.440484
+  type: 'test'
+  ...
+# Subtest: RI3-04 · referencias inválidas no sustituyen la selección activa
+ok 99 - RI3-04 · referencias inválidas no sustituyen la selección activa
+  ---
+  duration_ms: 9.014269
+  type: 'test'
+  ...
+# Subtest: RI3-05 · editar material compartido sincroniza a todos sus consumidores sin cambiar IDs
+ok 100 - RI3-05 · editar material compartido sincroniza a todos sus consumidores sin cambiar IDs
+  ---
+  duration_ms: 2.653263
+  type: 'test'
+  ...
+# Subtest: RI3-06 · eliminar material libera instancias y conserva apariencia heredada
+ok 101 - RI3-06 · eliminar material libera instancias y conserva apariencia heredada
+  ---
+  duration_ms: 7.941741
+  type: 'test'
+  ...
+# Subtest: RI3-07 · actualizar GameManager afecta a la escena sin crear otro Player
+ok 102 - RI3-07 · actualizar GameManager afecta a la escena sin crear otro Player
+  ---
+  duration_ms: 20.144158
+  type: 'test'
+  ...
+# Subtest: RI3-08 · GameManager con perfil borrado usa render del proyecto
+ok 103 - RI3-08 · GameManager con perfil borrado usa render del proyecto
+  ---
+  duration_ms: 2.740254
+  type: 'test'
+  ...
+# Subtest: RI3-09 · eliminar GameManager libera la referencia de escena y limpia selección
+ok 104 - RI3-09 · eliminar GameManager libera la referencia de escena y limpia selección
+  ---
+  duration_ms: 3.143202
+  type: 'test'
+  ...
+# Subtest: RI3-10 · cambios de selección de objeto y pestaña no dejan recurso en segundo plano
+not ok 105 - RI3-10 · cambios de selección de objeto y pestaña no dejan recurso en segundo plano
+  ---
+  duration_ms: 2.278357
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-resource-inspector-g003.mjs:159:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /\['profile', 'material', 'gamemanager', 'vfx'\]\.includes\(store\.projSel\?\.kind\)\) store\.projSel = null/. Input:
+    
+    '// Objetos de la escena: altas, bajas, duplicados y sprites\n' +
+      "import { finiteTuple } from '../../engine/runtime/numeric-integrity.js'\n" +
+      "import * as db from '../db.js'\n" +
+      "import * as THREE from 'three'\n" +
+      "import { uid } from '../../engine/runtime/util.js'\n" +
+      "import { analyzeScriptEditables, validEditableValue } from '../../engine/runtime/scene/script-editables.js'\n" +
+      "import { PRIMITIVES } from '../../engine/runtime/geometry/primitives.js'\n" +
+      "import { makeObject, getDef } from '../../engine/runtime/nodes/index.js'\n" +
+      "import { validateNodeTree } from '../../engine/runtime/nodes/hierarchy.js'\n" +
+      "import { addFolderChain, uniqueFileName, extOf, sanitizeName, remapSignalConnections } from '../project.js'\n" +
+      "import { hooks } from './hooks.js'\n" +
+      "import { store, setTreeNodeOpen, treeNodeOpen, filmBlocked, toast } from './state.js'\n" +
+      "import { markDirty, commit } from './history.js'\n" +
+      "import { dropUrl } from './assets.js'\n" +
+      "import { getObject, childrenOf, descendantsOf, selectionRoots, worldMatrix, setLocalFromWorld } from './tree.js'\n" +
+      "import { MIME, urlCache } from './files.js'\n" +
+      "import { makeCanvas } from '../../engine/runtime/platform.js'\n" +
+      "import { meshDataOf, linkMesh, unlinkMesh } from '../../engine/runtime/mesh/shared-mesh.js'\n" +
+      "import { hasBoxFitGeometry, fitCollisionBoxFromScene } from '../../engine/runtime/physics/box-fit-editor.js'\n" +
+      "import { isTriMeshSource, remapTriMeshSourceIds } from '../../engine/runtime/physics/trimesh-source.js'\n" +
+      "import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../../engine/runtime/mesh/mesh-subtract-source.js'\n" +
+      '\n' +
+      '// Portapapeles interno del Editor. No interviene en el portapapeles del sistema operativo.\n' +
+      'let sceneClipboard = null\n' +
+      '\n' +
+      '// ---------- altas, bajas y duplicados ----------\n' +
+      'export function uniqueName(base) {\n' +
+      '  const names = new Set(store.project.objects.map((o) => o.name))\n' +
+      '  if (!names.has(base)) return base\n' +
+      '  let i = 2\n' +
+      '  while (names.has(`${base} ${i}`)) i++\n' +
+      '  return `${base} ${i}`\n' +
+      '}\n' +
+      '\n' +
+      '/** Padre de los nodos nuevos: dentro del grupo seleccionado; junto al seleccionado si no es grupo; o la raíz. */\n' +
+      'export function addTargetParent() {\n' +
+      '  const sel = getObject(store.selectedId)\n' +
+      '  if (!sel) return null\n' +
+      "  if (['group', 'node', 'node3d', 'sceneInstance'].includes(sel.type) || store.prefs.addAsChild) return sel.id\n" +
+      '  return sel.parentId || null\n' +
+      '}\n' +
+      '\n' +
+      'export function addObject(partial, { select = true, label, parentId = null } = {}) {\n' +
+      '  if (store.filmMode) return filmBlocked()\n' +
+      "  if (partial?.type === 'terrain') { toast('Usa Naturaleza → Terreno para crear la pieza física', 'error'); return null }\n" +
+      "  if (parentId && ['sceneInstance'].includes(getObject(parentId)?.type) || getObject(parentId)?.sceneInstanceOwner) {\n" +
+      "    toast('Edita la escena fuente para agregar hijos vinculados', 'warn'); return null\n" +
+      '  }\n' +
+      '  const obj = makeObject(partial.type, partial.kind, partial)\n' +
+      '  obj.id = uid()\n' +
+      '  if (["position", "rotation", "scale"].some(key => obj[key] != null && !finiteTuple(obj[key], 3))) { toast("Transformación inválida del nodo nuevo", "error"); return null }\n' +
+      "  if (obj.type === 'sprite2d' || obj.type === 'sprite3d') parentId = prepareSprite(obj, parentId)\n" +
+      '  obj.parentId = parentId\n' +
+      '  if (shouldAlignMeshSubtractToParent(obj, store.project.objects, parentId)) obj.position = [0, 0, 0]\n' +
+      '  // Solo las cajas NUEVAS con geometría propia del cuerpo inician el autoajuste.\n' +
+      '  // Ausencia de autoFit en proyectos anteriores significa control manual.\n' +
+      "  if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&\n" +
+      '      obj.props.shape.autoFit === undefined && hasBoxFitGeometry(store.project.objects, obj)) {\n' +
+      '    obj.props.shape.autoFit = true\n' +
+      '  }\n' +
+      "  obj.name = uniqueName(partial.name || obj.name || getDef(obj.type)?.label || 'Nodo')\n" +
+      '  try { validateNodeTree([...store.project.objects, obj]) }\n' +
+      "  catch (e) { toast(e.message, 'error'); return null }\n" +
+      '  store.project.objects.push(obj)\n' +
+      '  if (parentId) { const p = getObject(parentId); if (p) setTreeNodeOpen(p, true) }\n' +
+      '  store.editor.syncObject(obj.id)\n' +
+      '  if (select) selectObject(obj.id)\n' +
+      '  commit(label || `Añadir ${obj.name}`)\n' +
+      '  return obj\n' +
+      '}\n' +
+      '\n' +
+      '// ---------- sprites ----------\n' +
+      '/**\n' +
+      ' * Al añadir un sprite: un «Lienzo de píxeles» recibe una imagen PNG en blanco (Assets/Textures) y un Sprite 2D vive dentro de un\n' +
+      ' * Canvas (el elegido, el padre que ya tenga o, si no hay ninguno, uno nuevo: como Unity con una Image). Devuelve el padre.\n' +
+      ' */\n' +
+      'function prepareSprite(obj, parentId) {\n' +
+      '  const p = obj.props || (obj.props = {})\n' +
+      '  if (p.newCanvas && !p.image) {\n' +
+      '    const w = Math.max(1, Math.min(2048, Math.round(+p.paintW || 64))), h = Math.max(1, Math.min(2048, Math.round(+p.paintH || 64)))\n' +
+      "    p.image = newBlankImage(`${obj.name || 'Lienzo'}.png`, w, h)\n" +
+      '  }\n' +
+      '  delete p.newCanvas\n' +
+      "  if (obj.type !== 'sprite2d') return parentId\n" +
+      "  const isCanvas = (id) => getObject(id)?.type === 'canvas'\n" +
+      '  if (parentId && isCanvas(parentId)) return parentId\n' +
+      '  const sel = getObject(store.selectedId)\n' +
+      "  let cv = sel?.type === 'canvas' ? sel : sel?.parentId && isCanvas(sel.parentId) ? getObject(sel.parentId) : null\n" +
+      '  if (!cv) {\n' +
+      "    cv = makeObject('canvas', 'ui')\n" +
+      "    cv.id = uid(); cv.name = uniqueName('Canvas'); cv.parentId = parentId || null\n" +
+      '    cv.position = obj.position ? [...obj.position] : [0, 0, 0]\n' +
+      '    store.project.objects.push(cv)\n' +
+      '    store.editor?.syncObject(cv.id)\n' +
+      '  }\n' +
+      '  // en el centro de la pantalla del Canvas (su origen está en el centro del borde inferior)\n' +
+      '  const refH = +cv.props?.refH || 1080\n' +
+      '  obj.position = [0, +(refH / 2 / 50).toFixed(3), 0.02]\n' +
+      '  obj.rotation = [0, 0, 0]\n' +
+      '  return cv.id\n' +
+      '}\n' +
+      '\n' +
+      '/** Crea una imagen PNG transparente de w×h en Assets/Textures y devuelve su id (se puede usar al momento). */\n' +
+      "export function newBlankImage(name, w, h, folder = 'Assets/Textures') {\n" +
+      '  const c = makeCanvas(); c.width = w; c.height = h\n' +
+      "  const bytes = dataUrlBytes(c.toDataURL('image/png'))\n" +
+      '  const p = store.project\n' +
+      "  const id = uid('a')\n" +
+      "  const fname = uniqueFileName(p, folder, sanitizeName(name, 'Lienzo.png'))\n" +
+      "  p.assets.push({ id, name: fname, folder, kind: 'texture', ext: 'png', bytes: bytes.byteLength })\n" +
+      '  addFolderChain(p, folder)\n' +
+      "  urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: 'image/png' }))) // disponible antes de que termine de guardarse\n" +
+      '  void db.putAsset(p.id, id, fname, bytes)\n' +
+      '  return id\n' +
+      '}\n' +
+      "const dataUrlBytes = (u) => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a }\n" +
+      '\n' +
+      '/** Sustituye los bytes de una imagen del proyecto (lo pintado en un sprite) y avisa a todo lo que la usa. */\n' +
+      'export async function replaceImageBytes(id, bytes) {\n' +
+      '  const a = store.project.assets.find((x) => x.id === id)\n' +
+      '  if (!a) return false\n' +
+      '  await db.putAsset(store.project.id, id, a.name, bytes)\n' +
+      '  a.bytes = bytes.byteLength\n' +
+      '  dropUrl(id)\n' +
+      "  urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: MIME[extOf(a.name)] || 'image/png' })))\n" +
+      '  store.assetRev = (store.assetRev || 0) + 1\n' +
+      '  store.editor?.forgetSpriteTexture(id)\n' +
+      '  store.editor?.forgetRoadTexture(id)\n' +
+      '  markDirty()\n' +
+      '  return true\n' +
+      '}\n' +
+      '\n' +
+      'export function enforceLink(obj, oldScale) {\n' +
+      "  const link = obj.type === 'primitive' ? PRIMITIVES[obj.kind]?.link : null\n" +
+      '  if (!link || !oldScale) return\n' +
+      '  const s = obj.scale\n' +
+      "  if (link === 'xz') {\n" +
+      '    if (s[0] !== oldScale[0]) s[2] = s[0]\n' +
+      '    else if (s[2] !== oldScale[2]) s[0] = s[2]\n' +
+      "  } else if (link === 'xyz') {\n" +
+      '    const changed = [0, 1, 2].find((i) => s[i] !== oldScale[i])\n' +
+      '    if (changed !== undefined) s[0] = s[1] = s[2] = s[changed]\n' +
+      '  }\n' +
+      '}\n' +
+      '\n' +
+      '/** Orden único de autoría; scriptId antiguo solo se lee hasta que la escena migra. */\n' +
+      'export function authoredNodeScriptIds(obj) {\n' +
+      '  return Array.isArray(obj?.scriptIds) ? obj.scriptIds : obj?.scriptId ? [obj.scriptId] : []\n' +
+      '}\n' +
+      '\n' +
+      '/** Aplica una operación del Inspector/Jerarquía con un solo punto de historial. */\n' +
+      "export function setNodeScriptIds(nodeId, ids, label = 'Editar Scripts de Nodo') {\n" +
+      '  const obj = getObject(nodeId)\n' +
+      "  if (!obj || obj.sceneInstanceOwner || !Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !id.trim() || id !== id.trim()) ||\n" +
+      '      new Set(ids).size !== ids.length) return false\n' +
+      '  if (JSON.stringify(authoredNodeScriptIds(obj)) === JSON.stringify(ids)) return false\n' +
+      '  // Nunca dejar dos fuentes editoriales después de la primera modificación.\n' +
+      '  delete obj.scriptId\n' +
+      '  return updateObject(nodeId, { scriptIds: ids }, { label }) !== false\n' +
+      '}\n' +
+      '\n' +
+      'export function addNodeScript(nodeId, scriptId) {\n' +
+      '  const obj = getObject(nodeId)\n' +
+      '  const script = store.project?.scripts?.find((s) => s.id === scriptId)\n' +
+      "  if (!obj || !script || script.execution !== 'node') { toast('Selecciona un Script de Nodo válido', 'error'); return false }\n" +
+      '  const ids = authoredNodeScriptIds(obj)\n' +
+      "  if (ids.includes(scriptId)) { toast('El script ya pertenece a este nodo', 'error'); return false }\n" +
+      "  return setNodeScriptIds(nodeId, [...ids, scriptId], 'Agregar Script de Nodo')\n" +
+      '}\n' +
+      '\n' +
+      'export function removeNodeScript(nodeId, scriptId) {\n' +
+      '  const obj = getObject(nodeId)\n' +
+      '  const ids = authoredNodeScriptIds(obj)\n' +
+      '  if (!ids.includes(scriptId)) return false\n' +
+      "  return setNodeScriptIds(nodeId, ids.filter((id) => id !== scriptId), 'Quitar Script de Nodo')\n" +
+      '}\n' +
+      '\n' +
+      'export function setNodeScriptEditableField(nodeId, scriptId, name, value) {\n' +
+      '  const node = getObject(nodeId)\n' +
+      "  const script = store.project?.scripts?.find(item => item.id === scriptId && item.execution === 'node')\n" +
+      '  if (!node || !script || node.sceneInstanceOwner || store.locked || store.play?.on || !authoredNodeScriptIds(node).includes(scriptId)) return false\n' +
+      '  const analysis = analyzeScriptEditables(script.code)\n' +
+      '  if (analysis.diagnostics.length) return false\n' +
+      '  const field = analysis.fields.find(item => item.name === name)\n' +
+      '  if (!field || !validEditableValue(value, field.type)) return false\n' +
+      '  const existing = node.scriptProperties?.[scriptId]\n' +
+      '  if ((existing && Object.hasOwn(existing, name) && Object.is(existing[name], value)) ||\n' +
+      '      ((!existing || !Object.hasOwn(existing, name)) && Object.is(field.defaultValue, value))) return false\n' +
+      '  const next = { ...(node.scri'... 25535 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Objetos de la escena: altas, bajas, duplicados y sprites
+    import { finiteTuple } from '../../engine/runtime/numeric-integrity.js'
+    import * as db from '../db.js'
+    import * as THREE from 'three'
+    import { uid } from '../../engine/runtime/util.js'
+    import { analyzeScriptEditables, validEditableValue } from '../../engine/runtime/scene/script-editables.js'
+    import { PRIMITIVES } from '../../engine/runtime/geometry/primitives.js'
+    import { makeObject, getDef } from '../../engine/runtime/nodes/index.js'
+    import { validateNodeTree } from '../../engine/runtime/nodes/hierarchy.js'
+    import { addFolderChain, uniqueFileName, extOf, sanitizeName, remapSignalConnections } from '../project.js'
+    import { hooks } from './hooks.js'
+    import { store, setTreeNodeOpen, treeNodeOpen, filmBlocked, toast } from './state.js'
+    import { markDirty, commit } from './history.js'
+    import { dropUrl } from './assets.js'
+    import { getObject, childrenOf, descendantsOf, selectionRoots, worldMatrix, setLocalFromWorld } from './tree.js'
+    import { MIME, urlCache } from './files.js'
+    import { makeCanvas } from '../../engine/runtime/platform.js'
+    import { meshDataOf, linkMesh, unlinkMesh } from '../../engine/runtime/mesh/shared-mesh.js'
+    import { hasBoxFitGeometry, fitCollisionBoxFromScene } from '../../engine/runtime/physics/box-fit-editor.js'
+    import { isTriMeshSource, remapTriMeshSourceIds } from '../../engine/runtime/physics/trimesh-source.js'
+    import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../../engine/runtime/mesh/mesh-subtract-source.js'
+    
+    // Portapapeles interno del Editor. No interviene en el portapapeles del sistema operativo.
+    let sceneClipboard = null
+    
+    // ---------- altas, bajas y duplicados ----------
+    export function uniqueName(base) {
+      const names = new Set(store.project.objects.map((o) => o.name))
+      if (!names.has(base)) return base
+      let i = 2
+      while (names.has(`${base} ${i}`)) i++
+      return `${base} ${i}`
+    }
+    
+    /** Padre de los nodos nuevos: dentro del grupo seleccionado; junto al seleccionado si no es grupo; o la raíz. */
+    export function addTargetParent() {
+      const sel = getObject(store.selectedId)
+      if (!sel) return null
+      if (['group', 'node', 'node3d', 'sceneInstance'].includes(sel.type) || store.prefs.addAsChild) return sel.id
+      return sel.parentId || null
+    }
+    
+    export function addObject(partial, { select = true, label, parentId = null } = {}) {
+      if (store.filmMode) return filmBlocked()
+      if (partial?.type === 'terrain') { toast('Usa Naturaleza → Terreno para crear la pieza física', 'error'); return null }
+      if (parentId && ['sceneInstance'].includes(getObject(parentId)?.type) || getObject(parentId)?.sceneInstanceOwner) {
+        toast('Edita la escena fuente para agregar hijos vinculados', 'warn'); return null
+      }
+      const obj = makeObject(partial.type, partial.kind, partial)
+      obj.id = uid()
+      if (["position", "rotation", "scale"].some(key => obj[key] != null && !finiteTuple(obj[key], 3))) { toast("Transformación inválida del nodo nuevo", "error"); return null }
+      if (obj.type === 'sprite2d' || obj.type === 'sprite3d') parentId = prepareSprite(obj, parentId)
+      obj.parentId = parentId
+      if (shouldAlignMeshSubtractToParent(obj, store.project.objects, parentId)) obj.position = [0, 0, 0]
+      // Solo las cajas NUEVAS con geometría propia del cuerpo inician el autoajuste.
+      // Ausencia de autoFit en proyectos anteriores significa control manual.
+      if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&
+          obj.props.shape.autoFit === undefined && hasBoxFitGeometry(store.project.objects, obj)) {
+        obj.props.shape.autoFit = true
+      }
+      obj.name = uniqueName(partial.name || obj.name || getDef(obj.type)?.label || 'Nodo')
+      try { validateNodeTree([...store.project.objects, obj]) }
+      catch (e) { toast(e.message, 'error'); return null }
+      store.project.objects.push(obj)
+      if (parentId) { const p = getObject(parentId); if (p) setTreeNodeOpen(p, true) }
+      store.editor.syncObject(obj.id)
+      if (select) selectObject(obj.id)
+      commit(label || `Añadir ${obj.name}`)
+      return obj
+    }
+    
+    // ---------- sprites ----------
+    /**
+     * Al añadir un sprite: un «Lienzo de píxeles» recibe una imagen PNG en blanco (Assets/Textures) y un Sprite 2D vive dentro de un
+     * Canvas (el elegido, el padre que ya tenga o, si no hay ninguno, uno nuevo: como Unity con una Image). Devuelve el padre.
+     */
+    function prepareSprite(obj, parentId) {
+      const p = obj.props || (obj.props = {})
+      if (p.newCanvas && !p.image) {
+        const w = Math.max(1, Math.min(2048, Math.round(+p.paintW || 64))), h = Math.max(1, Math.min(2048, Math.round(+p.paintH || 64)))
+        p.image = newBlankImage(`${obj.name || 'Lienzo'}.png`, w, h)
+      }
+      delete p.newCanvas
+      if (obj.type !== 'sprite2d') return parentId
+      const isCanvas = (id) => getObject(id)?.type === 'canvas'
+      if (parentId && isCanvas(parentId)) return parentId
+      const sel = getObject(store.selectedId)
+      let cv = sel?.type === 'canvas' ? sel : sel?.parentId && isCanvas(sel.parentId) ? getObject(sel.parentId) : null
+      if (!cv) {
+        cv = makeObject('canvas', 'ui')
+        cv.id = uid(); cv.name = uniqueName('Canvas'); cv.parentId = parentId || null
+        cv.position = obj.position ? [...obj.position] : [0, 0, 0]
+        store.project.objects.push(cv)
+        store.editor?.syncObject(cv.id)
+      }
+      // en el centro de la pantalla del Canvas (su origen está en el centro del borde inferior)
+      const refH = +cv.props?.refH || 1080
+      obj.position = [0, +(refH / 2 / 50).toFixed(3), 0.02]
+      obj.rotation = [0, 0, 0]
+      return cv.id
+    }
+    
+    /** Crea una imagen PNG transparente de w×h en Assets/Textures y devuelve su id (se puede usar al momento). */
+    export function newBlankImage(name, w, h, folder = 'Assets/Textures') {
+      const c = makeCanvas(); c.width = w; c.height = h
+      const bytes = dataUrlBytes(c.toDataURL('image/png'))
+      const p = store.project
+      const id = uid('a')
+      const fname = uniqueFileName(p, folder, sanitizeName(name, 'Lienzo.png'))
+      p.assets.push({ id, name: fname, folder, kind: 'texture', ext: 'png', bytes: bytes.byteLength })
+      addFolderChain(p, folder)
+      urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: 'image/png' }))) // disponible antes de que termine de guardarse
+      void db.putAsset(p.id, id, fname, bytes)
+      return id
+    }
+    const dataUrlBytes = (u) => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a }
+    
+    /** Sustituye los bytes de una imagen del proyecto (lo pintado en un sprite) y avisa a todo lo que la usa. */
+    export async function replaceImageBytes(id, bytes) {
+      const a = store.project.assets.find((x) => x.id === id)
+      if (!a) return false
+      await db.putAsset(store.project.id, id, a.name, bytes)
+      a.bytes = bytes.byteLength
+      dropUrl(id)
+      urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: MIME[extOf(a.name)] || 'image/png' })))
+      store.assetRev = (store.assetRev || 0) + 1
+      store.editor?.forgetSpriteTexture(id)
+      store.editor?.forgetRoadTexture(id)
+      markDirty()
+      return true
+    }
+    
+    export function enforceLink(obj, oldScale) {
+      const link = obj.type === 'primitive' ? PRIMITIVES[obj.kind]?.link : null
+      if (!link || !oldScale) return
+      const s = obj.scale
+      if (link === 'xz') {
+        if (s[0] !== oldScale[0]) s[2] = s[0]
+        else if (s[2] !== oldScale[2]) s[0] = s[2]
+      } else if (link === 'xyz') {
+        const changed = [0, 1, 2].find((i) => s[i] !== oldScale[i])
+        if (changed !== undefined) s[0] = s[1] = s[2] = s[changed]
+      }
+    }
+    
+    /** Orden único de autoría; scriptId antiguo solo se lee hasta que la escena migra. */
+    export function authoredNodeScriptIds(obj) {
+      return Array.isArray(obj?.scriptIds) ? obj.scriptIds : obj?.scriptId ? [obj.scriptId] : []
+    }
+    
+    /** Aplica una operación del Inspector/Jerarquía con un solo punto de historial. */
+    export function setNodeScriptIds(nodeId, ids, label = 'Editar Scripts de Nodo') {
+      const obj = getObject(nodeId)
+      if (!obj || obj.sceneInstanceOwner || !Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !id.trim() || id !== id.trim()) ||
+          new Set(ids).size !== ids.length) return false
+      if (JSON.stringify(authoredNodeScriptIds(obj)) === JSON.stringify(ids)) return false
+      // Nunca dejar dos fuentes editoriales después de la primera modificación.
+      delete obj.scriptId
+      return updateObject(nodeId, { scriptIds: ids }, { label }) !== false
+    }
+    
+    export function addNodeScript(nodeId, scriptId) {
+      const obj = getObject(nodeId)
+      const script = store.project?.scripts?.find((s) => s.id === scriptId)
+      if (!obj || !script || script.execution !== 'node') { toast('Selecciona un Script de Nodo válido', 'error'); return false }
+      const ids = authoredNodeScriptIds(obj)
+      if (ids.includes(scriptId)) { toast('El script ya pertenece a este nodo', 'error'); return false }
+      return setNodeScriptIds(nodeId, [...ids, scriptId], 'Agregar Script de Nodo')
+    }
+    
+    export function removeNodeScript(nodeId, scriptId) {
+      const obj = getObject(nodeId)
+      const ids = authoredNodeScriptIds(obj)
+      if (!ids.includes(scriptId)) return false
+      return setNodeScriptIds(nodeId, ids.filter((id) => id !== scriptId), 'Quitar Script de Nodo')
+    }
+    
+    export function setNodeScriptEditableField(nodeId, scriptId, name, value) {
+      const node = getObject(nodeId)
+      const script = store.project?.scripts?.find(item => item.id === scriptId && item.execution === 'node')
+      if (!node || !script || node.sceneInstanceOwner || store.locked || store.play?.on || !authoredNodeScriptIds(node).includes(scriptId)) return false
+      const analysis = analyzeScriptEditables(script.code)
+      if (analysis.diagnostics.length) return false
+      const field = analysis.fields.find(item => item.name === name)
+      if (!field || !validEditableValue(value, field.type)) return false
+      const existing = node.scriptProperties?.[scriptId]
+      if ((existing && Object.hasOwn(existing, name) && Object.is(existing[name], value)) ||
+          ((!existing || !Object.hasOwn(existing, name)) && Object.is(field.defaultValue, value))) return false
+      const next = { ...(node.scriptProperties || {}), [scriptId]: { ...(existing || {}), [name]: value } }
+      return updateObject(nodeId, { scriptProperties: next }, { label: `Editar ${name}` })
+    }
+    
+    export function moveNodeScript(nodeId, from, to) {
+      const ids = authoredNodeScriptIds(getObject(nodeId))
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || from >= ids.length ||
+          to < 0 || to >= ids.length || from === to) return false
+      const next = [...ids]
+      next.splice(to, 0, next.splice(from, 1)[0])
+      return setNodeScriptIds(nodeId, next, 'Ordenar Scripts de Nodo')
+    }
+    
+    /** Mezcla `patch` en el objeto. Los objetos anidados (light, props) se fusionan un nivel. */
+    export function updateObject(id, patch, { commit: doCommit = true, label } = {}) {
+      const obj = getObject(id)
+      if (!obj || obj.sceneInstanceOwner) return false
+      for (const key of ['position', 'rotation', 'scale']) if (key in patch && !finiteTuple(patch[key], 3)) {
+        toast(`Transformación inválida: ${obj.name} (${id}).${key}`, 'error'); return false
+      }
+      if (obj.type === 'node' && ['position', 'rotation', 'scale'].some((key) => key in patch)) {
+        toast('Node no tiene Transform; utiliza Node3D', 'error')
+        return false
+      }
+      if ((['collisionshape3d', 'staticbody3d', 'rigidbody3d', 'characterbody3d', 'area3d'].includes(obj.type) && ('scale' in patch || 'props' in patch)) ||
+          (['node3d', 'sceneInstance'].includes(obj.type) && 'scale' in patch && descendantsOf(id).some((d) => ['collisionshape3d', 'staticbody3d', 'rigidbody3d', 'characterbody3d', 'area3d'].includes(d.type)))) {
+        const next = { ...obj, ...patch, props: { ...obj.props, ...(patch.props || {}) } }
+        try { validateNodeTree(store.project.objects.map((n) => n.id === id ? next : n)) }
+        catch (e) { toast(e.message, 'error'); return false }
+      }
+      // Mover manualmente una forma ajustada deshabilita el seguimiento, sin perder la forma.
+      if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&
+          obj.props.shape.autoFit === true && patch.props?.shape?.autoFit !== true && ('position' in patch ||
+          (patch.props?.shape && patch.props.shape.size && JSON.stringify(patch.props.shape.size) !== JSON.stringify(obj.props.shape.size)))) {
+        patch = { ...patch, props: { ...patch.props, shape: { ...obj.props.shape, ...(patch.props?.shape || {}), autoFit: false } } }
+      }
+      const oldScale = obj.scale ? [...obj.scale] : null
+      for (const [k, v] of Object.entries(patch)) {
+        if (v && typeof v === 'object' && !Array.isArray(v) && obj[k] && typeof obj[k] === 'object') Object.assign(obj[k], v)
+        else obj[k] = Array.isArray(v) ? [...v] : v
+      }
+      if (patch.scale) enforceLink(obj, oldScale)
+      store.editor.syncObject(id)
+      if (doCommit) commit(label || `Editar ${obj.name}`)
+      return true
+    }
+    
+    
+    /** Congela una selección para escalar desde el estado inicial, también durante la vista previa. */
+    export function beginUniformScale(ids = selectionRoots()) {
+      const selected = new Set(ids)
+      const roots = ids.filter((id) => {
+        let parent = getObject(id)?.parentId
+        while (parent) { if (selected.has(parent)) return false; parent = getObject(parent)?.parentId }
+        return true
+      })
+      const entries = roots.map((id) => getObject(id))
+      if (!entries.length || entries.some((obj) => {
+        if (!obj || !getDef(obj.type)?.scalable || !Array.isArray(obj.scale) || obj.scale.length !== 3) return true
+        let current = obj
+        while (current) { if (current.locked) return true; current = getObject(current.parentId) }
+        return false
+      })) return null
+      const points = entries.map((obj) => new THREE.Vector3().setFromMatrixPosition(worldMatrix(obj.id)))
+      const center = new THREE.Vector3()
+      for (const point of points) center.add(point)
+      center.multiplyScalar(1 / points.length)
+      return { entries: entries.map((obj, i) => ({ id: obj.id, parentId: obj.parentId, position: [...obj.position], scale: [...obj.scale], worldPosition: points[i].clone() })), center, factor: 1 }
+    }
+    
+    /** Preview atómica; no altera el historial hasta que se confirme. */
+    export function applyUniformScale(draft, factor) {
+      if (!draft?.entries?.length || !Number.isFinite(factor) || factor <= 0) return false
+      if (factor === draft.factor) return true
+      const patches = []
+      try {
+        for (const base of draft.entries) {
+          const obj = getObject(base.id)
+          if (!obj || obj.parentId !== base.parentId || obj.locked || !getDef(obj.type)?.scalable) return false
+          const scale = base.scale.map((v) => v * factor)
+          if (scale.some((v) => !Number.isFinite(v) || v < 0.01 || v > 1e6)) return false
+          let position = base.position
+          if (draft.entries.length > 1) {
+            const world = base.worldPosition.clone().sub(draft.center).multiplyScalar(factor).add(draft.center)
+            const parent = worldMatrix(base.parentId)
+            if (Math.abs(parent.determinant()) < 1e-10) return false
+            position = world.applyMatrix4(parent.invert()).toArray()
+            if (position.some((v) => !Number.isFinite(v))) return false
+          }
+          const candidate = { ...obj, position, scale: [...scale] }
+          enforceLink(candidate, base.scale)
+          patches.push({ id: base.id, patch: { position: [...position], scale: [...candidate.scale] } })
+        }
+        // Comprobar toda la jerarquía antes de modificar el primer objeto.
+        const byId = new Map(patches.map((p) => [p.id, p.patch]))
+        validateNodeTree(store.project.objects.map((o) => byId.has(o.id) ? { ...o, ...byId.get(o.id) } : o))
+      } catch (error) { toast(error.message, 'error'); return false }
+      for (const { id, patch } of patches) updateObject(id, patch, { commit: false })
+      draft.factor = factor
+      return true
+    }
+    
+    /** El historial guarda el resultado confirmado una sola vez. */
+    export function finishUniformScale(draft) {
+      if (!draft?.entries?.length || draft.factor === 1) return false
+      const changed = draft.entries.some((base) => {
+        const obj = getObject(base.id)
+        return obj && [...base.scale.map((v, i) => v - obj.scale[i]), ...base.position.map((v, i) => v - obj.position[i])].some((v) => Math.abs(v) > 1e-9)
+      })
+      if (changed) commit(draft.entries.length === 1 ? 'Escalar nodo uniformemente' : `Escalar ${draft.entries.length} nodos uniformemente`)
+      return changed
+    }
+    
+    /** Cancelar no registra historial ni deja una escala previa en la escena. */
+    export function cancelUniformScale(draft) {
+      if (!draft?.entries) return
+      for (const base of draft.entries) {
+        if (getObject(base.id)) updateObject(base.id, { position: base.position, scale: base.scale }, { commit: false })
+      }
+    }
+    
+    /** Acción manual del Inspector. Se registra en un único punto de Undo/Redo.
+     * No transforma ni reescala el nodo fuente y no habilita seguimiento por sí sola. */
+    export function fitBoxShapeNow(id) {
+      const obj = getObject(id)
+      if (!obj || obj.type !== 'collisionshape3d' || obj.props?.shape?.type !== 'BoxShape3D') return false
+      try {
+        const result = fitCollisionBoxFromScene(store.project.objects, store.editor?.nodes || new Map(), id)
+        if (!result) { toast('BoxShape3D: no se encontró geometría válida en el cuerpo físico', 'error'); return false }
+        updateObject(id, {position:result.position, props:{shape:{...obj.props.shape,size:result.size, autoFit:obj.props.shape.autoFit===true}}}, {label:'Ajustar BoxShape3D a geometría'})
+        return true
+      } catch (e) { toast('Autoajuste BoxShape3D: '+e.message, 'error'); return false }
+    }
+    
+    export function renameObject(id, name) {
+      const obj = getObject(id)
+      const n = (name || '').trim()
+      if (!obj || obj.sceneInstanceOwner || !n || n === obj.name) return
+      obj.name = n
+      commit(`Renombrar ${n}`)
+    }
+    
+    export function toggleOpen(id) {
+      const o = getObject(id)
+      if (o) setTreeNodeOpen(o, !treeNodeOpen(o))
+    }
+    
+    function planNodeRemoval(ids) {
+      const doomed = new Set()
+      for (const id of ids) {
+        const obj = getObject(id)
+        if (!obj || obj.sceneInstanceOwner || obj.type === 'terrain') continue
+        doomed.add(id)
+        for (const child of descendantsOf(id)) doomed.add(child.id)
+      }
+      if (!doomed.size) return null
+      const remaining = store.project.objects.filter((obj) => !doomed.has(obj.id))
+      const blocker = remaining.find((obj) => obj.type === 'collisionshape3d' &&
+        obj.props?.shape?.type === 'TriMeshShape3D' && doomed.has(obj.props.shape.sourceId))
+      if (blocker) {
+        toast(`No se puede eliminar: «${blocker.name || 'TriMeshShape3D'}» utiliza una malla de esa selección. Cambia la referencia o elimina ambos nodos.`, 'error')
+        return null
+      }
+      try { validateNodeTree(remaining) }
+      catch (error) { toast(error.message, 'error'); return null }
+      return { doomed, remaining }
+    }
+    
+    export function canRemoveObjects(ids) {
+      return !!planNodeRemoval(ids)
+    }
+    
+    function removeObjects(ids, { commit: doCommit = true, label } = {}) {
+      const plan = planNodeRemoval(ids)
+      if (!plan) return false
+      const { doomed, remaining } = plan
+      store.project.objects = remaining
+      store.project.signalConnections = (store.project.signalConnections || []).filter((c) => !doomed.has(c.emitterId) && !doomed.has(c.receiverId))
+      for (const id of doomed) store.editor.removeObject(id)
+      store.selectedIds = store.selectedIds.filter((id) => !doomed.has(id))
+      if (doomed.has(store.selectedId)) store.selectedId = store.selectedIds.at(-1) ?? null
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      if (doCommit) commit(label || 'Eliminar nodos')
+      return true
+    }
+    
+    export function removeObject(id, { commit: doCommit = true } = {}) {
+      if (store.filmMode) return filmBlocked()
+      const obj = getObject(id)
+      if (!obj || obj.sceneInstanceOwner) return false
+      if (obj.type === 'terrain') return hooks.removeTerrain()
+      return removeObjects([id], { commit: doCommit, label: `Eliminar ${obj.name}` })
+    }
+    
+    export function removeRoadPoint() {
+      const o = getObject(store.selectedId)
+      if (!o || !(o.type === 'road' || (o.type === 'water' && o.props.shape === 'river')) || store.roadPoint == null || o.props.points.length <= 2) return false
+      const rm = store.roadPoint
+      const pts = o.props.points.filter((_, i) => i !== rm)
+      const patch = { points: pts }
+      if (Array.isArray(o.props.pw)) patch.pw = o.props.pw.filter((_, i) => i !== rm)
+      store.roadPoint = Math.min(rm, pts.length - 1)
+      updateObject(o.id, { props: patch }, { label: 'Quitar punto de carretera' })
+      return true
+    }
+    
+    export function removeSelected() {
+      if (store.filmMode) return filmBlocked()
+      if (store.terrainSel || getObject(store.selectedId)?.type === 'terrain') return hooks.removeTerrain()
+      if (store.roadPoint != null && removeRoadPoint()) return true
+      const roots = selectionRoots()
+      if (!roots.length) return false
+      const name = getObject(roots[0])?.name
+      return removeObjects(roots, { label: roots.length > 1 ? `Eliminar ${roots.length} nodos` : `Eliminar ${name}` })
+    }
+    
+    function cloneSubtree(id, newParentId, offset, linked = false, idMap = new Map()) {
+      const src = getObject(id)
+      const copy = JSON.parse(JSON.stringify(src))
+      // Ctrl+D siempre es independiente; Alt+D comparte solo los datos de malla.
+      if (copy.type === 'mesh' && !linked && copy.props?.meshRef) unlinkMesh(store.project, copy)
+      copy.id = uid()
+      idMap.set(src.id, copy.id)
+      copy.parentId = newParentId
+      if (offset && src.position) copy.position = translatedLocalPosition(src, offset)
+      copy.name = uniqueName(src.name.replace(/ \d+$/, ''))
+      store.project.objects.push(copy)
+      for (const c of childrenOf(id).filter((o) => o.id !== copy.id && !o.sceneInstanceOwner)) cloneSubtree(c.id, copy.id, null, linked, idMap)
+      return copy
+    }
+    
+    /** Convierte un vector mundial al espacio del padre sin descomponer el Transform. */
+    function translatedLocalPosition(src, offset) {
+      let local = offset
+      if (src.parentId) {
+        const parent = worldMatrix(src.parentId)
+        if (Math.abs(parent.determinant()) < 1e-10) throw new Error('Transform del padre no invertible')
+        const m = parent.invert().elements
+        local = [0, 1, 2].map(i => m[i] * offset[0] + m[i + 4] * offset[1] + m[i + 8] * offset[2])
+      }
+      const position = src.position.map((v, i) => v + local[i])
+      if (!position.every(Number.isFinite)) throw new Error('Transform local inválido')
+      return position
+    }
+    
+    export function duplicateSelected() {
+      if (store.filmMode) return filmBlocked()
+      const roots = selectionRoots()
+      if (!roots.length || roots.some(id => getObject(id)?.sceneInstanceOwner)) return false
+      const originalCount = store.project.objects.length
+      const ids = new Map()
+      let made
+      try {
+        const offset = store.editor?.duplicateWorldOffset?.()
+        if (!offset) return false
+        made = roots.map((id) => cloneSubtree(id, getObject(id).parentId || null, offset, false, ids))
+        const copies = store.project.objects.slice(originalCount)
+        remapTriMeshSourceIds(copies, ids)
+        remapMeshSubtractSourceIds(copies, ids)
+        validateNodeTree(store.project.objects)
+      } catch (error) {
+        store.project.objects.splice(originalCount)
+        toast(error.message, 'error')
+        return false
+      }
+      store.project.signalConnections ||= []
+      if (store.project.signalConnections.length) store.project.signalConnections.push(...remapSignalConnections(store.project.signalConnections, ids))
+      store.editor.syncAll()
+      store.selectedIds = made.map((m) => m.id)
+      store.selectedId = made.at(-1).id
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      commit(roots.length > 1 ? `Duplicar ${roots.length} nodos` : `Duplicar ${made[0].name}`)
+      return true
+    }
+    export const duplicateObject = (id) => { selectObject(id); duplicateSelected() }
+    
+    /** Alt+D: crea objetos distintos que comparten exclusivamente la geometría. */
+    export function linkedDuplicateSelected() {
+      if (store.filmMode || store.play?.on || store.editor?.edit) return false
+      const roots = selectionRoots()
+      if (!roots.length || roots.some(id => getObject(id)?.sceneInstanceOwner)) return false
+      const offset = store.editor?.duplicateWorldOffset?.()
+      if (!offset) return false
+      const sources = roots.flatMap((id) => [getObject(id), ...descendantsOf(id).filter(o => !o.sceneInstanceOwner)])
+      const eligible = sources.filter((o) => o?.type === 'mesh' || o?.type === 'primitive')
+      if (!eligible.length) return false
+      // Validar ANTES de modificar; si una primitiva no se puede convertir no se crea un vínculo parcial.
+      if (eligible.some((o) => o.type === 'mesh' && !meshDataOf(o, store.project.meshes))) return false
+      if (eligible.some((o) => o.type === 'primitive' && !store.editor?._convertToMesh)) return false
+      // Si falla la conversión de alguna primitiva, se restaura todo el grupo sin dejar medios vínculos.
+      const before = eligible.map((o) => ({ id: o.id, value: JSON.parse(JSON.stringify(o)) }))
+      const existingIds = new Set(store.project.objects.map((o) => o.id))
+      const meshCount = store.project.meshes?.length || 0
+      const oldSelection = [...store.selectedIds], oldActive = store.selectedId
+      const originalConnections = JSON.parse(JSON.stringify(store.project.signalConnections || []))
+      try {
+        for (const obj of eligible) {
+          if (obj.type === 'primitive') store.editor._convertToMesh(obj)
+          if (!linkMesh(store.project, obj, uid('mesh'))) throw new Error('Geometría inválida')
+        }
+        const ids = new Map()
+        const made = roots.map((id) => cloneSubtree(id, getObject(id).parentId || null, offset, true, ids))
+        const copyIds = new Set(ids.values())
+        remapTriMeshSourceIds(store.project.objects.filter((node) => copyIds.has(node.id)), ids)
+        remapMeshSubtractSourceIds(store.project.objects.filter((node) => copyIds.has(node.id)), ids)
+        validateNodeTree(store.project.objects)
+        store.project.signalConnections ||= []
+        if (store.project.signalConnections.length) store.project.signalConnections.push(...remapSignalConnections(store.project.signalConnections, ids))
+        store.editor.syncAll()
+        store.selectedIds = made.map((o) => o.id)
+        store.selectedId = made.at(-1).id
+        store.editor.setSelection(store.selectedId, store.selectedIds)
+        commit(roots.length === 1 ? 'Duplicar malla vinculada' : `Duplicar ${roots.length} nodos vinculados`)
+        return made
+      } catch (error) {
+        store.project.objects = store.project.objects.filter((o) => existingIds.has(o.id))
+        for (const { id, value } of before) {
+          const obj = getObject(id)
+          if (!obj) continue
+          for (const key of Object.keys(obj)) if (!(key in value)) delete obj[key]
+          Object.assign(obj, value)
+        }
+        if (store.project.meshes) store.project.meshes.length = meshCount
+        store.project.signalConnections = originalConnections
+        store.selectedIds = oldSelection; store.selectedId = oldActive
+        store.editor.syncAll()
+        store.editor.setSelection(store.selectedId, store.selectedIds)
+        toast(`No se pudo crear la instancia vinculada: ${error.message}`, 'error')
+        return false
+      }
+    }
+    
+    /** El objeto elegido deja de compartir la malla. No elimina el recurso de los demás. */
+    export function makeMeshIndependent() {
+      if (store.filmMode || store.play?.on || store.editor?.edit) return false
+      const selected = store.selectedIds.map(getObject).filter((o) => o?.type === 'mesh' && o.props?.meshRef)
+      if (!selected.length || selected.some((o) => !meshDataOf(o, store.project.meshes))) return false
+      for (const o of selected) unlinkMesh(store.project, o)
+      store.editor.syncAll()
+      commit(selected.length === 1 ? 'Hacer malla independiente' : `Hacer ${selected.length} mallas independientes`)
+      return true
+    }
+    
+    /** Guarda instantáneas independientes de las raíces elegidas y sus hijos; no modifica la escena. */
+    export function copySelected() {
+      if (!store.project || store.filmMode || store.editor?.edit) return false
+      const roots = selectionRoots().filter((id) => getObject(id) && !getObject(id).sceneInstanceOwner)
+      if (!roots.length) return false
+      const objects = []
+      const snapshots = []
+      for (const id of roots) {
+        const src = getObject(id)
+        const subtree = [src, ...descendantsOf(id).filter(o => !o.sceneInstanceOwner)]
+        objects.push(...subtree.map((o) => {
+          const snap = JSON.parse(JSON.stringify(o))
+          if (snap.type === 'mesh' && snap.props?.meshRef) unlinkMesh(store.project, snap)
+          return snap
+        }))
+        snapshots.push({ id, parentId: src.parentId || null, world: worldMatrix(id).toArray() })
+      }
+      const center = [0, 0, 0]
+      for (const root of snapshots) {
+        center[0] += root.world[12]; center[1] += root.world[13]; center[2] += root.world[14]
+      }
+      for (let i = 0; i < 3; i++) center[i] /= snapshots.length
+      const included = new Set(objects.map((o) => o.id))
+      const signalConnections = (store.project.signalConnections || []).filter((c) => included.has(c.emitterId) && included.has(c.receiverId))
+      sceneClipboard = { projectId: store.project.id, objects, roots: snapshots, center, signalConnections: JSON.parse(JSON.stringify(signalConnections)) }
+      return true
+    }
+    
+    /** Solo se pega dentro del proyecto que posee las referencias a modelos, materiales y Assets. */
+    export function canPasteSelected() {
+      return !!(sceneClipboard?.objects.length && store.project?.id === sceneClipboard.projectId && !store.filmMode && !store.play?.on && store.editor && !store.editor.edit)
+    }
+    
+    /** Copia independiente: IDs nuevos para nodos, mismos IDs para recursos compartidos. */
+    export function pasteSelected(worldPoint = null) {
+      if (!canPasteSelected()) return false
+      const clip = sceneClipboard
+      const target = Array.isArray(worldPoint) && worldPoint.length === 3 && worldPoint.every(Number.isFinite)
+        ? worldPoint : clip.center
+      const delta = target.map((v, i) => v - clip.center[i])
+      const map = new Map(clip.objects.map((o) => [o.id, uid()]))
+      const roots = new Map(clip.roots.map((r) => [r.id, r]))
+      const made = clip.objects.map((src) => {
+        const copy = JSON.parse(JSON.stringify(src))
+        copy.id = map.get(src.id)
+        if (map.has(src.parentId)) copy.parentId = map.get(src.parentId)
+        else if (roots.has(src.id)) {
+          // Conservar padre externo únicamente si continúa existiendo y no es una instancia de prefab.
+          let parent = src.parentId ? getObject(src.parentId) : null
+          let inPrefab = false
+          for (let p = parent; p; p = p.parentId ? getObject(p.parentId) : null) {
+            if (p.prefabId) { inPrefab = true; break }
+          }
+          copy.parentId = parent && !inPrefab ? parent.id : null
+        } else copy.parentId = null
+        // Referencias internas a nodos de la selección se redirigen; recursos/Assets no se remapean.
+        if (copy.type === 'decal' && map.has(copy.props?.targetId)) copy.props.targetId = map.get(copy.props.targetId)
+        if (copy.type === 'collisionshape3d') remapTriMeshSourceIds([copy], map)
+        if (copy.type === 'meshSubtract') remapMeshSubtractSourceIds([copy], map)
+        copy.name = uniqueName(copy.name)
+        store.project.objects.push(copy)
+        return copy
+      })
+      const parentsToOpen = new Set()
+      try {
+        for (const [oldId, root] of roots) {
+          const copy = made.find((o) => o.id === map.get(oldId))
+          if (!copy) continue
+          const world = worldMatrixFromClipboard(root.world, delta)
+          if (copy.type !== 'node') {
+            const current = worldMatrix(copy.id)
+            const sameBasis = [0, 1, 2, 4, 5, 6, 8, 9, 10].every(i => Math.abs(current.elements[i] - world.elements[i]) <= 1e-10)
+            if (sameBasis) {
+              const translation = [12, 13, 14].map(i => world.elements[i] - current.elements[i])
+              copy.position = translatedLocalPosition(copy, translation)
+            } else setLocalFromWorld(copy, copy.parentId, world)
+          }
+          if (copy.parentId) parentsToOpen.add(copy.parentId)
+        }
+        const byId = new Map(store.project.objects.map((node) => [node.id, node]))
+        const invalid = made.find((node) => node.type === 'collisionshape3d' &&
+          node.props?.shape?.type === 'TriMeshShape3D' && node.props.shape.sourceId &&
+          !isTriMeshSource(byId, node, byId.get(node.props.shape.sourceId)))
+        if (invalid) throw new Error('TriMeshShape3D: origen fuera de StaticBody3D o inexistente')
+        store.project.signalConnections ||= []
+        if (clip.signalConnections?.length) store.project.signalConnections.push(...remapSignalConnections(clip.signalConnections, map))
+      } catch (error) {
+        const newIds = new Set(map.values())
+        store.project.objects = store.project.objects.filter((node) => !newIds.has(node.id))
+        toast(error.message, 'error')
+        return false
+      }
+      for (const parentId of parentsToOpen) {
+        const parent = getObject(parentId)
+        if (parent) setTreeNodeOpen(parent, true)
+      }
+      store.editor.syncAll()
+      const selectedIds = clip.roots.map((r) => map.get(r.id))
+      store.selectedIds = selectedIds
+      store.selectedId = selectedIds.at(-1) || null
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      commit(selectedIds.length === 1 ? `Pegar ${getObject(selectedIds[0])?.name || 'nodo'}` : `Pegar ${selectedIds.length} nodos`)
+      return made
+    }
+    
+    /** Traslada una matriz mundial guardada; respeta la orientación de la raíz y su jerarquía. */
+    function worldMatrixFromClipboard(elements, delta) {
+      const m = worldMatrix(null).fromArray(elements)
+      m.elements[12] += delta[0]; m.elements[13] += delta[1]; m.elements[14] += delta[2]
+      return m
+    }
+    
+    /**
+     * Selección. additive: añade al conjunto (Shift); toggle: alterna (Ctrl/Cmd).
+     * range: lista de ids ya calculada (selección por rango en el árbol).
+     */
+    export function selectObject(id, { additive = false, toggle = false, range = null } = {}) {
+      if (id) id = getObject(id)?.sceneInstanceOwner || id
+      if (range) range = [...new Set(range.map(key => getObject(key)?.sceneInstanceOwner || key))]
+      store.chunkSelection = null
+      const fromResource = !!(store.audioInspector || store.temporalSelection || store.projSel)
+      store.audioInspector = null
+      store.temporalSelection = null
+      store.projSel = null
+      if ((id || range?.length) && fromResource) store.prefs.rightTab = 'object'
+      store.terrainSel = false
+      store.sceneSel = false // solo selectScene() activa explícitamente el contexto de escena
+      // Compatibilidad: preferencias antiguas usan una pestaña Terreno que ya no existe.
+      if ((id || range?.length) && store.prefs.rightTab === 'terrain') store.prefs.rightTab = 'object'
+      if (range) {
+        store.selectedIds = [...range]
+        store.selectedId = range.at(-1) ?? null
+      } else if (!id) {
+        store.selectedIds = []
+        store.selectedId = null
+      } else if (toggle) {
+        if (store.selectedIds.includes(id)) {
+          store.selectedIds = store.selectedIds.filter((s) => s !== id)
+          store.selectedId = store.selectedIds.at(-1) ?? null
+        } else {
+          store.selectedIds = [...store.selectedIds, id]
+          store.selectedId = id
+        }
+      } else if (additive) {
+        if (!store.selectedIds.includes(id)) store.selectedIds = [...store.selectedIds, id]
+        store.selectedId = id
+      } else {
+        store.selectedIds = [id]
+        store.selectedId = id
+      }
+      const terrain = store.selectedIds.length === 1 && getObject(store.selectedId)?.type === 'terrain'
+      store.terrainSel = !!terrain
+      if (terrain) {
+        store.activePieceId = store.selectedId
+        store.editor?.setActivePiece(store.selectedId)
+        // La pieza física utiliza su gizmo específico, no la transformación del nodo espejo.
+        store.editor?.setSelection(null, [])
+        store.editor?._syncTerrainGizmo?.()
+      } else store.editor?.setSelection(store.selectedId, store.selectedIds)
+    }
+    
+    /** Selecciona la escena abierta: quita la selección de nodos y el Inspector muestra los ajustes de la escena. */
+    export function selectScene() {
+      selectObject(null)
+      store.sceneSel = true
+      store.prefs.rightTab = 'object'
+      if (store.ui?.mode === 'desktop') store.prefs.rightOpen = true
+    }
+    
+    export const isSelected = (id) => store.selectedIds.includes(id)
+    
+    
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/corr2base/scripts/test-resource-inspector-g003.mjs:160:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI3-11 · la previsualización se desactiva al desmontar el perfil
+ok 106 - RI3-11 · la previsualización se desactiva al desmontar el perfil
+  ---
+  duration_ms: 0.275786
+  type: 'test'
+  ...
+# Subtest: RI3-12 · recursos guardados preservan ID y propiedades al serializar y restaurar
+ok 107 - RI3-12 · recursos guardados preservan ID y propiedades al serializar y restaurar
+  ---
+  duration_ms: 3.88014
+  type: 'test'
+  ...
+# Subtest: RI3-13 · navegación funciona en el drawer móvil sin abrir ventanas
+ok 108 - RI3-13 · navegación funciona en el drawer móvil sin abrir ventanas
+  ---
+  duration_ms: 2.002721
+  type: 'test'
+  ...
+# Subtest: RI3-14 · Shader Graph continúa abriéndose desde controles del material y post
+ok 109 - RI3-14 · Shader Graph continúa abriéndose desde controles del material y post
+  ---
+  duration_ms: 0.241975
+  type: 'test'
+  ...
+# Subtest: RI3-15 · historial existente guarda y restaura materiales compartidos
+not ok 110 - RI3-15 · historial existente guarda y restaura materiales compartidos
+  ---
+  duration_ms: 2.849468
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-resource-inspector-g003.mjs:202:1'
+  failureType: 'testCodeFailure'
+  error: 'authoredSceneTree is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    captureEntry (src/core/state/history.js:22:16)
+    Object.resetHistory (src/core/state/history.js:45:21)
+    historyFixture (file:///tmp/corr2base/scripts/test-resource-inspector-g003.mjs:78:11)
+    TestContext.<anonymous> (file:///tmp/corr2base/scripts/test-resource-inspector-g003.mjs:203:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI3-16 · Undo/Redo de GameManager restaura la configuración editada
+not ok 111 - RI3-16 · Undo/Redo de GameManager restaura la configuración editada
+  ---
+  duration_ms: 2.365999
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-resource-inspector-g003.mjs:212:1'
+  failureType: 'testCodeFailure'
+  error: 'authoredSceneTree is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    captureEntry (src/core/state/history.js:22:16)
+    Object.resetHistory (src/core/state/history.js:45:21)
+    historyFixture (file:///tmp/corr2base/scripts/test-resource-inspector-g003.mjs:78:11)
+    TestContext.<anonymous> (file:///tmp/corr2base/scripts/test-resource-inspector-g003.mjs:213:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI3-17 · Undo/Redo de .post restaura las propiedades editadas
+not ok 112 - RI3-17 · Undo/Redo de .post restaura las propiedades editadas
+  ---
+  duration_ms: 1.813055
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-resource-inspector-g003.mjs:220:1'
+  failureType: 'testCodeFailure'
+  error: 'authoredSceneTree is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    captureEntry (src/core/state/history.js:22:16)
+    Object.resetHistory (src/core/state/history.js:45:21)
+    historyFixture (file:///tmp/corr2base/scripts/test-resource-inspector-g003.mjs:78:11)
+    TestContext.<anonymous> (file:///tmp/corr2base/scripts/test-resource-inspector-g003.mjs:221:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'jszip' imported from /tmp/corr2base/scripts/test-vfx-assets-s01-g002.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-vfx-assets-s01-g002.mjs
+not ok 10 - scripts/test-vfx-assets-s01-g002.mjs
+  ---
+  duration_ms: 96.456351
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-vfx-assets-s01-g002.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'jszip' imported from /tmp/corr2base/scripts/test-vfx-resource-s01-g001.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-vfx-resource-s01-g001.mjs
+not ok 11 - scripts/test-vfx-resource-s01-g001.mjs
+  ---
+  duration_ms: 81.402933
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-vfx-resource-s01-g001.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..114
+# tests 114
+# suites 0
+# pass 100
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 645.9309

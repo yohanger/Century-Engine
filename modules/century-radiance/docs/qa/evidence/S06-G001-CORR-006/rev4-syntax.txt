@@ -1,0 +1,6 @@
+adapters/three/ThreeIndirectAdapter.ts PASS
+adapters/three/ThreeEnvironmentAdapter.ts PASS
+examples/playground/IndirectPreview.ts PASS
+examples/playground/EnvironmentPreview.ts PASS
+examples/playground/main.ts PASS
+tests/browser/Indirect.browser.ts PASS

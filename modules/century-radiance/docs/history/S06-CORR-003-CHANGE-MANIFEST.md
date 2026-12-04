@@ -1,0 +1,3 @@
+# CHANGE — S06-G001-CORR-003
+
+Input 0.0.7-s06-corr.2 (SHA-256 64778ac58999f8a4a01fce80312b8b3635948cdd9350add9e640d2971ef11418); output 0.0.7-s06-corr.3. Extensión de preparación de captura auxiliar, historial HDR, revisión de composición de Playground, instrumentación y benchmark CPU sintético. Conserva la ruta HDR binaria y sistemas previos. Docs/history conserva manifiesto/ledger/fixture anteriores. Evidencias previas ratificadas y nuevas incluidas. No eliminación de archivos ni cambios de grafo de dependencias. No Git ni integración en Century Engine. QA GPU y requisitos anteriores pendientes; S06 abierto, S07 bloqueado. Consultar Gate y QA.

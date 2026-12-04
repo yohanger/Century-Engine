@@ -1,0 +1,660 @@
+TAP version 13
+# Subtest: los formatos de modelos admitidos tienen tres iconos distintos y disponibles
+ok 1 - los formatos de modelos admitidos tienen tres iconos distintos y disponibles
+  ---
+  duration_ms: 3.776622
+  type: 'test'
+  ...
+# Subtest: todos los tipos del catálogo tienen arte propio, incluidos recursos temporales
+ok 2 - todos los tipos del catálogo tienen arte propio, incluidos recursos temporales
+  ---
+  duration_ms: 1.471807
+  type: 'test'
+  ...
+# Subtest: formatos auxiliares reconocidos por el runtime tienen arte sin reclasificar archivos
+ok 3 - formatos auxiliares reconocidos por el runtime tienen arte sin reclasificar archivos
+  ---
+  duration_ms: 0.497633
+  type: 'test'
+  ...
+# Subtest: carpetas, material, script y fallback conservan el arte existente
+ok 4 - carpetas, material, script y fallback conservan el arte existente
+  ---
+  duration_ms: 3.38828
+  type: 'test'
+  ...
+# Subtest: cuadrícula y lista comparten el selector de arte y priorizan la miniatura real
+ok 5 - cuadrícula y lista comparten el selector de arte y priorizan la miniatura real
+  ---
+  duration_ms: 1.381214
+  type: 'test'
+  ...
+# Subtest: la barra conserva las tres vistas y las herramientas; Añadir vive en el menú y el atajo
+ok 6 - la barra conserva las tres vistas y las herramientas; Añadir vive en el menú y el atajo
+  ---
+  duration_ms: 1.517464
+  type: 'test'
+  ...
+# Subtest: las tres acciones trasladadas alternan el panel y conservan el layout al mostrar otro
+ok 7 - las tres acciones trasladadas alternan el panel y conservan el layout al mostrar otro
+  ---
+  duration_ms: 1.945825
+  type: 'test'
+  ...
+# Subtest: Mostrar panel revela el destino existente sin sustituir su región
+ok 8 - Mostrar panel revela el destino existente sin sustituir su región
+  ---
+  duration_ms: 0.902229
+  type: 'test'
+  ...
+# Subtest: las herramientas contextuales se evalúan al abrir Ver, no al definir comandos
+ok 9 - las herramientas contextuales se evalúan al abrir Ver, no al definir comandos
+  ---
+  duration_ms: 0.837093
+  type: 'test'
+  ...
+# Subtest: Restaurar disposición conserva las vistas obligatorias y tamaños anteriores
+ok 10 - Restaurar disposición conserva las vistas obligatorias y tamaños anteriores
+  ---
+  duration_ms: 1.082865
+  type: 'test'
+  ...
+# Subtest: en modos compactos las tres acciones conservan los drawers
+not ok 11 - en modos compactos las tres acciones conservan los drawers
+  ---
+  duration_ms: 1.40519
+  type: 'test'
+  location: '/tmp/ce-buildqa/scripts/test-asset-iconography-toolbar.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    4 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-buildqa/scripts/test-asset-iconography-toolbar.mjs:97:42)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: MIX-CORR001-01 · el primer movimiento es libre y mousePressed comienza el drag
+ok 12 - MIX-CORR001-01 · el primer movimiento es libre y mousePressed comienza el drag
+  ---
+  duration_ms: 1.614838
+  type: 'test'
+  ...
+# Subtest: MIX-CORR001-02 · cada mouseMoved durante el arrastre conserva button=left y buttons=1
+ok 13 - MIX-CORR001-02 · cada mouseMoved durante el arrastre conserva button=left y buttons=1
+  ---
+  duration_ms: 0.375453
+  type: 'test'
+  ...
+# Subtest: MIX-CORR001-03 · recorrido del Master incluye subida, bajada y regreso
+ok 14 - MIX-CORR001-03 · recorrido del Master incluye subida, bajada y regreso
+  ---
+  duration_ms: 1.159707
+  type: 'test'
+  ...
+# Subtest: MIX-CORR001-04 · Música y SFX conservan los destinos y el orden del gesto original
+ok 15 - MIX-CORR001-04 · Música y SFX conservan los destinos y el orden del gesto original
+  ---
+  duration_ms: 0.40748
+  type: 'test'
+  ...
+# Subtest: MIX-CORR001-05 · mouseReleased suelta el mismo botón en el destino correcto
+ok 16 - MIX-CORR001-05 · mouseReleased suelta el mismo botón en el destino correcto
+  ---
+  duration_ms: 0.544051
+  type: 'test'
+  ...
+# Subtest: MIX-CORR001-06 · el runner existente transmite button sin sustituirlo por none
+ok 17 - MIX-CORR001-06 · el runner existente transmite button sin sustituirlo por none
+  ---
+  duration_ms: 0.415642
+  type: 'test'
+  ...
+# Subtest: MIX-CORR001-07 · la antigua combinación errónea none/1 se detecta
+ok 18 - MIX-CORR001-07 · la antigua combinación errónea none/1 se detecta
+  ---
+  duration_ms: 0.4482
+  type: 'test'
+  ...
+# Subtest: MIX-CORR001-08 · no se simulan eventos de UI ni se altera el fader de producción
+ok 19 - MIX-CORR001-08 · no se simulan eventos de UI ni se altera el fader de producción
+  ---
+  duration_ms: 0.25768
+  type: 'test'
+  ...
+# Subtest: MIX-CORR001-09 · se mantienen las comprobaciones posteriores de Inspector, snapshots y WebAudio
+ok 20 - MIX-CORR001-09 · se mantienen las comprobaciones posteriores de Inspector, snapshots y WebAudio
+  ---
+  duration_ms: 0.698459
+  type: 'test'
+  ...
+# Subtest: input before focus still commits a valid negative on blur
+ok 21 - input before focus still commits a valid negative on blur
+  ---
+  duration_ms: 2.621971
+  type: 'test'
+  ...
+# Subtest: late focus does not replace an entered draft
+ok 22 - late focus does not replace an entered draft
+  ---
+  duration_ms: 0.654294
+  type: 'test'
+  ...
+# Subtest: Enter commits even when the platform does not deliver blur
+ok 23 - Enter commits even when the platform does not deliver blur
+  ---
+  duration_ms: 0.376916
+  type: 'test'
+  ...
+# Subtest: Enter followed by synchronous blur commits exactly once
+ok 24 - Enter followed by synchronous blur commits exactly once
+  ---
+  duration_ms: 0.323897
+  type: 'test'
+  ...
+# Subtest: untouched rounded display does not change full precision on blur or Enter
+ok 25 - untouched rounded display does not change full precision on blur or Enter
+  ---
+  duration_ms: 0.356826
+  type: 'test'
+  ...
+# Subtest: keep focus Enter commits once and subsequent blur does not commit
+ok 26 - keep focus Enter commits once and subsequent blur does not commit
+  ---
+  duration_ms: 0.392618
+  type: 'test'
+  ...
+# Subtest: invalid overflow and incomplete drafts never commit and allow later valid input
+ok 27 - invalid overflow and incomplete drafts never commit and allow later valid input
+  ---
+  duration_ms: 0.433579
+  type: 'test'
+  ...
+# Subtest: Escape cancels input and subsequent blur does not commit
+ok 28 - Escape cancels input and subsequent blur does not commit
+  ---
+  duration_ms: 0.348654
+  type: 'test'
+  ...
+# Subtest: disabled and composing Enter do not commit
+ok 29 - disabled and composing Enter do not commit
+  ---
+  duration_ms: 0.793939
+  type: 'test'
+  ...
+# Subtest: unchanged value and clamped value preserve existing update contract
+ok 30 - unchanged value and clamped value preserve existing update contract
+  ---
+  duration_ms: 1.65666
+  type: 'test'
+  ...
+# Subtest: display precision is independent from stored and focused precision
+ok 31 - display precision is independent from stored and focused precision
+  ---
+  duration_ms: 0.25169
+  type: 'test'
+  ...
+# Subtest: display precision does not round typed values or retained focus
+ok 32 - display precision does not round typed values or retained focus
+  ---
+  duration_ms: 0.187516
+  type: 'test'
+  ...
+# Subtest: display precision does not alter operational drag rounding
+ok 33 - display precision does not alter operational drag rounding
+  ---
+  duration_ms: 0.327693
+  type: 'test'
+  ...
+# Subtest: mixed values remain empty and explicit zero is a real edit
+ok 34 - mixed values remain empty and explicit zero is a real edit
+  ---
+  duration_ms: 0.152474
+  type: 'test'
+  ...
+# Subtest: precision opt in preserves specialized formatting and trims zeros
+ok 35 - precision opt in preserves specialized formatting and trims zeros
+  ---
+  duration_ms: 0.14948
+  type: 'test'
+  ...
+# Subtest: all transform consumers opt in without changing operational precision
+ok 36 - all transform consumers opt in without changing operational precision
+  ---
+  duration_ms: 3.59927
+  type: 'test'
+  ...
+# Subtest: pointer capture invalidated during docking does not open a gesture
+ok 37 - pointer capture invalidated during docking does not open a gesture
+  ---
+  duration_ms: 2.153842
+  type: 'test'
+  ...
+# Subtest: successful capture keeps real pointer identity
+ok 38 - successful capture keeps real pointer identity
+  ---
+  duration_ms: 0.18993
+  type: 'test'
+  ...
+# Subtest: hidden zero-size viewport cannot produce NDC by division
+ok 39 - hidden zero-size viewport cannot produce NDC by division
+  ---
+  duration_ms: 0.226203
+  type: 'test'
+  ...
+# Subtest: JSON rejects NaN with full data path instead of writing null
+ok 40 - JSON rejects NaN with full data path instead of writing null
+  ---
+  duration_ms: 0.477854
+  type: 'test'
+  ...
+# Subtest: JSON preserves valid values and rejects Infinity
+ok 41 - JSON preserves valid values and rejects Infinity
+  ---
+  duration_ms: 0.956809
+  type: 'test'
+  ...
+# Subtest: mesh preflight detects Float32 overflow as well as non-finite geometry and UV
+ok 42 - mesh preflight detects Float32 overflow as well as non-finite geometry and UV
+  ---
+  duration_ms: 0.554106
+  type: 'test'
+  ...
+# Subtest: UV multiplication rejects overflow without partial mutation
+ok 43 - UV multiplication rejects overflow without partial mutation
+  ---
+  duration_ms: 0.805065
+  type: 'test'
+  ...
+# Subtest: non-finite quaternion and sparse numeric tuple rejected
+ok 44 - non-finite quaternion and sparse numeric tuple rejected
+  ---
+  duration_ms: 0.292371
+  type: 'test'
+  ...
+# Subtest: numeric draft rejects overflow and invalid bounds
+ok 45 - numeric draft rejects overflow and invalid bounds
+  ---
+  duration_ms: 0.576089
+  type: 'test'
+  ...
+# Subtest: inspector width writer obeys the Electron range at large panel widths
+ok 46 - inspector width writer obeys the Electron range at large panel widths
+  ---
+  duration_ms: 2.585468
+  type: 'test'
+  ...
+# Subtest: Bootstrap informa su estado antes de importar
+ok 47 - Bootstrap informa su estado antes de importar
+  ---
+  duration_ms: 2.561092
+  type: 'test'
+  ...
+# Subtest: Fallo de script de módulo informa URL y etapa
+ok 48 - Fallo de script de módulo informa URL y etapa
+  ---
+  duration_ms: 1.295678
+  type: 'test'
+  ...
+# Subtest: Error de importación rechazado conserva etapa y excepción
+ok 49 - Error de importación rechazado conserva etapa y excepción
+  ---
+  duration_ms: 1.164334
+  type: 'test'
+  ...
+# Subtest: Excepción global y rechazo no ocultos
+ok 50 - Excepción global y rechazo no ocultos
+  ---
+  duration_ms: 2.418071
+  type: 'test'
+  ...
+# Subtest: Progreso conserva comprobaciones y un fallo no se convierte en PASS
+ok 51 - Progreso conserva comprobaciones y un fallo no se convierte en PASS
+  ---
+  duration_ms: 1.051589
+  type: 'test'
+  ...
+# Subtest: Error de limpieza invalida un resultado exitoso
+ok 52 - Error de limpieza invalida un resultado exitoso
+  ---
+  duration_ms: 1.095984
+  type: 'test'
+  ...
+# Subtest: Carga de módulos bajo captura y 19 comprobaciones conservadas
+ok 53 - Carga de módulos bajo captura y 19 comprobaciones conservadas
+  ---
+  duration_ms: 0.412708
+  type: 'test'
+  ...
+# Subtest: Runner conserva stderr y stdout incluso con resultado estructurado
+ok 54 - Runner conserva stderr y stdout incluso con resultado estructurado
+  ---
+  duration_ms: 0.38724
+  type: 'test'
+  ...
+# Subtest: Resultado exitoso conserva datos originales y diagnósticos
+ok 55 - Resultado exitoso conserva datos originales y diagnósticos
+  ---
+  duration_ms: 3.032476
+  type: 'test'
+  ...
+# Subtest: Ausencia o corrupción de marcador conserva evidencia
+ok 56 - Ausencia o corrupción de marcador conserva evidencia
+  ---
+  duration_ms: 0.798206
+  type: 'test'
+  ...
+# Subtest: Runner conserva error original aunque también exista un resultado estructurado
+ok 57 - Runner conserva error original aunque también exista un resultado estructurado
+  ---
+  duration_ms: 0.215758
+  type: 'test'
+  ...
+# Subtest: El marcador exitoso no acredita un proceso que terminó con error
+ok 58 - El marcador exitoso no acredita un proceso que terminó con error
+  ---
+  duration_ms: 0.19719
+  type: 'test'
+  ...
+# Subtest: Una comprobación fallida invalida un marcador exitoso
+ok 59 - Una comprobación fallida invalida un marcador exitoso
+  ---
+  duration_ms: 0.12876
+  type: 'test'
+  ...
+# Subtest: Timeout, cancelación y problema del entorno conservan clasificación y etapa
+ok 60 - Timeout, cancelación y problema del entorno conservan clasificación y etapa
+  ---
+  duration_ms: 0.268355
+  type: 'test'
+  ...
+# Subtest: El protocolo no acepta resultados múltiples o estados ausentes
+ok 61 - El protocolo no acepta resultados múltiples o estados ausentes
+  ---
+  duration_ms: 0.157752
+  type: 'test'
+  ...
+# Subtest: El runner especializado conserva su contrato de resultado sin campo pass
+ok 62 - El runner especializado conserva su contrato de resultado sin campo pass
+  ---
+  duration_ms: 0.084465
+  type: 'test'
+  ...
+# Subtest: Ctrl+C no se registra como fallo funcional
+ok 63 - Ctrl+C no se registra como fallo funcional
+  ---
+  duration_ms: 0.306591
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona comentario de bloque posterior
+ok 64 - CORR4 · mask posiciona comentario de bloque posterior
+  ---
+  duration_ms: 1.244442
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona comentario de bloque al final
+ok 65 - CORR4 · mask posiciona comentario de bloque al final
+  ---
+  duration_ms: 0.226093
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona comentario de línea posterior
+ok 66 - CORR4 · mask posiciona comentario de línea posterior
+  ---
+  duration_ms: 0.114629
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona comentario de línea al final
+ok 67 - CORR4 · mask posiciona comentario de línea al final
+  ---
+  duration_ms: 0.121409
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona bloque cerrado, cursor dentro
+ok 68 - CORR4 · mask posiciona bloque cerrado, cursor dentro
+  ---
+  duration_ms: 0.134898
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona bloque cerrado, cursor después
+ok 69 - CORR4 · mask posiciona bloque cerrado, cursor después
+  ---
+  duration_ms: 0.122561
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona línea comentada, cursor siguiente línea
+ok 70 - CORR4 · mask posiciona línea comentada, cursor siguiente línea
+  ---
+  duration_ms: 0.103262
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona slashes en línea inicial
+ok 71 - CORR4 · mask posiciona slashes en línea inicial
+  ---
+  duration_ms: 0.089362
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona asteriscos sin comentario
+ok 72 - CORR4 · mask posiciona asteriscos sin comentario
+  ---
+  duration_ms: 0.351838
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona cadena con delimitadores
+ok 73 - CORR4 · mask posiciona cadena con delimitadores
+  ---
+  duration_ms: 0.338609
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona cursor antes de abrir comentario
+ok 74 - CORR4 · mask posiciona cursor antes de abrir comentario
+  ---
+  duration_ms: 0.111734
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona cursor después de abrir comentario
+ok 75 - CORR4 · mask posiciona cursor después de abrir comentario
+  ---
+  duration_ms: 0.113567
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona cursor en cierre previo
+ok 76 - CORR4 · mask posiciona cursor en cierre previo
+  ---
+  duration_ms: 0.086137
+  type: 'test'
+  ...
+# Subtest: CORR4 · mask posiciona cursor después del cierre
+ok 77 - CORR4 · mask posiciona cursor después del cierre
+  ---
+  duration_ms: 0.079777
+  type: 'test'
+  ...
+# Subtest: CORR4 · mantiene enmascarado íntegro y EOF para outline/JSDoc
+ok 78 - CORR4 · mantiene enmascarado íntegro y EOF para outline/JSDoc
+  ---
+  duration_ms: 0.242467
+  type: 'test'
+  ...
+# Subtest: CORR4 · cursor en string no es comentario y conserva comillas escapadas
+ok 79 - CORR4 · cursor en string no es comentario y conserva comillas escapadas
+  ---
+  duration_ms: 0.144573
+  type: 'test'
+  ...
+# Subtest: CORR4 · texto posterior nunca inhabilita hover previo
+ok 80 - CORR4 · texto posterior nunca inhabilita hover previo
+  ---
+  duration_ms: 0.574586
+  type: 'test'
+  ...
+# Subtest: CORR4 · comentario previo sí bloquea hover dentro del comentario
+ok 81 - CORR4 · comentario previo sí bloquea hover dentro del comentario
+  ---
+  duration_ms: 0.167046
+  type: 'test'
+  ...
+# Subtest: CORR4 · comentario posterior no cancela firma activa
+ok 82 - CORR4 · comentario posterior no cancela firma activa
+  ---
+  duration_ms: 1.990181
+  type: 'test'
+  ...
+# Subtest: CORR4 · no se fabrican firmas dentro de comentario abierto
+ok 83 - CORR4 · no se fabrican firmas dentro de comentario abierto
+  ---
+  duration_ms: 0.126486
+  type: 'test'
+  ...
+# Subtest: CORR4 · índice provisional permanece independiente del análisis de cursor
+ok 84 - CORR4 · índice provisional permanece independiente del análisis de cursor
+  ---
+  duration_ms: 0.960805
+  type: 'test'
+  ...
+# Subtest: CORR4 · integración mantiene CodeMirror como dueño de las transacciones
+ok 85 - CORR4 · integración mantiene CodeMirror como dueño de las transacciones
+  ---
+  duration_ms: 1.206797
+  type: 'test'
+  ...
+# Subtest: CORR4 · fixture verifica aislamiento y entrada nativa sin mocks
+ok 86 - CORR4 · fixture verifica aislamiento y entrada nativa sin mocks
+  ---
+  duration_ms: 0.555248
+  type: 'test'
+  ...
+# Subtest: S06-QA01 · el fixture escribe caracteres en CodeMirror real, no en un mock
+ok 87 - S06-QA01 · el fixture escribe caracteres en CodeMirror real, no en un mock
+  ---
+  duration_ms: 1.835733
+  type: 'test'
+  ...
+# Subtest: S06-QA02 · no depende de requestAnimationFrame en Electron oculto
+ok 88 - S06-QA02 · no depende de requestAnimationFrame en Electron oculto
+  ---
+  duration_ms: 0.21789
+  type: 'test'
+  ...
+# Subtest: S06-QA03 · el estado diagnóstico progresa por comprobación y recoge fallos
+ok 89 - S06-QA03 · el estado diagnóstico progresa por comprobación y recoge fallos
+  ---
+  duration_ms: 0.243749
+  type: 'test'
+  ...
+# Subtest: S06-QA04 · timeout ampliado solo por la fixture S06
+ok 90 - S06-QA04 · timeout ampliado solo por la fixture S06
+  ---
+  duration_ms: 0.172083
+  type: 'test'
+  ...
+# Subtest: S06-QA05 · conserva Undo Redo, cursores, store y navegación
+ok 91 - S06-QA05 · conserva Undo Redo, cursores, store y navegación
+  ---
+  duration_ms: 0.246483
+  type: 'test'
+  ...
+# Subtest: CORR001-01 · el resultado exitoso de la fixture declara pass:true
+ok 92 - CORR001-01 · el resultado exitoso de la fixture declara pass:true
+  ---
+  duration_ms: 0.942768
+  type: 'test'
+  ...
+# Subtest: CORR001-02 · el error de la fixture declara pass:false
+ok 93 - CORR001-02 · el error de la fixture declara pass:false
+  ---
+  duration_ms: 0.220865
+  type: 'test'
+  ...
+# Subtest: CORR001-03 · el runner compartido exige pass del DOM y del JSON
+ok 94 - CORR001-03 · el runner compartido exige pass del DOM y del JSON
+  ---
+  duration_ms: 1.652934
+  type: 'test'
+  ...
+# Subtest: CORR001-01 · diagnóstico existe antes de cargar Vue y conserva 40 comprobaciones
+ok 95 - CORR001-01 · diagnóstico existe antes de cargar Vue y conserva 40 comprobaciones
+  ---
+  duration_ms: 1.791458
+  type: 'test'
+  ...
+# Subtest: CORR001-02 · bootstrap publica etapa y contador incluso sin cargar módulos
+ok 96 - CORR001-02 · bootstrap publica etapa y contador incluso sin cargar módulos
+  ---
+  duration_ms: 1.570323
+  type: 'test'
+  ...
+# Subtest: CORR001-03 · un error de importación se informa con etapa y sin PASS falso
+ok 97 - CORR001-03 · un error de importación se informa con etapa y sin PASS falso
+  ---
+  duration_ms: 0.771446
+  type: 'test'
+  ...
+# Subtest: CORR001-04 · rechazo no capturado se informa y conserva comprobaciones parciales
+ok 98 - CORR001-04 · rechazo no capturado se informa y conserva comprobaciones parciales
+  ---
+  duration_ms: 0.612902
+  type: 'test'
+  ...
+# Subtest: CORR001-05 · watchdog informa etapa del bloqueo y termina antes del runner
+ok 99 - CORR001-05 · watchdog informa etapa del bloqueo y termina antes del runner
+  ---
+  duration_ms: 0.684357
+  type: 'test'
+  ...
+# Subtest: CORR001-06 · un check falso impide un PASS aunque se complete la secuencia
+ok 100 - CORR001-06 · un check falso impide un PASS aunque se complete la secuencia
+  ---
+  duration_ms: 0.519535
+  type: 'test'
+  ...
+# Subtest: CORR001-07 · espera Vue/RAF tiene límite real y no depende de RAF infinito
+ok 101 - CORR001-07 · espera Vue/RAF tiene límite real y no depende de RAF infinito
+  ---
+  duration_ms: 0.378537
+  type: 'test'
+  ...
+# Subtest: CORR001-08 · el runner compartido permanece intacto y recibe stage/checks
+ok 102 - CORR001-08 · el runner compartido permanece intacto y recibe stage/checks
+  ---
+  duration_ms: 0.6184
+  type: 'test'
+  ...
+# Subtest: CORR001-09 · el resultado exige exactamente 40 checks, no un PASS prematuro
+ok 103 - CORR001-09 · el resultado exige exactamente 40 checks, no un PASS prematuro
+  ---
+  duration_ms: 0.668484
+  type: 'test'
+  ...
+# Subtest: CORR001-10 · únicamente 40 checks correctos permiten publicar PASS
+ok 104 - CORR001-10 · únicamente 40 checks correctos permiten publicar PASS
+  ---
+  duration_ms: 1.944654
+  type: 'test'
+  ...
+# Subtest: CORR001-11 · error WebGL opcional no deja el resultado sin publicar
+ok 105 - CORR001-11 · error WebGL opcional no deja el resultado sin publicar
+  ---
+  duration_ms: 0.769643
+  type: 'test'
+  ...
+1..105
+# tests 105
+# suites 0
+# pass 104
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 314.974043

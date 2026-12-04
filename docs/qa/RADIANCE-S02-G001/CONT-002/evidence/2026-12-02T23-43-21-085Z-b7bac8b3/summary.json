@@ -1,0 +1,33 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+  "sourceFiles": 1825,
+  "profile": "radiance-parity",
+  "startedAt": "2026-12-02T23:43:21.155Z",
+  "selection": [
+    "host-build"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "reason": null,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "host-build",
+      "objective": "Compilación Editor y Runtime",
+      "backend": null,
+      "durationMs": 28674
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-02T23:43:49.832Z",
+  "status": "PASS",
+  "sourceDifferences": []
+}

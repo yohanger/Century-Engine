@@ -1,0 +1,50 @@
+{
+  "scope": "Actual Node Worker; synthetic emissive plane, two static triangles, one movable triangle; 10000 stationary and 10000 moving samples including transform updates; no GPU",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "platform": "linux",
+  "node": "v22.16.0",
+  "records": [
+    {
+      "spacing": 2,
+      "probes": 75,
+      "usable": 75,
+      "packedBytes": 3707,
+      "buildMs": 28.25285599999998,
+      "rays": 1200,
+      "stationary10000Ms": 10.899806999999981,
+      "moving10000WithRefitsMs": 104.12422199999997,
+      "cacheHits": 9999,
+      "cacheMisses": 10001,
+      "lookupMs": 47.7634169999987,
+      "liveSceneRays": 0
+    },
+    {
+      "spacing": 1,
+      "probes": 324,
+      "usable": 324,
+      "packedBytes": 16068,
+      "buildMs": 96.542013,
+      "rays": 5184,
+      "stationary10000Ms": 8.561058000000003,
+      "moving10000WithRefitsMs": 130.10189500000007,
+      "cacheHits": 9999,
+      "cacheMisses": 10001,
+      "lookupMs": 51.975777999999195,
+      "liveSceneRays": 0
+    },
+    {
+      "spacing": 0.5,
+      "probes": 2023,
+      "usable": 2023,
+      "packedBytes": 100663,
+      "buildMs": 572.390731,
+      "rays": 32368,
+      "stationary10000Ms": 2.1606839999999465,
+      "moving10000WithRefitsMs": 57.95733800000016,
+      "cacheHits": 9999,
+      "cacheMisses": 10001,
+      "lookupMs": 27.32059200000367,
+      "liveSceneRays": 0
+    }
+  ]
+}

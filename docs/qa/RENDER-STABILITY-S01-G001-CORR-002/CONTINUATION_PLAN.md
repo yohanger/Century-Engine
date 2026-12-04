@@ -1,0 +1,5 @@
+# Continuación integral CORR-002 — plan ratificado
+
+Entrada: SOURCE_BASELINE CORR-002 parcial, hash verificado con manifiesto de entrega. Ledger externo coincide. Las cuatro fuentes de la instalación aportadas muestran que WebGLGeometries registra callbacks propios y que WebGLRenderer reconstruye las cachés sin retirarlos. Las trazas anteriores identifican deleteBuffer y deleteVertexArray durante dispose de geometrías. No se acredita que la misma causa explique todas las pérdidas espontáneas.
+
+R01–R07: invalidar asociaciones de geometrías por administrador y generación durante webglcontextlost, sin tocar recursos CPU compartidos. Aplicar parche localizado versionado sobre fuentes y bundle WebGL distribuido, con verificación de versión y anclas. No modificar Radiance. R08–R14: progreso compartido de preparación, etapas, comprobaciones y espera, cancelación; no timeouts funcionales por defecto. R15: regresiones Node, Electron real, SwiftShader, Intel, producto completo, instalación limpia. R16: conservar evidencias y Ledger. No modificar otros sistemas. Criterios y exclusiones: declaración ratificada íntegra.

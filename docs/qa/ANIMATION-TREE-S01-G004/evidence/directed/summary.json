@@ -1,0 +1,71 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "5447187f8ae1eb508cd9a68710dd5289470cd69071ed02fadf79bfdff8eebe45",
+  "sourceFiles": 1850,
+  "profile": "animation-tree",
+  "startedAt": "2026-12-03T16:51:55.586Z",
+  "selection": [
+    "animation-tree-authority"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-animation-tree-authority.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 6,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "animation-tree-authority",
+      "objective": "Contratos de recursos, parámetros y comandos",
+      "backend": null,
+      "durationMs": 206
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-03T16:51:55.795Z",
+  "status": "PASS",
+  "sourceDifferences": []
+}

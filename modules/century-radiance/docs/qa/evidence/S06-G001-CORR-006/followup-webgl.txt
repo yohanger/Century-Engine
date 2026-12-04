@@ -1,0 +1,9 @@
+
+> @century/radiance@0.0.7-s06-corr.6.1 qa:webgl
+> npm run build:playground && node tools/RunWebGL2QA.mjs
+
+
+> @century/radiance@0.0.7-s06-corr.6.1 build:playground
+> vite build
+
+sh: 1: vite: not found

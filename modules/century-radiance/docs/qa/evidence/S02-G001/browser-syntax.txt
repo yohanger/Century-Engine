@@ -1,0 +1,5 @@
+adapters/three/ThreeLightingAdapter.ts syntax/transpile PASS
+examples/playground/LightingPreview.ts syntax/transpile PASS
+examples/playground/main.ts syntax/transpile PASS
+tests/browser/Lighting.browser.ts syntax/transpile PASS
+tests/browser/WebGL2.browser.ts syntax/transpile PASS

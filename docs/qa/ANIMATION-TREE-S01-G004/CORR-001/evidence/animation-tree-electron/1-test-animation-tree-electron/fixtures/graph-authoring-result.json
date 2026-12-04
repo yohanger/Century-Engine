@@ -1,0 +1,25 @@
+{
+  "ok": false,
+  "status": "ENVIRONMENT",
+  "stage": "dependencies",
+  "fixture": "scripts/fixtures/editor/animation-graph-authoring.html",
+  "budgets": {
+    "server": null,
+    "startup": null,
+    "prepare": null,
+    "execute": null,
+    "validate": null,
+    "cleanup": 10000
+  },
+  "sourceDifferences": [],
+  "readiness": null,
+  "phases": {},
+  "elapsedMs": 0,
+  "vite": "",
+  "error": {
+    "name": "Error",
+    "message": "[ENVIRONMENT] Falta Vite; ejecutar npm ci antes del QA",
+    "stack": "Error: [ENVIRONMENT] Falta Vite; ejecutar npm ci antes del QA\n    at qaError (file:///tmp/cecorr/scripts/qa-http-ready.mjs:10:24)\n    at verifyWebGL (file:///tmp/cecorr/scripts/qa-electron-webgl-runner.mjs:160:32)\n    at TestContext.<anonymous> (file:///tmp/cecorr/scripts/test-animation-tree-electron.mjs:12:8)\n    at Test.runInAsyncScope (node:async_hooks:214:14)\n    at Test.run (node:internal/test_runner/test:1047:25)\n    at Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    at Test.postRun (node:internal/test_runner/test:1173:19)\n    at Test.run (node:internal/test_runner/test:1101:12)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)"
+  },
+  "cleanupError": null
+}

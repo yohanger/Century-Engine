@@ -1,0 +1,584 @@
+TAP version 13
+# Subtest: Material resource removes rain audio without changing maps, roughness or independent physical data
+ok 1 - Material resource removes rain audio without changing maps, roughness or independent physical data
+  ---
+  duration_ms: 2.379874
+  type: 'test'
+  ...
+# Subtest: Render normalization preserves independent settings and removes retired provider settings
+ok 2 - Render normalization preserves independent settings and removes retired provider settings
+  ---
+  duration_ms: 0.852616
+  type: 'test'
+  ...
+# Subtest: Retired event commands have neither authoring nor execution; sound remains
+ok 3 - Retired event commands have neither authoring nor execution; sound remains
+  ---
+  duration_ms: 1.973055
+  type: 'test'
+  ...
+# Subtest: World has no active source modules; previous optical providers and bake state are absent
+ok 4 - World has no active source modules; previous optical providers and bake state are absent
+  ---
+  duration_ms: 0.945191
+  type: 'test'
+  ...
+# Subtest: Native lights, PBR, Three renderer and suspended Radiance boundary are retained
+ok 5 - Native lights, PBR, Three renderer and suspended Radiance boundary are retained
+  ---
+  duration_ms: 0.711538
+  type: 'test'
+  ...
+# Subtest: Independent audio, physics and hydraulic effects retain their native execution paths
+ok 6 - Independent audio, physics and hydraulic effects retain their native execution paths
+  ---
+  duration_ms: 0.980304
+  type: 'test'
+  ...
+# Subtest: Unassigned, missing and duplicate references cannot resolve a manager or player rules
+ok 7 - Unassigned, missing and duplicate references cannot resolve a manager or player rules
+  ---
+  duration_ms: 2.883906
+  type: 'test'
+  ...
+# Subtest: Resource decoding preserves identity and concretizes inherited data only once; never assigns a scene
+ok 8 - Resource decoding preserves identity and concretizes inherited data only once; never assigns a scene
+  ---
+  duration_ms: 0.779969
+  type: 'test'
+  ...
+# Subtest: Unassigned legacy level data cannot create a GameMode or assign an existing one
+ok 9 - Unassigned legacy level data cannot create a GameMode or assign an existing one
+  ---
+  duration_ms: 0.61101
+  type: 'test'
+  ...
+# Subtest: Actual PlayMode start denies invalid maps before session, on flag or progress changes
+ok 10 - Actual PlayMode start denies invalid maps before session, on flag or progress changes
+  ---
+  duration_ms: 2.911226
+  type: 'test'
+  ...
+# Subtest: Actual scene transition rejects unassigned target before fade or teardown
+ok 11 - Actual scene transition rejects unassigned target before fade or teardown
+  ---
+  duration_ms: 1.523703
+  type: 'test'
+  ...
+# Subtest: Actual manager initialization publishes a private rules copy and resets on valid scene change
+ok 12 - Actual manager initialization publishes a private rules copy and resets on valid scene change
+  ---
+  duration_ms: 1.18182
+  type: 'test'
+  ...
+# Subtest: Save restoration validates target before changing gameplay and package refuses unassigned entry
+ok 13 - Save restoration validates target before changing gameplay and package refuses unassigned entry
+  ---
+  duration_ms: 1.858366
+  type: 'test'
+  ...
+# Subtest: Script API cannot fabricate rules without a selected GameMode
+ok 14 - Script API cannot fabricate rules without a selected GameMode
+  ---
+  duration_ms: 4.229187
+  type: 'test'
+  ...
+# Subtest: No editor controls or stored history reintroduce project GameMode inheritance
+ok 15 - No editor controls or stored history reintroduce project GameMode inheritance
+  ---
+  duration_ms: 1.084968
+  type: 'test'
+  ...
+# Subtest: GM3-01: resource shared by maps, private runtime rules and explicit selection
+ok 16 - GM3-01: resource shared by maps, private runtime rules and explicit selection
+  ---
+  duration_ms: 2.427824
+  type: 'test'
+  ...
+# Subtest: GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled
+ok 17 - GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled
+  ---
+  duration_ms: 1.177173
+  type: 'test'
+  ...
+# Subtest: GM3-03: controller confirms only validated physical character and releases it
+ok 18 - GM3-03: controller confirms only validated physical character and releases it
+  ---
+  duration_ms: 0.477794
+  type: 'test'
+  ...
+# Subtest: GM3-04: live scripting rules modify only current GameMode and reject missing authority
+ok 19 - GM3-04: live scripting rules modify only current GameMode and reject missing authority
+  ---
+  duration_ms: 0.337067
+  type: 'test'
+  ...
+# Subtest: GM3-05: authored FPS locomotion consumes run, jump and speed rules
+ok 20 - GM3-05: authored FPS locomotion consumes run, jump and speed rules
+  ---
+  duration_ms: 3.047007
+  type: 'test'
+  ...
+# Subtest: GM3-06: native crouch obeys GameMode and physical shape boundary
+ok 21 - GM3-06: native crouch obeys GameMode and physical shape boundary
+  ---
+  duration_ms: 0.593965
+  type: 'test'
+  ...
+# Subtest: GM3-07: scene exit precedes physical teardown and new scripts start after setup
+ok 22 - GM3-07: scene exit precedes physical teardown and new scripts start after setup
+  ---
+  duration_ms: 1.370178
+  type: 'test'
+  ...
+# Subtest: GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose
+ok 23 - GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose
+  ---
+  duration_ms: 0.919664
+  type: 'test'
+  ...
+# Subtest: GM3-09: one physical authority and no legacy player factory
+ok 24 - GM3-09: one physical authority and no legacy player factory
+  ---
+  duration_ms: 0.929489
+  type: 'test'
+  ...
+# Subtest: GM3-10: save prevalidation preserves native identity and API prefab revision
+ok 25 - GM3-10: save prevalidation preserves native identity and API prefab revision
+  ---
+  duration_ms: 1.137384
+  type: 'test'
+  ...
+# Subtest: Clústeres conservan el contrato de servicios y restauran índices compartidos incluso con instancias invisibles
+ok 26 - Clústeres conservan el contrato de servicios y restauran índices compartidos incluso con instancias invisibles
+  ---
+  duration_ms: 1.631532
+  type: 'test'
+  ...
+# Subtest: El coordinador concede una sola autoridad de modificación y conserva el orden de actualización
+ok 27 - El coordinador concede una sola autoridad de modificación y conserva el orden de actualización
+  ---
+  duration_ms: 2.036779
+  type: 'test'
+  ...
+# Subtest: LOD libera niveles derivados al podar instancias y restaura la geometría original
+ok 28 - LOD libera niveles derivados al podar instancias y restaura la geometría original
+  ---
+  duration_ms: 0.925823
+  type: 'test'
+  ...
+# Subtest: La propiedad explícita de scripting sobre un recurso de nodo sobrevive al desmontaje
+ok 29 - La propiedad explícita de scripting sobre un recurso de nodo sobrevive al desmontaje
+  ---
+  duration_ms: 0.439117
+  type: 'test'
+  ...
+# Subtest: La liberación fallida de un proveedor no impide desmontar el otro
+ok 30 - La liberación fallida de un proveedor no impide desmontar el otro
+  ---
+  duration_ms: 2.082547
+  type: 'test'
+  ...
+# Subtest: Los módulos especializados no instancian el otro ni se instancian desde Renderer
+ok 31 - Los módulos especializados no instancian el otro ni se instancian desde Renderer
+  ---
+  duration_ms: 0.694172
+  type: 'test'
+  ...
+# Subtest: Un error de liberación no cancela el montaje de la escena restaurada
+not ok 32 - Un error de liberación no cancela el montaje de la escena restaurada
+  ---
+  duration_ms: 1.094571
+  type: 'test'
+  location: '/tmp/audit-s05/scripts/test-architecture-realignment-geometry-detail.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    TypeError: this.radiance.clearLights is not a function
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///tmp/audit-s05/scripts/test-architecture-realignment-geometry-detail.mjs:58:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Level defaults preserve essential gameplay permissions
+ok 33 - Level defaults preserve essential gameplay permissions
+  ---
+  duration_ms: 1.771498
+  type: 'test'
+  ...
+# Subtest: Level normalization retains numeric limits and fallbacks
+ok 34 - Level normalization retains numeric limits and fallbacks
+  ---
+  duration_ms: 0.355474
+  type: 'test'
+  ...
+# Subtest: Level data survives serialization without weather fields or input mutation
+ok 35 - Level data survives serialization without weather fields or input mutation
+  ---
+  duration_ms: 0.481879
+  type: 'test'
+  ...
+# Subtest: Level name and title alpha preserve presentation rules
+ok 36 - Level name and title alpha preserve presentation rules
+  ---
+  duration_ms: 0.317818
+  type: 'test'
+  ...
+# Subtest: Level settings have no imports and gameplay consumers use their independent authority
+ok 37 - Level settings have no imports and gameplay consumers use their independent authority
+  ---
+  duration_ms: 3.390162
+  type: 'test'
+  ...
+# Subtest: Los recursos de modelos y cachés se liberan una vez por identidad
+ok 38 - Los recursos de modelos y cachés se liberan una vez por identidad
+  ---
+  duration_ms: 2.699425
+  type: 'test'
+  ...
+# Subtest: Texturas auxiliares independientes y perezosas por contexto
+ok 39 - Texturas auxiliares independientes y perezosas por contexto
+  ---
+  duration_ms: 0.682194
+  type: 'test'
+  ...
+# Subtest: Un error de dispose no impide liberar los demás recursos
+ok 40 - Un error de dispose no impide liberar los demás recursos
+  ---
+  duration_ms: 0.375032
+  type: 'test'
+  ...
+# Subtest: Play no adquiere autoridad mientras existen operaciones editoriales iniciadas
+ok 41 - Play no adquiere autoridad mientras existen operaciones editoriales iniciadas
+  ---
+  duration_ms: 10.03765
+  type: 'test'
+  ...
+# Subtest: Road y Sprite no publican una carga después de cerrar su contexto
+ok 42 - Road y Sprite no publican una carga después de cerrar su contexto
+  ---
+  duration_ms: 4.440358
+  type: 'test'
+  ...
+# Subtest: Una carga del editor suspendido queda en su propia caché sin actualizar Play
+ok 43 - Una carga del editor suspendido queda en su propia caché sin actualizar Play
+  ---
+  duration_ms: 2.968281
+  type: 'test'
+  ...
+# Subtest: Fallo de preparación no expone autoría ni desmonta el mundo editorial
+ok 44 - Fallo de preparación no expone autoría ni desmonta el mundo editorial
+  ---
+  duration_ms: 3.072895
+  type: 'test'
+  ...
+# Subtest: Los contextos gráficos restauran identidad y comparten únicamente el pipeline
+not ok 45 - Los contextos gráficos restauran identidad y comparten únicamente el pipeline
+  ---
+  duration_ms: 1.39897
+  type: 'test'
+  location: '/tmp/audit-s05/scripts/test-architecture-realignment-resource-isolation.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: 'RadianceSceneSession is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.enterPlayScene (eval at <anonymous> (file:///tmp/audit-s05/scripts/test-architecture-realignment-resource-isolation.mjs:61:14), <anonymous>:14:39)
+    TestContext.<anonymous> (file:///tmp/audit-s05/scripts/test-architecture-realignment-resource-isolation.mjs:63:8)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Recursos compartidos entre nodos se liberan al retirar la última referencia
+ok 46 - Recursos compartidos entre nodos se liberan al retirar la última referencia
+  ---
+  duration_ms: 1.605765
+  type: 'test'
+  ...
+# Subtest: La frontera lógica excluye hijos independientes, no gráficos de prefab
+ok 47 - La frontera lógica excluye hijos independientes, no gráficos de prefab
+  ---
+  duration_ms: 1.463235
+  type: 'test'
+  ...
+# Subtest: Cambiar un material retira el anterior sin afectar el nuevo
+ok 48 - Cambiar un material retira el anterior sin afectar el nuevo
+  ---
+  duration_ms: 0.739809
+  type: 'test'
+  ...
+# Subtest: Estados mutables y destructores pertenecen a cada contexto
+ok 49 - Estados mutables y destructores pertenecen a cada contexto
+  ---
+  duration_ms: 0.396173
+  type: 'test'
+  ...
+# Subtest: Viewport no vuelve a publicar alias de los servicios de Renderer
+ok 50 - Viewport no vuelve a publicar alias de los servicios de Renderer
+  ---
+  duration_ms: 0.833487
+  type: 'test'
+  ...
+# Subtest: Un recurso temporal separado en el mismo turno conserva propietario y se libera
+ok 51 - Un recurso temporal separado en el mismo turno conserva propietario y se libera
+  ---
+  duration_ms: 1.353082
+  type: 'test'
+  ...
+# Subtest: Recursos externos al árbol requieren registro y no se pueden liberar mientras están montados
+ok 52 - Recursos externos al árbol requieren registro y no se pueden liberar mientras están montados
+  ---
+  duration_ms: 0.962397
+  type: 'test'
+  ...
+# Subtest: Un recurso mutable de autoría no se adopta ni se libera desde Play
+ok 53 - Un recurso mutable de autoría no se adopta ni se libera desde Play
+  ---
+  duration_ms: 0.476471
+  type: 'test'
+  ...
+# Subtest: Uniforms anidados de un shader quedan registrados
+ok 54 - Uniforms anidados de un shader quedan registrados
+  ---
+  duration_ms: 0.716085
+  type: 'test'
+  ...
+# Subtest: Renderer recibe datos de vista y servicios, no una instancia Viewport
+ok 55 - Renderer recibe datos de vista y servicios, no una instancia Viewport
+  ---
+  duration_ms: 0.776143
+  type: 'test'
+  ...
+# Subtest: World Settings, GameManager y agua: paneles reales y persistencia del paquete
+not ok 56 - World Settings, GameManager y agua: paneles reales y persistencia del paquete
+  ---
+  duration_ms: 3.820285
+  type: 'test'
+  location: '/tmp/audit-s05/scripts/test-architecture-realignment-responsibility-integrity-electron.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: 'Falta Vite; ejecutar npm ci antes del QA'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    verifyWebGL (file:///tmp/audit-s05/scripts/qa-electron-webgl-runner.mjs:51:10)
+    TestContext.<anonymous> (file:///tmp/audit-s05/scripts/test-architecture-realignment-responsibility-integrity-electron.mjs:8:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: World Settings keeps its single explicit map GameMode selector and Lightmass quality separate
+ok 57 - World Settings keeps its single explicit map GameMode selector and Lightmass quality separate
+  ---
+  duration_ms: 2.190025
+  type: 'test'
+  ...
+# Subtest: GameManager shows all persisted player rules directly and stores its own rules
+ok 58 - GameManager shows all persisted player rules directly and stores its own rules
+  ---
+  duration_ms: 2.225297
+  type: 'test'
+  ...
+# Subtest: New GameManager stores explicit rules; editing an assigned resource affects that resource only
+ok 59 - New GameManager stores explicit rules; editing an assigned resource affects that resource only
+  ---
+  duration_ms: 2.392132
+  type: 'test'
+  ...
+# Subtest: Scene presentation, player permissions and water defaults have disjoint data contracts
+ok 60 - Scene presentation, player permissions and water defaults have disjoint data contracts
+  ---
+  duration_ms: 0.643217
+  type: 'test'
+  ...
+# Subtest: Changing GameManager does not alter water and scene decoding preserves existing water data
+ok 61 - Changing GameManager does not alter water and scene decoding preserves existing water data
+  ---
+  duration_ms: 0.744647
+  type: 'test'
+  ...
+# Subtest: Native runtime water forces consume independent current; shared water controls keep map scope
+ok 62 - Native runtime water forces consume independent current; shared water controls keep map scope
+  ---
+  duration_ms: 1.261848
+  type: 'test'
+  ...
+# Subtest: Script rules update effective player state, not the resource or water; reset on scene entry
+ok 63 - Script rules update effective player state, not the resource or water; reset on scene entry
+  ---
+  duration_ms: 5.884986
+  type: 'test'
+  ...
+# Subtest: PlayWorld y Renderer: montaje, mutaciones, restauración y liberación reales
+not ok 64 - PlayWorld y Renderer: montaje, mutaciones, restauración y liberación reales
+  ---
+  duration_ms: 3.211689
+  type: 'test'
+  location: '/tmp/audit-s05/scripts/test-architecture-realignment-viewport-world-electron.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: 'Falta Vite; ejecutar npm ci antes del QA'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    verifyWebGL (file:///tmp/audit-s05/scripts/qa-electron-webgl-runner.mjs:51:10)
+    TestContext.<anonymous> (file:///tmp/audit-s05/scripts/test-architecture-realignment-viewport-world-electron.mjs:7:8)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Copia mutable y referencias originales separadas
+ok 65 - Copia mutable y referencias originales separadas
+  ---
+  duration_ms: 1.08645
+  type: 'test'
+  ...
+# Subtest: Las escenas temporales preservan datos sin modificar el origen de lectura
+ok 66 - Las escenas temporales preservan datos sin modificar el origen de lectura
+  ---
+  duration_ms: 0.286421
+  type: 'test'
+  ...
+# Subtest: Una lectura pendiente no puede publicar después de cerrar
+ok 67 - Una lectura pendiente no puede publicar después de cerrar
+  ---
+  duration_ms: 0.478805
+  type: 'test'
+  ...
+# Subtest: Escrituras y apertura de otro contexto rechazadas mientras se ejecuta
+ok 68 - Escrituras y apertura de otro contexto rechazadas mientras se ejecuta
+  ---
+  duration_ms: 0.806638
+  type: 'test'
+  ...
+# Subtest: Un proyecto con valores no finitos se rechaza antes de adquirir el contexto
+ok 69 - Un proyecto con valores no finitos se rechaza antes de adquirir el contexto
+  ---
+  duration_ms: 0.229017
+  type: 'test'
+  ...
+# Subtest: Show Flags desactivan contribuciones individuales sin mutar configuración del juego
+ok 70 - Show Flags desactivan contribuciones individuales sin mutar configuración del juego
+  ---
+  duration_ms: 1.247447
+  type: 'test'
+  ...
+# Subtest: Play/Runtime consumen el mismo render sin preset editorial ni flags
+ok 71 - Play/Runtime consumen el mismo render sin preset editorial ni flags
+  ---
+  duration_ms: 0.576489
+  type: 'test'
+  ...
+# Subtest: Show Flags persisten en workspace y no se introducen en project.render
+ok 72 - Show Flags persisten en workspace y no se introducen en project.render
+  ---
+  duration_ms: 0.40766
+  type: 'test'
+  ...
+# Subtest: Renderer posee el contexto y compositor; Viewport solicita dibujo
+ok 73 - Renderer posee el contexto y compositor; Viewport solicita dibujo
+  ---
+  duration_ms: 0.629627
+  type: 'test'
+  ...
+# Subtest: El contrato de host distingue transición temporal y autoría
+ok 74 - El contrato de host distingue transición temporal y autoría
+  ---
+  duration_ms: 1.039581
+  type: 'test'
+  ...
+# Subtest: No hay ruta WebGPU activa en las entradas auditadas
+ok 75 - No hay ruta WebGPU activa en las entradas auditadas
+  ---
+  duration_ms: 0.825436
+  type: 'test'
+  ...
+# Subtest: Fallo al montar Play devuelve identidad y datos de autoría y libera la frontera
+ok 76 - Fallo al montar Play devuelve identidad y datos de autoría y libera la frontera
+  ---
+  duration_ms: 1.384028
+  type: 'test'
+  ...
+# Subtest: Only explicit map assignment resolves, even when old project values exist
+ok 77 - Only explicit map assignment resolves, even when old project values exist
+  ---
+  duration_ms: 1.961788
+  type: 'test'
+  ...
+# Subtest: Missing references stay visible without creating a resource or using the wrong manager
+ok 78 - Missing references stay visible without creating a resource or using the wrong manager
+  ---
+  duration_ms: 1.005551
+  type: 'test'
+  ...
+# Subtest: Legacy map reference is transferred once to World Settings, without a parallel field
+ok 79 - Legacy map reference is transferred once to World Settings, without a parallel field
+  ---
+  duration_ms: 0.186425
+  type: 'test'
+  ...
+# Subtest: Legacy default rules need no new resource and map presentation is independent
+ok 80 - Legacy default rules need no new resource and map presentation is independent
+  ---
+  duration_ms: 0.426689
+  type: 'test'
+  ...
+# Subtest: Distinct authored gameplay values preserve the shared resource, and equivalent maps reuse the same new resource
+ok 81 - Distinct authored gameplay values preserve the shared resource, and equivalent maps reuse the same new resource
+  ---
+  duration_ms: 0.715303
+  type: 'test'
+  ...
+# Subtest: Map switch resets rules to the selected resource without writing runtime state into authored data
+ok 82 - Map switch resets rules to the selected resource without writing runtime state into authored data
+  ---
+  duration_ms: 0.500477
+  type: 'test'
+  ...
+# Subtest: Round trip of Runtime logical package keeps selection, rules, node references and presentation
+ok 83 - Round trip of Runtime logical package keeps selection, rules, node references and presentation
+  ---
+  duration_ms: 0.65183
+  type: 'test'
+  ...
+# Subtest: World Settings opens through the actual docking registry, not an extra workspace
+ok 84 - World Settings opens through the actual docking registry, not an extra workspace
+  ---
+  duration_ms: 1.177483
+  type: 'test'
+  ...
+# Subtest: Actual state commands assign, edit and delete references without affecting other resources
+ok 85 - Actual state commands assign, edit and delete references without affecting other resources
+  ---
+  duration_ms: 2.250964
+  type: 'test'
+  ...
+# Subtest: Undo and redo restore explicit assignment and resource rules together
+ok 86 - Undo and redo restore explicit assignment and resource rules together
+  ---
+  duration_ms: 12.214626
+  type: 'test'
+  ...
+1..86
+# tests 86
+# suites 0
+# pass 82
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 386.542073

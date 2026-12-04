@@ -1,0 +1,182 @@
+[
+  {
+    "id": "RAD-S02-R01",
+    "responsibility": "Verificación del SOURCE_BASELINE",
+    "status": "PASS",
+    "evidence": "6186/6186 SHA-256, CRC y manifiesto 6/6."
+  },
+  {
+    "id": "RAD-S02-R02",
+    "responsibility": "Auditoría de fuentes y versiones",
+    "status": "BLOCKED",
+    "evidence": "Vendor 0.0.8-s07.2 auditado; fuente independiente posterior no disponible."
+  },
+  {
+    "id": "RAD-S02-R03",
+    "responsibility": "Inventario integral de capacidades públicas",
+    "status": "PARCIAL",
+    "evidence": "Inventario funcional por responsabilidades; no todas las interfaces públicas verificadas."
+  },
+  {
+    "id": "RAD-S02-R04",
+    "responsibility": "Matriz de paridad",
+    "status": "PARCIAL",
+    "evidence": "Matriz R01–R30 y pruebas productivas; cobertura óptica comparativa no exhaustiva."
+  },
+  {
+    "id": "RAD-S02-R05",
+    "responsibility": "Reconciliación contractual y tecnológica",
+    "status": "PARCIAL",
+    "evidence": "CA-001/002 y CA-Animation-003 registrados; obligaciones históricas conservadas."
+  },
+  {
+    "id": "RAD-S02-R06",
+    "responsibility": "Iluminación directa",
+    "status": "PARCIAL",
+    "evidence": "Radiance Node Lighting y fixture host: point y directional efectivos; cobertura de todos los tipos/propiedades pendiente."
+  },
+  {
+    "id": "RAD-S02-R07",
+    "responsibility": "Sky Light",
+    "status": "PARCIAL",
+    "evidence": "Fixture host 74 checks: Sky Light registrado y HDR válido; orientación y fuente compartida comprobadas; no todas las fuentes."
+  },
+  {
+    "id": "RAD-S02-R08",
+    "responsibility": "SkyMap y entorno ambiental",
+    "status": "PARCIAL",
+    "evidence": "SkyMap rota cubemap óptico y fondo; contribución LDR y resolución independiente probadas; HDRI/materiales exhaustivos pendientes."
+  },
+  {
+    "id": "RAD-S02-R09",
+    "responsibility": "Sphere Reflection Capture",
+    "status": "PARCIAL",
+    "evidence": "Contribución aislada Sphere en 1024 píxeles, archivo y restauración comprobados."
+  },
+  {
+    "id": "RAD-S02-R10",
+    "responsibility": "Box Reflection Capture",
+    "status": "PARCIAL",
+    "evidence": "Biblioteca environment 30 checks; host Build All registra Sphere y Box; aislamiento óptico específico Box en host pendiente."
+  },
+  {
+    "id": "RAD-S02-R11",
+    "responsibility": "Composición y actualización de reflexiones",
+    "status": "PARCIAL",
+    "evidence": "Identidad persistente, invalidación y restauración corregidas; cobertura de prioridades/mezcla completa pendiente."
+  },
+  {
+    "id": "RAD-S02-R12",
+    "responsibility": "Planificación y presupuestos de Lightmass",
+    "status": "PARCIAL",
+    "evidence": "44 pruebas presupuesto/transporte, cuatro calidades; límites conservados; The Room actual no verificado."
+  },
+  {
+    "id": "RAD-S02-R13",
+    "responsibility": "Lightmass Importance Volume",
+    "status": "PARCIAL",
+    "evidence": "Fixture host: Lightmass consume bounds del nodo nativo; casos exhaustivos pendientes."
+  },
+  {
+    "id": "RAD-S02-R14",
+    "responsibility": "Build Lighting y Build All",
+    "status": "PARCIAL",
+    "evidence": "Build Lighting y Build All producen archivos válidos; cancelación preserva publicación; no todos los escenarios."
+  },
+  {
+    "id": "RAD-S02-R15",
+    "responsibility": "Generación y aplicación de Lightmaps",
+    "status": "PARCIAL",
+    "evidence": "Atlas real PBR, receptor estático, reapertura y Play acreditados; todas las geometrías pendientes."
+  },
+  {
+    "id": "RAD-S02-R16",
+    "responsibility": "Iluminación indirecta, sondas y volúmenes",
+    "status": "PARCIAL",
+    "evidence": "ILC y SH sobre receptor móvil, salida/entrada de volumen sin reconstruir; cobertura completa pendiente."
+  },
+  {
+    "id": "RAD-S02-R17",
+    "responsibility": "Sombras y movilidad",
+    "status": "PARCIAL",
+    "evidence": "Sombras puntual/direccional, intersección, invalidación, liberación; tipos y movilidad exhaustivos pendientes."
+  },
+  {
+    "id": "RAD-S02-R18",
+    "responsibility": "Materiales PBR y Shader Graph",
+    "status": "PARCIAL",
+    "evidence": "PBR nativo texturizado y metálico efectivo; Shader Graph personalizado no exhaustivo."
+  },
+  {
+    "id": "RAD-S02-R19",
+    "responsibility": "Geometría y resultados ópticos",
+    "status": "PARCIAL",
+    "evidence": "Identidad estable de malla y textura; multi-material, deformables, transparentes, Terrain/Road/TriangHor pendientes de cobertura."
+  },
+  {
+    "id": "RAD-S02-R20",
+    "responsibility": "Pipeline de renderizado",
+    "status": "PARCIAL",
+    "evidence": "Compatibility dirigido y fixture de producción; Forward+ inicial negro, causa no aislada."
+  },
+  {
+    "id": "RAD-S02-R21",
+    "responsibility": "View Modes",
+    "status": "PARCIAL",
+    "evidence": "Indirect Lighting y Lighting Only restauran materiales y geometría; no se repitieron trece modos completos."
+  },
+  {
+    "id": "RAD-S02-R22",
+    "responsibility": "Compatibility",
+    "status": "PARCIAL",
+    "evidence": "Compatibility produce reflexión especular efectiva; resto de combinación óptica no exhaustiva."
+  },
+  {
+    "id": "RAD-S02-R23",
+    "responsibility": "Persistencia y restauración",
+    "status": "PARCIAL",
+    "evidence": "Archivos ópticos restauran sin reconstrucción; captura inválida no elimina visibilidad; streaming completo pendiente."
+  },
+  {
+    "id": "RAD-S02-R24",
+    "responsibility": "Estabilidad y recursos GPU",
+    "status": "PARCIAL",
+    "evidence": "Fixture host: pérdida/restauración real de contexto, liberación de GPU y limpieza; hardware físico pendiente."
+  },
+  {
+    "id": "RAD-S02-R25",
+    "responsibility": "Edit/Play/Runtime",
+    "status": "PARCIAL",
+    "evidence": "Play/paquete restauran atlas, ILC; Runtime reflexión local acreditada; equivalencia visual y ejecutable autónomo pendientes."
+  },
+  {
+    "id": "RAD-S02-R26",
+    "responsibility": "Comparación biblioteca/consumidor",
+    "status": "PARCIAL",
+    "evidence": "Biblioteca vendorizada 30 checks y host 74+14; no referencia independiente posterior ni escena equivalente exhaustiva."
+  },
+  {
+    "id": "RAD-S02-R27",
+    "responsibility": "Framebuffer",
+    "status": "PASS",
+    "evidence": "Framebuffer real 32×32 Compatibility: contribución aislada y restauración reproducida exactamente en mismo Runtime."
+  },
+  {
+    "id": "RAD-S02-R28",
+    "responsibility": "Rendimiento, memoria y escalabilidad",
+    "status": "PARCIAL",
+    "evidence": "Microbenchmark 10000 registros; no benchmark integral CPU/GPU/RAM/VRAM/FPS ni equipo objetivo."
+  },
+  {
+    "id": "RAD-S02-R29",
+    "responsibility": "QA integral y regresiones",
+    "status": "PARCIAL",
+    "evidence": "9/9 tareas, 181 Node, 3 pruebas Electron y 118 checks; cobertura contractual BLOCKED."
+  },
+  {
+    "id": "RAD-S02-R30",
+    "responsibility": "Documentación y Ledger",
+    "status": "PASS",
+    "evidence": "Ratificación, contratos, matriz, Ledger y evidencias; entrega de continuidad, no cierre."
+  }
+]

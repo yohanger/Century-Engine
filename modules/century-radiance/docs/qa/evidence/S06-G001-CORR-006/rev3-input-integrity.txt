@@ -1,0 +1,1 @@
+Input ZIP SHA256 20fb71253d05bafa43d995a1f84e138f6da66c08e9ac4de87fb9dd3cdeb7ee1d; node tools/VerifyManifest.mjs: PASS: 347 manifest entries match size and SHA-256. Local user manifest 347/347 PASS.

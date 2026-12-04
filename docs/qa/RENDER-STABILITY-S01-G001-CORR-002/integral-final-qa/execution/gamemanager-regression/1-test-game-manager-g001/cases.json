@@ -1,0 +1,316 @@
+{
+  "counts": {
+    "tests": 30,
+    "failed": 0,
+    "passed": 30,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 30,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 31.258681,
+  "cases": [
+    {
+      "name": "GM-01: carpeta y extensión oficiales",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.110213,
+      "error": null
+    },
+    {
+      "name": "GM-02: defaults sin jugador obligado",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.184137,
+      "error": null
+    },
+    {
+      "name": "GM-03: acepta los campos persistidos de un recurso",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.340302,
+      "error": null
+    },
+    {
+      "name": "GM-04: normaliza valores no válidos sin crear objetos",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.116816,
+      "error": null
+    },
+    {
+      "name": "GM-05: admite identificador extensible de Player",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.399602,
+      "error": null
+    },
+    {
+      "name": "GM-06: evita identificadores inseguros de Player",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.099049,
+      "error": null
+    },
+    {
+      "name": "GM-07: resolución por escena, no por primer elemento de la lista",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 21,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.273563,
+      "error": null
+    },
+    {
+      "name": "GM-08: escena sin GameManager no lo crea",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.093511,
+      "error": null
+    },
+    {
+      "name": "GM-09: referencia rota no genera un recurso fantasma",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.500054,
+      "error": null
+    },
+    {
+      "name": "GM-10: escenario sin escenas no produce excepción",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.293752,
+      "error": null
+    },
+    {
+      "name": "GM-11: Player none prevalece solamente en escena asignada",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.284189,
+      "error": null
+    },
+    {
+      "name": "GM-12: reglas del proyecto no se pierden al aplicar Player",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.098779,
+      "error": null
+    },
+    {
+      "name": "GM-13: GameManager no hereda Player del proyecto",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.095955,
+      "error": null
+    },
+    {
+      "name": "GM-14: un perfil borrado no bloquea el juego",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.135004,
+      "error": null
+    },
+    {
+      "name": "GM-15: la resolución no modifica el recurso guardado",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.087532,
+      "error": null
+    },
+    {
+      "name": "GM-16: los dos proyectos pueden compartir el mismo recurso sin sobrescribirse",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 30,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.07969,
+      "error": null
+    },
+    {
+      "name": "GM-17: JSON conserva identidad, perfil y Player",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.004594,
+      "error": null
+    },
+    {
+      "name": "GM-18: el registro de recursos se integra con allEntries y ensureFs",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.69703,
+      "error": null
+    },
+    {
+      "name": "GM-19: las escenas conservan la referencia al recurso fuera de objects",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 33,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.180101,
+      "error": null
+    },
+    {
+      "name": "GM-20: el proyecto exportado incluye los recursos estructurados",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 34,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.276256,
+      "error": null
+    },
+    {
+      "name": "GM-21: Player usa la misma autoridad de GameManager al empezar y cambiar escenas",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.194493,
+      "error": null
+    },
+    {
+      "name": "GM-22: la cámara existente tiene prioridad explícita del recurso y fallback main",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.726575,
+      "error": null
+    },
+    {
+      "name": "GM-23: perfil usa la ruta oficial y conserva Spawn como override",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 37,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.127963,
+      "error": null
+    },
+    {
+      "name": "GM-24: escenas del paquete exportan la dependencia GameManager",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 38,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.401371,
+      "error": null
+    },
+    {
+      "name": "GM-25: importación .levelpackage acepta el recurso y remapea IDs",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 39,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.15299,
+      "error": null
+    },
+    {
+      "name": "GM-26: la interfaz ofrece creación, edición y asignación",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 40,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.395736,
+      "error": null
+    },
+    {
+      "name": "GM-27: borrado limpia referencias en todas las escenas",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.102785,
+      "error": null
+    },
+    {
+      "name": "GM-29: .lfproj exporta GameManager como recurso JSON y no exige binario",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.539132,
+      "error": null
+    },
+    {
+      "name": "GM-30: .lfproj recupera GameManager como recurso estructurado",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 43,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.121814,
+      "error": null
+    },
+    {
+      "name": "GM-28: ningún controlador nuevo ni compositor duplicado",
+      "file": "/tmp/ce_integral_runner/scripts/test-game-manager-g001.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.215765,
+      "error": null
+    }
+  ]
+}

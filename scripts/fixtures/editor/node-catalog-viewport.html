@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Valida creación ambiental y separación editorial de Code con Vue y Editor reales. -->
+<html lang="es"><head><meta charset="utf-8"><title>Catálogo y Viewport</title></head><body><div id="viewport" style="width:480px;height:240px"></div><div id="app"></div><pre id="catalog-viewport-result">Inicializando</pre><script type="module">
+import {createApp,h,nextTick} from 'vue'
+import {Editor} from '/apps/authoring/editor.js'
+import {Terrain} from '/engine/runtime/geometry/terrain.js'
+import {store,createProjectData,setEditor,resetHistory,cancelPendingAutosave,openScriptEditor} from '/apps/authoring/store.js'
+import {getDef} from '/engine/runtime/nodes/index.js'
+import {openAddMenu} from '/apps/authoring/commands.js'
+import {defaultDockLayout,findDockPanel} from '/apps/authoring/editor/docking.js'
+import Toolbar from '/apps/editor/ui/components/Toolbar.vue'
+import DockTree from '/apps/editor/ui/components/DockTree.vue'
+import Code from '/apps/editor/ui/components/ScriptEditor.vue'
+import AddModal from '/apps/editor/ui/components/AddModal.vue'
+import '/apps/shared/ui/styles.css'
+const out=document.querySelector('#catalog-viewport-result'),checks=[]
+let app,editor,terrain
+const tick=async()=>{await nextTick();await new Promise(requestAnimationFrame);await nextTick()}
+const check=(name,pass,detail='')=>{checks.push({name,pass:!!pass,detail:String(detail)});if(!pass)throw Error(name+': '+detail)}
+const until=async(fn)=>{const end=performance.now()+8000;while(!fn()){if(performance.now()>end)throw Error('Esperando actualización DOM');await tick()}}
+try {
+ store.project=createProjectData('QA Catálogo','empty-project',{renderer:'compat'});store.project.terrain.enabled=false;store.locked=false;store.ready=true;store.ui.mode='desktop';store.ui.viewTab='scene';store.prefs.dockLayout=defaultDockLayout();store.project.scripts=[{id:'code-qa',name:'qa.js',folder:'Assets',code:'const n = 1',execution:'global'}]
+ editor=new Editor(document.querySelector('#viewport'));setEditor(editor)
+ terrain=new Terrain(32,8,store.project.terrain.layers);terrain.enabled=false;await editor.loadScene({terrain:terrain.serialize(),settings:store.project.settings});terrain.dispose();terrain=null;editor.syncAll();resetHistory()
+ app=createApp({render(){return h('div',[h(Toolbar),h('div',{style:'height:100px'},[h(DockTree,{node:store.prefs.dockLayout.zones.center,zone:'center'})]),h('div',{style:'height:280px'},[h(DockTree,{node:store.prefs.dockLayout.zones.bottom,zone:'bottom'})]),h('div',{id:'lf-dock-special-codeView',style:'display:none'}),h(Code),h(AddModal)])}});app.mount('#app');await tick()
+ check('Toolbar exclusivamente Edit y Play',[...document.querySelectorAll('.viewport-modes button')].map(b=>b.textContent.trim()).join('|')==='Edit Mode|Play Mode')
+ check('Centro exclusivamente Edit y Play',[...document.querySelectorAll('[data-lf-dock-zone="center"] [data-lf-dock-tab]')].map(b=>b.dataset.lfDockTab).join('|')==='sceneView|gameView')
+ check('Code oculto inicialmente',findDockPanel(store.prefs.dockLayout,'codeView').kind==='hidden')
+ for(const type of ['skyMap','sphereReflectionCapture','boxReflectionCapture','lightmassImportanceVolume']){
+  store.selectedId=null;store.selectedIds=[];editor.lastClient={x:120,y:80};openAddMenu({x:120,y:80});await tick()
+  const search=document.querySelector('.am-search input');search.value=getDef(type).label;search.dispatchEvent(new Event('input',{bubbles:true}));await tick()
+  const row=[...document.querySelectorAll('.am-root .am-item')].find(e=>e.querySelector('.am-label')?.textContent===getDef(type).label);check('Resultado visible '+type,!!row)
+  const count=store.project.objects.filter(o=>o.type===type).length;row.click();await tick()
+  check('Creación productiva '+type,store.project.objects.filter(o=>o.type===type).length===count+1)
+ }
+ const selected=store.selectedId,mode=store.ui.viewTab
+ openScriptEditor('code-qa');await until(()=>document.querySelector('.cm-editor'));check('Code abierto en panel auxiliar',findDockPanel(store.prefs.dockLayout,'codeView').zone==='bottom');check('Apertura no modifica modo ni selección',store.ui.viewTab===mode&&store.selectedId===selected)
+ check('CodeMirror único',document.querySelectorAll('.cm-editor').length===1)
+ document.querySelectorAll('.viewport-modes button')[1].click();await tick();check('Play seleccionable con Code abierto',store.ui.viewTab==='game')
+ openScriptEditor('code-qa');await tick();check('Code conserva Play',store.ui.viewTab==='game')
+ document.querySelectorAll('.viewport-modes button')[0].click();await tick();check('Edit recuperado',store.ui.viewTab==='scene')
+ const close=[...document.querySelectorAll('.lf-dock-action')].find(b=>/Code/.test(b.getAttribute('aria-label')));check('Cierre auxiliar visible',!!close);close.click();await until(()=>findDockPanel(store.prefs.dockLayout,'codeView').kind==='hidden');check('Cerrar conserva recurso y Edit',store.project.scripts.some(s=>s.id==='code-qa')&&store.ui.viewTab==='scene')
+ out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,checks,gl:'Editor real, Vue, CodeMirror y creación desde menú'})
+}catch(e){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(e.stack||e)})}finally{app?.unmount();cancelPendingAutosave();editor?.dispose();setEditor(null);terrain?.dispose()}
+</script></body></html>

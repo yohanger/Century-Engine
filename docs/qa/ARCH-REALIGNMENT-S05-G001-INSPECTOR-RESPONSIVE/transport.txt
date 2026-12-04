@@ -1,0 +1,242 @@
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs scene-fixture-diagnostics
+
+TAP version 13
+# Subtest: Respuesta HTTP de 1.2 segundos no se aborta ni se reintenta
+ok 1 - Respuesta HTTP de 1.2 segundos no se aborta ni se reintenta
+  ---
+  duration_ms: 1236.885654
+  type: 'test'
+  ...
+# Subtest: Readiness HTTP no transforma ni consume la página de fixture
+ok 2 - Readiness HTTP no transforma ni consume la página de fixture
+  ---
+  duration_ms: 10.00883
+  type: 'test'
+  ...
+# Subtest: Servidor ajeno con HTTP 200 no acredita disponibilidad
+ok 3 - Servidor ajeno con HTTP 200 no acredita disponibilidad
+  ---
+  duration_ms: 3.70506
+  type: 'test'
+  ...
+# Subtest: Cabecera válida con cuerpo incorrecto no acredita identidad
+ok 4 - Cabecera válida con cuerpo incorrecto no acredita identidad
+  ---
+  duration_ms: 2.979142
+  type: 'test'
+  ...
+# Subtest: HTTP 503 y redirección se registran sin reintentos
+ok 5 - HTTP 503 y redirección se registran sin reintentos
+  ---
+  duration_ms: 4.994276
+  type: 'test'
+  ...
+# Subtest: Conexión rechazada se conserva hasta que el listener inicia
+ok 6 - Conexión rechazada se conserva hasta que el listener inicia
+  ---
+  duration_ms: 414.277983
+  type: 'test'
+  ...
+# Subtest: Presupuesto agotado durante respuesta conserva timeout y evidencia HTTP
+ok 7 - Presupuesto agotado durante respuesta conserva timeout y evidencia HTTP
+  ---
+  duration_ms: 252.776534
+  type: 'test'
+  ...
+# Subtest: Cancelación interrumpe petición activa sin esperar el presupuesto
+ok 8 - Cancelación interrumpe petición activa sin esperar el presupuesto
+  ---
+  duration_ms: 3.258593
+  type: 'test'
+  ...
+# Subtest: Cierre inesperado de proceso interrumpe espera HTTP y conserva código
+ok 9 - Cierre inesperado de proceso interrumpe espera HTTP y conserva código
+  ---
+  duration_ms: 290.712941
+  type: 'test'
+  ...
+# Subtest: Cierre de conexión HTTP durante respuesta conserva excepción real
+ok 10 - Cierre de conexión HTTP durante respuesta conserva excepción real
+  ---
+  duration_ms: 3.523111
+  type: 'test'
+  ...
+# Subtest: Proceso real acredita etapas completas y un resultado íntegro
+ok 11 - Proceso real acredita etapas completas y un resultado íntegro
+  ---
+  duration_ms: 49.9401
+  type: 'test'
+  ...
+# Subtest: Un resultado PASS no acredita etapas omitidas
+ok 12 - Un resultado PASS no acredita etapas omitidas
+  ---
+  duration_ms: 33.520184
+  type: 'test'
+  ...
+# Subtest: Transición de etapa inválida no acredita resultado
+ok 13 - Transición de etapa inválida no acredita resultado
+  ---
+  duration_ms: 28.019475
+  type: 'test'
+  ...
+# Subtest: Timeout de preparación termina proceso, conserva stdout y etapa
+ok 14 - Timeout de preparación termina proceso, conserva stdout y etapa
+  ---
+  duration_ms: 277.924286
+  type: 'test'
+  ...
+# Subtest: Timeout de ejecución no se confunde con fallo de aserción
+ok 15 - Timeout de ejecución no se confunde con fallo de aserción
+  ---
+  duration_ms: 277.462507
+  type: 'test'
+  ...
+# Subtest: Cancelación termina proceso y conserva clasificación
+ok 16 - Cancelación termina proceso y conserva clasificación
+  ---
+  duration_ms: 303.613776
+  type: 'test'
+  ...
+# Subtest: Proceso terminado sin marcador conserva código y stderr
+ok 17 - Proceso terminado sin marcador conserva código y stderr
+  ---
+  duration_ms: 24.340565
+  type: 'test'
+  ...
+# Subtest: Resultado funcional fallido conserva aserción, no reintenta
+ok 18 - Resultado funcional fallido conserva aserción, no reintenta
+  ---
+  duration_ms: 24.559557
+  type: 'test'
+  ...
+# Subtest: Presupuestos independientes validan entradas inválidas
+ok 19 - Presupuestos independientes validan entradas inválidas
+  ---
+  duration_ms: 0.484994
+  type: 'test'
+  ...
+# Subtest: Informe JSON existe incluso antes de iniciar Vite
+ok 20 - Informe JSON existe incluso antes de iniciar Vite
+  ---
+  duration_ms: 3.606354
+  type: 'test'
+  ...
+# Subtest: Timeout conserva el último progreso parcial sin acreditarlo como PASS
+ok 21 - Timeout conserva el último progreso parcial sin acreditarlo como PASS
+  ---
+  duration_ms: 274.513142
+  type: 'test'
+  ...
+# Subtest: Bootstrap informa su estado antes de importar
+ok 22 - Bootstrap informa su estado antes de importar
+  ---
+  duration_ms: 2.336327
+  type: 'test'
+  ...
+# Subtest: Fallo de script de módulo informa URL y etapa
+ok 23 - Fallo de script de módulo informa URL y etapa
+  ---
+  duration_ms: 0.810763
+  type: 'test'
+  ...
+# Subtest: Error de importación rechazado conserva etapa y excepción
+ok 24 - Error de importación rechazado conserva etapa y excepción
+  ---
+  duration_ms: 0.598891
+  type: 'test'
+  ...
+# Subtest: Excepción global y rechazo no ocultos
+ok 25 - Excepción global y rechazo no ocultos
+  ---
+  duration_ms: 0.994903
+  type: 'test'
+  ...
+# Subtest: Progreso conserva comprobaciones y un fallo no se convierte en PASS
+ok 26 - Progreso conserva comprobaciones y un fallo no se convierte en PASS
+  ---
+  duration_ms: 0.643797
+  type: 'test'
+  ...
+# Subtest: Error de limpieza invalida un resultado exitoso
+ok 27 - Error de limpieza invalida un resultado exitoso
+  ---
+  duration_ms: 0.620293
+  type: 'test'
+  ...
+# Subtest: Carga de módulos bajo captura y 19 comprobaciones conservadas
+ok 28 - Carga de módulos bajo captura y 19 comprobaciones conservadas
+  ---
+  duration_ms: 0.195818
+  type: 'test'
+  ...
+# Subtest: Runner conserva stderr y stdout incluso con resultado estructurado
+ok 29 - Runner conserva stderr y stdout incluso con resultado estructurado
+  ---
+  duration_ms: 0.313712
+  type: 'test'
+  ...
+# Subtest: Resultado exitoso conserva datos originales y diagnósticos
+ok 30 - Resultado exitoso conserva datos originales y diagnósticos
+  ---
+  duration_ms: 0.752506
+  type: 'test'
+  ...
+# Subtest: Ausencia o corrupción de marcador conserva evidencia
+ok 31 - Ausencia o corrupción de marcador conserva evidencia
+  ---
+  duration_ms: 0.608154
+  type: 'test'
+  ...
+# Subtest: Runner conserva error original aunque también exista un resultado estructurado
+ok 32 - Runner conserva error original aunque también exista un resultado estructurado
+  ---
+  duration_ms: 0.172394
+  type: 'test'
+  ...
+# Subtest: El marcador exitoso no acredita un proceso que terminó con error
+ok 33 - El marcador exitoso no acredita un proceso que terminó con error
+  ---
+  duration_ms: 0.104754
+  type: 'test'
+  ...
+# Subtest: Una comprobación fallida invalida un marcador exitoso
+ok 34 - Una comprobación fallida invalida un marcador exitoso
+  ---
+  duration_ms: 0.125063
+  type: 'test'
+  ...
+# Subtest: Timeout, cancelación y problema del entorno conservan clasificación y etapa
+ok 35 - Timeout, cancelación y problema del entorno conservan clasificación y etapa
+  ---
+  duration_ms: 0.180615
+  type: 'test'
+  ...
+# Subtest: El protocolo no acepta resultados múltiples o estados ausentes
+ok 36 - El protocolo no acepta resultados múltiples o estados ausentes
+  ---
+  duration_ms: 0.188898
+  type: 'test'
+  ...
+# Subtest: El runner especializado conserva su contrato de resultado sin campo pass
+ok 37 - El runner especializado conserva su contrato de resultado sin campo pass
+  ---
+  duration_ms: 0.084064
+  type: 'test'
+  ...
+# Subtest: Ctrl+C no se registra como fallo funcional
+ok 38 - Ctrl+C no se registra como fallo funcional
+  ---
+  duration_ms: 0.169759
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3590.759356

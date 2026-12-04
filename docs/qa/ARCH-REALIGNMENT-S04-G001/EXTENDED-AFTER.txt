@@ -1,0 +1,3452 @@
+TAP version 13
+# <anonymous_script>:10
+# const cameraScale = new THREE.Vector3()
+#                     ^
+# TypeError: THREE.Vector3 is not a constructor
+#     at eval (eval at <anonymous> (file:///tmp/ce-s04/scripts/test-camera-orchestration-s15-g002.mjs:11:23), <anonymous>:10:21)
+#     at file:///tmp/ce-s04/scripts/test-camera-orchestration-s15-g002.mjs:12:43
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-camera-orchestration-s15-g002.mjs
+not ok 1 - scripts/test-camera-orchestration-s15-g002.mjs
+  ---
+  duration_ms: 49.009221
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-camera-orchestration-s15-g002.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# <anonymous_script>:10
+# const cameraScale = new THREE.Vector3()
+#                     ^
+# TypeError: THREE.Vector3 is not a constructor
+#     at eval (eval at <anonymous> (file:///tmp/ce-s04/scripts/test-camera-orchestration-s15-g003.mjs:10:23), <anonymous>:10:21)
+#     at file:///tmp/ce-s04/scripts/test-camera-orchestration-s15-g003.mjs:10:108
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-camera-orchestration-s15-g003.mjs
+not ok 2 - scripts/test-camera-orchestration-s15-g003.mjs
+  ---
+  duration_ms: 74.703708
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-camera-orchestration-s15-g003.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# <anonymous_script>:10
+# const cameraScale = new THREE.Vector3()
+#                     ^
+# TypeError: THREE.Vector3 is not a constructor
+#     at eval (eval at <anonymous> (file:///tmp/ce-s04/scripts/test-camera-orchestration-s15-g006.mjs:15:20), <anonymous>:10:21)
+#     at file:///tmp/ce-s04/scripts/test-camera-orchestration-s15-g006.mjs:16:86
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-camera-orchestration-s15-g006.mjs
+not ok 3 - scripts/test-camera-orchestration-s15-g006.mjs
+  ---
+  duration_ms: 118.986987
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-camera-orchestration-s15-g006.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# <anonymous_script>:10
+# const cameraScale = new THREE.Vector3()
+#                     ^
+# TypeError: THREE.Vector3 is not a constructor
+#     at eval (eval at <anonymous> (file:///tmp/ce-s04/scripts/test-camera-orchestration-s15-g007.mjs:18:23), <anonymous>:10:21)
+#     at file:///tmp/ce-s04/scripts/test-camera-orchestration-s15-g007.mjs:19:136
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-camera-orchestration-s15-g007.mjs
+not ok 4 - scripts/test-camera-orchestration-s15-g007.mjs
+  ---
+  duration_ms: 164.419912
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-camera-orchestration-s15-g007.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# <anonymous_script>:21
+#   _managerScene() {
+#   ^^^^^^^^^^^^^
+# SyntaxError: Unexpected identifier '_managerScene'
+#     at new Function (<anonymous>)
+#     at file:///tmp/ce-s04/scripts/test-fps-native-player-s16-g007-g002-g002-game-player-binding.mjs:10:18
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-fps-native-player-s16-g007-g002-g002-game-player-binding.mjs
+not ok 5 - scripts/test-fps-native-player-s16-g007-g002-g002-game-player-binding.mjs
+  ---
+  duration_ms: 72.209844
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-fps-native-player-s16-g007-g002-g002-game-player-binding.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# <anonymous_script>:21
+#   _managerScene() {
+#   ^^^^^^^^^^^^^
+# SyntaxError: Unexpected identifier '_managerScene'
+#     at new Function (<anonymous>)
+#     at file:///tmp/ce-s04/scripts/test-fps-native-player-s16-g007-g002-g003-g002-native-spawn.mjs:9:18
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-fps-native-player-s16-g007-g002-g003-g002-native-spawn.mjs
+not ok 6 - scripts/test-fps-native-player-s16-g007-g002-g003-g002-native-spawn.mjs
+  ---
+  duration_ms: 77.690786
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-fps-native-player-s16-g007-g002-g003-g002-native-spawn.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: VMN-01: PlayerController expone una sola implementación de manos sin controlador alternativo
+ok 7 - VMN-01: PlayerController expone una sola implementación de manos sin controlador alternativo
+  ---
+  duration_ms: 1.091477
+  type: 'test'
+  ...
+# Subtest: VMN-02: montar VM crea los slots exclusivamente desde Database runtime
+ok 8 - VMN-02: montar VM crea los slots exclusivamente desde Database runtime
+  ---
+  duration_ms: 0.743672
+  type: 'test'
+  ...
+# Subtest: VMN-03: game.viewModel comparte slots y propiedades de la misma instancia
+ok 9 - VMN-03: game.viewModel comparte slots y propiedades de la misma instancia
+  ---
+  duration_ms: 3.315053
+  type: 'test'
+  ...
+# Subtest: VMN-04: attach coloca un objeto en la capa VM_LAYER, sin alterar Database
+ok 10 - VMN-04: attach coloca un objeto en la capa VM_LAYER, sin alterar Database
+  ---
+  duration_ms: 1.706836
+  type: 'test'
+  ...
+# Subtest: VMN-05: mover entre slots no duplica objetos ni emite otra señal
+ok 11 - VMN-05: mover entre slots no duplica objetos ni emite otra señal
+  ---
+  duration_ms: 0.41728
+  type: 'test'
+  ...
+# Subtest: VMN-06: stash y unstash reutilizan el estado de una sola mano
+ok 12 - VMN-06: stash y unstash reutilizan el estado de una sola mano
+  ---
+  duration_ms: 1.924414
+  type: 'test'
+  ...
+# Subtest: VMN-07: drop y throw toman las acciones Input Map y Database existentes
+ok 13 - VMN-07: drop y throw toman las acciones Input Map y Database existentes
+  ---
+  duration_ms: 0.523891
+  type: 'test'
+  ...
+# Subtest: VMN-08: frame del VM sigue Camera3D y respeta visibilidad de Player
+ok 14 - VMN-08: frame del VM sigue Camera3D y respeta visibilidad de Player
+  ---
+  duration_ms: 0.585033
+  type: 'test'
+  ...
+# Subtest: VMN-09: destrucción del Player restaura mundo y colisiones de lo sostenido
+ok 15 - VMN-09: destrucción del Player restaura mundo y colisiones de lo sostenido
+  ---
+  duration_ms: 0.729401
+  type: 'test'
+  ...
+# Subtest: VMN-10: teardown normal preserva ruta legacy y no requiere jugador nativo
+ok 16 - VMN-10: teardown normal preserva ruta legacy y no requiere jugador nativo
+  ---
+  duration_ms: 0.57017
+  type: 'test'
+  ...
+# Subtest: VMN-11: no hay montaje VM durante modo Sin jugador o FilmMaker
+ok 17 - VMN-11: no hay montaje VM durante modo Sin jugador o FilmMaker
+  ---
+  duration_ms: 0.634357
+  type: 'test'
+  ...
+# Subtest: VMN-12: Spawn Player monta VM antes de _ready y destruye al salir
+ok 18 - VMN-12: Spawn Player monta VM antes de _ready y destruye al salir
+  ---
+  duration_ms: 0.366923
+  type: 'test'
+  ...
+# Subtest: VMN-13: Gameplay Object solo restaura manos cuando VM existe
+ok 19 - VMN-13: Gameplay Object solo restaura manos cuando VM existe
+  ---
+  duration_ms: 0.289147
+  type: 'test'
+  ...
+# Subtest: VMN-14: API y render siguen siendo únicos, sin segundo renderer ni manager
+ok 20 - VMN-14: API y render siguen siendo únicos, sin segundo renderer ni manager
+  ---
+  duration_ms: 0.313993
+  type: 'test'
+  ...
+# Subtest: VMN-15: destruir jugador devuelve un stash manual al mundo sin reactivar objetos consumidos
+ok 21 - VMN-15: destruir jugador devuelve un stash manual al mundo sin reactivar objetos consumidos
+  ---
+  duration_ms: 0.388306
+  type: 'test'
+  ...
+# Subtest: VMN-16: rehidratar objetos Database almacenados usa su visibilidad autoral
+ok 22 - VMN-16: rehidratar objetos Database almacenados usa su visibilidad autoral
+  ---
+  duration_ms: 0.525723
+  type: 'test'
+  ...
+# <anonymous_script>:21
+#   _managerScene() {
+#   ^^^^^^^^^^^^^
+# SyntaxError: Unexpected identifier '_managerScene'
+#     at new Function (<anonymous>)
+#     at file:///tmp/ce-s04/scripts/test-fps-native-player-s16-g007-g003-g004-save-load-integral.mjs:13:16
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-fps-native-player-s16-g007-g003-g004-save-load-integral.mjs
+not ok 8 - scripts/test-fps-native-player-s16-g007-g003-g004-save-load-integral.mjs
+  ---
+  duration_ms: 84.610147
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-fps-native-player-s16-g007-g003-g004-save-load-integral.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# <anonymous_script>:21
+#   _managerScene() {
+#   ^^^^^^^^^^^^^
+# SyntaxError: Unexpected identifier '_managerScene'
+#     at new Function (<anonymous>)
+#     at file:///tmp/ce-s04/scripts/test-fps-native-player-s16-g008-integral-legacy-removal.mjs:19:18
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-fps-native-player-s16-g008-integral-legacy-removal.mjs
+not ok 9 - scripts/test-fps-native-player-s16-g008-integral-legacy-removal.mjs
+  ---
+  duration_ms: 60.125527
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-fps-native-player-s16-g008-integral-legacy-removal.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: HUB-01 · la plantilla Empty tiene ID nuevo sin secuestrar el legado
+ok 25 - HUB-01 · la plantilla Empty tiene ID nuevo sin secuestrar el legado
+  ---
+  duration_ms: 0.984416
+  type: 'test'
+  ...
+# Subtest: HUB-02 · First Person mantiene el identificador anterior
+ok 26 - HUB-02 · First Person mantiene el identificador anterior
+  ---
+  duration_ms: 0.126541
+  type: 'test'
+  ...
+# Subtest: HUB-03 · blank clásico preserva cámara y sol
+ok 27 - HUB-03 · blank clásico preserva cámara y sol
+  ---
+  duration_ms: 0.121353
+  type: 'test'
+  ...
+# Subtest: HUB-04 · Empty no tiene Spawn, sol, cámara ni contenido
+ok 28 - HUB-04 · Empty no tiene Spawn, sol, cámara ni contenido
+  ---
+  duration_ms: 0.55658
+  type: 'test'
+  ...
+# Subtest: HUB-05 · todas las plantillas declaran tipo Player
+ok 29 - HUB-05 · todas las plantillas declaran tipo Player
+  ---
+  duration_ms: 0.170297
+  type: 'test'
+  ...
+# Subtest: HUB-06 · la Database Empty no incluye protagonista ni muestras
+ok 30 - HUB-06 · la Database Empty no incluye protagonista ni muestras
+  ---
+  duration_ms: 2.164026
+  type: 'test'
+  ...
+# Subtest: HUB-07 · normalizar Empty no inventa un registro de jugador
+ok 31 - HUB-07 · normalizar Empty no inventa un registro de jugador
+  ---
+  duration_ms: 0.651193
+  type: 'test'
+  ...
+# Subtest: HUB-08 · sucesivas normalizaciones conservan ausencia del jugador
+ok 32 - HUB-08 · sucesivas normalizaciones conservan ausencia del jugador
+  ---
+  duration_ms: 0.898185
+  type: 'test'
+  ...
+# Subtest: HUB-09 · runtime Party acepta Database sin jugadores
+ok 33 - HUB-09 · runtime Party acepta Database sin jugadores
+  ---
+  duration_ms: 0.834459
+  type: 'test'
+  ...
+# Subtest: HUB-10 · Database antigua sin player sigue creando el registro legado
+ok 34 - HUB-10 · Database antigua sin player sigue creando el registro legado
+  ---
+  duration_ms: 0.654768
+  type: 'test'
+  ...
+# Subtest: HUB-11 · First Person conserva actor, registro de jugador y grupo
+ok 35 - HUB-11 · First Person conserva actor, registro de jugador y grupo
+  ---
+  duration_ms: 1.018386
+  type: 'test'
+  ...
+# Subtest: HUB-12 · juego Empty no requiere asignaciones de entrada
+ok 36 - HUB-12 · juego Empty no requiere asignaciones de entrada
+  ---
+  duration_ms: 1.005126
+  type: 'test'
+  ...
+# Subtest: HUB-13 · Empty creado tiene cero objetos y terreno desactivado
+ok 37 - HUB-13 · Empty creado tiene cero objetos y terreno desactivado
+  ---
+  duration_ms: 0.511251
+  type: 'test'
+  ...
+# Subtest: HUB-14 · FPS sólo crea sol, conserva Prefab en Assets y bindings originales
+ok 38 - HUB-14 · FPS sólo crea sol, conserva Prefab en Assets y bindings originales
+  ---
+  duration_ms: 2.255464
+  type: 'test'
+  ...
+# Subtest: HUB-15 · plantilla clásica mantiene su cámara principal y terreno
+ok 39 - HUB-15 · plantilla clásica mantiene su cámara principal y terreno
+  ---
+  duration_ms: 1.431179
+  type: 'test'
+  ...
+# Subtest: HUB-16 · proyecto nuevo conserva renderizador seleccionado
+ok 40 - HUB-16 · proyecto nuevo conserva renderizador seleccionado
+  ---
+  duration_ms: 0.249607
+  type: 'test'
+  ...
+# Subtest: HUB-17 · creación conserva el ID de plantilla y flags para guardar
+ok 41 - HUB-17 · creación conserva el ID de plantilla y flags para guardar
+  ---
+  duration_ms: 0.276437
+  type: 'test'
+  ...
+# Subtest: HUB-18 · importación y normalización preservan el template antiguo
+ok 42 - HUB-18 · importación y normalización preservan el template antiguo
+  ---
+  duration_ms: 0.15884
+  type: 'test'
+  ...
+# Subtest: HUB-19 · terreno Empty persiste desactivado en el guardado
+ok 43 - HUB-19 · terreno Empty persiste desactivado en el guardado
+  ---
+  duration_ms: 0.089556
+  type: 'test'
+  ...
+# Subtest: HUB-20 · modo sin jugador acepta Database ausente
+not ok 44 - HUB-20 · modo sin jugador acepta Database ausente
+  ---
+  duration_ms: 1.316416
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-hub-templates-s01-g001.mjs:108:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /no hay cámara activa/. Input:
+    
+    '// Cámara del juego (principal / vista de Cámara)\n' +
+      "import * as THREE from 'three'\n" +
+      '\n' +
+      "import { setCameraFov } from '../render/camera-fov.js'\n" +
+      "import { resolveCamera3D } from '../timeline/eval.js'\n" +
+      '\n' +
+      '// Las opciones son por operación; nunca se interpretan como prioridad entre propietarios.\n' +
+      'const cameraScale = new THREE.Vector3()\n' +
+      "const cameraTransition = ({ seconds = 0, ease = 'inOut' } = {}) =>\n" +
+      "  Number.isFinite(seconds) && seconds >= 0 && ['linear', 'inOut'].includes(ease) ? { seconds, ease } : null\n" +
+      'const cameraPoseValid = p => p && Array.isArray(p.pos) && p.pos.length === 3 && p.pos.every(Number.isFinite) &&\n' +
+      '  Number.isFinite(p.fov) && p.fov > 0 && p.fov < 179 && p.quat &&\n' +
+      "  ['x', 'y', 'z', 'w'].every(k => p.quat[k] === undefined || Number.isFinite(p.quat[k]))\n" +
+      "const cameraSnapshot = (cam, profile = '') => ({\n" +
+      '  pos: [cam.position.x, cam.position.y, cam.position.z],\n' +
+      '  quat: cam.quaternion.clone?.() || { ...cam.quaternion },\n' +
+      '  fov: cam.fov, profile,\n' +
+      '})\n' +
+      'const cameraBlendPose = (blend, to, u) => {\n' +
+      "  const t = blend.ease === 'linear' ? u : u * u * (3 - 2 * u)\n" +
+      '  return { pos: blend.from.pos.map((v, i) => v + (to.pos[i] - v) * t),\n' +
+      '    quat: blend.from.quat.clone().slerp(to.quat, t).normalize(),\n' +
+      '    fov: blend.from.fov + (to.fov - blend.from.fov) * t,\n' +
+      '    profile: t < 0.5 ? blend.from.profile : to.profile }\n' +
+      '}\n' +
+      '\n' +
+      '\n' +
+      '/** Selección de la cámara base, compartida por Play y la vista previa editorial. */\n' +
+      'export function resolveMainCamera(objects, nodes, enabled, selected) {\n' +
+      "  const cameras = objects.filter(o => o.type === 'camera' && nodes.has(o.id) && enabled(o))\n" +
+      '  // Una clave de Camera3D.main modifica solo la fuente base.\n' +
+      "  const temporary = cameras.some(o => typeof nodes.get(o.id)?.userData?.timelineMain === 'boolean')\n" +
+      '  if (temporary) {\n' +
+      '    const active = cameras.filter(o => (nodes.get(o.id)?.userData?.timelineMain ?? o.props?.main) === true)\n' +
+      '    return active.length === 1 ? { obj: active[0], node: nodes.get(active[0].id) } : null\n' +
+      '  }\n' +
+      '  const obj = (selected && cameras.find(o => o.id === selected)) || cameras.find(o => o.props?.main)\n' +
+      '  return obj ? { obj, node: nodes.get(obj.id) } : null\n' +
+      '}\n' +
+      '\n' +
+      'export function placeCameraNode(cam, { node, obj }, playerFov) {\n' +
+      '  node.updateWorldMatrix(true, false)\n' +
+      '  node.matrixWorld.decompose(cam.position, cam.quaternion, cameraScale)\n' +
+      '  cam.quaternion.normalize()\n' +
+      '  const timelineFov = node.userData?.timelineFov\n' +
+      '  if (playerFov != null && timelineFov == null) setCameraFov(cam, playerFov)\n' +
+      "  else setCameraFov(cam, Number(timelineFov ?? obj.props.fov) || 70, 'vertical')\n" +
+      '}\n' +
+      '\n' +
+      'export const cameraMethods = {\n' +
+      '  _mainCameraNode() {\n' +
+      '    return resolveMainCamera(this.project.objects, this.ed.nodes, (o) => this._nodeEnabled(o), this.gameMode?.resource.camera)\n' +
+      '  },\n' +
+      '\n' +
+      '  _controlledCameraNode() {\n' +
+      '    if (!this.hasPlayer) return null\n' +
+      '    const obj = this._nativePitchCamera()\n' +
+      '    const node = obj && this.ed.nodes.get(obj.id)\n' +
+      '    return node ? { obj, node } : null\n' +
+      '  },\n' +
+      '\n' +
+      '  _viewCamera(cam, mc = this._mainCameraNode() || this._controlledCameraNode()) {\n' +
+      '    if (mc?.node) {\n' +
+      '      const playerCamera = this._nativePlayerId && this._nativePitchCamera()?.id === mc.obj.id\n' +
+      '      placeCameraNode(cam, mc, playerCamera ? this.g.fov : undefined)\n' +
+      '      this._fovOverride = true\n' +
+      '    } else {\n' +
+      '      setCameraFov(cam, this.g.fov)\n' +
+      '      this._fovOverride = false\n' +
+      '    }\n' +
+      '  },\n' +
+      '\n' +
+      '  /** La autoridad pertenece a PlayMode, no a Camera3D ni a Timeline. Una sesión no sobrevive al cambio de escena. */\n' +
+      '  _cameraReset() {\n' +
+      '    this._cameraSource = null\n' +
+      '    this._cameraActive = null\n' +
+      '    this._cameraBlend = null\n' +
+      '    this._cameraLastRaw = null\n' +
+      '    this._cameraDelta = 0\n' +
+      '    this._cameraWarned = new Set()\n' +
+      '  },\n' +
+      '  _cameraWarn(key, message) {\n' +
+      '    if (this._cameraWarned?.has(key)) return\n' +
+      '    ;(this._cameraWarned ??= new Set()).add(key)\n' +
+      "    this.rt.log?.(message, 'warn', 'Camera Orchestration')\n" +
+      '    console.warn(message)\n' +
+      '  },\n' +
+      '  /** Las solicitudes nuevas solo aceptan ID de Camera3D de la escena activa. No modifican datos persistentes. */\n' +
+      '  _cameraResolve(source) {\n' +
+      '    if (!source || source.sceneId !== this.project.activeSceneId) return null\n' +
+      "    const obj = this.project.objects.find(o => o.id === source.id && o.type === 'camera' && this._nodeEnabled(o))\n" +
+      '    if (!obj) return null\n' +
+      "    const pose = resolveCamera3D({ mode: 'camera3d', sceneId: source.sceneId, node: source.id },\n" +
+      '      this.project.activeSceneId, this.project.objects, this.ed.nodes)\n' +
+      '    return cameraPoseValid(pose) ? pose : null\n' +
+      '  },\n' +
+      '  /** Inicia una transición desde la última salida dibujada sin Shake, no desde gameplay. */\n' +
+      '  _cameraBeginBlend(options) {\n' +
+      '    const transition = cameraTransition(options)\n' +
+      '    if (!transition) return false\n' +
+      '    const from = this._cameraLastRaw\n' +
+      "    this._cameraBlend = transition.seconds > 0 && cameraPoseValid(from) && typeof from.quat.clone === 'function'\n" +
+      '      ? { ...transition, from: { ...from, pos: [...from.pos], quat: from.quat.clone() }, elapsed: 0 }\n' +
+      '      : null\n' +
+      '    return true\n' +
+      '  },\n' +
+      '  /** Una solicitud puede adquirir la salida cuando no existe otro propietario activo incompatible. */\n' +
+      '  _cameraAcquire(id, options = {}) {\n' +
+      '    if (!this.on || !cameraTransition(options)) return null\n' +
+      "    const source = { sceneId: this.project.activeSceneId, id: String(id ?? '') }\n" +
+      "    if (!this._cameraResolve(source)) { this._cameraWarn('invalid:' + source.id, `Camera Orchestration: Camera3D no disponible (${source.id || 'sin ID'})`); return null }\n" +
+      "    const occupied = this._cameraSource?.kind === 'request' || !!this.film?.camera || this.tls?.some(r => !r.finished && r.cam)\n" +
+      "    if (occupied) { this._cameraWarn('occupied:' + source.id, `Camera Orchestration: solicitud rechazada para ${source.id}; otra fuente conserva la autoridad`); return null }\n" +
+      "    const previous = this._cameraSource?.kind === 'held' ? { ...this._cameraSource } :\n" +
+      "      this._cameraSource?.kind === 'player' ? { kind: 'player' } :\n" +
+      "      this._cameraSource?.kind === 'pose' ? { ...this._cameraSource } : { kind: 'base' }\n" +
+      '    const token = {}\n' +
+      '    this._cameraBeginBlend(options)\n' +
+      "    this._cameraSource = { kind: 'request', source, token }\n" +
+      '    const self = this\n' +
+      '    return Object.freeze({\n' +
+      '      /** Solo el propietario puede cortar o transicionar a una Camera3D válida de la misma escena. */\n' +
+      '      use(nextId, transition = {}) {\n' +
+      '        if (self._cameraSource?.token !== token || !self.on || !cameraTransition(transition)) return false\n' +
+      "        const next = { sceneId: self.project.activeSceneId, id: String(nextId ?? '') }\n" +
+      '        if (!self._cameraResolve(next)) return false\n' +
+      '        self._cameraBeginBlend(transition)\n' +
+      '        self._cameraSource.source = next\n' +
+      '        return true\n' +
+      '      },\n' +
+      '      /** keep conserva fuente viva; base devuelve control explícitamente; las demás salidas son opt-in. */\n' +
+      "      release({ to = 'keep', cameraId, seconds = 0, ease = 'inOut' } = {}) {\n" +
+      '        if (self._cameraSource?.token !== token || !self.on) return false\n' +
+      "        if (!['keep', 'base', 'camera3d', 'previous', 'player', 'pose'].includes(to)) throw new Error('game.camera: salida no válida')\n" +
+      '        if (!cameraTransition({ seconds, ease })) return false\n' +
+      '        const current = self._cameraSource\n' +
+      '        let next = null\n' +
+      "        if (to === 'keep') next = { kind: 'held', source: current.source }\n" +
+      "        if (to === 'camera3d') {\n" +
+      "          const source = { sceneId: self.project.activeSceneId, id: String(cameraId ?? '') }\n" +
+      '          if (!self._cameraResolve(source)) return false\n' +
+      "          next = { kind: 'held', source }\n" +
+      '        }\n' +
+      "        if (to === 'previous') {\n" +
+      '          next = previous\n' +
+      "          if (next?.kind === 'held' && !self._cameraResolve(next.source)) return false\n" +
+      '        }\n' +
+      "        if (to === 'player') {\n" +
+      '          if (!self._controlledCameraNode()) return false\n' +
+      "          next = { kind: 'player' }\n" +
+      '        }\n' +
+      "        if (to === 'pose') {\n" +
+      '          if (!cameraPoseValid(self._cameraLastRaw)) return false\n' +
+      "          next = { kind: 'pose', pose: self._cameraLastRaw }\n" +
+      '        }\n' +
+      '        // keep durante un blend conserva su progreso a la Camera3D viva.\n' +
+      "        if (to !== 'keep' || !self._cameraBlend) self._cameraBeginBlend({ seconds, ease })\n" +
+      '        self._cameraSource = next\n' +
+      '        return true\n' +
+      '      },\n' +
+      '    })\n' +
+      '  },\n' +
+      '  /** Los comandos de evento usan el lease G002, sin registrar otra autoridad ni crear estados paralelos. */\n' +
+      "  _cameraEventControl({ action, id, to = 'keep', cameraId, seconds = 0, ease = 'inOut', eventId, cameraOwner } = {}) {\n" +
+      "    const owner = eventId != null && eventId !== '' ? `event:${eventId}` : typeof cameraOwner === 'string' && cameraOwner.startsWith('common:') ? cameraOwner : null\n" +
+      '    if (!owner || !this.on || !cameraTransition({ seconds, ease })) return false\n' +
+      '    const current = this._cameraSource\n' +
+      "    const ownLease = current?.kind === 'request' && current.owner === owner ? current.lease : null\n" +
+      "    if (action === 'release') {\n" +
+      '      if (!ownLease) return false\n' +
+      '      return ownLease.release({ to, cameraId, seconds, ease })\n' +
+      '    }\n' +
+      "    if ((action !== 'activate' && action !== 'change') || !id) return false\n" +
+      '    if (ownLease) return ownLease.use(id, { seconds, ease })\n' +
+      "    if (action === 'change') return false\n" +
+      '    const lease = this._cameraAcquire(id, { seconds, ease })\n' +
+      '    if (!lease) return false\n' +
+      '    this._cameraSource.owner = owner\n' +
+      '    this._cameraSource.lease = lease\n' +
+      '    return true\n' +
+      '  },\n' +
+      '  _cameraApi() {\n' +
+      '    const self = this\n' +
+      '    return {\n' +
+      '      acquire: (cameraId, options = {}) => self._cameraAcquire(cameraId, options),\n' +
+      '      get active() { return self._cameraActive ? { ...self._cameraActive } : null },\n' +
+      '    }\n' +
+      '  },\n' +
+      '\n' +
+      '  /** Una decisión única; los blends se resuelven antes de audio, DOF, agua y Shake. */\n' +
+      '  _cameraFrame(cam) {\n' +
+      '    const base = this._mainCameraNode() || this._controlledCameraNode()\n' +
+      "    let active = base?.node ? { kind: 'camera3d', id: base.obj.id } : null\n" +
+      '    let profile = base?.obj?.props?.profile || null\n' +
+      '    const timeline = [...(this.tls || [])].reverse().find(r => !r.finished && r.cam)\n' +
+      '    const source = this._cameraSource\n' +
+      "    const controlled = source?.kind === 'player' ? this._controlledCameraNode() : null\n" +
+      '    const pose = source?.source ?'... 4643 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Cámara del juego (principal / vista de Cámara)
+    import * as THREE from 'three'
+    
+    import { setCameraFov } from '../render/camera-fov.js'
+    import { resolveCamera3D } from '../timeline/eval.js'
+    
+    // Las opciones son por operación; nunca se interpretan como prioridad entre propietarios.
+    const cameraScale = new THREE.Vector3()
+    const cameraTransition = ({ seconds = 0, ease = 'inOut' } = {}) =>
+      Number.isFinite(seconds) && seconds >= 0 && ['linear', 'inOut'].includes(ease) ? { seconds, ease } : null
+    const cameraPoseValid = p => p && Array.isArray(p.pos) && p.pos.length === 3 && p.pos.every(Number.isFinite) &&
+      Number.isFinite(p.fov) && p.fov > 0 && p.fov < 179 && p.quat &&
+      ['x', 'y', 'z', 'w'].every(k => p.quat[k] === undefined || Number.isFinite(p.quat[k]))
+    const cameraSnapshot = (cam, profile = '') => ({
+      pos: [cam.position.x, cam.position.y, cam.position.z],
+      quat: cam.quaternion.clone?.() || { ...cam.quaternion },
+      fov: cam.fov, profile,
+    })
+    const cameraBlendPose = (blend, to, u) => {
+      const t = blend.ease === 'linear' ? u : u * u * (3 - 2 * u)
+      return { pos: blend.from.pos.map((v, i) => v + (to.pos[i] - v) * t),
+        quat: blend.from.quat.clone().slerp(to.quat, t).normalize(),
+        fov: blend.from.fov + (to.fov - blend.from.fov) * t,
+        profile: t < 0.5 ? blend.from.profile : to.profile }
+    }
+    
+    
+    /** Selección de la cámara base, compartida por Play y la vista previa editorial. */
+    export function resolveMainCamera(objects, nodes, enabled, selected) {
+      const cameras = objects.filter(o => o.type === 'camera' && nodes.has(o.id) && enabled(o))
+      // Una clave de Camera3D.main modifica solo la fuente base.
+      const temporary = cameras.some(o => typeof nodes.get(o.id)?.userData?.timelineMain === 'boolean')
+      if (temporary) {
+        const active = cameras.filter(o => (nodes.get(o.id)?.userData?.timelineMain ?? o.props?.main) === true)
+        return active.length === 1 ? { obj: active[0], node: nodes.get(active[0].id) } : null
+      }
+      const obj = (selected && cameras.find(o => o.id === selected)) || cameras.find(o => o.props?.main)
+      return obj ? { obj, node: nodes.get(obj.id) } : null
+    }
+    
+    export function placeCameraNode(cam, { node, obj }, playerFov) {
+      node.updateWorldMatrix(true, false)
+      node.matrixWorld.decompose(cam.position, cam.quaternion, cameraScale)
+      cam.quaternion.normalize()
+      const timelineFov = node.userData?.timelineFov
+      if (playerFov != null && timelineFov == null) setCameraFov(cam, playerFov)
+      else setCameraFov(cam, Number(timelineFov ?? obj.props.fov) || 70, 'vertical')
+    }
+    
+    export const cameraMethods = {
+      _mainCameraNode() {
+        return resolveMainCamera(this.project.objects, this.ed.nodes, (o) => this._nodeEnabled(o), this.gameMode?.resource.camera)
+      },
+    
+      _controlledCameraNode() {
+        if (!this.hasPlayer) return null
+        const obj = this._nativePitchCamera()
+        const node = obj && this.ed.nodes.get(obj.id)
+        return node ? { obj, node } : null
+      },
+    
+      _viewCamera(cam, mc = this._mainCameraNode() || this._controlledCameraNode()) {
+        if (mc?.node) {
+          const playerCamera = this._nativePlayerId && this._nativePitchCamera()?.id === mc.obj.id
+          placeCameraNode(cam, mc, playerCamera ? this.g.fov : undefined)
+          this._fovOverride = true
+        } else {
+          setCameraFov(cam, this.g.fov)
+          this._fovOverride = false
+        }
+      },
+    
+      /** La autoridad pertenece a PlayMode, no a Camera3D ni a Timeline. Una sesión no sobrevive al cambio de escena. */
+      _cameraReset() {
+        this._cameraSource = null
+        this._cameraActive = null
+        this._cameraBlend = null
+        this._cameraLastRaw = null
+        this._cameraDelta = 0
+        this._cameraWarned = new Set()
+      },
+      _cameraWarn(key, message) {
+        if (this._cameraWarned?.has(key)) return
+        ;(this._cameraWarned ??= new Set()).add(key)
+        this.rt.log?.(message, 'warn', 'Camera Orchestration')
+        console.warn(message)
+      },
+      /** Las solicitudes nuevas solo aceptan ID de Camera3D de la escena activa. No modifican datos persistentes. */
+      _cameraResolve(source) {
+        if (!source || source.sceneId !== this.project.activeSceneId) return null
+        const obj = this.project.objects.find(o => o.id === source.id && o.type === 'camera' && this._nodeEnabled(o))
+        if (!obj) return null
+        const pose = resolveCamera3D({ mode: 'camera3d', sceneId: source.sceneId, node: source.id },
+          this.project.activeSceneId, this.project.objects, this.ed.nodes)
+        return cameraPoseValid(pose) ? pose : null
+      },
+      /** Inicia una transición desde la última salida dibujada sin Shake, no desde gameplay. */
+      _cameraBeginBlend(options) {
+        const transition = cameraTransition(options)
+        if (!transition) return false
+        const from = this._cameraLastRaw
+        this._cameraBlend = transition.seconds > 0 && cameraPoseValid(from) && typeof from.quat.clone === 'function'
+          ? { ...transition, from: { ...from, pos: [...from.pos], quat: from.quat.clone() }, elapsed: 0 }
+          : null
+        return true
+      },
+      /** Una solicitud puede adquirir la salida cuando no existe otro propietario activo incompatible. */
+      _cameraAcquire(id, options = {}) {
+        if (!this.on || !cameraTransition(options)) return null
+        const source = { sceneId: this.project.activeSceneId, id: String(id ?? '') }
+        if (!this._cameraResolve(source)) { this._cameraWarn('invalid:' + source.id, `Camera Orchestration: Camera3D no disponible (${source.id || 'sin ID'})`); return null }
+        const occupied = this._cameraSource?.kind === 'request' || !!this.film?.camera || this.tls?.some(r => !r.finished && r.cam)
+        if (occupied) { this._cameraWarn('occupied:' + source.id, `Camera Orchestration: solicitud rechazada para ${source.id}; otra fuente conserva la autoridad`); return null }
+        const previous = this._cameraSource?.kind === 'held' ? { ...this._cameraSource } :
+          this._cameraSource?.kind === 'player' ? { kind: 'player' } :
+          this._cameraSource?.kind === 'pose' ? { ...this._cameraSource } : { kind: 'base' }
+        const token = {}
+        this._cameraBeginBlend(options)
+        this._cameraSource = { kind: 'request', source, token }
+        const self = this
+        return Object.freeze({
+          /** Solo el propietario puede cortar o transicionar a una Camera3D válida de la misma escena. */
+          use(nextId, transition = {}) {
+            if (self._cameraSource?.token !== token || !self.on || !cameraTransition(transition)) return false
+            const next = { sceneId: self.project.activeSceneId, id: String(nextId ?? '') }
+            if (!self._cameraResolve(next)) return false
+            self._cameraBeginBlend(transition)
+            self._cameraSource.source = next
+            return true
+          },
+          /** keep conserva fuente viva; base devuelve control explícitamente; las demás salidas son opt-in. */
+          release({ to = 'keep', cameraId, seconds = 0, ease = 'inOut' } = {}) {
+            if (self._cameraSource?.token !== token || !self.on) return false
+            if (!['keep', 'base', 'camera3d', 'previous', 'player', 'pose'].includes(to)) throw new Error('game.camera: salida no válida')
+            if (!cameraTransition({ seconds, ease })) return false
+            const current = self._cameraSource
+            let next = null
+            if (to === 'keep') next = { kind: 'held', source: current.source }
+            if (to === 'camera3d') {
+              const source = { sceneId: self.project.activeSceneId, id: String(cameraId ?? '') }
+              if (!self._cameraResolve(source)) return false
+              next = { kind: 'held', source }
+            }
+            if (to === 'previous') {
+              next = previous
+              if (next?.kind === 'held' && !self._cameraResolve(next.source)) return false
+            }
+            if (to === 'player') {
+              if (!self._controlledCameraNode()) return false
+              next = { kind: 'player' }
+            }
+            if (to === 'pose') {
+              if (!cameraPoseValid(self._cameraLastRaw)) return false
+              next = { kind: 'pose', pose: self._cameraLastRaw }
+            }
+            // keep durante un blend conserva su progreso a la Camera3D viva.
+            if (to !== 'keep' || !self._cameraBlend) self._cameraBeginBlend({ seconds, ease })
+            self._cameraSource = next
+            return true
+          },
+        })
+      },
+      /** Los comandos de evento usan el lease G002, sin registrar otra autoridad ni crear estados paralelos. */
+      _cameraEventControl({ action, id, to = 'keep', cameraId, seconds = 0, ease = 'inOut', eventId, cameraOwner } = {}) {
+        const owner = eventId != null && eventId !== '' ? `event:${eventId}` : typeof cameraOwner === 'string' && cameraOwner.startsWith('common:') ? cameraOwner : null
+        if (!owner || !this.on || !cameraTransition({ seconds, ease })) return false
+        const current = this._cameraSource
+        const ownLease = current?.kind === 'request' && current.owner === owner ? current.lease : null
+        if (action === 'release') {
+          if (!ownLease) return false
+          return ownLease.release({ to, cameraId, seconds, ease })
+        }
+        if ((action !== 'activate' && action !== 'change') || !id) return false
+        if (ownLease) return ownLease.use(id, { seconds, ease })
+        if (action === 'change') return false
+        const lease = this._cameraAcquire(id, { seconds, ease })
+        if (!lease) return false
+        this._cameraSource.owner = owner
+        this._cameraSource.lease = lease
+        return true
+      },
+      _cameraApi() {
+        const self = this
+        return {
+          acquire: (cameraId, options = {}) => self._cameraAcquire(cameraId, options),
+          get active() { return self._cameraActive ? { ...self._cameraActive } : null },
+        }
+      },
+    
+      /** Una decisión única; los blends se resuelven antes de audio, DOF, agua y Shake. */
+      _cameraFrame(cam) {
+        const base = this._mainCameraNode() || this._controlledCameraNode()
+        let active = base?.node ? { kind: 'camera3d', id: base.obj.id } : null
+        let profile = base?.obj?.props?.profile || null
+        const timeline = [...(this.tls || [])].reverse().find(r => !r.finished && r.cam)
+        const source = this._cameraSource
+        const controlled = source?.kind === 'player' ? this._controlledCameraNode() : null
+        const pose = source?.source ? this._cameraResolve(source.source) : null
+        if (source?.source && !pose) {
+          this._cameraWarn('lost:' + source.source.id, `Camera Orchestration: se perdió Camera3D ${source.source.id}; se utiliza una fuente disponible`)
+          this._cameraSource = null
+          this._cameraBlend = null
+        }
+        if (this.film?.camera) {
+          if (timeline) this._cameraWarn('film:timeline', 'Camera Orchestration: FilmMaker conserva la vista frente a Timeline durante su sesión')
+          this.film.camera(cam)
+          active = { kind: 'film' }
+          this._tlFov = true
+        } else if (source?.kind === 'request' && pose) {
+          if (timeline) this._cameraWarn('request:timeline', 'Camera Orchestration: Timeline no puede desplazar una solicitud de cámara activa')
+          this._cameraApply(cam, pose)
+          active = { kind: 'camera3d', id: source.source.id, requested: true }
+          profile = pose.profile || null
+          this._tlFov = true
+        } else if (timeline) {
+          this._tlCamera(cam)
+          active = { kind: 'timeline', id: timeline.tl.id }
+          profile = timeline.cam?.profile || null
+        } else if (source?.kind === 'held' && pose) {
+          this._cameraApply(cam, pose)
+          active = { kind: 'camera3d', id: source.source.id, held: true }
+          profile = pose.profile || null
+          this._tlFov = true
+        } else if (source?.kind === 'pose' && source.pose) {
+          this._cameraApply(cam, source.pose)
+          active = { kind: 'pose' }
+          profile = source.pose.profile || null
+          this._tlFov = true
+        } else if (controlled) {
+          placeCameraNode(cam, controlled, this.g.fov)
+          active = { kind: 'player' }
+          profile = controlled.obj.props?.profile || null
+          this._tlFov = false
+        } else if (source?.kind === 'empty') {
+          active = null
+          this._tlFov = false
+        } else {
+          this._viewCamera(cam, base)
+          this._tlFov = false
+        }
+        const dest = cameraSnapshot(cam, profile || '')
+        const blend = this._cameraBlend
+        if (blend && active && cameraPoseValid(dest)) {
+          blend.elapsed = Math.min(blend.seconds, blend.elapsed + Math.max(0, this._cameraDelta || 0))
+          const u = blend.elapsed / blend.seconds
+          if (typeof dest.quat?.clone === 'function') {
+            const effective = cameraBlendPose(blend, dest, u)
+            this._cameraApply(cam, effective)
+            profile = effective.profile
+          } else this._cameraBlend = null // solo hay mezcla real con quaternion válido
+          if (u >= 1) this._cameraBlend = null
+        } else if (blend) this._cameraBlend = null
+        this._profCamera(profile, blend ? 0 : undefined)
+        this._cameraLastRaw = active ? cameraSnapshot(cam, profile || '') : null
+        this._cameraActive = active
+        const none = !active
+        if (this.state.noCamera !== none) {
+          this.state.noCamera = none
+          this.dom.style.opacity = none ? '0' : ''
+        }
+        this._waterFx(cam)
+        this._dofFocus(cam)
+      },
+      _cameraApply(cam, pose) {
+        cam.position.set(pose.pos[0], pose.pos[1], pose.pos[2])
+        cam.quaternion.copy(pose.quat)
+        setCameraFov(cam, pose.fov, 'vertical')
+        this._fovOverride = true
+      },
+    
+      /** Enfoque automático de la profundidad de campo: un rayo al centro de la pantalla cada 3 fotogramas (lo que se mira queda nítido). */
+      _dofFocus(cam) {
+        const look = this.ed.vp.look
+        if (!look?.dofPass || !look.cfg.dofAuto) return
+        if ((this._dofN = ((this._dofN || 0) + 1) % 3) !== 1) return
+        const o = cam.getWorldPosition(this._dofO ??= new THREE.Vector3()), d = cam.getWorldDirection(this._dofD ??= new THREE.Vector3())
+        const hit = this._raycast(o.toArray(), d.toArray(), 200)
+        look.setFocusTarget(hit ? hit.distance : 200)
+      },
+    
+      /** Efecto bajo el agua según la CÁMARA (sea la del jugador, la de un evento o una cámara de escena): niebla y color del agua, sonido amortiguado. */
+      _waterFx(cam) {
+        const W = this.water, g = this.g
+        let s = null
+        if (W && !W.empty && g.uwEffect !== false) {
+          s = W.at(cam.position.x, cam.position.z)
+          if (s && cam.position.y >= s.surface - 0.01) s = null
+        }
+        if (!s) {
+          if (this._uwOn) { this._uwOn = false; this.ed.vp.setUnderwater(null); this.audio?.engine?.setMuffle(0) }
+          return
+        }
+        const below = s.surface - cam.position.y, clarity = Math.max(0.5, s.clarity || 6)
+        const k = Math.min(1, below / clarity)
+        const color = (this._uwA ??= new THREE.Color()).set(s.color) // más hondo → más oscuro
+        color.lerp((this._uwB ??= new THREE.Color()).set(s.deepColor), k)
+        this._uwOn = true
+        this.ed.vp.setUnderwater({ color: '#' + color.getHexString(), density: (0.7 / clarity) * (g.uwDensity ?? 1) })
+        this.audio?.engine?.setMuffle(g.uwMuffle ?? 0.75)
+      },
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-hub-templates-s01-g001.mjs:110:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: HUB-21 · navegación del Hub conserva recientes, importación y borrado seguro
+ok 45 - HUB-21 · navegación del Hub conserva recientes, importación y borrado seguro
+  ---
+  duration_ms: 0.141414
+  type: 'test'
+  ...
+# Subtest: HUB-22 · la creación usa un diálogo del Hub con selector de plantilla
+ok 46 - HUB-22 · la creación usa un diálogo del Hub con selector de plantilla
+  ---
+  duration_ms: 0.161434
+  type: 'test'
+  ...
+# Subtest: HUB-23 · navegador de plantillas preparado para próximos Players
+ok 47 - HUB-23 · navegador de plantillas preparado para próximos Players
+  ---
+  duration_ms: 0.079651
+  type: 'test'
+  ...
+# Subtest: HUB-24 · todos los renderizadores anteriores continúan seleccionables
+ok 48 - HUB-24 · todos los renderizadores anteriores continúan seleccionables
+  ---
+  duration_ms: 0.196226
+  type: 'test'
+  ...
+# Subtest: HUB-25 · Database no muestra Jugador en Empty
+ok 49 - HUB-25 · Database no muestra Jugador en Empty
+  ---
+  duration_ms: 0.078729
+  type: 'test'
+  ...
+# Subtest: HUB-26 · no se cambian identificadores de recursos previos ni registros RPG
+ok 50 - HUB-26 · no se cambian identificadores de recursos previos ni registros RPG
+  ---
+  duration_ms: 0.212271
+  type: 'test'
+  ...
+# Subtest: HUB-27 · crear Empty no altera colecciones del esquema antiguo
+ok 51 - HUB-27 · crear Empty no altera colecciones del esquema antiguo
+  ---
+  duration_ms: 0.425542
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-01: catálogo ready común, sin argumentos y sin señal inventada en tipo desconocido
+ok 52 - SIG-LIFE-01: catálogo ready común, sin argumentos y sin señal inventada en tipo desconocido
+  ---
+  duration_ms: 1.158819
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-02: Area3D conserva cuatro señales Jolt y añade ready
+ok 53 - SIG-LIFE-02: Area3D conserva cuatro señales Jolt y añade ready
+  ---
+  duration_ms: 0.265491
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-03: emisor sin script activa la primera conexión antes de ready
+not ok 54 - SIG-LIFE-03: emisor sin script activa la primera conexión antes de ready
+  ---
+  duration_ms: 4.311816
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'ready:receiver',
+    -   'signal:receiver'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ready:receiver'
+    1: 'signal:receiver'
+  actual:
+    0: 'ready:receiver'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:43:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-LIFE-04: ready se emite exactamente después del _ready propio
+not ok 55 - SIG-LIFE-04: ready se emite exactamente después del _ready propio
+  ---
+  duration_ms: 2.246911
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'ready:r',
+        'ready:e',
+    -   'signal:r'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ready:r'
+    1: 'ready:e'
+    2: 'signal:r'
+  actual:
+    0: 'ready:r'
+    1: 'ready:e'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:48:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-LIFE-05: _enter_tree padre→hijo y ready hijo→padre
+ok 56 - SIG-LIFE-05: _enter_tree padre→hijo y ready hijo→padre
+  ---
+  duration_ms: 1.25231
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-06: conexión por script existe desde _enter_tree y llega a ready
+not ok 57 - SIG-LIFE-06: conexión por script existe desde _enter_tree y llega a ready
+  ---
+  duration_ms: 0.886208
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   'signal:r',
+        'ready:r'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'signal:r'
+    1: 'ready:r'
+  actual:
+    0: 'ready:r'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:57:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-LIFE-07: un método expuesto demasiado tarde tiene diagnóstico y no recibe ready retroactivo
+not ok 58 - SIG-LIFE-07: un método expuesto demasiado tarde tiene diagnóstico y no recibe ready retroactivo
+  ---
+  duration_ms: 0.824063
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Método receptor no publicado/. Input:
+    
+    "Conexión early (escena scene1, e.ready → r.receive): Cannot read properties of undefined (reading '_lfRuntimeActive')"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "Conexión early (escena scene1, e.ready → r.receive): Cannot read properties of undefined (reading '_lfRuntimeActive')"
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:61:58)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-LIFE-08: orden de 3 scripts en nodo emisor antes de señal ready
+not ok 59 - SIG-LIFE-08: orden de 3 scripts en nodo emisor antes de señal ready
+  ---
+  duration_ms: 1.224778
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'ready:r',
+        's1',
+        's2',
+        's3',
+    -   'signal:r'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ready:r'
+    1: 's1'
+    2: 's2'
+    3: 's3'
+    4: 'signal:r'
+  actual:
+    0: 'ready:r'
+    1: 's1'
+    2: 's2'
+    3: 's3'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:68:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-LIFE-09: altas dinámicas conectan antes de ready y no repiten emisiones antiguas
+not ok 60 - SIG-LIFE-09: altas dinámicas conectan antes de ready y no repiten emisiones antiguas
+  ---
+  duration_ms: 0.907099
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'ready:r',
+    -   'signal:r'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ready:r'
+    1: 'signal:r'
+  actual:
+    0: 'ready:r'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:73:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-LIFE-10: reentrada recrea ready una vez; Stop limpia conexiones y fuentes nativas
+not ok 61 - SIG-LIFE-10: reentrada recrea ready una vez; Stop limpia conexiones y fuentes nativas
+  ---
+  duration_ms: 4.298467
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:78:92)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-LIFE-11: desconectar ready cancela la entrega
+not ok 62 - SIG-LIFE-11: desconectar ready cancela la entrega
+  ---
+  duration_ms: 0.462007
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:81:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading '_lfRuntimeActive')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object._nodeEnabled (evalmachine.<anonymous>:380:36)
+    NodeScriptRuntime.hasPublic (file:///tmp/ce-s04/src/engine/runtime/scene/node-scripts.js:594:86)
+    NodeScriptRuntime.connectSignal (file:///tmp/ce-s04/src/engine/runtime/scene/node-scripts.js:439:91)
+    Object.connect (evalmachine.<anonymous>:253:24)
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-lifecycle-s01-g002.mjs:83:49)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: SIG-LIFE-12: se prohíbe declarar ready personalizado y otros eventos nativos
+ok 63 - SIG-LIFE-12: se prohíbe declarar ready personalizado y otros eventos nativos
+  ---
+  duration_ms: 0.465973
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-13: no se añaden registros por fotograma
+ok 64 - SIG-LIFE-13: no se añaden registros por fotograma
+  ---
+  duration_ms: 0.480635
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-14: Play inicia conexiones antes de NodeLifecycle.start
+ok 65 - SIG-LIFE-14: Play inicia conexiones antes de NodeLifecycle.start
+  ---
+  duration_ms: 0.302596
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-15: cambio de escena activa conexiones antes del ready de los nodos
+ok 66 - SIG-LIFE-15: cambio de escena activa conexiones antes del ready de los nodos
+  ---
+  duration_ms: 0.312632
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-16: fase de conexiones situada entre todas las entradas y los ready
+ok 67 - SIG-LIFE-16: fase de conexiones situada entre todas las entradas y los ready
+  ---
+  duration_ms: 0.232271
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-17: no se modifica el esquema persistente
+ok 68 - SIG-LIFE-17: no se modifica el esquema persistente
+  ---
+  duration_ms: 0.261474
+  type: 'test'
+  ...
+# Subtest: SIG-LIFE-18: errores de conexiones se deduplican y no se pierde autoría
+ok 69 - SIG-LIFE-18: errores de conexiones se deduplican y no se pierde autoría
+  ---
+  duration_ms: 0.580286
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-01: tres señales nativas registradas con origen y cero argumentos
+ok 70 - SIG-TREE-01: tres señales nativas registradas con origen y cero argumentos
+  ---
+  duration_ms: 1.731903
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-02: un nodo sin scripts emite tree_entered y llega a receptor preparado
+not ok 71 - SIG-TREE-02: un nodo sin scripts emite tree_entered y llega a receptor preparado
+  ---
+  duration_ms: 4.97032
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:34:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: SIG-TREE-03: tree_entered se emite después de _enter_tree y antes de _ready
+not ok 72 - SIG-TREE-03: tree_entered se emite después de _enter_tree y antes de _ready
+  ---
+  duration_ms: 2.138297
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'enter:e',
+    -   'receive:native',
+        'enter:r',
+    +   'ready:r'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'enter:e'
+    1: 'receive:native'
+    2: 'enter:r'
+  actual:
+    0: 'enter:e'
+    1: 'enter:r'
+    2: 'ready:r'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:39:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-TREE-04: entrada padre→hijo, salida hijo→padre con scripts reales
+ok 73 - SIG-TREE-04: entrada padre→hijo, salida hijo→padre con scripts reales
+  ---
+  duration_ms: 1.091327
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-05: tree_exiting sale después del callback _exit_tree
+not ok 74 - SIG-TREE-05: tree_exiting sale después del callback _exit_tree
+  ---
+  duration_ms: 1.138518
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'receive:native'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'receive:native'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:49:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-TREE-06: tree_exited después del desmontaje del SceneGraph
+not ok 75 - SIG-TREE-06: tree_exited después del desmontaje del SceneGraph
+  ---
+  duration_ms: 0.693116
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:56:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-TREE-07: salir emite tree_exiting antes que tree_exited sin duplicar eventos
+not ok 76 - SIG-TREE-07: salir emite tree_exiting antes que tree_exited sin duplicar eventos
+  ---
+  duration_ms: 0.7287
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:61:33)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-TREE-08: conexiones desde _enter_tree llegan a la emisión de ese mismo nodo
+not ok 77 - SIG-TREE-08: conexiones desde _enter_tree llegan a la emisión de ese mismo nodo
+  ---
+  duration_ms: 0.839707
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:66:19)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-TREE-09: los métodos definidos tarde no reciben eventos retroactivos
+not ok 78 - SIG-TREE-09: los métodos definidos tarde no reciben eventos retroactivos
+  ---
+  duration_ms: 7.708864
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(x.errors.some(e=>e.includes('Método receptor no publicado')))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:70:65)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-TREE-10: reentradas emiten tree_entered nuevamente, sin repetir ready anterior
+not ok 79 - SIG-TREE-10: reentradas emiten tree_entered nuevamente, sin repetir ready anterior
+  ---
+  duration_ms: 1.125509
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:76:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-TREE-11: detener Play desconecta emisiones y limpia los contenedores nativos
+ok 80 - SIG-TREE-11: detener Play desconecta emisiones y limpia los contenedores nativos
+  ---
+  duration_ms: 0.641037
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-12: sin códigos de nodo, las señales quedan disponibles por catálogo
+ok 81 - SIG-TREE-12: sin códigos de nodo, las señales quedan disponibles por catálogo
+  ---
+  duration_ms: 0.208805
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-13: la preparación multiscript preserva el orden de sus callbacks
+ok 82 - SIG-TREE-13: la preparación multiscript preserva el orden de sus callbacks
+  ---
+  duration_ms: 1.204848
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-14: una conexión dinámica puede desconectarse antes de salir
+not ok 83 - SIG-TREE-14: una conexión dinámica puede desconectarse antes de salir
+  ---
+  duration_ms: 0.281785
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading '_lfRuntimeActive')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object._nodeEnabled (evalmachine.<anonymous>:380:36)
+    NodeScriptRuntime.hasPublic (file:///tmp/ce-s04/src/engine/runtime/scene/node-scripts.js:594:86)
+    NodeScriptRuntime.connectSignal (file:///tmp/ce-s04/src/engine/runtime/scene/node-scripts.js:439:91)
+    Object.connect (evalmachine.<anonymous>:253:24)
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:95:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: SIG-TREE-15: cambio de escena mediante Stop/Start no reutiliza fuentes antiguas
+not ok 84 - SIG-TREE-15: cambio de escena mediante Stop/Start no reutiliza fuentes antiguas
+  ---
+  duration_ms: 0.872296
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:99:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-node-signals-tree-s01-g003.mjs:101:38)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SIG-TREE-16: Area3D conserva cuatro señales Jolt más cuatro señales comunes
+ok 85 - SIG-TREE-16: Area3D conserva cuatro señales Jolt más cuatro señales comunes
+  ---
+  duration_ms: 0.093131
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-17: no hay nuevos bucles de despacho por fotograma
+ok 86 - SIG-TREE-17: no hay nuevos bucles de despacho por fotograma
+  ---
+  duration_ms: 0.876733
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-18: salida física se coordina antes y después de la baja del nodo
+ok 87 - SIG-TREE-18: salida física se coordina antes y después de la baja del nodo
+  ---
+  duration_ms: 0.142905
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-19: no se alteran las conexiones persistentes ni su formato
+ok 88 - SIG-TREE-19: no se alteran las conexiones persistentes ni su formato
+  ---
+  duration_ms: 0.314024
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-21: Stop mantiene vivo el runtime durante los callbacks de salida
+ok 89 - SIG-TREE-21: Stop mantiene vivo el runtime durante los callbacks de salida
+  ---
+  duration_ms: 0.232141
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-22: cambio de escena no desconecta antes del ciclo de salida
+ok 90 - SIG-TREE-22: cambio de escena no desconecta antes del ciclo de salida
+  ---
+  duration_ms: 0.299061
+  type: 'test'
+  ...
+# Subtest: SIG-TREE-20: no se registra una segunda autoridad de nodos o señales
+ok 91 - SIG-TREE-20: no se registra una segunda autoridad de nodos o señales
+  ---
+  duration_ms: 0.184859
+  type: 'test'
+  ...
+# Subtest: POST-01: extensión principal .post
+ok 92 - POST-01: extensión principal .post
+  ---
+  duration_ms: 1.166391
+  type: 'test'
+  ...
+# Subtest: POST-02: extensión anterior reconocida
+ok 93 - POST-02: extensión anterior reconocida
+  ---
+  duration_ms: 0.096406
+  type: 'test'
+  ...
+# Subtest: POST-03: detecta ambos tipos por nombre
+ok 94 - POST-03: detecta ambos tipos por nombre
+  ---
+  duration_ms: 0.249457
+  type: 'test'
+  ...
+# Subtest: POST-04: extensión inválida no se confunde
+ok 95 - POST-04: extensión inválida no se confunde
+  ---
+  duration_ms: 0.087572
+  type: 'test'
+  ...
+# Subtest: POST-05: el nombre visible elimina ambas extensiones
+ok 96 - POST-05: el nombre visible elimina ambas extensiones
+  ---
+  duration_ms: 0.57671
+  type: 'test'
+  ...
+# Subtest: POST-06: perfil nuevo usa .post
+ok 97 - POST-06: perfil nuevo usa .post
+  ---
+  duration_ms: 0.525493
+  type: 'test'
+  ...
+# Subtest: POST-07: perfil viejo no se renombra al normalizar
+ok 98 - POST-07: perfil viejo no se renombra al normalizar
+  ---
+  duration_ms: 0.105409
+  type: 'test'
+  ...
+# Subtest: POST-08: perfil nuevo conserva su identidad
+ok 99 - POST-08: perfil nuevo conserva su identidad
+  ---
+  duration_ms: 0.126321
+  type: 'test'
+  ...
+# Subtest: POST-09: lista mixta conserva nombres y orden
+ok 100 - POST-09: lista mixta conserva nombres y orden
+  ---
+  duration_ms: 0.423399
+  type: 'test'
+  ...
+# Subtest: POST-10: busca por id en el registro único
+ok 101 - POST-10: busca por id en el registro único
+  ---
+  duration_ms: 0.51675
+  type: 'test'
+  ...
+# Subtest: POST-11: busca por nombre completo .post
+ok 102 - POST-11: busca por nombre completo .post
+  ---
+  duration_ms: 0.241915
+  type: 'test'
+  ...
+# Subtest: POST-12: busca por nombre sin extensión legacy
+ok 103 - POST-12: busca por nombre sin extensión legacy
+  ---
+  duration_ms: 0.142626
+  type: 'test'
+  ...
+# Subtest: POST-13: nombres con extensión tienen prioridad sobre ambigüedades
+ok 104 - POST-13: nombres con extensión tienen prioridad sobre ambigüedades
+  ---
+  duration_ms: 0.179641
+  type: 'test'
+  ...
+# Subtest: POST-14: perfiles no cambian render origen
+ok 105 - POST-14: perfiles no cambian render origen
+  ---
+  duration_ms: 0.228585
+  type: 'test'
+  ...
+# Subtest: POST-15: un efecto marcado se aplica
+ok 106 - POST-15: un efecto marcado se aplica
+  ---
+  duration_ms: 0.114613
+  type: 'test'
+  ...
+# Subtest: POST-16: efecto no marcado no sustituye render
+ok 107 - POST-16: efecto no marcado no sustituye render
+  ---
+  duration_ms: 0.108403
+  type: 'test'
+  ...
+# Subtest: POST-17: interpolación gradúa valores
+ok 108 - POST-17: interpolación gradúa valores
+  ---
+  duration_ms: 1.240031
+  type: 'test'
+  ...
+# Subtest: POST-18: los efectos pertenecen al catálogo existente
+ok 109 - POST-18: los efectos pertenecen al catálogo existente
+  ---
+  duration_ms: 0.16555
+  type: 'test'
+  ...
+# Subtest: POST-19: importador reconoce .post y .profile
+ok 110 - POST-19: importador reconoce .post y .profile
+  ---
+  duration_ms: 0.528468
+  type: 'test'
+  ...
+# Subtest: POST-20: el recurso aparece en la misma colección de Assets
+ok 111 - POST-20: el recurso aparece en la misma colección de Assets
+  ---
+  duration_ms: 0.230377
+  type: 'test'
+  ...
+# Subtest: POST-21: GameManager aporta el fallback al iniciar
+ok 112 - POST-21: GameManager aporta el fallback al iniciar
+  ---
+  duration_ms: 0.335156
+  type: 'test'
+  ...
+# Subtest: POST-22: Spawn domina GameManager
+ok 113 - POST-22: Spawn domina GameManager
+  ---
+  duration_ms: 0.207934
+  type: 'test'
+  ...
+# Subtest: POST-23: cámara activa domina Spawn
+ok 114 - POST-23: cámara activa domina Spawn
+  ---
+  duration_ms: 0.188695
+  type: 'test'
+  ...
+# Subtest: POST-24: override de evento/script domina cámara
+ok 115 - POST-24: override de evento/script domina cámara
+  ---
+  duration_ms: 0.224419
+  type: 'test'
+  ...
+# Subtest: POST-25: cambiar cámara no borra override temporal
+ok 116 - POST-25: cambiar cámara no borra override temporal
+  ---
+  duration_ms: 0.197087
+  type: 'test'
+  ...
+# Subtest: POST-26: clear restaura cámara
+ok 117 - POST-26: clear restaura cámara
+  ---
+  duration_ms: 0.166782
+  type: 'test'
+  ...
+# Subtest: POST-27: clear restaura GameManager sin cámara
+ok 118 - POST-27: clear restaura GameManager sin cámara
+  ---
+  duration_ms: 0.149466
+  type: 'test'
+  ...
+# Subtest: POST-28: sin GameManager ni cámara clear vuelve a Render
+ok 119 - POST-28: sin GameManager ni cámara clear vuelve a Render
+  ---
+  duration_ms: 0.130677
+  type: 'test'
+  ...
+# Subtest: POST-29: cámara retirada restaura Spawn
+ok 120 - POST-29: cámara retirada restaura Spawn
+  ---
+  duration_ms: 0.141905
+  type: 'test'
+  ...
+# Subtest: POST-30: perfil inválido se rechaza sin tocar override
+ok 121 - POST-30: perfil inválido se rechaza sin tocar override
+  ---
+  duration_ms: 0.403139
+  type: 'test'
+  ...
+# Subtest: POST-31: renombrar no migra .profile existente
+ok 122 - POST-31: renombrar no migra .profile existente
+  ---
+  duration_ms: 0.195425
+  type: 'test'
+  ...
+# Subtest: POST-32: editor ofrece antes/después real
+ok 123 - POST-32: editor ofrece antes/después real
+  ---
+  duration_ms: 0.183957
+  type: 'test'
+  ...
+# Subtest: POST-33: editor configura un efecto sin segundo compositor
+ok 124 - POST-33: editor configura un efecto sin segundo compositor
+  ---
+  duration_ms: 0.162936
+  type: 'test'
+  ...
+# Subtest: POST-34: GameManager permite crear y editar recurso
+ok 125 - POST-34: GameManager permite crear y editar recurso
+  ---
+  duration_ms: 0.148785
+  type: 'test'
+  ...
+# Subtest: POST-35: slot de cámara crea .post
+ok 126 - POST-35: slot de cámara crea .post
+  ---
+  duration_ms: 0.182265
+  type: 'test'
+  ...
+# Subtest: POST-36: cámara de escena usa el mismo fallback
+not ok 127 - POST-36: cámara de escena usa el mismo fallback
+  ---
+  duration_ms: 2.111036
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-post-s01-g001.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /_mainCameraNode\(\)\?\.obj\?\.props\?\.profile/. Input:
+    
+    "import { nodeAnimationProperty, PROPS } from '../anim/model.js'\n" +
+      "import { getDef } from '../nodes/registry.js'\n" +
+      '// Timelines en el modo Jugar (cinemáticas): cámara, nodos, audio y comandos. Se mezcla en PlayMode (play.js).\n' +
+      '//   game.timeline.play("nombre", { speed, from, lock, skippable }) → Promise  ·  comando de evento «Reproducir timeline».\n' +
+      "import * as THREE from 'three'\n" +
+      "import { TimelineRunner } from '../timeline/player.js'\n" +
+      "import { quatFromRot, resolveCamera3D } from '../timeline/eval.js'\n" +
+      "import { sampleBakeTrack } from '../../../core/timeline/physics.js'\n" +
+      "import { DEG } from '../util.js'\n" +
+      "import { setCameraFov, verticalFov } from '../render/camera-fov.js'\n" +
+      "import { resolveAudioGroup } from '../audio/config.js'\n" +
+      '\n' +
+      'const _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler()\n' +
+      '\n' +
+      'export const timelineMethods = {\n' +
+      '  _tlInit() { this.tls = []; this._tlLocks = 0; this._tlCtl = true; this._tlLookCtl = true; this._tlFov = false; this._tlWarned = new Set(); this._tlBakeOwners = new Map(); this._tlBakeReservations = new Map(); this._tlChannels = new Map(); this._tlWriting = null; this._tlCsgSig = null; this._tlCsgFault = false },\n' +
+      '\n' +
+      '  _tlFind(x) {\n' +
+      "    const q = String(x ?? '').trim().toLowerCase()\n" +
+      '    const list = this.project.timelines || []\n' +
+      '    return list.find((t) => t.id === x) || list.find((t) => t.name.toLowerCase() === q)\n' +
+      '  },\n' +
+      '\n' +
+      '  /** Lanza un timeline. Devuelve la promesa { stopped, skipped }. Si ya suena, devuelve la misma. */\n' +
+      '  timelinePlay(name, opts = {}) {\n' +
+      '    const tl = this._tlFind(name)\n' +
+      '    if (!tl) throw new Error(`No existe el timeline «${name}»`)\n' +
+      '    // La película puede existir en el proyecto aunque su escena no esté cargada.\n' +
+      '    // No ejecutar sus pistas sobre nodos homónimos de otra escena.\n' +
+      '    if (tl.filmMaker?.sceneId && tl.filmMaker.sceneId !== this.project.activeSceneId) {\n' +
+      '      const sceneName = this.project.scenes?.find(s => s.id === tl.filmMaker.sceneId)?.name || tl.filmMaker.sceneId\n' +
+      '      throw new Error(`La película «${tl.name}» pertenece a la escena «${sceneName}». Activa esa escena antes de reproducirla.`)\n' +
+      '    }\n' +
+      '    const cur = this.tls.find((r) => r.tl.id === tl.id)\n' +
+      '    if (cur) return cur.done\n' +
+      '    // Un nodo horneado solo puede pertenecer a una cinemática activa.\n' +
+      '    // Comprobar todo antes de mover Jolt o cambiar los controles del jugador.\n' +
+      "    const targets = tl.tracks.filter(tr => tr.kind === 'bake' && !tr.muted)\n" +
+      '    for (const tr of targets) {\n' +
+      '      if (this._tlBakeReservations.has(tr.node)) throw new Error(`Timeline: el nodo físico «${tr.node}» ya está reservado por otra cinemática`)\n' +
+      '      const obj = this.project.objects.find(o => o.id === tr.node)\n' +
+      '      const node = this.ed.nodes.get(tr.node)\n' +
+      '      const record = this._bodies?.find(b => b.id === tr.node)\n' +
+      "      if (obj?.type !== 'rigidbody3d' || !node || !record || !this.phys?.bi) throw new Error(`Timeline: falta RigidBody3D activo o Jolt para «${tr.node}»`)\n" +
+      '    }\n' +
+      '    const self = this\n' +
+      '    const r = new TimelineRunner(tl, this._tlHost(), { speed: +opts.speed > 0 ? +opts.speed : 1, from: +opts.from || 0, onEnd: (run, stopped) => self._tlEnded(run, stopped) })\n' +
+      '    r.cam = null\n' +
+      '    // Referencia previa local al Runner; no crea pila de cámaras ni cambia el contrato de ownership.\n' +
+      "    r._cameraBefore = this._cameraSource?.kind === 'held' || this._cameraSource?.kind === 'player' || this._cameraSource?.kind === 'pose'\n" +
+      "      ? { ...this._cameraSource } : { kind: 'base' }\n" +
+      '    r.cameraExit = opts.cameraExit ?? tl.cameraExit ?? null\n' +
+      '    r.lock = opts.lock ?? tl.lockPlayer\n' +
+      '    r.skippable = opts.skippable ?? tl.skippable\n' +
+      '    const originalNode = r.host.node\n' +
+      '    r.host = Object.assign(Object.create(r.host), {\n' +
+      '      camera: (p) => { r.cam = p; if (p) r.lastCamera = p },\n' +
+      '      bakeFrame: (time) => this._tlBakeAt(r, time),\n' +
+      '      node: (name, prop, value, options) => this._tlApplyNode(r, originalNode, name, prop, value, options),\n' +
+      '    })\n' +
+      '    try { this._tlChannelAcquire(r); this._tlBakeBegin(r, targets) }\n' +
+      '    catch (error) { this._tlChannelRelease(r); this._tlBakeRelease(r); throw error }\n' +
+      '    this.tls.push(r)\n' +
+      '    if (r.lock && this._tlLocks++ === 0) { this._tlCtl = this.control; this._tlLookCtl = this.lookControl; this.control = false; this.lookControl = false }\n' +
+      '    this.state.timeline = { name: tl.name, skippable: r.skippable }\n' +
+      '    r.update(0) // aplica ya la pose inicial: sin parpadeo de un fotograma\n' +
+      '    if (+opts.from > 0 && !r.finished) this._tlAutomationSync(r)\n' +
+      '    return r.done\n' +
+      '  },\n' +
+      '\n' +
+      '  /** Identidad de propiedad local a la escena; ninguna posesión se serializa. */\n' +
+      '  _tlChannelKey(nodeId, prop) { return JSON.stringify([this.project.activeSceneId, nodeId, prop]) },\n' +
+      '  _tlChannelOwner(nodeId, prop) { return this._tlChannels?.get(this._tlChannelKey(nodeId, prop))?.run || null },\n' +
+      '  _tlAssertWritable(nodeId, prop) {\n' +
+      '    const owner = this._tlChannelOwner(nodeId, prop)\n' +
+      '    if (owner && owner !== this._tlWriting)\n' +
+      '      throw new Error(`Timeline: propiedad «${prop}» del nodo «${nodeId}» reservada por otra animación`)\n' +
+      '  },\n' +
+      '  /** Los canales tipados nuevos utilizan captura y restauración del propietario; luz conserva TB01. */\n' +
+      '  _tlChannelAcquire(run) {\n' +
+      '    const pending = [], seen = new Set()\n' +
+      '    for (const track of run.tl.tracks || []) {\n' +
+      "      if (track.muted || track.kind !== 'node' || !track.keys?.length ||\n" +
+      "          (!['light.energy', 'light.color', 'active'].includes(track.prop) && !PROPS[track.prop]?.ownerType)) continue\n" +
+      '      if (track.byId !== true || track.sceneId !== this.project.activeSceneId)\n' +
+      '        throw new Error(`Timeline: la pista «${track.name}» necesita nodo y escena vigentes`)\n' +
+      '      const spec = PROPS[track.prop]?.ownerType ? PROPS[track.prop] : null\n' +
+      "      const obj = this.project.objects.find(o => o.id === track.node && (track.prop === 'active' || o.type === (spec?.ownerType || 'light')))\n" +
+      '      const node = obj && this.ed.nodes.get(obj.id)\n' +
+      "      const ownsActivation = run.tl.tracks.some(other => !other.muted && other.kind === 'node' &&\n" +
+      "        other.prop === 'active' && other.byId === true && other.sceneId === this.project.activeSceneId &&\n" +
+      '        other.node === obj?.id && other.keys?.length)\n' +
+      "      if (!node || (track.prop !== 'active' && !this._nodeEnabled(obj) && !ownsActivation) ||\n" +
+      "          (track.prop === 'active' ? !nodeAnimationProperty(obj, 'active') : spec ? !nodeAnimationProperty(obj, track.prop) : !node.userData?.light))\n" +
+      '        throw new Error(`Timeline: destino no disponible «${track.node}»`)\n' +
+      '      const key = this._tlChannelKey(obj.id, track.prop)\n' +
+      '      if (seen.has(key) || this._tlChannels.has(key)) throw new Error(`Timeline: canal ocupado «${track.prop}» (${obj.id})`)\n' +
+      '      seen.add(key)\n' +
+      "      const light = spec || track.prop === 'active' ? null : this._lightHandle(obj)\n" +
+      "      if (!spec && track.prop !== 'active' && !light) throw new Error(`Timeline: lector de luz no disponible «${obj.id}»`)\n" +
+      "      const hadActiveOverride = track.prop === 'active' && Object.hasOwn(node.userData, '_lfRuntimeActive')\n" +
+      "      const snapshot = track.prop === 'active' ? node.userData._lfRuntimeActive ?? (obj.active !== false)\n" +
+      "        : spec ? spec.capture(node, obj) : track.prop === 'light.energy' ? light.energy : light.color\n" +
+      '      pending.push({ key, run, obj, node, prop: track.prop, spec, snapshot, hadActiveOverride, session: this._referenceSession })\n' +
+      '    }\n' +
+      '    run._tlChannelKeys = []\n' +
+      '    for (const record of pending) { this._tlChannels.set(record.key, record); run._tlChannelKeys.push(record.key) }\n' +
+      '  },\n' +
+      '  _tlApplyNode(run, apply, name, prop, value, opts) {\n' +
+      "    if (!['light.energy', 'light.color', 'active'].includes(prop) && !PROPS[prop]?.ownerType) return apply?.(name, prop, value, opts)\n" +
+      '    const key = this._tlChannelKey(name, prop), rec = this._tlChannels.get(key)\n' +
+      '    if (!rec || rec.run !== run || JSON.parse(key)[0] !== this.project.activeSceneId) return\n' +
+      '    if (this.ed.nodes.get(rec.obj.id) !== rec.node || !this.project.objects.includes(rec.obj) ||\n' +
+      "        (prop !== 'active' && !this._nodeEnabled(rec.obj))) return\n" +
+      '    this._tlWriting = run\n' +
+      '    try { return apply?.(name, prop, value, opts) }\n' +
+      '    finally { this._tlWriting = null }\n' +
+      '  },\n' +
+      '  /** Sincronización CSG en el reloj del Player existente: primero el BSP, después\n' +
+      '   *  las TriMeshShape3D explícitas que reciben el recorte. Nunca crear BodyID nuevo.\n' +
+      '   */\n' +
+      '  _tlSyncBrushes() {\n' +
+      '    const objects = this.project?.objects || []\n' +
+      "    const cutters = objects.filter(o => o.type === 'subtract' || o.type === 'meshSubtract')\n" +
+      '    if (!cutters.length) { this._tlCsgSig = null; return }\n' +
+      '    const byId = new Map(objects.map(o => [o.id,o]))\n' +
+      '    const participants = new Set()\n' +
+      '    for (const obj of objects) {\n' +
+      "      if (obj.type !== 'subtract' && obj.type !== 'meshSubtract' && obj.type !== 'primitive' && obj.type !== 'mesh') continue\n" +
+      '      const seen = new Set()\n' +
+      '      for (let cur=obj;cur;cur=byId.get(cur.parentId)) {\n' +
+      '        if (seen.has(cur.id)) break\n' +
+      '        seen.add(cur.id);participants.add(cur.id)\n' +
+      '      }\n' +
+      '    }\n' +
+      "    for (const cutter of cutters) if (cutter.type === 'meshSubtract') {\n" +
+      '      const selected = byId.get(cutter.props?.sourceId)\n' +
+      "      const source = selected?.props?.shape?.type === 'TriMeshShape3D' ? byId.get(selected.props.shape.sourceId) : selected\n" +
+      '      for (let cur=source, seen=new Set();cur && !seen.has(cur.id);cur=byId.get(cur.parentId)) {\n' +
+      '        seen.add(cur.id); participants.add(cur.id)\n' +
+      '      }\n' +
+      '    }\n' +
+      '    const active = (this.tls || []).some(r => !r.finished && (r.tl.tracks || []).some(tr =>\n' +
+      "      tr.kind === 'node' && !tr.muted && tr.byId === true &&\n" +
+      '      tr.sceneId === this.project.activeSceneId && participants.has(tr.node)\n' +
+      "    )) || cutters.some(o => Object.hasOwn(this.ed.nodes.get(o.id)?.userData || {},'timelineSubtractKind'))\n" +
+      '    if (!active && !this._tlCsgSig) return\n' +
+      '    // El CSG depende de la matriz relativa de cortador y receptor; ambos entran\n' +
+      '    // en la firma. Una clave de posición del receptor también actualiza el corte.\n' +
+      '    const sig = active ? JSON.stringify(objects.filter(o =>\n' +
+      "      o.type === 'subtract' || o.type === 'meshSubtrac"... 21996 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    import { nodeAnimationProperty, PROPS } from '../anim/model.js'
+    import { getDef } from '../nodes/registry.js'
+    // Timelines en el modo Jugar (cinemáticas): cámara, nodos, audio y comandos. Se mezcla en PlayMode (play.js).
+    //   game.timeline.play("nombre", { speed, from, lock, skippable }) → Promise  ·  comando de evento «Reproducir timeline».
+    import * as THREE from 'three'
+    import { TimelineRunner } from '../timeline/player.js'
+    import { quatFromRot, resolveCamera3D } from '../timeline/eval.js'
+    import { sampleBakeTrack } from '../../../core/timeline/physics.js'
+    import { DEG } from '../util.js'
+    import { setCameraFov, verticalFov } from '../render/camera-fov.js'
+    import { resolveAudioGroup } from '../audio/config.js'
+    
+    const _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler()
+    
+    export const timelineMethods = {
+      _tlInit() { this.tls = []; this._tlLocks = 0; this._tlCtl = true; this._tlLookCtl = true; this._tlFov = false; this._tlWarned = new Set(); this._tlBakeOwners = new Map(); this._tlBakeReservations = new Map(); this._tlChannels = new Map(); this._tlWriting = null; this._tlCsgSig = null; this._tlCsgFault = false },
+    
+      _tlFind(x) {
+        const q = String(x ?? '').trim().toLowerCase()
+        const list = this.project.timelines || []
+        return list.find((t) => t.id === x) || list.find((t) => t.name.toLowerCase() === q)
+      },
+    
+      /** Lanza un timeline. Devuelve la promesa { stopped, skipped }. Si ya suena, devuelve la misma. */
+      timelinePlay(name, opts = {}) {
+        const tl = this._tlFind(name)
+        if (!tl) throw new Error(`No existe el timeline «${name}»`)
+        // La película puede existir en el proyecto aunque su escena no esté cargada.
+        // No ejecutar sus pistas sobre nodos homónimos de otra escena.
+        if (tl.filmMaker?.sceneId && tl.filmMaker.sceneId !== this.project.activeSceneId) {
+          const sceneName = this.project.scenes?.find(s => s.id === tl.filmMaker.sceneId)?.name || tl.filmMaker.sceneId
+          throw new Error(`La película «${tl.name}» pertenece a la escena «${sceneName}». Activa esa escena antes de reproducirla.`)
+        }
+        const cur = this.tls.find((r) => r.tl.id === tl.id)
+        if (cur) return cur.done
+        // Un nodo horneado solo puede pertenecer a una cinemática activa.
+        // Comprobar todo antes de mover Jolt o cambiar los controles del jugador.
+        const targets = tl.tracks.filter(tr => tr.kind === 'bake' && !tr.muted)
+        for (const tr of targets) {
+          if (this._tlBakeReservations.has(tr.node)) throw new Error(`Timeline: el nodo físico «${tr.node}» ya está reservado por otra cinemática`)
+          const obj = this.project.objects.find(o => o.id === tr.node)
+          const node = this.ed.nodes.get(tr.node)
+          const record = this._bodies?.find(b => b.id === tr.node)
+          if (obj?.type !== 'rigidbody3d' || !node || !record || !this.phys?.bi) throw new Error(`Timeline: falta RigidBody3D activo o Jolt para «${tr.node}»`)
+        }
+        const self = this
+        const r = new TimelineRunner(tl, this._tlHost(), { speed: +opts.speed > 0 ? +opts.speed : 1, from: +opts.from || 0, onEnd: (run, stopped) => self._tlEnded(run, stopped) })
+        r.cam = null
+        // Referencia previa local al Runner; no crea pila de cámaras ni cambia el contrato de ownership.
+        r._cameraBefore = this._cameraSource?.kind === 'held' || this._cameraSource?.kind === 'player' || this._cameraSource?.kind === 'pose'
+          ? { ...this._cameraSource } : { kind: 'base' }
+        r.cameraExit = opts.cameraExit ?? tl.cameraExit ?? null
+        r.lock = opts.lock ?? tl.lockPlayer
+        r.skippable = opts.skippable ?? tl.skippable
+        const originalNode = r.host.node
+        r.host = Object.assign(Object.create(r.host), {
+          camera: (p) => { r.cam = p; if (p) r.lastCamera = p },
+          bakeFrame: (time) => this._tlBakeAt(r, time),
+          node: (name, prop, value, options) => this._tlApplyNode(r, originalNode, name, prop, value, options),
+        })
+        try { this._tlChannelAcquire(r); this._tlBakeBegin(r, targets) }
+        catch (error) { this._tlChannelRelease(r); this._tlBakeRelease(r); throw error }
+        this.tls.push(r)
+        if (r.lock && this._tlLocks++ === 0) { this._tlCtl = this.control; this._tlLookCtl = this.lookControl; this.control = false; this.lookControl = false }
+        this.state.timeline = { name: tl.name, skippable: r.skippable }
+        r.update(0) // aplica ya la pose inicial: sin parpadeo de un fotograma
+        if (+opts.from > 0 && !r.finished) this._tlAutomationSync(r)
+        return r.done
+      },
+    
+      /** Identidad de propiedad local a la escena; ninguna posesión se serializa. */
+      _tlChannelKey(nodeId, prop) { return JSON.stringify([this.project.activeSceneId, nodeId, prop]) },
+      _tlChannelOwner(nodeId, prop) { return this._tlChannels?.get(this._tlChannelKey(nodeId, prop))?.run || null },
+      _tlAssertWritable(nodeId, prop) {
+        const owner = this._tlChannelOwner(nodeId, prop)
+        if (owner && owner !== this._tlWriting)
+          throw new Error(`Timeline: propiedad «${prop}» del nodo «${nodeId}» reservada por otra animación`)
+      },
+      /** Los canales tipados nuevos utilizan captura y restauración del propietario; luz conserva TB01. */
+      _tlChannelAcquire(run) {
+        const pending = [], seen = new Set()
+        for (const track of run.tl.tracks || []) {
+          if (track.muted || track.kind !== 'node' || !track.keys?.length ||
+              (!['light.energy', 'light.color', 'active'].includes(track.prop) && !PROPS[track.prop]?.ownerType)) continue
+          if (track.byId !== true || track.sceneId !== this.project.activeSceneId)
+            throw new Error(`Timeline: la pista «${track.name}» necesita nodo y escena vigentes`)
+          const spec = PROPS[track.prop]?.ownerType ? PROPS[track.prop] : null
+          const obj = this.project.objects.find(o => o.id === track.node && (track.prop === 'active' || o.type === (spec?.ownerType || 'light')))
+          const node = obj && this.ed.nodes.get(obj.id)
+          const ownsActivation = run.tl.tracks.some(other => !other.muted && other.kind === 'node' &&
+            other.prop === 'active' && other.byId === true && other.sceneId === this.project.activeSceneId &&
+            other.node === obj?.id && other.keys?.length)
+          if (!node || (track.prop !== 'active' && !this._nodeEnabled(obj) && !ownsActivation) ||
+              (track.prop === 'active' ? !nodeAnimationProperty(obj, 'active') : spec ? !nodeAnimationProperty(obj, track.prop) : !node.userData?.light))
+            throw new Error(`Timeline: destino no disponible «${track.node}»`)
+          const key = this._tlChannelKey(obj.id, track.prop)
+          if (seen.has(key) || this._tlChannels.has(key)) throw new Error(`Timeline: canal ocupado «${track.prop}» (${obj.id})`)
+          seen.add(key)
+          const light = spec || track.prop === 'active' ? null : this._lightHandle(obj)
+          if (!spec && track.prop !== 'active' && !light) throw new Error(`Timeline: lector de luz no disponible «${obj.id}»`)
+          const hadActiveOverride = track.prop === 'active' && Object.hasOwn(node.userData, '_lfRuntimeActive')
+          const snapshot = track.prop === 'active' ? node.userData._lfRuntimeActive ?? (obj.active !== false)
+            : spec ? spec.capture(node, obj) : track.prop === 'light.energy' ? light.energy : light.color
+          pending.push({ key, run, obj, node, prop: track.prop, spec, snapshot, hadActiveOverride, session: this._referenceSession })
+        }
+        run._tlChannelKeys = []
+        for (const record of pending) { this._tlChannels.set(record.key, record); run._tlChannelKeys.push(record.key) }
+      },
+      _tlApplyNode(run, apply, name, prop, value, opts) {
+        if (!['light.energy', 'light.color', 'active'].includes(prop) && !PROPS[prop]?.ownerType) return apply?.(name, prop, value, opts)
+        const key = this._tlChannelKey(name, prop), rec = this._tlChannels.get(key)
+        if (!rec || rec.run !== run || JSON.parse(key)[0] !== this.project.activeSceneId) return
+        if (this.ed.nodes.get(rec.obj.id) !== rec.node || !this.project.objects.includes(rec.obj) ||
+            (prop !== 'active' && !this._nodeEnabled(rec.obj))) return
+        this._tlWriting = run
+        try { return apply?.(name, prop, value, opts) }
+        finally { this._tlWriting = null }
+      },
+      /** Sincronización CSG en el reloj del Player existente: primero el BSP, después
+       *  las TriMeshShape3D explícitas que reciben el recorte. Nunca crear BodyID nuevo.
+       */
+      _tlSyncBrushes() {
+        const objects = this.project?.objects || []
+        const cutters = objects.filter(o => o.type === 'subtract' || o.type === 'meshSubtract')
+        if (!cutters.length) { this._tlCsgSig = null; return }
+        const byId = new Map(objects.map(o => [o.id,o]))
+        const participants = new Set()
+        for (const obj of objects) {
+          if (obj.type !== 'subtract' && obj.type !== 'meshSubtract' && obj.type !== 'primitive' && obj.type !== 'mesh') continue
+          const seen = new Set()
+          for (let cur=obj;cur;cur=byId.get(cur.parentId)) {
+            if (seen.has(cur.id)) break
+            seen.add(cur.id);participants.add(cur.id)
+          }
+        }
+        for (const cutter of cutters) if (cutter.type === 'meshSubtract') {
+          const selected = byId.get(cutter.props?.sourceId)
+          const source = selected?.props?.shape?.type === 'TriMeshShape3D' ? byId.get(selected.props.shape.sourceId) : selected
+          for (let cur=source, seen=new Set();cur && !seen.has(cur.id);cur=byId.get(cur.parentId)) {
+            seen.add(cur.id); participants.add(cur.id)
+          }
+        }
+        const active = (this.tls || []).some(r => !r.finished && (r.tl.tracks || []).some(tr =>
+          tr.kind === 'node' && !tr.muted && tr.byId === true &&
+          tr.sceneId === this.project.activeSceneId && participants.has(tr.node)
+        )) || cutters.some(o => Object.hasOwn(this.ed.nodes.get(o.id)?.userData || {},'timelineSubtractKind'))
+        if (!active && !this._tlCsgSig) return
+        // El CSG depende de la matriz relativa de cortador y receptor; ambos entran
+        // en la firma. Una clave de posición del receptor también actualiza el corte.
+        const sig = active ? JSON.stringify(objects.filter(o =>
+          o.type === 'subtract' || o.type === 'meshSubtract' || o.type === 'primitive' || o.type === 'mesh').map(o => {
+          const node = this.ed.nodes.get(o.id)
+          node?.updateWorldMatrix(true,false)
+          const s = node?.userData.visual?.scale
+          return [o.id, o.type === 'subtract' ? (node?.userData.timelineSubtractKind ?? o.kind) : o.kind,
+            ...(node?.matrixWorld?.elements || []).map(v=>Math.round(v*1e4)),
+            ...[s?.x,s?.y,s?.z].map(v=>Number.isFinite(v)?Math.round(v*1e4):v),
+            node?.userData._lfRuntimeActive ?? o.active]
+        })) : null
+        if (sig === this._tlCsgSig || this._tlCsgFault) return
+        const def = getDef('subtract')
+        try {
+          for (const obj of cutters) {
+            const node = this.ed.nodes.get(obj.id)
+            if (node && obj.type === 'subtract') def?.refreshShape(node,obj)
+          }
+          const changed = this.ed.refreshBrushes({timeline:active}) || []
+          this._nodeBodies?.syncCarvedSources(changed)
+          this._tlCsgSig = sig
+        } catch (error) {
+          this._tlCsgFault = true
+          // El renderer vuelve a la geometría autoral si Jolt rechaza la nueva forma.
+          try {
+            const changed = this.ed.refreshBrushes() || []
+            this._nodeBodies?.syncCarvedSources(changed)
+          } catch (restoreError) { this.game?.report?.(restoreError) }
+          this.game?.report?.(error)
+          return
+        }
+      },
+    
+      /** Una sesión, nodo o escena inválidos no retienen propiedad ni reciben snapshots. */
+      _tlChannelSweep() {
+        for (const [key, rec] of this._tlChannels || []) {
+          // Si esta misma cinemática desactiva el nodo, sus otros snapshots
+          // permanecen reservados para restaurarse al detener (sin escritor rival).
+          const animatedActivation = (rec.run?._tlChannelKeys || []).some(channelKey => {
+            const active = this._tlChannels.get(channelKey)
+            return active?.run === rec.run && active.prop === 'active' && active.obj === rec.obj
+          })
+          if (JSON.parse(key)[0] === this.project.activeSceneId && this._referenceSession === rec.session &&
+              this.project.objects.includes(rec.obj) && this.ed.nodes.get(rec.obj.id) === rec.node &&
+              (rec.prop === 'active' || this._nodeEnabled(rec.obj) || animatedActivation)) continue
+          this._tlChannels.delete(key)
+          if (rec.run._tlChannelKeys) rec.run._tlChannelKeys = rec.run._tlChannelKeys.filter(id => id !== key)
+        }
+      },
+      _tlChannelRelease(run, { restore = true } = {}) {
+        const activationOwners = new Set((run._tlChannelKeys || []).map(key => this._tlChannels.get(key))
+          .filter(rec => rec?.run === run && rec.prop === 'active').map(rec => rec.obj.id))
+        let restorePhysics = false
+        for (const key of run._tlChannelKeys || []) {
+          const rec = this._tlChannels.get(key)
+          if (!rec || rec.run !== run) continue
+          this._tlChannels.delete(key)
+          if (!restore || this._referenceSession !== rec.session || this.project.activeSceneId !== JSON.parse(key)[0] ||
+              !this.project.objects.includes(rec.obj) || this.ed.nodes.get(rec.obj.id) !== rec.node ||
+              (rec.prop !== 'active' && !this._nodeEnabled(rec.obj) && !activationOwners.has(rec.obj.id))) continue
+          try {
+            if (rec.prop === 'active') {
+              this._nodeActive(rec.obj.id, rec.snapshot)
+              if (!rec.hadActiveOverride) delete rec.node.userData._lfRuntimeActive
+            } else if (rec.spec) {
+              rec.spec.restore(rec.node, rec.snapshot, rec.obj)
+              if (rec.prop.startsWith('physics.') || rec.prop.startsWith('collision.')) restorePhysics = true
+              if (rec.obj.type === 'canvas' || rec.obj.type === 'sprite2d') this.state.spriteRev++
+            }
+            else { const light = this._lightHandle(rec.obj); if (light) light[rec.prop.slice(6)] = rec.snapshot }
+          }
+          catch (error) { this.game?.report?.(error) }
+        }
+        run._tlChannelKeys = []
+        // Restituye propiedades Jolt inmediatamente al detener; no depende de que
+        // el juego ejecute otro paso físico (por ejemplo si acaba de pausarse).
+        if (restorePhysics) {
+          this._nodeBodies?.syncTimelinePhysics()
+          this._nodeBodies?.spatial?.syncTimelineCharacterPhysics()
+        }
+        if (this._tlCsgSig) this._tlSyncBrushes()
+      },
+    
+      /** Voz automatizada propiedad de esta sesión, aislada de SFX y de otras cinemáticas. */
+      _tlAutomationPlay(run, key, group, elapsed = 0) {
+        const id = this.audio?.resolveClip(key.clip)
+        if (!id) return Promise.resolve(null)
+        const epoch = run._automationEpoch || 0
+        const seconds = Math.max(0, elapsed), rate = Math.max(0.01, run.speed)
+        return this.audio.engine.play(id, {
+          group, mode: 'ui', volume: key.fadeIn > seconds ? 0 : key.volume,
+          pitch: key.pitch * rate, loop: key.loop, offset: Math.max(0, (key.offset || 0) + seconds * key.pitch),
+          fx: key.fx, volumeAutomation: key.volumeAutomation, automationElapsed: seconds, automationRate: rate,
+        }).then(voice => {
+          if (!voice) return null
+          if (run.finished || (run._automationEpoch || 0) !== epoch) { voice.stop(); return null }
+          const record = { voice, key, ending: false }
+          ;(run._automationVoices ||= new Set()).add(record)
+          voice.done?.finally(() => run._automationVoices?.delete(record))
+          if (key.fadeIn > seconds) voice.ramp(key.volume, (key.fadeIn - seconds) / rate, 0)
+          if (run.paused) voice.pause()
+          return voice
+        })
+      },
+      _tlAutomationStop(run) {
+        run._automationEpoch = (run._automationEpoch || 0) + 1
+        for (const rec of run._automationVoices || []) rec.voice.stop()
+        run._automationVoices?.clear()
+      },
+      _tlAutomationUpdate(run) {
+        for (const rec of run._automationVoices || []) {
+          if (rec.ending) continue
+          const startFade = rec.key.t + rec.key.duration - (rec.key.fadeOut || 0)
+          if (run.time + 1e-6 >= startFade) {
+            rec.ending = true
+            rec.voice.stop(Math.max(0, (rec.key.t + rec.key.duration - run.time) / Math.max(0.01, run.speed)))
+          }
+        }
+      },
+      _tlAutomationSync(run) {
+        // Un seek no puede resucitar un clip detenido por una clave Stop posterior.
+        const actions = (run.tl.tracks || []).filter(track => track.kind === 'audio' && !track.muted)
+          .flatMap(track => track.keys || []).filter(key => key.t < run.time).sort((a,b) => a.t - b.t)
+        const active = []
+        for (const key of actions) {
+          const destination = resolveAudioGroup(this.audio?.engine?.cfg || this.project?.audio, key.group)
+          if (key.action === 'stop') {
+            if (destination.missing) continue
+            if (key.group === 'sfx' && !key.clip) active.length = 0
+            else for (let i=active.length-1;i>=0;i--) if (active[i].group === destination.id) active.splice(i,1)
+          } else if (key.action === 'play') active.push({ key, group: destination.id })
+        }
+        for (const {key,group} of active) {
+          if (!key.volumeAutomation?.length || !(key.duration > 0) || run.time >= key.t + key.duration) continue
+          this._tlAutomationPlay(run, key, group, run.time - key.t)
+            .catch(error => this.rt.toast(error.message, 'error', 5000))
+        }
+      },
+    
+      /** Solo los recursos con política declarada alteran la salida al concluir su Runner. */
+      _tlCameraExit(run, reason) {
+        const policy = run.cameraExit?.[reason]
+        if (!policy || !run.lastCamera || this._cameraSource?.kind === 'request' || this.film?.camera ||
+            this.tls.some(r => r !== run && !r.finished && r.cam)) return // Recursos vigentes: mismo fallback anterior.
+        const to = typeof policy === 'string' ? policy : policy.to
+        let next = null
+        if (to === 'keep') {
+          // Una pose libre no es una fuente viva. No congelar ni regresar automáticamente al FPS.
+          const track = [...run.tl.tracks].reverse().find(t => t.kind === 'camera' && !t.muted && t.keys?.some(k => k.t <= run.time))
+          const key = track && [...track.keys].filter(k => k.t <= run.time).sort((a,b) => b.t-a.t)[0]
+          if (key?.mode === 'camera3d' && key.sceneId === this.project.activeSceneId && this._cameraResolve({ sceneId:key.sceneId, id:key.node }))
+            next = { kind: 'held', source: { sceneId:key.sceneId, id:key.node } }
+          else if (key?.mode === 'player' && this.hasPlayer) next = { kind:'player' }
+          else { this._cameraWarn('tl:no-live:' + run.tl.id, `Timeline: no hay una fuente viva que mantener al salir de «${run.tl.name}»`); next = { kind:'empty' } }
+        } else if (to === 'camera3d') {
+          const source = { sceneId:policy.sceneId, id:policy.cameraId }
+          if (this._cameraResolve(source)) next = { kind:'held', source }
+        } else if (to === 'previous') {
+          const previous = run._cameraBefore
+          if (previous?.kind === 'held' && this._cameraResolve(previous.source)) next = previous
+          else if (previous?.kind === 'base' || previous?.kind === 'player' && this.hasPlayer || previous?.kind === 'pose') next = previous
+        } else if (to === 'player' && this.hasPlayer) next = { kind:'player' }
+        else if (to === 'pose') next = { kind:'pose', pose:run.lastCamera }
+        else if (to === 'base') next = { kind:'base' }
+        if (!next) { this._cameraWarn('tl:invalid-exit:' + run.tl.id, `Timeline: salida «${to}» no disponible para «${run.tl.name}»`); next = {kind:'empty'} }
+        this._cameraSource = next.kind === 'base' ? null : next
+        this._cameraBlend = null // Ninguna política de recurso implica un blend tácito.
+      },
+      _tlEnded(run, stopped = false) {
+        this._tlCameraExit(run, run.skipped ? 'skip' : stopped ? 'stop' : 'natural')
+        this._tlChannelRelease(run)
+        this._tlBakeRelease(run)
+        this.tls = this.tls.filter((r) => r !== run)
+        if (run.lock && --this._tlLocks === 0) { this.control = this._tlCtl; this.lookControl = this._tlLookCtl }
+        const top = this.tls.at(-1)
+        this.state.timeline = top ? { name: top.tl.name, skippable: top.skippable } : null
+      },
+      /** Reserva IDs sin alterar Jolt: el cuerpo sigue dinámico hasta el inicio de su bake. */
+      _tlBakeBegin(run, tracks) {
+        run.bakeTracks = tracks
+        run.bakeNodes = []
+        for (const tr of tracks) this._tlBakeReservations.set(tr.node, run)
+      },
+      /** Adquiere el control exactamente al cruzar start; también sirve para seek y loop. */
+      _tlBakeAt(run, time) {
+        for (const tr of run.bakeTracks || []) {
+          const owned = this._tlBakeOwners.get(tr.node) === run
+          if (time < tr.start) {
+            if (owned) this._tlBakeRestore(run, tr.node)
+            continue
+          }
+          if (owned) continue
+          if (this._tlBakeReservations.get(tr.node) !== run) throw new Error(`Timeline: reserva física perdida para «${tr.node}»`)
+          const id = tr.node, node = this.ed.nodes.get(id)
+          const body = this._bodies?.find(b => b.id === id)
+          if (!node || !body || !this.phys?.bi) throw new Error(`Timeline: el cuerpo físico «${id}» ya no está disponible`)
+          const B = this.phys.bodies, J = this.phys.J
+          const saved = { id, node, body, pos: node.position.toArray(), quat: node.quaternion.toArray(),
+            vel: B.velocityOf(body.item), angular: B.angularVelocityOf(body.item) }
+          this.phys.bi.SetMotionType(body.item.id, J.EMotionType_Kinematic, J.EActivation_Activate)
+          B.setVelocity(body.item, [0, 0, 0]); B.setAngularVelocity(body.item, [0, 0, 0])
+          run.bakeNodes.push(saved); this._tlBakeOwners.set(id, run)
+        }
+      },
+      /** Restituye pose, dinámica y velocidades al salir del intervalo o detener. */
+      _tlBakeRestore(run, id) {
+        if (this._tlBakeOwners.get(id) !== run) return
+        const index = run.bakeNodes.findIndex(b => b.id === id)
+        if (index < 0) return
+        const [saved] = run.bakeNodes.splice(index, 1)
+        this._tlBakeOwners.delete(id)
+        const { node, body } = saved
+        node.position.fromArray(saved.pos); node.quaternion.fromArray(saved.quat); node.updateMatrixWorld(true)
+        if (this.phys?.bi && this._bodies?.includes(body)) {
+          const B = this.phys.bodies, J = this.phys.J
+          node.updateWorldMatrix(true, false)
+          B.teleport(body.item, node.getWorldPosition(_p), node.getWorldQuaternion(_q))
+          this.phys.bi.SetMotionType(body.item.id, J.EMotionType_Dynamic, J.EActivation_Activate)
+          B.setVelocity(body.item, saved.vel); B.setAngularVelocity(body.item, saved.angular)
+        }
+      },
+      _tlBakeRelease(run) {
+        for (const saved of [...(run.bakeNodes || [])]) this._tlBakeRestore(run, saved.id)
+        for (const tr of run.bakeTracks || []) if (this._tlBakeReservations.get(tr.node) === run) this._tlBakeReservations.delete(tr.node)
+        run.bakeTracks = []; run.bakeNodes = []
+      },
+      /** Reafirma el resultado al final del frame: scripts externos no desplazan la toma horneada. */
+      _tlBakeHold() {
+        for (const r of this.tls || []) if (!r.finished) {
+          for (const tr of r.tl.tracks) if (tr.kind === 'bake' && !tr.muted) {
+            const pose = sampleBakeTrack(tr, r.time)
+            if (pose) r.host.bake?.(tr.node, pose)
+          }
+        }
+      },
+      _tlRunner(name) { return name == null || name === '' ? this.tls.at(-1) : this.tls.find((r) => r.tl.id === this._tlFind(name)?.id) },
+      timelineStop(name) { const r = this._tlRunner(name); if (r) r.stop(); return !!r },
+      timelineSkip(name) { const r = this._tlRunner(name); if (r && r.skippable) { r.skip(); return true } return false },
+      timelineControl(name, what, v) {
+        const r = this._tlRunner(name); if (!r) return false
+        if (what === 'pause') r.pause(); else if (what === 'resume') r.resume(); else if (what === 'seek') r.seek(v); else if (what === 'speed') {
+          r.speed = Math.max(0.01, +v || 1)
+          for (const rec of r._automationVoices || []) {
+            const sourceTime = rec.voice.time
+            rec.voice.offset = sourceTime
+            rec.voice.t0 = rec.voice.engine.ctx.currentTime
+            rec.voice.setPitch(rec.key.pitch * r.speed)
+            rec.voice.setAutomationPosition(r.time - rec.key.t, r.speed)
+          }
+        }
+        return true
+      },
+      timelineInfo(name) { const r = this._tlRunner(name); return r ? { name: r.tl.name, time: r.time, duration: r.tl.duration, paused: r.paused, speed: r.speed, blocked: r.blockers > 0 } : null },
+    
+      /** Cada fotograma: avanza los timelines y deja la cámara cinemática si hay alguna activa. */
+      _tlUpdate(dt) { this._tlChannelSweep(); for (const r of [...this.tls]) r.update(dt) },
+      _tlCamera(cam) {
+        const r = [...this.tls].reverse().find((x) => x.cam)
+        if (r) {
+          const p = r.cam
+          cam.position.set(p.pos[0], p.pos[1], p.pos[2]); cam.quaternion.copy(p.quat)
+          setCameraFov(cam, p.fov, 'vertical')
+          this._tlFov = true
+          this._profCamera(p.profile)
+        } // Sin pista activa la cámara base ya fijó su FOV; no sobrescribir el FOV de Camera3D principal.
+      },
+      _tlReset() {
+        for (const r of [...(this.tls || [])]) { this._tlChannelRelease(r, { restore: false }); this._tlBakeRelease(r); this._tlAutomationStop(r); r.finished = true; r.host.camera?.(null) }
+        if (this._tlLocks > 0) { this.control = this._tlCtl; this.lookControl = this._tlLookCtl }
+        this.tls = []; this._tlChannels.clear(); this._tlWriting = null; this._tlCsgSig = null; this._tlCsgFault = false; this._tlBakeOwners.clear(); this._tlBakeReservations.clear(); this._tlLocks = 0; this.state.letterbox = 0; this.state.caption = null; this.state.timeline = null
+      },
+    
+      _tlHost() {
+        const self = this
+        const warn = (k, msg) => { if (self._tlWarned.has(k)) return; self._tlWarned.add(k); self.rt.toast(msg, 'error', 5000) }
+        return {
+          camera: () => {},
+          resolveCamera(k) {
+            if (k.mode === 'camera3d') {
+              const pose = resolveCamera3D(k, self.project.activeSceneId, self.project.objects, self.ed.nodes)
+              const warningId = 'camera3d:' + JSON.stringify([k.sceneId, k.node])
+              if (pose) self._tlWarned.delete(warningId)
+              else warn(warningId, `Timeline: Camera3D vinculada no disponible (${k.node || 'sin asignar'})`)
+              return pose
+            }
+            if (k.mode === 'player') {
+              _e.set(self.pitch, self.yaw, 0, 'YXZ')
+              return { pos: [self.pos.x, self.pos.y + self.body.eyeHeight, self.pos.z], quat: _q.setFromEuler(_e).clone(), fov: verticalFov(self.g.fov, self.cam.aspect) }
+            }
+            const o = self._find(k.node)
+            if (!o) { warn('cam:' + k.node, `Timeline: no existe la cámara «${k.node || '(sin nombre)'}»`); return { pos: k.pos, quat: quatFromRot(k.rot), fov: k.fov } }
+            const m = self.ed.worldMatrix(o.id); m.decompose(_p, _q, _s)
+            return { pos: _p.toArray(), quat: _q.clone(), fov: o.type === 'camera' ? o.props?.fov || 70 : k.fov, profile: o.type === 'camera' ? o.props?.profile || '' : '' }
+          },
+          bake(id, pose) {
+            // Identidad estricta: jamás resolver nombres en una pista importada por ID.
+            if (!self._tlBakeOwners.has(id)) return
+            const node = self.ed.nodes.get(id), body = self._bodies?.find(b => b.id === id)
+            if (!node || !body) { warn('bake:' + id, `Timeline: falta cuerpo físico «${id}»`); return }
+            node.position.fromArray(pose.pos); node.quaternion.fromArray(pose.quat); node.updateMatrixWorld(true)
+            if (self.phys?.bodies) {
+              node.updateWorldMatrix(true, false)
+              self.phys.bodies.teleport(body.item, node.getWorldPosition(_p), node.getWorldQuaternion(_q))
+            }
+          },
+          node(name, prop, v, { byId = false, sceneId = null } = {}) {
+            const o = byId ? self.project.objects.find(n => n.id === name) : self._find(name), node = o && self.ed.nodes.get(o.id)
+            if (!node) { warn('node:' + name, `Timeline: no existe el nodo «${name}»`); return }
+            if (sceneId && (sceneId !== self.project.activeSceneId || o.id !== name)) return
+            const custom = nodeAnimationProperty(o, prop)
+            if (prop === 'active') {
+              if (byId && sceneId === self.project.activeSceneId &&
+                  (node.userData._lfRuntimeActive ?? (o.active !== false)) !== !!v) self._nodeActive(o.id, !!v)
+              return
+            }
+            if (custom?.ownerType) {
+              if (byId && sceneId === self.project.activeSceneId) {
+                custom.apply(node, v, o)
+                if (o.type === 'canvas' || o.type === 'sprite2d') self.state.spriteRev++
+              }
+              return
+            }
+            if (prop === 'light.energy' || prop === 'light.color') { const light = self._lightHandle(o); if (light) light[prop.slice(6)] = v; return }
+            if (prop === 'visible') { if ((node.userData._lfRuntimeVisible ?? (o.visible !== false)) !== v) self._nodeVisible(o.id, v); return }
+            if (prop === 'position') { node.position.set(v[0], v[1], v[2]); node.updateMatrixWorld(true); self.phys?.syncNode(node) }
+            else if (prop === 'rotation') { node.rotation.order = 'YXZ'; node.rotation.set(v[0] * DEG, v[1] * DEG, v[2] * DEG); node.updateMatrixWorld(true); self.phys?.syncNode(node) }
+            else if (prop === 'scale') { (node.userData.visual || node).scale.set(v[0], v[1], v[2]); node.updateMatrixWorld(true) }
+          },
+          audio(k, run) {
+            if (!self.game) return
+            const destination = resolveAudioGroup(self.audio?.engine?.cfg || self.project?.audio, k.group)
+            if (destination.missing) warn('bus:' + destination.reference, `Timeline: bus de audio ausente «${destination.reference}»; reproducción en SFX`)
+            // Las paradas dirigidas a buses eliminados no pueden detener otras voces en SFX.
+            if (k.action === 'stop' && destination.missing) return
+            if (k.action === 'play' && k.volumeAutomation?.length && k.duration > 0 && run)
+              return self._tlAutomationPlay(run, k, destination.id)
+            if (k.action === 'play' && (k.offset > 0 || k.fadeIn > 0 || k.duration > 0)) { // clip de una pista de audio (Nether Film Maker): desde un segundo, con fundidos y duración
+              const id = self.audio?.resolveClip(k.clip)
+              if (!id) { warn('au:' + k.clip, `Timeline: no existe el clip de audio «${k.clip}»`); return }
+              return self.audio.engine.play(id, { group: destination.id, mode: 'ui', volume: k.fadeIn > 0 ? 0 : k.volume, pitch: k.pitch, loop: k.loop, offset: k.offset, fx: k.fx }).then((v) => {
+                if (!v) return
+                if (k.fadeIn > 0) v.ramp(k.volume, k.fadeIn, 0)
+                if (k.duration > 0) self.timers.push({ t: Math.max(0, k.duration - k.fadeOut), r: () => v.stop(k.fadeOut) })
+              })
+              return
+            }
+            const cmd = k.action === 'stop' ? { code: 'soundStop', p: { group: k.group === 'sfx' && !k.clip ? '' : destination.id, fade: k.fade } } : { code: 'sound', p: { clip: k.clip, group: destination.id, volume: k.volume, pitch: k.pitch, loop: k.loop, fx: k.fx, wait: false } }
+            self.game.run([cmd], { name: 'Timeline' })
+          },
+          audioUpdate(run) { self._tlAutomationUpdate(run) },
+          audioPause(run) { for (const rec of run._automationVoices || []) rec.voice.pause() },
+          audioResume(run) { for (const rec of run._automationVoices || []) rec.voice.resume() },
+          audioSeek(run) { self._tlAutomationStop(run); self._tlAutomationSync(run) },
+          audioLoop(run) { self._tlAutomationStop(run) },
+          audioStop(run) { self._tlAutomationStop(run) },
+          commands(list, { name }) { return self.game.run(list, { name: 'Timeline: ' + name }) },
+          method(nodeId, method, args) {
+            // Identidad estricta: nunca buscar métodos por nombre de nodo, aunque coincida con un ID eliminado.
+            const obj = self.project.objects.find(o => o.id === nodeId)
+            if (!obj || !self.ed.nodes.has(nodeId)) throw new Error(`Timeline: nodo receptor no disponible: ${nodeId}`)
+            if (!Array.isArray(args)) throw new Error('Timeline: los argumentos del método deben ser una lista')
+            const handle = self._nodeHandle(nodeId)
+            if (!handle) throw new Error(`Timeline: nodo receptor inactivo: ${nodeId}`)
+            return handle.call(method, ...args) // NodeScriptRuntime valida instancia, método ambiguo y ciclo de vida.
+          },
+          letterbox(v) { self.state.letterbox = v },
+          interrupt() {
+            const pl = self.state
+            pl.caption = null
+            if (pl.dialog) { const d = pl.dialog; pl.dialog = null; d.resolve?.() }
+            if (pl.choices) { const c = pl.choices; pl.choices = null; c.resolve?.(-1) }
+          },
+          error: (e) => self.game?.report(e),
+        }
+      },
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-post-s01-g001.mjs:51:70)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: POST-37: un cambio de escena limpia override temporal
+ok 128 - POST-37: un cambio de escena limpia override temporal
+  ---
+  duration_ms: 0.281084
+  type: 'test'
+  ...
+# Subtest: POST-38: cambios gráficos respetan la prioridad
+ok 129 - POST-38: cambios gráficos respetan la prioridad
+  ---
+  duration_ms: 0.220412
+  type: 'test'
+  ...
+# Subtest: POST-39: .lfproj exporta datos de perfiles JSON
+ok 130 - POST-39: .lfproj exporta datos de perfiles JSON
+  ---
+  duration_ms: 0.214123
+  type: 'test'
+  ...
+# Subtest: POST-40: .levelpackage conserva el tipo único de recurso
+ok 131 - POST-40: .levelpackage conserva el tipo único de recurso
+  ---
+  duration_ms: 0.177869
+  type: 'test'
+  ...
+# Subtest: POST-41: importación directa JSON normaliza campos
+ok 132 - POST-41: importación directa JSON normaliza campos
+  ---
+  duration_ms: 0.231129
+  type: 'test'
+  ...
+# Subtest: POST-42: menú de Assets ofrece .post
+ok 133 - POST-42: menú de Assets ofrece .post
+  ---
+  duration_ms: 0.356558
+  type: 'test'
+  ...
+# Subtest: POST-43: transición temporal actualiza el render interpolado
+ok 134 - POST-43: transición temporal actualiza el render interpolado
+  ---
+  duration_ms: 0.274043
+  type: 'test'
+  ...
+# Subtest: POST-44: terminar una transición llega exactamente al perfil
+ok 135 - POST-44: terminar una transición llega exactamente al perfil
+  ---
+  duration_ms: 0.187793
+  type: 'test'
+  ...
+# Subtest: POST-45: clear interpola hasta el fallback activo
+ok 136 - POST-45: clear interpola hasta el fallback activo
+  ---
+  duration_ms: 0.188344
+  type: 'test'
+  ...
+# Subtest: POST-46: sin inicializar no se inventa perfil
+ok 137 - POST-46: sin inicializar no se inventa perfil
+  ---
+  duration_ms: 0.097537
+  type: 'test'
+  ...
+# Subtest: PV-01 · interior de una caja aplica el peso completo
+ok 138 - PV-01 · interior de una caja aplica el peso completo
+  ---
+  duration_ms: 1.393102
+  type: 'test'
+  ...
+# Subtest: PV-02 · fuera de caja sin margen = cero
+ok 139 - PV-02 · fuera de caja sin margen = cero
+  ---
+  duration_ms: 0.139321
+  type: 'test'
+  ...
+# Subtest: PV-03 · punto a mitad del margen tiene mezcla 0.5
+ok 140 - PV-03 · punto a mitad del margen tiene mezcla 0.5
+  ---
+  duration_ms: 0.170768
+  type: 'test'
+  ...
+# Subtest: PV-04 · borde exterior termina en cero
+ok 141 - PV-04 · borde exterior termina en cero
+  ---
+  duration_ms: 0.098318
+  type: 'test'
+  ...
+# Subtest: PV-05 · peso se limita al intervalo 0..1
+ok 142 - PV-05 · peso se limita al intervalo 0..1
+  ---
+  duration_ms: 0.144569
+  type: 'test'
+  ...
+# Subtest: PV-06 · peso cero desactiva influencia
+ok 143 - PV-06 · peso cero desactiva influencia
+  ---
+  duration_ms: 0.088233
+  type: 'test'
+  ...
+# Subtest: PV-07 · esfera interior por escala mayor
+ok 144 - PV-07 · esfera interior por escala mayor
+  ---
+  duration_ms: 0.190427
+  type: 'test'
+  ...
+# Subtest: PV-08 · esfera exterior aplica distancia de mezcla
+ok 145 - PV-08 · esfera exterior aplica distancia de mezcla
+  ---
+  duration_ms: 0.103476
+  type: 'test'
+  ...
+# Subtest: PV-09 · rotación de caja respeta la dirección del eje
+ok 146 - PV-09 · rotación de caja respeta la dirección del eje
+  ---
+  duration_ms: 0.612344
+  type: 'test'
+  ...
+# Subtest: PV-10 · volumen desplazado mide desde su centro
+ok 147 - PV-10 · volumen desplazado mide desde su centro
+  ---
+  duration_ms: 0.526594
+  type: 'test'
+  ...
+# Subtest: PV-11 · no hay objetos: no se altera render
+ok 148 - PV-11 · no hay objetos: no se altera render
+  ---
+  duration_ms: 0.388837
+  type: 'test'
+  ...
+# Subtest: PV-12 · sin cámara activa no crea influencia
+ok 149 - PV-12 · sin cámara activa no crea influencia
+  ---
+  duration_ms: 0.116526
+  type: 'test'
+  ...
+# Subtest: PV-13 · perfil inexistente no sustituye render
+ok 150 - PV-13 · perfil inexistente no sustituye render
+  ---
+  duration_ms: 0.287063
+  type: 'test'
+  ...
+# Subtest: PV-14 · volumen desactivado se ignora
+ok 151 - PV-14 · volumen desactivado se ignora
+  ---
+  duration_ms: 0.102214
+  type: 'test'
+  ...
+# Subtest: PV-15 · volumen oculto se ignora
+ok 152 - PV-15 · volumen oculto se ignora
+  ---
+  duration_ms: 0.177648
+  type: 'test'
+  ...
+# Subtest: PV-16 · volumen fuera de escena se ignora
+ok 153 - PV-16 · volumen fuera de escena se ignora
+  ---
+  duration_ms: 0.135534
+  type: 'test'
+  ...
+# Subtest: PV-17 · se aplica efecto existente de un .post
+ok 154 - PV-17 · se aplica efecto existente de un .post
+  ---
+  duration_ms: 0.478672
+  type: 'test'
+  ...
+# Subtest: PV-18 · la mitad del peso mezcla contra Render
+ok 155 - PV-18 · la mitad del peso mezcla contra Render
+  ---
+  duration_ms: 1.172109
+  type: 'test'
+  ...
+# Subtest: PV-19 · mayor prioridad domina en superposición
+ok 156 - PV-19 · mayor prioridad domina en superposición
+  ---
+  duration_ms: 0.229626
+  type: 'test'
+  ...
+# Subtest: PV-20 · la prioridad no depende del orden de nodos
+ok 157 - PV-20 · la prioridad no depende del orden de nodos
+  ---
+  duration_ms: 0.736912
+  type: 'test'
+  ...
+# Subtest: PV-21 · empate se decide por id, no por orden de los datos
+ok 158 - PV-21 · empate se decide por id, no por orden de los datos
+  ---
+  duration_ms: 6.247057
+  type: 'test'
+  ...
+# Subtest: PV-22 · .profile anterior funciona en volumen
+ok 159 - PV-22 · .profile anterior funciona en volumen
+  ---
+  duration_ms: 0.147052
+  type: 'test'
+  ...
+# Subtest: PV-23 · tiempo del volumen más prioritario
+ok 160 - PV-23 · tiempo del volumen más prioritario
+  ---
+  duration_ms: 0.136005
+  type: 'test'
+  ...
+# Subtest: PV-24 · renderChanged evita repetir los ajustes idénticos
+ok 161 - PV-24 · renderChanged evita repetir los ajustes idénticos
+  ---
+  duration_ms: 0.229035
+  type: 'test'
+  ...
+# Subtest: PV-25 · sin objeto físico no se consultan colisiones Jolt
+ok 162 - PV-25 · sin objeto físico no se consultan colisiones Jolt
+  ---
+  duration_ms: 0.512444
+  type: 'test'
+  ...
+# Subtest: PV-26 · nodo inscrito en menú Añadir e Inspector
+ok 163 - PV-26 · nodo inscrito en menú Añadir e Inspector
+  ---
+  duration_ms: 0.617362
+  type: 'test'
+  ...
+# Subtest: PV-27 · el Inspector permite todos los parámetros de mezcla
+ok 164 - PV-27 · el Inspector permite todos los parámetros de mezcla
+  ---
+  duration_ms: 0.779476
+  type: 'test'
+  ...
+# Subtest: PV-28 · runtime consulta volúmenes después de resolver la cámara efectiva
+ok 165 - PV-28 · runtime consulta volúmenes después de resolver la cámara efectiva
+  ---
+  duration_ms: 0.135174
+  type: 'test'
+  ...
+# Subtest: PV-29 · Play esconde el gizmo sin ocultar el volumen
+ok 166 - PV-29 · Play esconde el gizmo sin ocultar el volumen
+  ---
+  duration_ms: 0.152029
+  type: 'test'
+  ...
+# Subtest: PV-30 · editor comparte exactamente el resolvedor de volumen
+ok 167 - PV-30 · editor comparte exactamente el resolvedor de volumen
+  ---
+  duration_ms: 0.228165
+  type: 'test'
+  ...
+# Subtest: PV-31 · script explícito prevalece sobre volúmenes
+ok 168 - PV-31 · script explícito prevalece sobre volúmenes
+  ---
+  duration_ms: 0.320994
+  type: 'test'
+  ...
+# Subtest: PV-32 · clear vuelve a la mezcla espacial
+ok 169 - PV-32 · clear vuelve a la mezcla espacial
+  ---
+  duration_ms: 0.209857
+  type: 'test'
+  ...
+# Subtest: PV-33 · se conserva el render original sin mutaciones
+ok 170 - PV-33 · se conserva el render original sin mutaciones
+  ---
+  duration_ms: 0.131828
+  type: 'test'
+  ...
+# Subtest: PV-34 · los nodos no participan en horneado ni prefab graphic
+ok 171 - PV-34 · los nodos no participan en horneado ni prefab graphic
+  ---
+  duration_ms: 0.113612
+  type: 'test'
+  ...
+# Subtest: PV-35 · sin volúmenes el runtime no interpola ni reconstruye passes extras
+ok 172 - PV-35 · sin volúmenes el runtime no interpola ni reconstruye passes extras
+  ---
+  duration_ms: 0.122655
+  type: 'test'
+  ...
+# Subtest: PV-36 · un padre oculto anula el volumen
+ok 173 - PV-36 · un padre oculto anula el volumen
+  ---
+  duration_ms: 0.089035
+  type: 'test'
+  ...
+# Subtest: PV-37 · entrada temporal interpolada sin saltar al destino
+ok 174 - PV-37 · entrada temporal interpolada sin saltar al destino
+  ---
+  duration_ms: 0.194754
+  type: 'test'
+  ...
+# Subtest: PV-38 · salida temporal continúa varios fotogramas
+ok 175 - PV-38 · salida temporal continúa varios fotogramas
+  ---
+  duration_ms: 0.244989
+  type: 'test'
+  ...
+# Subtest: PV-39 · cambio de cámara cambia la influencia espacial
+ok 176 - PV-39 · cambio de cámara cambia la influencia espacial
+  ---
+  duration_ms: 0.13268
+  type: 'test'
+  ...
+# Subtest: SFT-01: escena histórica sin config no recibe nuevos fades
+ok 177 - SFT-01: escena histórica sin config no recibe nuevos fades
+  ---
+  duration_ms: 1.432772
+  type: 'test'
+  ...
+# Subtest: SFT-02: nuevas escenas reciben entrada, salida, color y ritmo declarados
+ok 178 - SFT-02: nuevas escenas reciben entrada, salida, color y ritmo declarados
+  ---
+  duration_ms: 0.228144
+  type: 'test'
+  ...
+# Subtest: SFT-03: duplicar escena conserva su transición sin compartir referencia
+ok 179 - SFT-03: duplicar escena conserva su transición sin compartir referencia
+  ---
+  duration_ms: 0.13946
+  type: 'test'
+  ...
+# Subtest: SFT-04: entradas inválidas no entran en el render ni valores negativos
+ok 180 - SFT-04: entradas inválidas no entran en el render ni valores negativos
+  ---
+  duration_ms: 0.135585
+  type: 'test'
+  ...
+# Subtest: SFT-05: cero explícito prevalece sobre Fade In/Out configurados
+ok 181 - SFT-05: cero explícito prevalece sobre Fade In/Out configurados
+  ---
+  duration_ms: 0.144478
+  type: 'test'
+  ...
+# Subtest: SFT-06: fadeState conserva una duración y curva consistente
+ok 182 - SFT-06: fadeState conserva una duración y curva consistente
+  ---
+  duration_ms: 0.664944
+  type: 'test'
+  ...
+# Subtest: SFT-07: la metadata se guarda en project.scenes y se edita con historial
+not ok 183 - SFT-07: la metadata se guarda en project.scenes y se edita con historial
+  ---
+  duration_ms: 1.676741
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /scenes: JSON\.stringify\(toRaw\(p\.scenes \|\| \[\]\)\)/. Input:
+    
+    "import { activePlayWorld } from '../editor/play-world.js'\n" +
+      '// Historial (deshacer / rehacer) y marca de «cambios sin guardar». Solo depende del estado; lo que necesita del resto del almacén\n' +
+      '// (guardar, saber si hay carpeta en disco, sincronizar piezas de terreno) se inyecta con configureHistory() desde store.js: así no hay ciclos.\n' +
+      "import { strictJson } from '../../engine/runtime/numeric-integrity.js'\n" +
+      "import { toRaw } from '@vue/reactivity'\n" +
+      "import { authoredSceneTree } from '../../engine/runtime/scene/instances.js'\n" +
+      "import { store } from './state.js'\n" +
+      "import { debounce } from '../../engine/runtime/util.js'\n" +
+      "import { nextNativeRevision } from '../cinematic-resource.js'\n" +
+      "import { validateNodeTree } from '../../engine/runtime/nodes/hierarchy.js'\n" +
+      '\n' +
+      'const hooks = {}\n' +
+      '/** { save(), hasDisk(), syncPieces() } — los pone store.js al cargarse. */\n' +
+      'export function configureHistory(h) { Object.assign(hooks, h) }\n' +
+      '\n' +
+      '// ---------- historial (deshacer / rehacer) ----------\n' +
+      'let hist = { stack: [], index: -1 }\n' +
+      'let lastTerrainRef = null\n' +
+      '\n' +
+      'function updateHistFlags() {\n' +
+      '  store.canUndo = hist.index > 0\n' +
+      '  store.canRedo = hist.index < hist.stack.length - 1\n' +
+      '}\n' +
+      '\n' +
+      'function captureEntry(label, withTerrain) {\n' +
+      '  const p = store.project\n' +
+      '  const terrain = withTerrain || !lastTerrainRef ? store.editor.snapshotTerrain() : lastTerrainRef\n' +
+      '  lastTerrainRef = terrain\n' +
+      '  const { occlusionBake, ...environment } = toRaw(p.environment)\n' +
+      '  const tree = authoredSceneTree(p)\n' +
+      '  return {\n' +
+      '    label, objects: strictJson(toRaw(tree.objects)), signalConnections: strictJson(toRaw(tree.signalConnections)), scenes: strictJson(toRaw(p.scenes || [])),\n' +
+      "    ...(Object.hasOwn(p, 'meshes') ? { meshes: strictJson(toRaw(p.meshes || [])) } : {}), materials: strictJson(toRaw(p.materials || [])), ...(Object.hasOwn(p, 'vfx') ? { vfx: strictJson(toRaw(p.vfx)) } : {}),\n" +
+      "    ...(Object.hasOwn(p, 'folders') ? { folders: strictJson(toRaw(p.folders)) } : {}),\n" +
+      '    profiles: strictJson(toRaw(p.profiles || [])), gameManagers: strictJson(toRaw(p.gameManagers || [])),\n' +
+      '    // Una película importa clips, pistas, recursos y mezclador además de objetos. Undo debe revertir todo el conjunto.\n' +
+      '    cinematics: strictJson(toRaw(p.cinematics || [])),\n' +
+      '    timelines: strictJson(toRaw(p.timelines || [])), animations: strictJson(toRaw(p.animations || [])), captures: strictJson(toRaw(p.captures || [])),\n' +
+      '    assets: strictJson(toRaw(p.assets || [])), models: strictJson(toRaw(p.models || [])),\n' +
+      '    render: strictJson(toRaw(p.render || {})), audio: strictJson(toRaw(p.audio || {})),\n' +
+      '    // El horneado se reemplaza completo. Las entradas comparten su tabla de solo lectura.\n' +
+      '    env: strictJson(environment), occlusionBake, terrain,\n' +
+      '    selectedId: store.selectedId, selectedIds: [...store.selectedIds],\n' +
+      '    edit: store.editor?.editSnapshot?.() ?? null,\n' +
+      '  }\n' +
+      '}\n' +
+      '\n' +
+      'export function resetHistory() {\n' +
+      '  if (activePlayWorld()) return false\n' +
+      '  hist = { stack: [], index: -1 }\n' +
+      '  lastTerrainRef = null\n' +
+      '  if (store.project && store.editor) {\n' +
+      "    hist.stack.push(captureEntry('Inicio', true))\n" +
+      '    hist.index = 0\n' +
+      '  }\n' +
+      '  updateHistFlags()\n' +
+      '}\n' +
+      '\n' +
+      'let autosaveGeneration = 0\n' +
+      'const autosave = debounce((generation) => {\n' +
+      '  if (generation === autosaveGeneration) hooks.save?.()\n' +
+      '}, 1400)\n' +
+      'export const cancelPendingAutosave = () => { autosaveGeneration++ }\n' +
+      'export function resumePendingAutosave() {\n' +
+      "  if (!activePlayWorld() && store.project && store.unsavedChanges && store.saveState === 'dirty') autosave(autosaveGeneration)\n" +
+      '}\n' +
+      '\n' +
+      'export function markDirty() {\n' +
+      '  if (activePlayWorld()) return false\n' +
+      '  if (!store.project || store.locked) return\n' +
+      '  store.unsavedChanges = true\n' +
+      '  store.pendingRevision++\n' +
+      '  hooks.markPending?.(store.project.id)\n' +
+      "  store.saveState = 'dirty'\n" +
+      "  if (hooks.hasDisk?.() && store.disk.state === 'saved') store.disk.state = 'dirty' // el archivo en disco también quedó atrasado\n" +
+      '  autosave(autosaveGeneration)\n' +
+      '}\n' +
+      '\n' +
+      '/** Registra un punto de deshacer. `terrain: true` si cambió el terreno. */\n' +
+      "export function commit(label = 'Cambio', { terrain = false, scriptDelta = null, streamDelta = null } = {}) {\n" +
+      '  if (activePlayWorld()) return false\n' +
+      '  if (!store.project) return\n' +
+      '  const entry = captureEntry(label, terrain)\n' +
+      '  hist.stack.length = hist.index + 1\n' +
+      '  if (streamDelta) entry.streamDelta = streamDelta\n' +
+      '  if (scriptDelta) entry.scriptDelta = { ...scriptDelta, projectId: store.project.id }\n' +
+      '  hist.stack.push(entry)\n' +
+      '  if (hist.stack.length > 60) hist.stack.shift()\n' +
+      '  hist.index = hist.stack.length - 1\n' +
+      '  updateHistFlags()\n' +
+      '  markDirty()\n' +
+      '}\n' +
+      '\n' +
+      '/** El guardado de FilmMaker no debe convertirse en un Undo falso del Editor:\n' +
+      ' * actualiza en el historial las proyecciones de recursos ya presentes, sin tocar el resto de la escena. */\n' +
+      'export function synchronizeCinematicHistory(id, resource, timeline) {\n' +
+      '  if (activePlayWorld()) return false\n' +
+      '  const currentResource = JSON.parse(JSON.stringify(toRaw(resource)))\n' +
+      '  const currentTimeline = timeline ? JSON.parse(JSON.stringify(toRaw(timeline))) : null\n' +
+      '  for (const entry of hist.stack) {\n' +
+      "    const resources = JSON.parse(entry.cinematics || '[]')\n" +
+      '    if (!resources.some(c => c.id === id)) continue\n' +
+      '    entry.cinematics = JSON.stringify(resources.map(c => c.id === id ? currentResource : c))\n' +
+      "    const timelines = JSON.parse(entry.timelines || '[]')\n" +
+      '      .filter(t => t.filmMaker?.nativeResourceId !== id)\n' +
+      '    if (currentTimeline) timelines.push(currentTimeline)\n' +
+      '    entry.timelines = JSON.stringify(timelines)\n' +
+      '  }\n' +
+      '}\n' +
+      '\n' +
+      'function restoreEntryScene(e, selection) {\n' +
+      '  const p = store.project\n' +
+      '  const objects = JSON.parse(e.objects)\n' +
+      '  validateNodeTree(objects)\n' +
+      '  p.objects = objects\n' +
+      "  p.signalConnections = JSON.parse(e.signalConnections || '[]')\n" +
+      '  if (e.scenes) p.scenes = JSON.parse(e.scenes)\n' +
+      '  // Proyectos antiguos no tenían el campo meshes: restaurar su forma original.\n' +
+      '  if (e.meshes !== undefined) p.meshes = JSON.parse(e.meshes)\n' +
+      '  else delete p.meshes\n' +
+      "  p.materials = JSON.parse(e.materials || '[]')\n" +
+      '  if (e.vfx !== undefined) p.vfx = JSON.parse(e.vfx)\n' +
+      '  else delete p.vfx\n' +
+      '  if (e.folders !== undefined) p.folders = JSON.parse(e.folders)\n' +
+      '  else delete p.folders\n' +
+      "  p.profiles = JSON.parse(e.profiles || '[]')\n" +
+      "  p.gameManagers = JSON.parse(e.gameManagers || '[]')\n" +
+      '  if (e.cinematics) {\n' +
+      '    const previous = new Map((p.cinematics || []).map(c => [c.id, c]))\n' +
+      '    p.cinematics = JSON.parse(e.cinematics).map(c => {\n' +
+      '      const old = previous.get(c.id)\n' +
+      '      // Deshacer/Rehacer una operación sobre Assets invalida ediciones abiertas en FilmMaker.\n' +
+      '      // Un token restaurado literalmente podría reautorizar una sesión obsoleta.\n' +
+      '      return (!old || old.revision !== c.revision || old.name !== c.name || old.folder !== c.folder)\n' +
+      '        ? { ...c, revision: nextNativeRevision() } : c\n' +
+      '    })\n' +
+      '  }\n' +
+      '  if (e.timelines) p.timelines = JSON.parse(e.timelines)\n' +
+      '  if (e.animations) p.animations = JSON.parse(e.animations)\n' +
+      '  if (e.captures) p.captures = JSON.parse(e.captures)\n' +
+      '  if (e.assets) p.assets = JSON.parse(e.assets)\n' +
+      '  if (e.models) p.models = JSON.parse(e.models)\n' +
+      '  if (e.render) p.render = JSON.parse(e.render)\n' +
+      '  if (e.audio) p.audio = JSON.parse(e.audio)\n' +
+      '  p.environment = JSON.parse(e.env)\n' +
+      '  if (e.occlusionBake) p.environment.occlusionBake = e.occlusionBake\n' +
+      '  const terrainChanged = e.terrain !== lastTerrainRef\n' +
+      '  if (terrainChanged) {\n' +
+      '    store.editor.restoreTerrain(e.terrain)\n' +
+      '    p.terrain.layers = e.terrain.layers.map((l) => ({ ...l }))\n' +
+      '    p.terrain.foliage = (e.terrain.foliage || []).map((x) => ({ ...x.cfg }))\n' +
+      '    hooks.syncPieces?.()\n' +
+      '    if (!p.terrain.enabled) store.terrainSel = false\n' +
+      '    lastTerrainRef = e.terrain\n' +
+      '  }\n' +
+      '  const alive = new Set(p.objects.map((o) => o.id))\n' +
+      '  store.selectedIds = selection.ids.filter((id) => alive.has(id))\n' +
+      '  store.selectedId = alive.has(selection.id) ? selection.id : store.selectedIds.at(-1) ?? null\n' +
+      '  store.editor.restoreEdit?.(e.edit, alive)\n' +
+      '  store.editor.syncAll()\n' +
+      '  if (terrainChanged) store.editor.applyView()\n' +
+      '}\n' +
+      '\n' +
+      'function applyEntry(e, selection = { id: store.selectedId, ids: [...store.selectedIds] }) {\n' +
+      '  const p = store.project\n' +
+      '  const restore = () => restoreEntryScene(e, selection)\n' +
+      '  if (store.editor.withHistorySceneSync) store.editor.withHistorySceneSync(restore)\n' +
+      '  else restore()\n' +
+      '  store.editor?.setCaptureClips?.(p.captures || [])\n' +
+      '  store.editor.syncEnvironment()\n' +
+      '  // La vista previa usa el recurso restaurado, no la referencia anterior al Undo.\n' +
+      '  const previewId = store.editor?._postPreviewProfile?.id\n' +
+      '  if (previewId) store.editor?.previewProfile?.(p.profiles.find((pr) => pr.id === previewId) || null)\n' +
+      '  store.editor.setSelection(store.selectedId, store.selectedIds)\n' +
+      '  store.editor.afterUndo?.()\n' +
+      '  markDirty()\n' +
+      '}\n' +
+      '\n' +
+      '// Solo las transacciones generadas llevan delta de script; Undo normal nunca reescribe JS.\n' +
+      'function transitionScript(delta, reverse) {\n' +
+      '  if (!delta) return null\n' +
+      '  const script = store.project?.scripts.find(s => s.id === delta.scriptId)\n' +
+      '  const receiver = store.project?.objects.find(o => o.id === delta.receiverId)\n' +
+      '  const associated = receiver && (Array.isArray(receiver.scriptIds) ? receiver.scriptIds.includes(delta.scriptId) : receiver.scriptId === delta.scriptId)\n' +
+      "  if (store.project?.id !== delta.projectId || !script || script.execution !== 'node' || !associated)\n" +
+      "    throw new Error('El script de la transacción ya no existe en el proyecto')\n" +
+      '  if (script.code !== (reverse ? delta.after : delta.before))\n' +
+      "    throw new Error('Conflicto: el script fue modificado después de generar el callback; no se cambia el historial')\n" +
+      '  if (hooks.canEditGeneratedScript) {\n' +
+      '    const reason = hooks.canEditGeneratedScript(delta.scriptId)\n' +
+      '    if (reason) throw new Error(reason)\n' +
+      '  }\n' +
+      '  return { script, code: reverse ? delta.before : delta.after }\n' +
+      '}\n' +
+      'function moveHistory(to, entry, reverse) {\n' +
+      '  if (to < 0 || to >= hist.stack.length) return\n' +
+      '  store.editor.validateHistoryEdit?.(hist.stack[to])\n' +
+      '  const target = transitionScript(entry.scriptDelta, reverse) // Valida antes de tocar escena, script o índice.\n' +
+      '  const original = hist.stack[hist.index]\n' +
+      '  const editId = store.editor.edit?.objId\n' +
+      '  const selection = editId ? { id: editId, ids: [editId] } : { id: store.selectedId,'... 997 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    import { activePlayWorld } from '../editor/play-world.js'
+    // Historial (deshacer / rehacer) y marca de «cambios sin guardar». Solo depende del estado; lo que necesita del resto del almacén
+    // (guardar, saber si hay carpeta en disco, sincronizar piezas de terreno) se inyecta con configureHistory() desde store.js: así no hay ciclos.
+    import { strictJson } from '../../engine/runtime/numeric-integrity.js'
+    import { toRaw } from '@vue/reactivity'
+    import { authoredSceneTree } from '../../engine/runtime/scene/instances.js'
+    import { store } from './state.js'
+    import { debounce } from '../../engine/runtime/util.js'
+    import { nextNativeRevision } from '../cinematic-resource.js'
+    import { validateNodeTree } from '../../engine/runtime/nodes/hierarchy.js'
+    
+    const hooks = {}
+    /** { save(), hasDisk(), syncPieces() } — los pone store.js al cargarse. */
+    export function configureHistory(h) { Object.assign(hooks, h) }
+    
+    // ---------- historial (deshacer / rehacer) ----------
+    let hist = { stack: [], index: -1 }
+    let lastTerrainRef = null
+    
+    function updateHistFlags() {
+      store.canUndo = hist.index > 0
+      store.canRedo = hist.index < hist.stack.length - 1
+    }
+    
+    function captureEntry(label, withTerrain) {
+      const p = store.project
+      const terrain = withTerrain || !lastTerrainRef ? store.editor.snapshotTerrain() : lastTerrainRef
+      lastTerrainRef = terrain
+      const { occlusionBake, ...environment } = toRaw(p.environment)
+      const tree = authoredSceneTree(p)
+      return {
+        label, objects: strictJson(toRaw(tree.objects)), signalConnections: strictJson(toRaw(tree.signalConnections)), scenes: strictJson(toRaw(p.scenes || [])),
+        ...(Object.hasOwn(p, 'meshes') ? { meshes: strictJson(toRaw(p.meshes || [])) } : {}), materials: strictJson(toRaw(p.materials || [])), ...(Object.hasOwn(p, 'vfx') ? { vfx: strictJson(toRaw(p.vfx)) } : {}),
+        ...(Object.hasOwn(p, 'folders') ? { folders: strictJson(toRaw(p.folders)) } : {}),
+        profiles: strictJson(toRaw(p.profiles || [])), gameManagers: strictJson(toRaw(p.gameManagers || [])),
+        // Una película importa clips, pistas, recursos y mezclador además de objetos. Undo debe revertir todo el conjunto.
+        cinematics: strictJson(toRaw(p.cinematics || [])),
+        timelines: strictJson(toRaw(p.timelines || [])), animations: strictJson(toRaw(p.animations || [])), captures: strictJson(toRaw(p.captures || [])),
+        assets: strictJson(toRaw(p.assets || [])), models: strictJson(toRaw(p.models || [])),
+        render: strictJson(toRaw(p.render || {})), audio: strictJson(toRaw(p.audio || {})),
+        // El horneado se reemplaza completo. Las entradas comparten su tabla de solo lectura.
+        env: strictJson(environment), occlusionBake, terrain,
+        selectedId: store.selectedId, selectedIds: [...store.selectedIds],
+        edit: store.editor?.editSnapshot?.() ?? null,
+      }
+    }
+    
+    export function resetHistory() {
+      if (activePlayWorld()) return false
+      hist = { stack: [], index: -1 }
+      lastTerrainRef = null
+      if (store.project && store.editor) {
+        hist.stack.push(captureEntry('Inicio', true))
+        hist.index = 0
+      }
+      updateHistFlags()
+    }
+    
+    let autosaveGeneration = 0
+    const autosave = debounce((generation) => {
+      if (generation === autosaveGeneration) hooks.save?.()
+    }, 1400)
+    export const cancelPendingAutosave = () => { autosaveGeneration++ }
+    export function resumePendingAutosave() {
+      if (!activePlayWorld() && store.project && store.unsavedChanges && store.saveState === 'dirty') autosave(autosaveGeneration)
+    }
+    
+    export function markDirty() {
+      if (activePlayWorld()) return false
+      if (!store.project || store.locked) return
+      store.unsavedChanges = true
+      store.pendingRevision++
+      hooks.markPending?.(store.project.id)
+      store.saveState = 'dirty'
+      if (hooks.hasDisk?.() && store.disk.state === 'saved') store.disk.state = 'dirty' // el archivo en disco también quedó atrasado
+      autosave(autosaveGeneration)
+    }
+    
+    /** Registra un punto de deshacer. `terrain: true` si cambió el terreno. */
+    export function commit(label = 'Cambio', { terrain = false, scriptDelta = null, streamDelta = null } = {}) {
+      if (activePlayWorld()) return false
+      if (!store.project) return
+      const entry = captureEntry(label, terrain)
+      hist.stack.length = hist.index + 1
+      if (streamDelta) entry.streamDelta = streamDelta
+      if (scriptDelta) entry.scriptDelta = { ...scriptDelta, projectId: store.project.id }
+      hist.stack.push(entry)
+      if (hist.stack.length > 60) hist.stack.shift()
+      hist.index = hist.stack.length - 1
+      updateHistFlags()
+      markDirty()
+    }
+    
+    /** El guardado de FilmMaker no debe convertirse en un Undo falso del Editor:
+     * actualiza en el historial las proyecciones de recursos ya presentes, sin tocar el resto de la escena. */
+    export function synchronizeCinematicHistory(id, resource, timeline) {
+      if (activePlayWorld()) return false
+      const currentResource = JSON.parse(JSON.stringify(toRaw(resource)))
+      const currentTimeline = timeline ? JSON.parse(JSON.stringify(toRaw(timeline))) : null
+      for (const entry of hist.stack) {
+        const resources = JSON.parse(entry.cinematics || '[]')
+        if (!resources.some(c => c.id === id)) continue
+        entry.cinematics = JSON.stringify(resources.map(c => c.id === id ? currentResource : c))
+        const timelines = JSON.parse(entry.timelines || '[]')
+          .filter(t => t.filmMaker?.nativeResourceId !== id)
+        if (currentTimeline) timelines.push(currentTimeline)
+        entry.timelines = JSON.stringify(timelines)
+      }
+    }
+    
+    function restoreEntryScene(e, selection) {
+      const p = store.project
+      const objects = JSON.parse(e.objects)
+      validateNodeTree(objects)
+      p.objects = objects
+      p.signalConnections = JSON.parse(e.signalConnections || '[]')
+      if (e.scenes) p.scenes = JSON.parse(e.scenes)
+      // Proyectos antiguos no tenían el campo meshes: restaurar su forma original.
+      if (e.meshes !== undefined) p.meshes = JSON.parse(e.meshes)
+      else delete p.meshes
+      p.materials = JSON.parse(e.materials || '[]')
+      if (e.vfx !== undefined) p.vfx = JSON.parse(e.vfx)
+      else delete p.vfx
+      if (e.folders !== undefined) p.folders = JSON.parse(e.folders)
+      else delete p.folders
+      p.profiles = JSON.parse(e.profiles || '[]')
+      p.gameManagers = JSON.parse(e.gameManagers || '[]')
+      if (e.cinematics) {
+        const previous = new Map((p.cinematics || []).map(c => [c.id, c]))
+        p.cinematics = JSON.parse(e.cinematics).map(c => {
+          const old = previous.get(c.id)
+          // Deshacer/Rehacer una operación sobre Assets invalida ediciones abiertas en FilmMaker.
+          // Un token restaurado literalmente podría reautorizar una sesión obsoleta.
+          return (!old || old.revision !== c.revision || old.name !== c.name || old.folder !== c.folder)
+            ? { ...c, revision: nextNativeRevision() } : c
+        })
+      }
+      if (e.timelines) p.timelines = JSON.parse(e.timelines)
+      if (e.animations) p.animations = JSON.parse(e.animations)
+      if (e.captures) p.captures = JSON.parse(e.captures)
+      if (e.assets) p.assets = JSON.parse(e.assets)
+      if (e.models) p.models = JSON.parse(e.models)
+      if (e.render) p.render = JSON.parse(e.render)
+      if (e.audio) p.audio = JSON.parse(e.audio)
+      p.environment = JSON.parse(e.env)
+      if (e.occlusionBake) p.environment.occlusionBake = e.occlusionBake
+      const terrainChanged = e.terrain !== lastTerrainRef
+      if (terrainChanged) {
+        store.editor.restoreTerrain(e.terrain)
+        p.terrain.layers = e.terrain.layers.map((l) => ({ ...l }))
+        p.terrain.foliage = (e.terrain.foliage || []).map((x) => ({ ...x.cfg }))
+        hooks.syncPieces?.()
+        if (!p.terrain.enabled) store.terrainSel = false
+        lastTerrainRef = e.terrain
+      }
+      const alive = new Set(p.objects.map((o) => o.id))
+      store.selectedIds = selection.ids.filter((id) => alive.has(id))
+      store.selectedId = alive.has(selection.id) ? selection.id : store.selectedIds.at(-1) ?? null
+      store.editor.restoreEdit?.(e.edit, alive)
+      store.editor.syncAll()
+      if (terrainChanged) store.editor.applyView()
+    }
+    
+    function applyEntry(e, selection = { id: store.selectedId, ids: [...store.selectedIds] }) {
+      const p = store.project
+      const restore = () => restoreEntryScene(e, selection)
+      if (store.editor.withHistorySceneSync) store.editor.withHistorySceneSync(restore)
+      else restore()
+      store.editor?.setCaptureClips?.(p.captures || [])
+      store.editor.syncEnvironment()
+      // La vista previa usa el recurso restaurado, no la referencia anterior al Undo.
+      const previewId = store.editor?._postPreviewProfile?.id
+      if (previewId) store.editor?.previewProfile?.(p.profiles.find((pr) => pr.id === previewId) || null)
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      store.editor.afterUndo?.()
+      markDirty()
+    }
+    
+    // Solo las transacciones generadas llevan delta de script; Undo normal nunca reescribe JS.
+    function transitionScript(delta, reverse) {
+      if (!delta) return null
+      const script = store.project?.scripts.find(s => s.id === delta.scriptId)
+      const receiver = store.project?.objects.find(o => o.id === delta.receiverId)
+      const associated = receiver && (Array.isArray(receiver.scriptIds) ? receiver.scriptIds.includes(delta.scriptId) : receiver.scriptId === delta.scriptId)
+      if (store.project?.id !== delta.projectId || !script || script.execution !== 'node' || !associated)
+        throw new Error('El script de la transacción ya no existe en el proyecto')
+      if (script.code !== (reverse ? delta.after : delta.before))
+        throw new Error('Conflicto: el script fue modificado después de generar el callback; no se cambia el historial')
+      if (hooks.canEditGeneratedScript) {
+        const reason = hooks.canEditGeneratedScript(delta.scriptId)
+        if (reason) throw new Error(reason)
+      }
+      return { script, code: reverse ? delta.before : delta.after }
+    }
+    function moveHistory(to, entry, reverse) {
+      if (to < 0 || to >= hist.stack.length) return
+      store.editor.validateHistoryEdit?.(hist.stack[to])
+      const target = transitionScript(entry.scriptDelta, reverse) // Valida antes de tocar escena, script o índice.
+      const original = hist.stack[hist.index]
+      const editId = store.editor.edit?.objId
+      const selection = editId ? { id: editId, ids: [editId] } : { id: store.selectedId, ids: [...store.selectedIds] }
+      const stream = entry.streamDelta
+      if (stream) store.editor.streamingPreview.applyDelta(stream, reverse)
+      try {
+        applyEntry(hist.stack[to], selection)
+        if (target) target.script.code = target.code
+        hist.index = to
+        updateHistFlags()
+      } catch (e) {
+        try {
+          if (stream) store.editor.streamingPreview.applyDelta(stream, !reverse)
+          applyEntry(original, selection)
+        } catch (rollbackError) {
+          throw new AggregateError([e, rollbackError], `No se pudo restaurar el historial: ${e.message}; recuperación: ${rollbackError.message}`)
+        }
+        throw e
+      }
+    }
+    export function undo() {
+      if (activePlayWorld()) return false
+      if (hist.index <= 0) return
+      const current = hist.stack[hist.index]
+      moveHistory(hist.index - 1, current, true)
+    }
+    export function redo() {
+      if (activePlayWorld()) return false
+      if (hist.index >= hist.stack.length - 1) return
+      const next = hist.stack[hist.index + 1]
+      moveHistory(hist.index + 1, next, false)
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:59:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SFT-08: UI de escena permite controles independientes, espera, color y curva
+ok 184 - SFT-08: UI de escena permite controles independientes, espera, color y curva
+  ---
+  duration_ms: 0.235425
+  type: 'test'
+  ...
+# Subtest: SFT-09: paquete Player conserva únicamente config de transición de escena seleccionada
+ok 185 - SFT-09: paquete Player conserva únicamente config de transición de escena seleccionada
+  ---
+  duration_ms: 0.241445
+  type: 'test'
+  ...
+# Subtest: SFT-10: Player utiliza su overlay de carga original para la entrada inicial
+ok 186 - SFT-10: Player utiliza su overlay de carga original para la entrada inicial
+  ---
+  duration_ms: 0.335737
+  type: 'test'
+  ...
+# Subtest: SFT-11: Play Editor cubre antes de revelar y limpia el timer al detenerse
+ok 187 - SFT-11: Play Editor cubre antes de revelar y limpia el timer al detenerse
+  ---
+  duration_ms: 0.184128
+  type: 'test'
+  ...
+# Subtest: SFT-12: sistema de UI único respeta easing y no sobrescribe fundido personalizado
+ok 188 - SFT-12: sistema de UI único respeta easing y no sobrescribe fundido personalizado
+  ---
+  duration_ms: 0.235085
+  type: 'test'
+  ...
+# Subtest: SFT-13: el comando fade y los scripts siguen usando la autoridad play.fade
+ok 189 - SFT-13: el comando fade y los scripts siguen usando la autoridad play.fade
+  ---
+  duration_ms: 0.19896
+  type: 'test'
+  ...
+# Subtest: SFT-14: el cambio de escena aplica sus duraciones si faltan argumentos
+not ok 190 - SFT-14: el cambio de escena aplica sus duraciones si faltan argumentos
+  ---
+  duration_ms: 0.807879
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'requireSceneGameManager is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object._gotoScene (eval at gotoFixture (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:21:14), <anonymous>:10:5)
+    Object.run (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:29:34)
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:89:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SFT-15: parámetros explícitos de duración cero hacen corte sin fades
+not ok 191 - SFT-15: parámetros explícitos de duración cero hacen corte sin fades
+  ---
+  duration_ms: 0.426563
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:91:1'
+  failureType: 'testCodeFailure'
+  error: 'requireSceneGameManager is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object._gotoScene (eval at gotoFixture (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:21:14), <anonymous>:10:5)
+    Object.run (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:29:34)
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:93:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SFT-16: no se filtra el color si se sobrescribe desde un script
+not ok 192 - SFT-16: no se filtra el color si se sobrescribe desde un script
+  ---
+  duration_ms: 0.240382
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: 'requireSceneGameManager is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object._gotoScene (eval at gotoFixture (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:21:14), <anonymous>:10:5)
+    Object.run (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:29:34)
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:98:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SFT-17: fallos al cargar no dejan una pantalla opaca permanente
+not ok 193 - SFT-17: fallos al cargar no dejan una pantalla opaca permanente
+  ---
+  duration_ms: 0.49023
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:100:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Error carga/. Input:
+    
+    'ReferenceError: requireSceneGameManager is not defined'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'requireSceneGameManager is not defined'
+  name: 'ReferenceError'
+  stack: |-
+    Object._gotoScene (eval at gotoFixture (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:21:14), <anonymous>:10:5)
+    Object.run (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:29:34)
+    TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:102:26)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///tmp/ce-s04/scripts/test-scene-fade-transitions-s01-g001.mjs:102:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SFT-18: no se modifica el renderer ni la cámara para crear un segundo fade
+ok 194 - SFT-18: no se modifica el renderer ni la cámara para crear un segundo fade
+  ---
+  duration_ms: 0.159611
+  type: 'test'
+  ...
+1..194
+# tests 194
+# suites 0
+# pass 161
+# fail 33
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 584.414943

@@ -1,0 +1,126 @@
+{
+  "counts": {
+    "tests": 11,
+    "failed": 0,
+    "passed": 11,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 11,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 17.3362,
+  "cases": [
+    {
+      "name": "PV-01: Player designado consume dimensiones y ojos de Database solo en el Editor",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 50,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.491116,
+      "error": null
+    },
+    {
+      "name": "PV-02: CharacterBody3D no jugador usa cápsula autoral centrada desde los pies",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 64,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.325931,
+      "error": null
+    },
+    {
+      "name": "PV-03: Collider no personaje conserva su centro y tamaño originales",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 73,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.204157,
+      "error": null
+    },
+    {
+      "name": "PV-04: cambios en Database actualizan inmediatamente dimensiones, cámara y FOV sin mutar escena",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 80,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.779374,
+      "error": null
+    },
+    {
+      "name": "PV-05: reasignar identidad restaura los valores autorales del jugador anterior",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 98,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.194954,
+      "error": null
+    },
+    {
+      "name": "PV-06: sin designación o en aparición por API no aplica configuración de jugador a otros nodos",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 111,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.288345,
+      "error": null
+    },
+    {
+      "name": "PV-07: fuera de Editor no modifica la escena activa durante Play",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 120,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.229836,
+      "error": null
+    },
+    {
+      "name": "PV-08: el cambio sin valores nuevos no reconstruye ni re-renderiza",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 128,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.237067,
+      "error": null
+    },
+    {
+      "name": "PV-09: el refresco de un solo nodo no altera otros cuerpos ni cámaras",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 137,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.313353,
+      "error": null
+    },
+    {
+      "name": "PV-10: la vista de pies usa la mitad de la altura como Jolt y Database",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 144,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.573724,
+      "error": null
+    },
+    {
+      "name": "PV-11: los tres subsistemas se vinculan sin modificar Runtime ni estado persistido",
+      "file": "/tmp/ce_integral_runner/scripts/test-player-scene-visual-parity.mjs",
+      "line": 153,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.267523,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,588 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "dd95a991f18c09999e48675378bbef72fec14b7ae3323ce564709c1ee002e226",
+  "sourceFiles": 1756,
+  "profile": "materials-corr004",
+  "startedAt": "2026-12-01T21:08:23.237Z",
+  "selection": [
+    "material-editor-refinement",
+    "asset-inspector-integrity",
+    "model-material-inspector-ux",
+    "material-historical-regression",
+    "physics-material-node",
+    "physics-material-packages",
+    "asset-inspector-integrity-electron"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-material-editor-refinement.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 6,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "material-editor-refinement",
+      "objective": "Material y Shader",
+      "backend": null,
+      "durationMs": 105
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-asset-inspector-integrity.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 7,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-texture-import-settings.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 5,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "asset-inspector-integrity",
+      "objective": "Texturas y activos",
+      "backend": null,
+      "durationMs": 121
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-model-material-inspector-ux.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 12,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 12,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "model-material-inspector-ux",
+      "objective": "Slots de modelos",
+      "backend": null,
+      "durationMs": 57
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 137,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-shader-graph-s02-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 36,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 36,
+            "topLevel": 36,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-shader-graph-ux-s02-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 16,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 16,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 16,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 16,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 14,
+            "topLevel": 14,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-material-ux-s01-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 38,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 38,
+            "topLevel": 38,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-imported-model-materials.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 17,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 17,
+            "topLevel": 17,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "material-historical-regression",
+      "objective": "Regresiones de Materiales",
+      "backend": null,
+      "durationMs": 586
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-physics-material-resource.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 4,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-shader-graph-connections.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 4,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "physics-material-node",
+      "objective": "Contacto compartido y conexiones de grafos",
+      "backend": null,
+      "durationMs": 101
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-physics-material-packages.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "physics-material-packages",
+      "objective": "Persistencia y paquetes reales",
+      "backend": null,
+      "durationMs": 59
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-asset-inspector-integrity-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "asset-inspector-integrity-electron/1-test-asset-inspector-integrity-electron/fixtures/asset-inspector-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "asset-inspector-integrity-electron",
+      "objective": "Project y Texture Inspector reales",
+      "backend": null,
+      "durationMs": 54
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-01T21:08:24.325Z",
+  "status": "ENVIRONMENT",
+  "sourceDifferences": []
+}

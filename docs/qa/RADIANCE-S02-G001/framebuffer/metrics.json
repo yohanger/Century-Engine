@@ -1,0 +1,8 @@
+{
+  "editorRuntimeMeanAbsoluteChannelDelta": 36.317708333333336,
+  "editorRuntimeMaxChannelDelta": 216,
+  "runtimeReflectionChangedPixelsThreshold2": 1024,
+  "runtimeReflectionMaxChannelDelta": 255,
+  "pixels": 1024,
+  "source": "test-results/consolidated-qa/2026-12-02T18-42-51-309Z-8096e071/radiance-parity-electron/1-test-radiance-parity-electron/fixtures/radiance-parity-result.json"
+}

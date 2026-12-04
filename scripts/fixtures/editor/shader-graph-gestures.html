@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 01/12/2026
+Descripcion del archivo: Verifica gestos del componente real de Shader Graph en su documento editorial. -->
+<html lang="en"><head><meta charset="utf-8"><title>Shader Graph gestures</title></head><body style="margin:0"><pre id="shader-gestures-result">Loading…</pre><div id="shader-graph-host" style="position:absolute;inset:0"></div><div id="app"></div><script type="module">
+import {createApp,nextTick,markRaw} from 'vue'
+import {store,configureHistory,cancelPendingAutosave} from '/apps/authoring/store.js'
+import {createProjectData} from '/apps/authoring/project.js'
+import ShaderGraphEditor from '/apps/editor/ui/components/ShaderGraphEditor.vue'
+import {canConnectGraph} from '/engine/shared/shader-graph/compile.js'
+import {writeAssetDrag} from '/apps/authoring/editor/asset-drop.js'
+import {checkShader} from '/engine/runtime/render/pbr.js'
+import * as THREE from 'three'
+import {installVisualGraph} from '/scripts/fixtures/shader-graph-visual.js'
+const out=document.getElementById('shader-gestures-result'),checks=[]
+const check=(name,pass,details)=>{checks.push({name,pass:!!pass,details});console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:{name,pass:!!pass}}));if(!pass)throw Error(name)}
+const tick=async()=>{await nextTick();await new Promise(resolve=>requestAnimationFrame(resolve));await nextTick()}
+let app
+try {
+ store.project=createProjectData('Shader Gestures');store.locked=false;store.play.on=false;store.edit.on=false
+ const shader=await installVisualGraph(store.project);store.shaderEditId=shader.id;store.prefs.shaderGraphDocked=true
+ store.editor=markRaw({refreshMaterials(){},serializeTerrain(){return store.project.terrain}})
+ configureHistory({save(){},hasDisk:()=>false,markPending(){}})
+ app=createApp(ShaderGraphEditor);app.mount('#app');await tick()
+ const canvas=document.querySelector('.sg-canvas');if(!canvas)throw Error('Graph canvas unavailable')
+ const rect=canvas.getBoundingClientRect();const grid=canvas.querySelector('.grid');const world=canvas.querySelector('.world')
+ const point={x:rect.left+rect.width*.55,y:rect.top+rect.height*.5}
+ const transform=()=>new DOMMatrix(getComputedStyle(world).transform)
+ const pointer=(target,type,x,y,button,buttons,extra={})=>target.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:1,pointerType:'mouse',clientX:x,clientY:y,button,buttons,...extra}))
+ const initial=transform()
+ pointer(grid,'pointerdown',point.x,point.y,2,2);pointer(window,'pointermove',point.x+32,point.y+18,2,2);await tick()
+ check('Right drag pans with active contextual cursor',canvas.classList.contains('is-panning')&&Math.abs(transform().e-initial.e-32)<.1&&Math.abs(transform().f-initial.f-18)<.1)
+ pointer(window,'pointerup',point.x+32,point.y+18,2,0);await tick();check('Pan release clears gesture and does not open menu',!canvas.classList.contains('is-panning')&&!canvas.querySelector('.sg-search'))
+ const before=transform(),localX=point.x-rect.left,localY=point.y-rect.top,wx=(localX-before.e)/before.a,wy=(localY-before.f)/before.d
+ canvas.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:-100,clientX:point.x,clientY:point.y}));await tick();const after=transform()
+ check('Wheel zoom preserves cursor anchor',after.a!==before.a&&Math.abs(wx*after.a+after.e-localX)<.1&&Math.abs(wy*after.d+after.f-localY)<.1)
+ pointer(grid,'pointerdown',point.x,point.y,2,2);pointer(window,'pointerup',point.x,point.y,2,0);await tick()
+ const menu=canvas.querySelector('.sg-search'),list=menu?.querySelector('.list');check('Right click opens categorized search',!!list&&list.querySelectorAll('[data-node-type]').length>1)
+ const atMenu=transform();list.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:100,clientX:point.x,clientY:point.y}));await tick();check('Search wheel does not zoom or pan canvas',transform().toString()===atMenu.toString())
+ pointer(grid,'pointerdown',point.x,point.y,2,2);pointer(window,'pointermove',point.x+22,point.y+10,2,2);await tick();pointer(window,'pointercancel',point.x+22,point.y+10,2,0);await tick();check('Cancellation restores pan and clears gesture',!canvas.classList.contains('is-panning')&&transform().toString()===atMenu.toString())
+ const nodes=[...canvas.querySelectorAll('.node')];const first=nodes[0],second=nodes[1];const a=first.getBoundingClientRect(),b=second.getBoundingClientRect();pointer(first.querySelector('.nh'),'pointerdown',a.x+10,a.y+10,0,1);pointer(window,'pointerup',a.x+10,a.y+10,0,0);pointer(second.querySelector('.nh'),'pointerdown',b.x+10,b.y+10,0,1,{shiftKey:true});await tick();check('Shift selection retains two independent nodes',first.classList.contains('sel')&&second.classList.contains('sel'))
+ const oldLeft=[parseFloat(first.style.left),parseFloat(second.style.left)];pointer(first.querySelector('.nh'),'pointerdown',a.x+10,a.y+10,0,1);pointer(window,'pointermove',a.x+50,a.y+30,0,1);await tick();pointer(window,'pointerup',a.x+50,a.y+30,0,0);await tick();check('Moving selected nodes preserves relative positions',parseFloat(first.style.left)!==oldLeft[0]&&parseFloat(first.style.left)-oldLeft[0]===parseFloat(second.style.left)-oldLeft[1])
+ const port=first.querySelector('.port.out'),p=port.getBoundingClientRect();pointer(port,'pointerdown',p.x+2,p.y+2,0,1);pointer(window,'pointerup',-30,-30,0,0);await tick();check('Release wire outside canvas cancels instead of opening search',!canvas.querySelector('.sg-search')&&!canvas.classList.contains('is-routing'))
+ const currentGraph=()=>store.project.shaders.find(item=>item.id===shader.id).graph
+ const source=canvas.querySelector('.node[data-type="float"] .port.out[data-key="out"]')
+ const sourceId=source.dataset.node,sourceRect=source.getBoundingClientRect()
+ // Buscar un punto vacío real: elementFromPoint es la misma frontera de hit testing que utiliza el editor.
+ const emptyPoint=()=>{for(let y=rect.top+24;y<rect.bottom-24;y+=24)for(let x=rect.left+24;x<rect.right-24;x+=24){const hit=document.elementFromPoint(x,y);if(hit&&canvas.contains(hit)&&!hit.closest('.node,.sg-search,.port'))return {x,y}}throw Error('No hay espacio vacío visible')}
+ const empty=emptyPoint(),beforeNodes=new Set(currentGraph().nodes.map(n=>n.id)),beforeEdges=currentGraph().edges.length
+ pointer(source,'pointerdown',sourceRect.x+2,sourceRect.y+2,0,1);pointer(window,'pointermove',empty.x,empty.y,0,1);pointer(window,'pointerup',empty.x,empty.y,0,0);await tick()
+ const contextMenu=canvas.querySelector('.sg-search')
+ check('Dropping a wire on empty canvas opens the compatible input catalog',!!contextMenu&&contextMenu.textContent.includes('Compatible inputs')&&!!contextMenu.querySelector('[data-node-type="mul"]')&&!contextMenu.querySelector('[data-node-type="float"]'))
+ contextMenu.querySelector('[data-node-type="mul"]').click();
+ const deadline=performance.now()+5000
+ while (!currentGraph().nodes.some(n=>!beforeNodes.has(n.id))&&performance.now()<deadline) await tick()
+ const g=currentGraph(),added=g.nodes.find(n=>!beforeNodes.has(n.id)),edge=g.edges.find(e=>e.from[0]===sourceId&&e.to[0]===added?.id)
+ check('Contextual node creation connects the original port through the graph authority',added?.type==='mul'&&!!edge&&g.edges.length===beforeEdges+1&&canConnectGraph({...g,edges:g.edges.filter(e=>e.id!==edge.id)},edge.from,edge.to))
+ const dropAsset=(kind,id)=>{const dataTransfer=new DataTransfer();if(!writeAssetDrag(dataTransfer,[{kind,id}]))throw Error('Invalid drag identity');const p=emptyPoint();grid.dispatchEvent(new DragEvent('dragover',{bubbles:true,cancelable:true,clientX:p.x,clientY:p.y,dataTransfer}));grid.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,clientX:p.x,clientY:p.y,dataTransfer}))}
+ const waitFor=async(predicate,label)=>{const deadline=performance.now()+10000;do{const result=predicate();if(result)return result;await tick()}while(performance.now()<deadline);throw Error(label)}
+ const beforeDrop=JSON.stringify(currentGraph()),nodesBeforeDrop=new Set(currentGraph().nodes.map(n=>n.id))
+ dropAsset('texture','shader-qa-stone')
+ const dropped=await waitFor(()=>currentGraph().nodes.find(n=>!nodesBeforeDrop.has(n.id)),'Texture drop not committed')
+ check('Docked graph accepts Project asset identity via real drop handler',dropped.type==='texture'&&currentGraph().props.some(p=>p.id===dropped.params.prop&&p.type==='texture'&&p.def==='shader-qa-stone'))
+ const afterDrop=JSON.stringify(currentGraph())
+ dropAsset('shader',shader.id);await tick();check('Incompatible shader drop does not change graph',JSON.stringify(currentGraph())===afterDrop)
+ document.querySelector('button[aria-label="Deshacer"]').click();await waitFor(()=>!currentGraph().nodes.some(n=>n.id===dropped.id),'Graph undo did not restore');check('Graph drop undo restores graph and properties',JSON.stringify(currentGraph())===beforeDrop)
+ document.querySelector('button[aria-label="Rehacer"]').click();await waitFor(()=>currentGraph().nodes.some(n=>n.id===dropped.id),'Graph redo did not restore');check('Graph drop redo restores graph and properties',JSON.stringify(currentGraph())===afterDrop)
+ const renderer=new THREE.WebGLRenderer({antialias:false});try {const diagnostic=checkShader(renderer,store.project.shaders.find(s=>s.id===shader.id).code);check('Generated material GLSL compiles through runtime PBR',!diagnostic,diagnostic)}finally{renderer.dispose();renderer.forceContextLoss()}
+ out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,checks},null,2)
+}catch(error){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(error.stack||error)},null,2)}
+finally{app?.unmount();cancelPendingAutosave()}
+</script></body></html>

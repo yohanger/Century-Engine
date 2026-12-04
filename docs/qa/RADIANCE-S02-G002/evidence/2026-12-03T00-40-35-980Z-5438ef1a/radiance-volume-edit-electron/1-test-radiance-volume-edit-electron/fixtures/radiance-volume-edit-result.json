@@ -1,0 +1,519 @@
+{
+  "ok": true,
+  "data": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "Abre proyecto real",
+        "pass": true
+      },
+      {
+        "name": "box: reutiliza EditSession y selección de caras",
+        "pass": true
+      },
+      {
+        "name": "box: representación visible tras sincronizar gizmos",
+        "pass": true,
+        "detail": {
+          "body": true,
+          "lines": true
+        }
+      },
+      {
+        "name": "box: no crea malla persistente al entrar",
+        "pass": true
+      },
+      {
+        "name": "box: movimiento restringido a normal",
+        "pass": true
+      },
+      {
+        "name": "box: preview válido",
+        "pass": true
+      },
+      {
+        "name": "box: desplaza únicamente cara positiva 1 m",
+        "pass": true,
+        "detail": {
+          "a": {
+            "id": "box",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "priority": 0,
+            "blend": 1,
+            "shape": "Box",
+            "halfExtent": [
+              4,
+              3,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "b": {
+            "id": "box",
+            "center": [
+              0.5,
+              0,
+              0
+            ],
+            "priority": 0,
+            "blend": 1,
+            "shape": "Box",
+            "halfExtent": [
+              4.5,
+              3,
+              4
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "name": "box: datos persistentes sin conversión de tipo",
+        "pass": true
+      },
+      {
+        "name": "box: rechaza topología incompatible",
+        "pass": true
+      },
+      {
+        "name": "box: impide inversión",
+        "pass": true
+      },
+      {
+        "name": "box: Undo conserva sesión y límites",
+        "pass": true
+      },
+      {
+        "name": "box: Redo restaura límites",
+        "pass": true
+      },
+      {
+        "name": "box: salida conserva parámetros",
+        "pass": true
+      },
+      {
+        "name": "importance: reutiliza EditSession y selección de caras",
+        "pass": true
+      },
+      {
+        "name": "importance: representación visible tras sincronizar gizmos",
+        "pass": true,
+        "detail": {
+          "body": true,
+          "lines": true
+        }
+      },
+      {
+        "name": "importance: no crea malla persistente al entrar",
+        "pass": true
+      },
+      {
+        "name": "importance: movimiento restringido a normal",
+        "pass": true
+      },
+      {
+        "name": "importance: preview válido",
+        "pass": true
+      },
+      {
+        "name": "importance: desplaza únicamente cara positiva 1 m",
+        "pass": true,
+        "detail": {
+          "a": {
+            "bounds": [
+              14,
+              -3,
+              -6,
+              26,
+              3,
+              6
+            ],
+            "weight": 4
+          },
+          "b": {
+            "bounds": [
+              14,
+              -3,
+              -6,
+              27,
+              3,
+              6
+            ],
+            "weight": 4
+          }
+        }
+      },
+      {
+        "name": "importance: datos persistentes sin conversión de tipo",
+        "pass": true
+      },
+      {
+        "name": "importance: rechaza topología incompatible",
+        "pass": true
+      },
+      {
+        "name": "importance: impide inversión",
+        "pass": true
+      },
+      {
+        "name": "importance: Undo conserva sesión y límites",
+        "pass": true
+      },
+      {
+        "name": "importance: Redo restaura límites",
+        "pass": true
+      },
+      {
+        "name": "importance: salida conserva parámetros",
+        "pass": true
+      }
+    ],
+    "error": null,
+    "gl": "Editor productivo y consumo espacial"
+  },
+  "status": "PASS",
+  "diagnostics": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "LF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"load\",\"waiting\":\"fixture navigation\"}\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"waiting\":\"fixture-result\"}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":null,\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"1\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"6\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"10\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"11\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"12\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"13\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"18\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"22\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"23\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"24\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+    "stderr": "[20938:1203/004144.706952:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20938:1203/004144.802409:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20938:1203/004144.802453:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20938:1203/004144.802471:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20938:1203/004144.831755:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20938:1203/004144.868160:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[20938:1203/004144.868321:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20938:1203/004144.878772:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+  },
+  "stage": "complete",
+  "stages": [
+    {
+      "phase": "startup",
+      "atMs": 0
+    },
+    {
+      "phase": "prepare",
+      "atMs": 169
+    },
+    {
+      "phase": "execute",
+      "atMs": 360
+    },
+    {
+      "phase": "validate",
+      "atMs": 26058
+    }
+  ],
+  "progress": {
+    "stage": "validate",
+    "waiting": "validating fixture result"
+  },
+  "fixture": "scripts/fixtures/editor/radiance-volume-edit.html",
+  "budgets": {
+    "server": null,
+    "startup": 30000,
+    "prepare": 30000,
+    "execute": 90000,
+    "validate": null,
+    "cleanup": 10000
+  },
+  "sourceDifferences": [],
+  "readiness": {
+    "url": "http://127.0.0.1:44382/__century_qa_ready",
+    "attempts": 4,
+    "elapsedMs": 439,
+    "last": {
+      "status": 200,
+      "statusText": "OK",
+      "identity": "6a34815d-9f35-4904-a1f4-cad72c3e1aa4"
+    },
+    "history": [
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-volume-edit-electron.mjs:7:2)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44382",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44382\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-volume-edit-electron.mjs:7:2)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44382",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44382\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-volume-edit-electron.mjs:7:2)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44382",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44382\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "status": 200,
+        "statusText": "OK",
+        "identity": "6a34815d-9f35-4904-a1f4-cad72c3e1aa4"
+      }
+    ],
+    "process": {
+      "closed": false,
+      "code": null,
+      "signal": null,
+      "spawnError": null
+    }
+  },
+  "phases": {
+    "run": {
+      "ok": true,
+      "data": {
+        "pass": true,
+        "checks": [
+          {
+            "name": "Abre proyecto real",
+            "pass": true
+          },
+          {
+            "name": "box: reutiliza EditSession y selección de caras",
+            "pass": true
+          },
+          {
+            "name": "box: representación visible tras sincronizar gizmos",
+            "pass": true,
+            "detail": {
+              "body": true,
+              "lines": true
+            }
+          },
+          {
+            "name": "box: no crea malla persistente al entrar",
+            "pass": true
+          },
+          {
+            "name": "box: movimiento restringido a normal",
+            "pass": true
+          },
+          {
+            "name": "box: preview válido",
+            "pass": true
+          },
+          {
+            "name": "box: desplaza únicamente cara positiva 1 m",
+            "pass": true,
+            "detail": {
+              "a": {
+                "id": "box",
+                "center": [
+                  0,
+                  0,
+                  0
+                ],
+                "priority": 0,
+                "blend": 1,
+                "shape": "Box",
+                "halfExtent": [
+                  4,
+                  3,
+                  4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "b": {
+                "id": "box",
+                "center": [
+                  0.5,
+                  0,
+                  0
+                ],
+                "priority": 0,
+                "blend": 1,
+                "shape": "Box",
+                "halfExtent": [
+                  4.5,
+                  3,
+                  4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "name": "box: datos persistentes sin conversión de tipo",
+            "pass": true
+          },
+          {
+            "name": "box: rechaza topología incompatible",
+            "pass": true
+          },
+          {
+            "name": "box: impide inversión",
+            "pass": true
+          },
+          {
+            "name": "box: Undo conserva sesión y límites",
+            "pass": true
+          },
+          {
+            "name": "box: Redo restaura límites",
+            "pass": true
+          },
+          {
+            "name": "box: salida conserva parámetros",
+            "pass": true
+          },
+          {
+            "name": "importance: reutiliza EditSession y selección de caras",
+            "pass": true
+          },
+          {
+            "name": "importance: representación visible tras sincronizar gizmos",
+            "pass": true,
+            "detail": {
+              "body": true,
+              "lines": true
+            }
+          },
+          {
+            "name": "importance: no crea malla persistente al entrar",
+            "pass": true
+          },
+          {
+            "name": "importance: movimiento restringido a normal",
+            "pass": true
+          },
+          {
+            "name": "importance: preview válido",
+            "pass": true
+          },
+          {
+            "name": "importance: desplaza únicamente cara positiva 1 m",
+            "pass": true,
+            "detail": {
+              "a": {
+                "bounds": [
+                  14,
+                  -3,
+                  -6,
+                  26,
+                  3,
+                  6
+                ],
+                "weight": 4
+              },
+              "b": {
+                "bounds": [
+                  14,
+                  -3,
+                  -6,
+                  27,
+                  3,
+                  6
+                ],
+                "weight": 4
+              }
+            }
+          },
+          {
+            "name": "importance: datos persistentes sin conversión de tipo",
+            "pass": true
+          },
+          {
+            "name": "importance: rechaza topología incompatible",
+            "pass": true
+          },
+          {
+            "name": "importance: impide inversión",
+            "pass": true
+          },
+          {
+            "name": "importance: Undo conserva sesión y límites",
+            "pass": true
+          },
+          {
+            "name": "importance: Redo restaura límites",
+            "pass": true
+          },
+          {
+            "name": "importance: salida conserva parámetros",
+            "pass": true
+          }
+        ],
+        "error": null,
+        "gl": "Editor productivo y consumo espacial"
+      },
+      "status": "PASS",
+      "diagnostics": {
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "LF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"load\",\"waiting\":\"fixture navigation\"}\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"waiting\":\"fixture-result\"}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":null,\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"1\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"6\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"10\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"11\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"12\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"13\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"18\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"22\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"23\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"24\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+        "stderr": "[20938:1203/004144.706952:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20938:1203/004144.802409:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20938:1203/004144.802453:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20938:1203/004144.802471:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20938:1203/004144.831755:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20938:1203/004144.868160:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[20938:1203/004144.868321:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20938:1203/004144.878772:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+      },
+      "stage": "validate",
+      "stages": [
+        {
+          "phase": "startup",
+          "atMs": 0
+        },
+        {
+          "phase": "prepare",
+          "atMs": 169
+        },
+        {
+          "phase": "execute",
+          "atMs": 360
+        },
+        {
+          "phase": "validate",
+          "atMs": 26058
+        }
+      ],
+      "progress": {
+        "stage": "validate",
+        "waiting": "validating fixture result"
+      }
+    }
+  },
+  "elapsedMs": 26769,
+  "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m238\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44382\u001b[22m/\u001b[39m\n",
+  "error": null,
+  "cleanupError": null,
+  "server": {
+    "closed": true,
+    "code": 143,
+    "signal": null,
+    "spawnError": null
+  }
+}

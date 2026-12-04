@@ -1,0 +1,3 @@
+# CHANGE — S06-G001-CORR-004
+
+Entrada 0.0.7-s06-corr.3; salida 0.0.7-s06-corr.4. Gate correctivo autorizado. Journal de identidades, actualizaciones selectivas de ILC/Environment, pertenencia incremental de sombras, timer GPU y benchmark determinista de gameplay. Ruta HDR intacta. Se conservan todas las pruebas Node previas y la evidencia histórica, se añade una aserción browser y se archiva el fixture anterior. 120 Node PASS, exact consumer build y QA gráfico bloqueados. S06 abierto; no se declara resolución completa ni FPS garantizados. Sin archivos eliminados, nuevas dependencias, builds/caches ni operaciones Git. Consultar Gate y QA; manifiesto y Ledger incorporados.

@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "tests": 9,
+    "failed": 0,
+    "passed": 9,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 9,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 14.662832,
+  "cases": [
+    {
+      "name": "slash principal, distribución con Mayús y división numérica; sin modificadores de comandos",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 33,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.833108,
+      "error": null
+    },
+    {
+      "name": "la máscara conserva ancestros, cuerpo y overlay sin incluir hijos lógicos ni helpers",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 39,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.828221,
+      "error": null
+    },
+    {
+      "name": "el mismo renderer dibuja solo la malla y restaura los valores previos",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.576771,
+      "error": null
+    },
+    {
+      "name": "el aislamiento conserva únicamente el overlay editorial del volumen activo",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 62,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.279932,
+      "error": null
+    },
+    {
+      "name": "fallo de render restaura visibilidad, luces y estado del renderer",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 76,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.470581,
+      "error": null
+    },
+    {
+      "name": "objetos añadidos durante edición se ocultan y los cambios reales de visibilidad se conservan",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 84,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.215465,
+      "error": null
+    },
+    {
+      "name": "objetivo desconectado no dibuja ni altera renderer",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 91,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.139831,
+      "error": null
+    },
+    {
+      "name": "el registro de vistas por escena conserva la cámara anterior al aislamiento",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 97,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.189526,
+      "error": null
+    },
+    {
+      "name": "rutas de integración respetan foco, modales, Play, restauración y miniaturas",
+      "file": "/tmp/ce_rad/scripts/test-mesh-local-view.mjs",
+      "line": 106,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.239251,
+      "error": null
+    }
+  ]
+}

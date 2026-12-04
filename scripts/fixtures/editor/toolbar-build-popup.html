@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 29/11/2026
+Descripcion del archivo: Comprueba la interacción y el posicionamiento real de los paneles Build y Snap en Electron. -->
+<html lang="es"><head><meta charset="utf-8"><title>Build y Snap</title><style>
+#app{height:100%;display:flex;flex-direction:column} #qa-viewport{position:relative;z-index:50;flex:1;min-height:0;background:#252b33} #qa-outside{position:absolute;left:8px;bottom:8px} #toolbar-build-result{display:none}
+</style></head><body><div id="app"></div><pre id="toolbar-build-result">Cargando…</pre>
+<script>window.__lfNativePointerReady=new Promise(resolve=>{window.__lfNativePointerResolve=resolve})</script>
+<script type="module">
+const out=document.querySelector('#toolbar-build-result'),checks=[]
+let app,api,finished=false
+const progress=stage=>{out.dataset.stage=stage;out.dataset.checks=String(checks.length);out.textContent=JSON.stringify({stage,checks})}
+const check=(name,pass,detail)=>{checks.push({name,pass:!!pass,...(detail?{detail}:{})});progress(name);if(!pass)throw Error(name)}
+const finish=error=>{if(finished)return;finished=true;window.__lfNativePointerResolve();out.dataset.pass=String(!error);out.textContent=JSON.stringify({pass:!error,checks,gl:'Toolbar Vue / DOM / entradas CDP',...(error?{error:String(error.stack||error)}:{})})}
+window.addEventListener('error',e=>finish(e.error||Error(e.message)),true)
+window.addEventListener('unhandledrejection',e=>finish(e.reason))
+try {
+  progress('imports')
+  await import('/apps/shared/ui/styles.css');document.documentElement.classList.add('lf-editor')
+  const {createApp,markRaw,nextTick}=await import('vue')
+  const {default:Toolbar}=await import('/apps/editor/ui/components/Toolbar.vue')
+  const {createProjectData}=await import('/apps/authoring/project.js')
+  const {findDockPanel,hideDockPanel}=await import('/apps/authoring/editor/docking.js')
+  const {lightingBuild}=await import('/apps/authoring/state/lighting-build.js')
+  api=await import('/apps/authoring/store.js');const {store,configureHistory,resetHistory}=api
+  store.project=createProjectData('Build QA','empty');store.ready=true;store.locked=false;store.play.on=false;store.edit.on=false;store.paint.on=false;store.ui.mode='desktop'
+  const calls=[]
+  // La frontera del servicio registra el modo solicitado; no simula resultados ópticos ni sustituye el QA de Radiance.
+  store.editor=markRaw({snapshotTerrain:()=>store.project.terrain,syncAll(){},syncEnvironment(){},radiance:{async buildAll(){calls.push('all')},async buildLighting(){calls.push('lighting')},async buildEnvironment(){calls.push('environment')}}})
+  configureHistory({save(){},hasDisk:()=>false,markPending(){}});resetHistory()
+  store.prefs.dockLayout=hideDockPanel(store.prefs.dockLayout,'worldSettings')
+  check('World Settings comienza oculto',findDockPanel(store.prefs.dockLayout,'worldSettings')?.kind==='hidden')
+  app=createApp({components:{Toolbar},template:'<Toolbar/><div id="qa-viewport"><button id="qa-outside">Fuera</button></div>'});app.config.errorHandler=finish;app.mount('#app')
+  const tick=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
+  const until=async fn=>{const end=performance.now()+4000;do{await tick();if(fn())return true}while(performance.now()<end&&!finished);return false}
+  const q=s=>document.querySelector(s), trigger='[data-testid=build-trigger]',panel='[data-testid=build-options]', snap='[data-testid=snap-controls]'
+  const action=mode=>`[data-testid=build-${mode}]`
+  const rect=el=>{if(!el)return null;const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}}
+  const hit=el=>{if(!el)return false;const r=el.getBoundingClientRect(),target=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!target&&el.contains(target)}
+  const inside=el=>{const r=rect(el);return !!r&&r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&r.width>0&&r.height>0&&getComputedStyle(el).visibility==='visible'}
+  const detail=()=>({window:[innerWidth,innerHeight],anchor:rect(q(trigger)),panel:rect(q(panel)),active:document.activeElement?.outerHTML?.slice(0,220),calls:[...calls]})
+  const closed=()=>!q(panel)&&q(trigger)?.getAttribute('aria-expanded')==='false'
+  const shown=()=>inside(q(panel))&&q(trigger)?.getAttribute('aria-expanded')==='true'
+  const atViewport=()=>{const a=rect(q(trigger)),p=rect(q(panel));return !!a&&!!p&&Math.abs(p.left-Math.max(4,Math.min(Math.max(0,a.left),innerWidth-p.width-4)))<=2}
+  const steps=[], assertions=[]
+  function click(selector,verify,extra={}) {
+    steps.push({type:'mousePressed',button:'left',buttons:1,selector,hitTest:true})
+    steps.push({type:'mouseReleased',button:'left',buttons:0,selector,hitTest:true,verify:true,...extra})
+    assertions.push(verify)
+  }
+  await tick();q(trigger).scrollIntoView({block:'nearest',inline:'center'});await tick()
+  click(trigger,async()=>{
+    check('Build abierto por puntero nativo y fuera del contenedor recortado',await until(shown)&&q(panel).parentElement===document.body&&getComputedStyle(q(panel)).position==='fixed',detail())
+    check('Las cinco acciones son visibles y reciben hit-test',[...q(panel).querySelectorAll('button,select')].length===5&&[...q(panel).querySelectorAll('button,select')].every(hit),detail())
+  })
+  click(trigger,async()=>check('Segundo clic cierra Build',await until(closed),detail()))
+  click(trigger,async()=>check('Build vuelve a abrir',await until(shown),detail()))
+  click('#qa-outside',async()=>check('Clic fuera cierra Build sin interceptar el destino',await until(closed),detail()))
+  click(trigger,async()=>check('Escape cierra y restaura el foco',await until(closed)&&document.activeElement===q(trigger),detail()),{keys:[{type:'keyDown',key:'Escape',code:'Escape',keyCode:27},{type:'keyUp',key:'Escape',code:'Escape',keyCode:27}]})
+  click(trigger,async()=>{
+    check('Redimensionamiento nativo mantiene Build dentro de la ventana',await until(()=>Math.abs(innerWidth-520)<=2&&shown()&&atViewport()),detail())
+    const toolbar=q('.tb');const before=rect(q(trigger));const old=toolbar.scrollLeft
+    toolbar.scrollLeft=Math.min(toolbar.scrollWidth-toolbar.clientWidth,old+120)
+    check('Desplazamiento de barra reposiciona el panel visible',await until(()=>toolbar.scrollLeft!==old&&Math.abs(rect(q(trigger)).left-before.left)>1&&shown()&&atViewport()),detail())
+  },{resize:{width:520,height:340}})
+  click(trigger,async()=>check('Cerrar y volver al tamaño original',await until(()=>Math.abs(innerWidth-1000)<=2&&closed()),detail()),{resize:{width:1000,height:650}})
+  click(trigger,async()=>{
+    check('Calidad de iluminación disponible',await until(shown)&&hit(q(action('quality'))),detail())
+    const quality=q(action('quality'));quality.value='High';quality.dispatchEvent(new Event('change',{bubbles:true}));await tick()
+    check('Lighting Quality modifica World Settings mediante su consumidor',store.project.scenes.find(s=>s.id===store.project.activeSceneId).worldSettings.lightingQuality==='High',detail())
+  })
+  click(action('all'),async()=>check('Build All llama al coordinador real y cierra el menú',await until(()=>closed()&&!lightingBuild.running&&calls.join(',')==='all'),detail()))
+  click(trigger,async()=>{if(!await until(shown))throw Error('Build no disponible para iluminación')})
+  click(action('lighting'),async()=>check('Build Lighting Only conserva su acción',await until(()=>closed()&&!lightingBuild.running&&calls.join(',')==='all,lighting'),detail()))
+  click(trigger,async()=>{if(!await until(shown))throw Error('Build no disponible para entorno')})
+  click(action('environment'),async()=>check('Build Environment conserva su acción',await until(()=>closed()&&!lightingBuild.running&&calls.join(',')==='all,lighting,environment'),detail()))
+  click(trigger,async()=>{if(!await until(shown))throw Error('Build no disponible para información')})
+  click(action('info'),async()=>check('Lighting Info revela World Settings',await until(()=>closed()&&findDockPanel(store.prefs.dockLayout,'worldSettings')?.kind==='dock'),detail()))
+  click(trigger,async()=>{if(!await until(shown))throw Error('Build no disponible para probar Snap')})
+  click(snap,async()=>check('Snap mantiene su panel flotante y cierra Build',await until(()=>closed()&&inside(q('.snap-panel'))),detail()))
+  click('#qa-outside',async()=>check('Snap también cierra por clic fuera',await until(()=>!q('.snap-panel')),detail()))
+  click(trigger,async()=>{
+    if(!await until(shown))throw Error('Build no disponible antes de Play')
+    store.play.on=true
+    check('Play cierra Build y deshabilita la construcción editorial',await until(()=>closed()&&q(trigger).disabled),detail())
+    store.play.on=false;await tick()
+  })
+  window.__lfNativePointerSteps=steps
+  window.__lfNativePointerAfter=async index=>{try{await assertions[(index-1)/2]();return {ok:true}}catch(error){finish(error);return {ok:false,error:String(error.stack||error),checks,detail:detail()}}}
+  progress('native-pointer');window.__lfNativePointerResolve()
+  const end=performance.now()+50000
+  while(!window.__lfNativePointerDone&&!finished&&performance.now()<end)await new Promise(r=>setTimeout(r,25))
+  if(!finished){check('Secuencia completa de puntero nativo',window.__lfNativePointerDone===true);if(checks.length!==20)throw Error(`Comprobaciones incompletas: ${checks.length}/20`);finish()}
+} catch(error){finish(error)} finally {api?.cancelPendingAutosave();app?.unmount()}
+</script></body></html>

@@ -1,0 +1,510 @@
+<!doctype html>
+<!-- @author: ArielByx
+     Fecha: 01/12/2026
+     Descripcion del archivo: Verifica Gameplay con PlayMode, Runtime de paquete y nodos productivos. -->
+<html lang="es">
+<head><meta charset="utf-8"><title>QA Gameplay</title></head>
+<body>
+<div id="viewport" style="width:480px;height:320px"></div>
+<pre id="generic-gameplay-result">Cargando</pre>
+<script>
+const result = document.querySelector('#generic-gameplay-result')
+const checks = []
+const diagnostics = []
+function finish(error) {
+  result.dataset.pass = String(!error && checks.length > 0 && checks.every(check => check.status === 'PASS'))
+  result.textContent = JSON.stringify({ pass: !error && checks.every(check => check.status === 'PASS'), checks, diagnostics, error: error && String(error.stack || error) })
+}
+window.addEventListener('error', event => finish(event.error || event.message))
+window.addEventListener('unhandledrejection', event => finish(event.reason))
+</script>
+<script type="module">
+import { Editor } from '/apps/authoring/editor.js'
+import { createFirstPersonResources } from '/apps/authoring/templates/fps-player.js'
+import { createProjectData, splitProject } from '/apps/authoring/project.js'
+import { store, setEditor, resetHistory, cancelPendingAutosave } from '/apps/authoring/store.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import { defaultInputMap } from '/engine/runtime/input/inputmap.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { writePackage } from '/engine/runtime/package/format.js'
+import { openGame } from '/engine/runtime/package/game.js'
+import { createStorage } from '/apps/runtime-app/storage.js'
+import { runFixtureGroup } from '/scripts/qa-fixture-groups.mjs'
+
+let check
+function reportCheck(entry) {
+  checks.push(entry)
+  result.dataset.stage = entry.name
+  console.log('LF_QA_FIXTURE_PROGRESS:' + JSON.stringify({ stage: entry.name, check: entry }))
+}
+
+const planned = {
+  "assertWorld": [
+    " inicia Jolt y GameMode sin GameManager ni CharacterBody3D",
+    " ejecuta el script ordinario y consulta Database",
+    " usa la cámara nativa independiente",
+    " detecta una referencia explícita desde otro nodo",
+    " libera las detecciones al retirar el sensor"
+  ],
+  "exerciseInput": [
+    " avanza temporizador y reloj con cursor visible",
+    " entrega una señal al script de nodo con cursor visible",
+    " mueve un cubo mediante script e InputMap",
+    " mueve una cámara separada mediante scripting",
+    " integra fuerza de RigidBody3D en Jolt"
+  ],
+  "exerciseBindings": [
+    " inicia sin API de jugador ni rig global",
+    " vincula eventos espaciales al origen explícito",
+    " ejecuta una página real de evento con el cursor visible",
+    " separa dos rigs y un objeto físico",
+    " rechaza mover el mismo objeto entre rigs sin liberación",
+    " teletransporta exclusivamente el nodo referenciado",
+    " restaura rig, objeto y slot por identidad",
+    " deja el objeto de nuevo en Jolt al cerrar los contextos"
+  ],
+  "exerciseFps": [
+    " monta dos prefabs FPS físicos con rigs locales",
+    " activa exclusivamente la cámara solicitada",
+    " camina con InputMap y solo el prefab enfocado se mueve",
+    " corre con el cuerpo Jolt",
+    " agacharse actualiza cámara y emite señal del nodo",
+    " despega en Jolt tras el flanco de salto",
+    " destruir los prefabs libera cuerpos, bindings y handles"
+  ],
+  "lifecycle": [
+    "Stop restaura el proyecto y el nodo autoral por identidad",
+    "Stop libera cuerpos y listeners de entrada",
+    "El segundo ciclo crea y libera una física distinta"
+  ],
+  "save": [
+    "Guarda un nodo autoral y la identidad de una instancia desde el paquete",
+    "Destruye una instancia e invalida su handle",
+    "Carga real restaura transformaciones y referencias",
+    "Carga fallida restaura estado lógico, transformaciones e identidad",
+    "Cambio de escena libera el mundo anterior y mueve solo el receptor explícito",
+    "Cargar tras un cambio de escena reconstruye la escena y su instancia",
+    "El Runtime del paquete libera la física al salir"
+  ]
+}
+let unsafe = false
+async function group(label, expected, setup, exercise, cleanup) {
+  result.dataset.stage = label
+  const outcome = await runFixtureGroup({ label, expected, setup,
+    exercise: async (state, verify) => { check = verify; await exercise(state) }, cleanup,
+    report: reportCheck, blocked: unsafe ? 'Liberación anterior no confirmada' : null })
+  unsafe ||= outcome.unsafe
+}
+
+function until(predicate, label, timeout = 12000) {
+  const deadline = performance.now() + timeout
+  return new Promise((resolve, reject) => {
+    function tick() {
+      if (predicate()) resolve()
+      else if (performance.now() >= deadline) reject(new Error(label))
+      else requestAnimationFrame(tick)
+    }
+    tick()
+  })
+}
+
+const script = `
+function _ready() {
+  game.state.databaseName = game.db.items[0].name
+  game.state.elapsed = false
+  game.wait(.05).then(() => { game.state.elapsed = true })
+  game.on('qa-event', data => { game.state.received = data })
+}
+
+function _process(delta) {
+  if (!game.input.pressed('qa_move')) return
+  const [x, y, z] = node.position
+  node.position = [x + delta * 3, y, z]
+  const camera = game.node('view')
+  const [cx, cy, cz] = camera.position
+  camera.position = [cx + delta, cy, cz]
+}
+
+function _physics_process() {
+  if (game.input.pressed('qa_move')) game.physics.get('body').applyForce([30, 0, 0])
+}
+`
+
+async function assertWorld(play, label) {
+  check(label + ' inicia Jolt y GameMode sin GameManager ni CharacterBody3D',
+    play.on && play.phys?.J && play.gameMode.resource === null &&
+    !play.project.objects.some(obj => obj.type === 'characterbody3d'))
+  check(label + ' ejecuta el script ordinario y consulta Database', play.game.state.databaseName === 'Ficha')
+  await until(() => play.game.api.camera.active?.id === 'view', label + ' no publicó la cámara en el primer fotograma')
+  check(label + ' usa la cámara nativa independiente', play.game.api.camera.active?.id === 'view')
+  const api = play.game.api
+  const sensor = api.sensor({
+    from: api.node('view'),
+    targets: { nodes: api.node('body') },
+    eye: [0, 0, 0],
+    targetHeight: 0,
+    lineOfSight: false,
+  })
+  sensor.pulse()
+  check(label + ' detecta una referencia explícita desde otro nodo', sensor.nearest?.node?.id === 'body')
+  sensor.remove()
+  sensor.pulse()
+  check(label + ' libera las detecciones al retirar el sensor', sensor.count === 0)
+}
+
+async function exerciseInput(play, label) {
+  const game = play.game
+  await until(() => game.state.elapsed, label + ' temporizador sin captura')
+  check(label + ' avanza temporizador y reloj con cursor visible', game.time > 0 && !document.pointerLockElement)
+  await game.api.emit('qa-event', 'recibido')
+  await until(() => game.state.received === 'recibido', label + ' no recibió la señal de gameplay', 3000)
+  check(label + ' entrega una señal al script de nodo con cursor visible', !document.pointerLockElement)
+  play.dom.focus()
+  await until(() => document.activeElement === play.dom && document.hasFocus(), label + ' foco del canvas')
+  const before = game.api.node('cube').position[0]
+  const cameraBefore = game.api.node('view').position[0]
+  const physics = game.api.physics.get('body')
+  function key(type) { play.dom.dispatchEvent(new KeyboardEvent(type, { key: 'd', code: 'KeyD', bubbles: true })) }
+  key('keydown')
+  try {
+    await until(() => game.api.node('cube').position[0] > before + .15 && physics.velocity[0] > .25, label + ' entrada y fuerza no llegaron al nodo')
+    check(label + ' mueve un cubo mediante script e InputMap', game.api.node('cube').position[0] > before + .15)
+    check(label + ' mueve una cámara separada mediante scripting', game.api.node('view').position[0] > cameraBefore)
+    check(label + ' integra fuerza de RigidBody3D en Jolt', physics.velocity[0] > .25)
+  } finally { key('keyup') }
+}
+
+async function exerciseBindings(play, label) {
+  const api = play.game.api
+  const actor = api.node('cube')
+  const view = api.node('view')
+  check(label + ' inicia sin API de jugador ni rig global', !('player' in api) && !('spawnPlayer' in api) &&
+    !('viewModel' in api) && !('player' in api.db) && !play._interactions?.size)
+  api.teleport(actor, [0, .2, 0])
+  const one = api.interaction.open({ actor, view, radius: .3, slots: [{ id: 'grip' }], presentation: true })
+  const two = api.interaction.open({ actor: api.node('observer'), view: api.node('remote-view'), slots: [{ id: 'grip' }] })
+  check(label + ' vincula eventos espaciales al origen explícito', !two.interact() && one.interact())
+  await until(() => play.game.state.qaAction && !play.main, label + ' no completó el evento de acción')
+  check(label + ' ejecuta una página real de evento con el cursor visible', play.game.state.qaAction === true && !document.pointerLockElement)
+  play.game.state.qaAction = false
+  const body = api.node('body')
+  await one.viewModel.attach(body, { slot: 'grip', seconds: 0 })
+  check(label + ' separa dos rigs y un objeto físico', one.viewModel.isHeld(body) && two.viewModel.isEmpty('grip'))
+  let conflicting = false
+  try { await two.viewModel.attach(body, { seconds: 0 }) } catch (error) { conflicting = /otro rig|asignado/.test(error.message) }
+  check(label + ' rechaza mover el mismo objeto entre rigs sin liberación', conflicting && one.viewModel.isHeld(body))
+  api.teleport(api.node('observer'), [4, 1, 2])
+  check(label + ' teletransporta exclusivamente el nodo referenciado', api.node('observer').worldPosition[0] === 4 && actor.worldPosition[0] !== 4)
+  await api.save.save(2)
+  await one.viewModel.release(body, { at: [0, 1, -3], seconds: 0 })
+  const originalTwo = two.viewModel.slot('grip').position
+  two.viewModel.slot('grip').position = [2, 0, -2]
+  await api.save.load(2)
+  check(label + ' restaura rig, objeto y slot por identidad', one.viewModel.isHeld(body) && two.viewModel.isEmpty('grip') &&
+    two.viewModel.slot('grip').position.every((value, index) => value === originalTwo[index]))
+  await one.viewModel.release(body, { at: [0, 1, -3], seconds: 0 })
+  check(label + ' deja el objeto de nuevo en Jolt al cerrar los contextos', one.close() && two.close() && !one.is_valid() && body.is_valid())
+}
+
+function observeJump(play, body, label) {
+  const input = play.input, physics = play.phys
+  const inputStep = input.step, physicsStep = physics.step
+  const sample = () => {
+    const entry = physics.nodeSpatial.characters.get(body.id)
+    return { position: body.worldPosition, velocity: body.velocity, ground: body.ground,
+      onFloor: body.onFloor, capsule: entry ? { ...entry.capsule } : null,
+      nativeGround: entry?.character.GetGroundState(), focus: play.state.focus,
+      documentFocus: play.dom.ownerDocument.hasFocus(), activeElement: play.dom.ownerDocument.activeElement === play.dom,
+      locked: play.dom.ownerDocument.pointerLockElement === play.dom, mode: play._controlMode(),
+      canJump: play.gameMode.rules.canJump, gravityScale: play.gameMode.rules.gravityScale,
+      activeCamera: play.game.api.camera.active?.id, jumpPressed: input.pressed('jump'),
+      jumpEdge: input.justPressed('jump'), rawSpace: input.key('Space'), rawEdge: input.keyPressed('Space') }
+  }
+  const trace = { label, initial: sample(), inputs: [], steps: [], inputCount: 0, stepCount: 0,
+    requestedMaxY: null, effectiveMaxY: null, observedTakeoff: false }
+  diagnostics.push(trace)
+  input.step = function (...args) {
+    const value = inputStep.apply(this, args)
+    trace.inputCount++
+    const state = sample()
+    if (trace.inputs.length < 120 || state.jumpEdge) trace.inputs.push(state)
+    trace.lastInput = state
+    return value
+  }
+  physics.step = function (...args) {
+    const before = sample(), value = physicsStep.apply(this, args), after = sample()
+    trace.stepCount++
+    trace.requestedMaxY = Math.max(trace.requestedMaxY ?? -Infinity, before.velocity[1])
+    trace.effectiveMaxY = Math.max(trace.effectiveMaxY ?? -Infinity, after.velocity[1])
+    trace.observedTakeoff ||= after.velocity[1] > 1 && !after.onFloor
+    const step = { dt: args[0], before, after }
+    if (trace.steps.length < 120) trace.steps.push(step)
+    trace.lastStep = step
+    return value
+  }
+  return () => { input.step = inputStep; physics.step = physicsStep; trace.final = sample() }
+}
+
+async function mountFps(play, label) {
+  const api = play.game.api
+  const prefab = play.project.prefabs.find(p => p.name === 'Personaje FPS')
+  const first = api.prefabs.instantiate(prefab.id, { position: [0, 4, 0] })
+  const second = api.prefabs.instantiate(prefab.id, { position: [5, 4, 0] })
+  await until(() => play._interactions?.size === 2, label + ' no montó ambos scripts FPS')
+  const a = first.get_node('CharacterBody3D'), b = second.get_node('CharacterBody3D')
+  const view = a.get_node('VistaFPS'), lease = api.camera.acquire(view.id)
+  if (!lease || a.id === b.id || !play.phys.nodeSpatial.characters.has(a.id) || !play.phys.nodeSpatial.characters.has(b.id))
+    throw new Error(label + ' no montó instancias físicas independientes')
+  return { api, first, second, a, b, view, lease }
+}
+
+async function exerciseJumpIsolated(play, label) {
+  const { a, b, view, lease } = await mountFps(play, label)
+  await until(() => play.game.api.camera.active?.id === view.id && a.onFloor && b.onFloor, label + ' condiciones iniciales del salto aislado')
+  play.dom.focus()
+  await until(() => document.activeElement === play.dom && document.hasFocus(), label + ' foco del salto aislado')
+  const stopObservation = observeJump(play, a, label + ' salto aislado')
+  const key = down => play.dom.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code: 'Space', bubbles: true }))
+  try {
+    key(true)
+    await until(() => a.velocity[1] > 1 && !a.onFloor, label + ' salto aislado')
+    check(label + ' salta desde reposo sin agacharse previamente', b.onFloor && a.velocity[1] > 1)
+  } finally { key(false); stopObservation(); lease.release({ to: 'base' }) }
+}
+
+async function exerciseFpsCleanup(play, label) {
+  const { api, first, second, a, b, lease } = await mountFps(play, label)
+  lease.release({ to: 'base' })
+  api.prefabs.destroy(first)
+  api.prefabs.destroy(second)
+  check(label + ' libera dos prefabs FPS en un mundo independiente',
+    !first.is_valid() && !second.is_valid() && !play._interactions.size &&
+    !play.phys.nodeSpatial.characters.has(a.id) && !play.phys.nodeSpatial.characters.has(b.id))
+}
+
+async function exerciseFps(play, label) {
+  const { api, first, second, a, b, view, lease } = await mountFps(play, label)
+  check(label + ' monta dos prefabs FPS físicos con rigs locales', a.id !== b.id &&
+    play.phys.nodeSpatial.characters.has(a.id) && play.phys.nodeSpatial.characters.has(b.id) && !!lease)
+  await until(() => api.camera.active?.id === view.id, label + ' no seleccionó la Camera3D explícita')
+  check(label + ' activa exclusivamente la cámara solicitada', api.camera.active.id === view.id)
+  await until(() => a.onFloor && b.onFloor, label + ' no aterrizaron en el StaticBody3D')
+  play.dom.focus()
+  function key(code, down) { play.dom.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code, bubbles: true })) }
+  const speed = n => Math.hypot(n.velocity[0], n.velocity[2])
+  const origin = a.worldPosition
+  const crouchSignals = []
+  const offCrouch = api.on('crouch', value => crouchSignals.push(value))
+  try {
+    key('KeyW', true)
+    await until(() => speed(a) > 3.7 && a.worldPosition[2] < origin[2] - .4, label + ' locomoción')
+    check(label + ' camina con InputMap y solo el prefab enfocado se mueve', speed(b) < .1)
+    key('ShiftLeft', true)
+    await until(() => speed(a) > 5.8, label + ' carrera')
+    check(label + ' corre con el cuerpo Jolt', speed(a) > 5.8)
+    key('ShiftLeft', false)
+    key('KeyW', false)
+    key('ControlLeft', true)
+    await until(() => view.position[1] < 1.25, label + ' agacharse')
+    check(label + ' agacharse actualiza cámara y emite señal del nodo', view.position[1] < 1.25 &&
+      crouchSignals.length === 1 && crouchSignals[0].on === true && crouchSignals[0].nodeId === a.id)
+    key('ControlLeft', false)
+    await until(() => view.position[1] > 1.55 && a.onFloor, label + ' ponerse de pie')
+    const stopObservation = observeJump(play, a, label + ' salto tras recuperar postura')
+    try {
+      key('Space', true)
+      await until(() => a.velocity[1] > 1 && !a.onFloor, label + ' salto físico')
+      check(label + ' despega en Jolt tras el flanco de salto', b.onFloor && a.velocity[1] > 1 &&
+        crouchSignals.length === 2 && crouchSignals[1].on === false && crouchSignals[1].nodeId === a.id)
+    } finally { stopObservation() }
+  } finally {
+    offCrouch()
+    for (const code of ['KeyW', 'ShiftLeft', 'ControlLeft', 'Space']) key(code, false)
+  }
+  lease.release({ to: 'base' })
+  api.prefabs.destroy(first)
+  api.prefabs.destroy(second)
+  check(label + ' destruir los prefabs libera cuerpos, bindings y handles',
+    !first.is_valid() && !second.is_valid() && !play._interactions.size &&
+    !play.phys.nodeSpatial.characters.has(a.id) && !play.phys.nodeSpatial.characters.has(b.id))
+}
+
+async function exerciseSave() {
+  const { game } = runtime.player
+  const api = game.api
+  const instance = api.prefabs.instantiate('qa-prefab', { position: [2, 1, 0] })
+  const id = instance.id
+  instance.object3D.scale.set(2, 3, 4)
+  instance.object3D.updateWorldMatrix(true, true)
+  api.node('cube').position = [3, 0, 0]
+  api.node('cube').object3D.userData.visual.scale.set(1.5, 2, 2.5)
+  api.node('cube').object3D.updateWorldMatrix(true, true)
+  game.state.reference = id
+  check('Guarda un nodo autoral y la identidad de una instancia desde el paquete', await api.save.save(1))
+  api.node('cube').position = [8, 0, 0]
+  api.node('cube').object3D.userData.visual.scale.set(1, 1, 1)
+  api.prefabs.destroy(instance)
+  check('Destruye una instancia e invalida su handle', !instance.is_valid() && !api.node(id))
+  await api.save.load(1)
+  const restored = api.node(id), cube = api.node('cube')
+  const observed = { authoredPosition: cube.position, instancePosition: api.node(game.state.reference)?.position,
+    reference: game.state.reference, expectedId: id, scale: restored?.scale,
+    rootScale: restored?.object3D.scale.toArray(), visualScale: cube.scale }
+  check('Carga real restaura transformaciones y referencias', observed.authoredPosition[0] === 3 &&
+    observed.instancePosition?.[0] === 2 && observed.reference === id &&
+    observed.scale?.join(',') === '2,3,4' && observed.rootScale?.join(',') === '2,3,4' &&
+    observed.visualScale.join(',') === '1.5,2,2.5', observed)
+
+  const invalid = JSON.parse(runtime.host.storage.get('save/1'))
+  invalid.game.state.reference = 'inválida'
+  invalid.world.nodes.find(node => node.id === 'cube').type = 'rigidbody3d'
+  runtime.host.storage.set('save/2', JSON.stringify(invalid))
+  api.node('cube').position = [9, 0, 0]
+  let rejected = false
+  try { await api.save.load(2) } catch (error) { rejected = /nodo de instancia incompatible/.test(error.message) }
+  check('Carga fallida restaura estado lógico, transformaciones e identidad', rejected &&
+    api.node('cube').position[0] === 9 && api.node(id)?.is_valid() && game.state.reference === id && api.save.lastSlot === 1)
+  const previous = runtime.player.phys
+  const prior = api.node('cube')
+  await api.goScene('qa-other', { target: 'receiver', node: 'marker', fadeOut: 0, fadeIn: 0 })
+  check('Cambio de escena libera el mundo anterior y mueve solo el receptor explícito',
+    previous.disposed && !prior.is_valid() && api.node('receiver')?.worldPosition.join(',') === '3,5,7')
+  await api.save.load(1)
+  check('Cargar tras un cambio de escena reconstruye la escena y su instancia',
+    api.node('cube')?.worldPosition[0] === 3 && api.node(id)?.is_valid() && !api.node('receiver'))
+  const phys = runtime.player.phys
+  await runtime.dispose()
+  runtime = null
+  check('El Runtime del paquete libera la física al salir', phys.disposed)
+}
+
+let editor, terrain, runtime, failure
+try {
+  const project = createProjectData('QA Gameplay', 'empty-project')
+  project.terrain.enabled = false
+  const fps = createFirstPersonResources({ uid: (() => { let n = 0; return type => 'qa-' + (type || 'node') + '-' + ++n })(), makeObject })
+  project.scripts = [{ id: 'qa-script', name: 'QA Gameplay.js', execution: 'node', code: script }, ...fps.scripts]
+  project.inputMap = defaultInputMap()
+  project.inputMap.actions.push({ id: 'qa_move', name: 'qa_move', label: 'Mover', bindings: ['KeyD'] })
+  project.database.items = [{ id: 1, name: 'Ficha' }]
+  const rigid = makeObject('rigidbody3d', 'rigidbody3d', { id: 'body', name: 'Body', position: [0, 1, -3] })
+  rigid.props.gravityScale = 0
+  const camera = makeObject('camera', 'camera', { id: 'view', name: 'View', position: [0, 2, 8] })
+  camera.props.main = true
+  project.objects = [
+    makeObject('primitive', 'box', { id: 'cube', name: 'Cube', scriptIds: ['qa-script'] }),
+    rigid,
+    makeObject('collisionshape3d', 'collisionshape3d', { id: 'shape', parentId: 'body', props: { shape: { type: 'BoxShape3D', size: [1, 1, 1] }, disabled: false } }),
+    camera,
+    makeObject('event', 'event', { id: 'qa-event', name: 'QA Action', position: [0, .2, -1], props: { reach: .7, pages: [
+      { id: 'qa-on-action', trigger: 'action', list: [{ id: 'qa-command', code: 'script', p: { code: 'game.state.qaAction = true' } }] },
+    ] } }),
+    makeObject('staticbody3d', 'staticbody3d', { id: 'floor', position: [0, -.5, 0] }),
+    makeObject('collisionshape3d', 'collisionshape3d', { id: 'floor-shape', parentId: 'floor', props: { shape: { type: 'BoxShape3D', size: [40, 1, 40] } } }),
+    makeObject('node3d', 'node3d', { id: 'observer', name: 'Observer', position: [12, 0, 0] }),
+    makeObject('camera', 'camera', { id: 'remote-view', name: 'Other view' }),
+  ]
+  project.scenes.push({ id: 'qa-other', name: 'QA Otra', worldSettings: {} })
+  project.prefabs = [{
+    id: 'qa-prefab', name: 'QA Prefab', rev: 1,
+    objects: [makeObject('node3d', 'node3d', { id: 'prefab-root', name: 'Prefab Root' })],
+    signalConnections: [],
+  }, ...fps.prefabs]
+  store.project = project
+  store.locked = false
+  store.play.on = false
+  store.filmMode = false
+  const container = document.querySelector('#viewport')
+  editor = new Editor(container)
+  setEditor(editor)
+  terrain = new Terrain(64, 8, project.terrain.layers)
+  terrain.enabled = false
+  await editor.loadScene({ terrain: terrain.serialize(), settings: project.settings })
+  terrain.dispose()
+  terrain = null
+  editor.syncAll()
+  editor.syncEnvironment()
+  resetHistory()
+
+  const original = store.project
+  const cube = editor.nodes.get('cube')
+  const { meta, scene } = splitProject(original, editor.serializeTerrain())
+  const destination = { ...scene, objects: [
+    makeObject('camera','camera',{ id: 'other-cam', props: { main: true } }),
+    makeObject('node3d','node3d',{ id: 'receiver', position: [0, 0, 0] }),
+    makeObject('node3d','node3d',{ id: 'marker', position: [3, 5, 7] }),
+  ] }
+  const bytes = await writePackage({ data: meta, scenes: [
+    { id: meta.activeSceneId, name: 'QA', data: scene }, { id: 'qa-other', name: 'QA Otra', data: destination },
+  ], files: new Map() })
+
+  const editorStart = async () => { await editor.player.start(); return editor.player }
+  const editorStop = async () => {
+    const phys = editor.player.phys
+    await editor.player.stop()
+    if (store.project !== original || editor.nodes.get('cube') !== cube || (phys && !phys.disposed) || editor.player._inputDocument)
+      throw new Error('No se confirmó la restauración de EditorWorld')
+  }
+  const worldGroups = [
+    ['mundo y entrada', [...planned.assertWorld, ...planned.exerciseInput], async (play, label) => { await assertWorld(play, label); await exerciseInput(play, label) }],
+    ['eventos y rigs', planned.exerciseBindings, exerciseBindings],
+    ['FPS integrado', planned.exerciseFps, exerciseFps],
+    ['salto independiente', [' salta desde reposo sin agacharse previamente'], exerciseJumpIsolated],
+    ['liberación FPS independiente', [' libera dos prefabs FPS en un mundo independiente'], exerciseFpsCleanup],
+  ]
+  for (const [name, suffixes, exercise] of worldGroups) {
+    await group('Editor: ' + name, suffixes.map(value => 'Editor' + value), editorStart,
+      play => exercise(play, 'Editor'), editorStop)
+  }
+  await group('Editor: ciclos Play/Stop', planned.lifecycle, editorStart, async play => {
+    const oldWorld = play.phys
+    await editorStop()
+    check('Stop restaura el proyecto y el nodo autoral por identidad',
+      store.project === original && editor.nodes.get('cube') === cube && cube.position.x === 0)
+    check('Stop libera cuerpos y listeners de entrada', oldWorld.disposed && !play._inputDocument)
+    await editorStart()
+    const secondWorld = play.phys
+    await editorStop()
+    check('El segundo ciclo crea y libera una física distinta',
+      secondWorld && secondWorld !== oldWorld && secondWorld.disposed && store.project === original)
+  }, editorStop)
+  cancelPendingAutosave()
+  try { editor.dispose(); editor = null; setEditor(null) }
+  catch (error) { unsafe = true; reportCheck({ name: 'Editor: liberación gráfica', status: 'FAIL', pass: false, details: { error: String(error.stack || error) } }) }
+
+  const runtimeStart = async () => {
+    const storage = createStorage()
+    for (const key of storage.keys('save/')) storage.remove(key)
+    storage.remove('input')
+    runtime = await openGame({ container, bytes, storage })
+    await runtime.start()
+    return runtime.player
+  }
+  const runtimeStop = async () => {
+    if (!runtime) return
+    const phys = runtime.player.phys
+    await runtime.dispose()
+    if (phys && !phys.disposed) throw new Error('No se confirmó la liberación de Jolt del paquete')
+    runtime = null
+  }
+  for (const [name, suffixes, exercise] of worldGroups) {
+    await group('Paquete: ' + name, suffixes.map(value => 'Paquete' + value), runtimeStart,
+      play => exercise(play, 'Paquete'), runtimeStop)
+  }
+  await group('Paquete: guardado y cambio de escena', planned.save, runtimeStart, exerciseSave, runtimeStop)
+
+} catch (error) { failure = error }
+finally {
+  const errors = failure ? [failure] : []
+  try { await runtime?.dispose() } catch (error) { errors.push(error) }
+  try {
+    cancelPendingAutosave()
+    terrain?.dispose()
+    if (editor) { await editor.player.stop(); editor.dispose() }
+  } catch (error) { errors.push(error) }
+  setEditor(null)
+  finish(errors.length ? new AggregateError(errors, errors.map(error => error.stack || error).join('\n')) : null)
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+import * as THREE from 'three';
+import { CenturyRadiance, WebGL2Backend } from '../../src/index.js';
+import { ThreeEnvironmentAdapter } from '../../adapters/three/ThreeEnvironmentAdapter.js';
+type Check=(name:string,pass:boolean,detail:string)=>void;
+export async function environmentQA(check:Check):Promise<void>{
+  const renderer=new THREE.WebGLRenderer({antialias:false});renderer.setSize(32,32,false);renderer.toneMapping=THREE.NoToneMapping;
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,1,.1,20),target=new THREE.WebGLRenderTarget(32,32);
+  camera.position.set(0,0,2);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+  const g=new THREE.SphereGeometry(.4,24,16),m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.65,metalness:0}),mesh=new THREE.Mesh(g,m);scene.add(mesh);
+  const wallG=new THREE.BoxGeometry(10,10,10),wallM=new THREE.MeshStandardMaterial({color:0x000000,emissive:0xff0000,emissiveIntensity:1,side:THREE.BackSide}),wall=new THREE.Mesh(wallG,wallM);scene.add(wall);scene.updateMatrixWorld(true);
+  const radiance=new CenturyRadiance(new WebGL2Backend(renderer.getContext() as WebGL2RenderingContext)),adapter=new ThreeEnvironmentAdapter(radiance,renderer,scene,[mesh,wall]);
+  const bytes=new Uint8Array(4),draw=(enabled:boolean,baked=false)=>{adapter.sync(enabled,radiance.getDiagnostics().generation,x=>x===mesh&&baked);renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.readRenderTargetPixels(target,16,16,1,1,bytes);renderer.setRenderTarget(null);return [...bytes.slice(0,3)];};
+  try{
+    await radiance.initialize();for(const [id,o,mobility] of [['mobile',mesh,'Movable'],['wall',wall,'Static']] as const){const pos=o.geometry.getAttribute('position'),positions=new Float32Array(pos.count*3);for(let i=0;i<pos.count;i++)positions.set([pos.getX(i),pos.getY(i),pos.getZ(i)],i*3);radiance.scene.setGeometry(id,{positions,...(o.geometry.index?{indices:o.geometry.index.array}:{})});radiance.scene.setMaterial(id,{color:[o.material.color.r,o.material.color.g,o.material.color.b],roughness:o.material.roughness,metalness:o.material.metalness,emissive:[o.material.emissive.r,o.material.emissive.g,o.material.emissive.b]});radiance.scene.setPrimitive({id:o.uuid,geometryId:id,materialId:id,mobility,transform:o.matrixWorld.elements});}
+    const sky={enabled:true,intensity:1,cube:{size:1,rgb:Array.from({length:6},()=>[0,0,.8]).flat()}};radiance.lights.setSky(sky);
+    const off=draw(false),on=draw(true),suppressed=draw(true,true);check('environment-sky-pixel',on[2]!>off[2]!+10&&adapter.diagnostics().boundMeshes===2,JSON.stringify({off,on}));
+    check('environment-diffuse-suppression',suppressed[2]!<on[2]!-10,JSON.stringify({on,suppressed}));
+    adapter.detach();m.metalness=1;m.roughness=.2;const metal=draw(true),metalBaked=draw(true,true);check('environment-metal-specular-retained',metal[2]!>10&&metal.every((v,i)=>Math.abs(v-metalBaked[i]!)<=2),JSON.stringify({metal,metalBaked}));
+    radiance.reflections.set({id:'sphere',shape:'Sphere',center:[0,0,0],radius:3,blend:1,priority:1});radiance.reflections.set({id:'box',shape:'Box',center:[0,0,0],halfExtent:[3,3,3],blend:1,priority:1});adapter.buildCaptures(radiance.getDiagnostics().generation);check('environment-hdr-captures',adapter.diagnostics().publishedCaptures===2&&adapter.diagnostics().capturesValid,'explicit sphere and box cubemap capture');
+    const reflected=draw(true);check('environment-local-reflection-pixel',reflected[0]!>metal[0]!+10&&adapter.diagnostics().selectedCaptureSlots>=2,JSON.stringify({metal,reflected}));
+    camera.position.x=.2;camera.lookAt(0,0,0);camera.updateMatrixWorld(true);draw(true);check('environment-camera-no-recapture',adapter.diagnostics().captureBuilds===1,'no capture triggered by camera');
+    radiance.lights.setSky({...sky,intensity:.5});const stale=draw(true);check('environment-stale-fallback',!adapter.diagnostics().capturesValid&&adapter.diagnostics().selectedCaptureSlots===0&&stale[2]!>stale[0]!,JSON.stringify(stale));
+    draw(false);check('environment-native-material-restored',mesh.material===m&&m.envMap===null&&m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile,'exact original hooks restored');
+    check('environment-no-gl-error',renderer.getContext().getError()===renderer.getContext().NO_ERROR,'GL error state clear');
+  }finally{adapter.dispose();radiance.dispose();target.dispose();g.dispose();m.dispose();wallG.dispose();wallM.dispose();renderer.dispose();}
+}

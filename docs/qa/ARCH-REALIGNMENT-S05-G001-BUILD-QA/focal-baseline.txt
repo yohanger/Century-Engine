@@ -1,0 +1,1817 @@
+TAP version 13
+# Subtest: los formatos de modelos admitidos tienen tres iconos distintos y disponibles
+ok 1 - los formatos de modelos admitidos tienen tres iconos distintos y disponibles
+  ---
+  duration_ms: 2.994279
+  type: 'test'
+  ...
+# Subtest: todos los tipos del catálogo tienen arte propio, incluidos recursos temporales
+ok 2 - todos los tipos del catálogo tienen arte propio, incluidos recursos temporales
+  ---
+  duration_ms: 0.598401
+  type: 'test'
+  ...
+# Subtest: formatos auxiliares reconocidos por el runtime tienen arte sin reclasificar archivos
+ok 3 - formatos auxiliares reconocidos por el runtime tienen arte sin reclasificar archivos
+  ---
+  duration_ms: 0.275836
+  type: 'test'
+  ...
+# Subtest: carpetas, material, script y fallback conservan el arte existente
+ok 4 - carpetas, material, script y fallback conservan el arte existente
+  ---
+  duration_ms: 0.207185
+  type: 'test'
+  ...
+# Subtest: cuadrícula y lista comparten el selector de arte y priorizan la miniatura real
+ok 5 - cuadrícula y lista comparten el selector de arte y priorizan la miniatura real
+  ---
+  duration_ms: 1.343268
+  type: 'test'
+  ...
+# Subtest: la barra conserva las tres vistas y las herramientas; Añadir vive en el menú y el atajo
+ok 6 - la barra conserva las tres vistas y las herramientas; Añadir vive en el menú y el atajo
+  ---
+  duration_ms: 1.689417
+  type: 'test'
+  ...
+# Subtest: las tres acciones trasladadas alternan el panel y conservan el layout al mostrar otro
+ok 7 - las tres acciones trasladadas alternan el panel y conservan el layout al mostrar otro
+  ---
+  duration_ms: 1.860099
+  type: 'test'
+  ...
+# Subtest: Mostrar panel revela el destino existente sin sustituir su región
+ok 8 - Mostrar panel revela el destino existente sin sustituir su región
+  ---
+  duration_ms: 0.906475
+  type: 'test'
+  ...
+# Subtest: las herramientas contextuales se evalúan al abrir Ver, no al definir comandos
+ok 9 - las herramientas contextuales se evalúan al abrir Ver, no al definir comandos
+  ---
+  duration_ms: 1.590642
+  type: 'test'
+  ...
+# Subtest: Restaurar disposición conserva las vistas obligatorias y tamaños anteriores
+ok 10 - Restaurar disposición conserva las vistas obligatorias y tamaños anteriores
+  ---
+  duration_ms: 2.220996
+  type: 'test'
+  ...
+# Subtest: en modos compactos las tres acciones conservan los drawers
+not ok 11 - en modos compactos las tres acciones conservan los drawers
+  ---
+  duration_ms: 1.136523
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-asset-iconography-toolbar.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    4 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-asset-iconography-toolbar.mjs:97:42)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: input before focus still commits a valid negative on blur
+ok 12 - input before focus still commits a valid negative on blur
+  ---
+  duration_ms: 3.622805
+  type: 'test'
+  ...
+# Subtest: late focus does not replace an entered draft
+ok 13 - late focus does not replace an entered draft
+  ---
+  duration_ms: 0.982016
+  type: 'test'
+  ...
+# Subtest: Enter commits even when the platform does not deliver blur
+ok 14 - Enter commits even when the platform does not deliver blur
+  ---
+  duration_ms: 0.675074
+  type: 'test'
+  ...
+# Subtest: Enter followed by synchronous blur commits exactly once
+ok 15 - Enter followed by synchronous blur commits exactly once
+  ---
+  duration_ms: 0.444324
+  type: 'test'
+  ...
+# Subtest: untouched rounded display does not change full precision on blur or Enter
+ok 16 - untouched rounded display does not change full precision on blur or Enter
+  ---
+  duration_ms: 0.609648
+  type: 'test'
+  ...
+# Subtest: keep focus Enter commits once and subsequent blur does not commit
+ok 17 - keep focus Enter commits once and subsequent blur does not commit
+  ---
+  duration_ms: 0.790113
+  type: 'test'
+  ...
+# Subtest: invalid overflow and incomplete drafts never commit and allow later valid input
+ok 18 - invalid overflow and incomplete drafts never commit and allow later valid input
+  ---
+  duration_ms: 0.705239
+  type: 'test'
+  ...
+# Subtest: Escape cancels input and subsequent blur does not commit
+ok 19 - Escape cancels input and subsequent blur does not commit
+  ---
+  duration_ms: 0.514848
+  type: 'test'
+  ...
+# Subtest: disabled and composing Enter do not commit
+ok 20 - disabled and composing Enter do not commit
+  ---
+  duration_ms: 1.171145
+  type: 'test'
+  ...
+# Subtest: unchanged value and clamped value preserve existing update contract
+ok 21 - unchanged value and clamped value preserve existing update contract
+  ---
+  duration_ms: 2.166391
+  type: 'test'
+  ...
+# Subtest: display precision is independent from stored and focused precision
+ok 22 - display precision is independent from stored and focused precision
+  ---
+  duration_ms: 0.344107
+  type: 'test'
+  ...
+# Subtest: display precision does not round typed values or retained focus
+ok 23 - display precision does not round typed values or retained focus
+  ---
+  duration_ms: 0.241155
+  type: 'test'
+  ...
+# Subtest: display precision does not alter operational drag rounding
+ok 24 - display precision does not alter operational drag rounding
+  ---
+  duration_ms: 0.439688
+  type: 'test'
+  ...
+# Subtest: mixed values remain empty and explicit zero is a real edit
+ok 25 - mixed values remain empty and explicit zero is a real edit
+  ---
+  duration_ms: 0.222759
+  type: 'test'
+  ...
+# Subtest: precision opt in preserves specialized formatting and trims zeros
+ok 26 - precision opt in preserves specialized formatting and trims zeros
+  ---
+  duration_ms: 0.212563
+  type: 'test'
+  ...
+# Subtest: all transform consumers opt in without changing operational precision
+ok 27 - all transform consumers opt in without changing operational precision
+  ---
+  duration_ms: 4.123532
+  type: 'test'
+  ...
+# Subtest: G005-01 · el snapping antiguo OFF se conserva en los tres ejes
+ok 28 - G005-01 · el snapping antiguo OFF se conserva en los tres ejes
+  ---
+  duration_ms: 1.252504
+  type: 'test'
+  ...
+# Subtest: G005-02 · el snapping antiguo ON se conserva
+ok 29 - G005-02 · el snapping antiguo ON se conserva
+  ---
+  duration_ms: 0.183079
+  type: 'test'
+  ...
+# Subtest: G005-03 · estados independientes, sin interferencia entre operaciones
+ok 30 - G005-03 · estados independientes, sin interferencia entre operaciones
+  ---
+  duration_ms: 0.259042
+  type: 'test'
+  ...
+# Subtest: G005-04 · incrementos inválidos no causan división por cero
+ok 31 - G005-04 · incrementos inválidos no causan división por cero
+  ---
+  duration_ms: 0.239183
+  type: 'test'
+  ...
+# Subtest: G005-05 · formas numéricas completas, decimales y exponentes
+ok 32 - G005-05 · formas numéricas completas, decimales y exponentes
+  ---
+  duration_ms: 0.346961
+  type: 'test'
+  ...
+# Subtest: G005-06 · la edición incompleta no muta valores del modelo
+ok 33 - G005-06 · la edición incompleta no muta valores del modelo
+  ---
+  duration_ms: 0.243528
+  type: 'test'
+  ...
+# Subtest: G005-07 · límites y valores no finitos
+ok 34 - G005-07 · límites y valores no finitos
+  ---
+  duration_ms: 0.198473
+  type: 'test'
+  ...
+# Subtest: G005-08 · NumberField conserva un borrador y confirma en blur
+not ok 35 - G005-08 · NumberField conserva un borrador y confirma en blur
+  ---
+  duration_ms: 2.54676
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-editor-ux-s01-g005.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /@input="draft = \$event\.target\.value"/. Input:
+    
+    '<script setup>\n' +
+      "import { acquirePointer } from '../engine/runtime/input/pointer-capture.js'\n" +
+      "import { nextTick, ref, watch } from 'vue'\n" +
+      "import { readNumberDraft } from './number-draft.js'\n" +
+      'const props = defineProps({\n' +
+      "  modelValue: { type: Number, default: 0 }, label: { type: String, default: '' },\n" +
+      '  step: { type: Number, default: 0.1 }, min: { type: Number, default: -Infinity },\n' +
+      "  max: { type: Number, default: Infinity }, color: { type: String, default: '' },\n" +
+      '  decimals: { type: Number, default: 3 }, disabled: { type: Boolean, default: false },\n' +
+      '  displayDecimals: { type: Number, default: null },\n' +
+      '  mixed: { type: Boolean, default: false },\n' +
+      '  selectOnFocus: { type: Boolean, default: false },\n' +
+      '  keepFocusOnEnter: { type: Boolean, default: false },\n' +
+      '})\n' +
+      "const emit = defineEmits(['update:modelValue', 'commit'])\n" +
+      'const dragging = ref(false)\n' +
+      'const editing = ref(false)\n' +
+      'const fmt = (v) => String(Number(Number(v).toFixed(props.displayDecimals ?? props.decimals)))\n' +
+      "const currentText = (full = false) => props.mixed ? '' : full && props.displayDecimals != null ? String(props.modelValue) : fmt(props.modelValue)\n" +
+      'const clampV = (v) => Math.min(props.max, Math.max(props.min, v))\n' +
+      'const draft = ref(currentText())\n' +
+      'watch(() => [props.modelValue, props.mixed, props.displayDecimals], () => { if (!editing.value && !dragging.value) draft.value = currentText() })\n' +
+      'let startX = 0, startV = 0, moved = false, pointerId = null\n' +
+      'let dirty = false\n' +
+      'function focus(e) {\n' +
+      '  if (props.disabled) return\n' +
+      '  if (!editing.value) {\n' +
+      '    draft.value = currentText(true); dirty = false\n' +
+      '    if (props.displayDecimals != null) e.currentTarget.value = draft.value\n' +
+      '  }\n' +
+      '  editing.value = true\n' +
+      '  if (props.selectOnFocus) e.currentTarget.select()\n' +
+      '}\n' +
+      'function onInput(e) {\n' +
+      '  if (props.disabled || dragging.value) return\n' +
+      '  editing.value = true\n' +
+      '  dirty = true\n' +
+      '  draft.value = e.currentTarget.value\n' +
+      '}\n' +
+      'function onMouseDown(e) {\n' +
+      '  const input = e.currentTarget\n' +
+      '  if (!props.selectOnFocus || props.disabled || e.button !== 0 || input === input.ownerDocument.activeElement) return\n' +
+      '  e.preventDefault()\n' +
+      '  input.focus()\n' +
+      '}\n' +
+      'async function confirm(keepFocus = false) {\n' +
+      '  if (!editing.value) return\n' +
+      '  editing.value = keepFocus\n' +
+      '  if (!dirty || props.disabled) { dirty = false; draft.value = currentText(keepFocus); return }\n' +
+      '  dirty = false\n' +
+      '  const v = readNumberDraft(draft.value, props.min, props.max)\n' +
+      '  if (v === null) { draft.value = currentText(keepFocus); return }\n' +
+      '  draft.value = keepFocus && props.displayDecimals != null ? String(v) : fmt(v)\n' +
+      '  if (!props.mixed && v === props.modelValue) return\n' +
+      "  emit('update:modelValue', v)\n" +
+      "  emit('commit')\n" +
+      '  if (props.keepFocusOnEnter || props.displayDecimals != null) {\n' +
+      '    await nextTick()\n' +
+      '    if (editing.value === keepFocus && !dragging.value && !dirty) draft.value = currentText(keepFocus)\n' +
+      '  }\n' +
+      '}\n' +
+      'async function onEnter(e) {\n' +
+      '  if (e.isComposing || props.disabled) return\n' +
+      '  e.preventDefault()\n' +
+      '  const input = e.currentTarget\n' +
+      '  if (!props.keepFocusOnEnter) { await confirm(false); input.blur(); return }\n' +
+      '  await confirm(true)\n' +
+      '  if (input === input.ownerDocument.activeElement) input.select()\n' +
+      '}\n' +
+      'function cancel(e) {\n' +
+      "  if (e.key !== 'Escape') return\n" +
+      '  e.preventDefault()\n' +
+      '  editing.value = false\n' +
+      '  dirty = false\n' +
+      '  draft.value = currentText()\n' +
+      '  e.target.blur()\n' +
+      '}\n' +
+      'function down(e) {\n' +
+      '  if (editing.value || dragging.value || props.disabled || props.mixed || e.button !== 0 || !Number.isFinite(props.modelValue) || !Number.isFinite(e.clientX)) return\n' +
+      '  if (!acquirePointer(e.currentTarget, e, "Campo numérico")) return\n' +
+      '  pointerId = e.pointerId\n' +
+      '  dragging.value = true; moved = false; startX = e.clientX; startV = props.modelValue\n' +
+      '}\n' +
+      'function move(e) {\n' +
+      '  if (!dragging.value || props.disabled || e.pointerId !== pointerId) return\n' +
+      '  const dx = e.clientX - startX\n' +
+      '  if (Math.abs(dx) <= 1) return\n' +
+      '  const mult = e.shiftKey ? 0.1 : e.ctrlKey ? 10 : 1\n' +
+      '  const candidate = startV + dx * props.step * 0.5 * mult\n' +
+      '  if (!Number.isFinite(candidate)) return\n' +
+      '  const v = clampV(Number(candidate.toFixed(props.decimals)))\n' +
+      '  if (!Number.isFinite(v)) return\n' +
+      '  moved = true\n' +
+      '  draft.value = fmt(v)\n' +
+      "  emit('update:modelValue', v)\n" +
+      '}\n' +
+      "function up(e) { if (dragging.value && (!e || e.pointerId === pointerId)) { pointerId = null; dragging.value = false; if (moved) emit('commit') } }\n" +
+      '</script>\n' +
+      '<template>\n' +
+      '  <label class="nf" :class="{ drag: dragging, disabled }">\n' +
+      '    <span v-if="label" class="lbl" :style="color ? { background: color } : null" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @lostpointercapture="up">{{ label }}</span>\n' +
+      `    <input type="text" inputmode="decimal" :value="draft" :placeholder="mixed ? '—' : ''" :disabled="disabled" :aria-label="label || 'Valor numérico'" :step="step" @mousedown="onMouseDown" @focus="focus" @input="onInput" @blur="confirm()" @keydown.enter="onEnter" @keydown.esc="cancel" />\n` +
+      '  </label>\n' +
+      '</template>\n' +
+      '<style scoped>\n' +
+      '.nf { display:flex; align-items:stretch; min-width:0; flex:1; }\n' +
+      '.lbl { display:flex; align-items:center; justify-content:center; min-width:20px; padding:0 6px; font-size:11px; font-weight:600; color:#fff; background:var(--g-700); cursor:ew-resize; border-radius:4px 0 0 4px; user-select:none; touch-action:none; }\n' +
+      'input { width:100%; min-width:0; border-radius:0 4px 4px 0; border-left:none; text-align:right; font-family:var(--font); font-size:12px; padding:4px 6px; }\n' +
+      '.nf:not(:has(.lbl)) input { border-radius:4px; border-left:1px solid var(--hair); }\n' +
+      '.drag .lbl { background:var(--blue) !important; }\n' +
+      '.disabled .lbl { cursor: default; opacity: 0.5; }\n' +
+      '</style>\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <script setup>
+    import { acquirePointer } from '../engine/runtime/input/pointer-capture.js'
+    import { nextTick, ref, watch } from 'vue'
+    import { readNumberDraft } from './number-draft.js'
+    const props = defineProps({
+      modelValue: { type: Number, default: 0 }, label: { type: String, default: '' },
+      step: { type: Number, default: 0.1 }, min: { type: Number, default: -Infinity },
+      max: { type: Number, default: Infinity }, color: { type: String, default: '' },
+      decimals: { type: Number, default: 3 }, disabled: { type: Boolean, default: false },
+      displayDecimals: { type: Number, default: null },
+      mixed: { type: Boolean, default: false },
+      selectOnFocus: { type: Boolean, default: false },
+      keepFocusOnEnter: { type: Boolean, default: false },
+    })
+    const emit = defineEmits(['update:modelValue', 'commit'])
+    const dragging = ref(false)
+    const editing = ref(false)
+    const fmt = (v) => String(Number(Number(v).toFixed(props.displayDecimals ?? props.decimals)))
+    const currentText = (full = false) => props.mixed ? '' : full && props.displayDecimals != null ? String(props.modelValue) : fmt(props.modelValue)
+    const clampV = (v) => Math.min(props.max, Math.max(props.min, v))
+    const draft = ref(currentText())
+    watch(() => [props.modelValue, props.mixed, props.displayDecimals], () => { if (!editing.value && !dragging.value) draft.value = currentText() })
+    let startX = 0, startV = 0, moved = false, pointerId = null
+    let dirty = false
+    function focus(e) {
+      if (props.disabled) return
+      if (!editing.value) {
+        draft.value = currentText(true); dirty = false
+        if (props.displayDecimals != null) e.currentTarget.value = draft.value
+      }
+      editing.value = true
+      if (props.selectOnFocus) e.currentTarget.select()
+    }
+    function onInput(e) {
+      if (props.disabled || dragging.value) return
+      editing.value = true
+      dirty = true
+      draft.value = e.currentTarget.value
+    }
+    function onMouseDown(e) {
+      const input = e.currentTarget
+      if (!props.selectOnFocus || props.disabled || e.button !== 0 || input === input.ownerDocument.activeElement) return
+      e.preventDefault()
+      input.focus()
+    }
+    async function confirm(keepFocus = false) {
+      if (!editing.value) return
+      editing.value = keepFocus
+      if (!dirty || props.disabled) { dirty = false; draft.value = currentText(keepFocus); return }
+      dirty = false
+      const v = readNumberDraft(draft.value, props.min, props.max)
+      if (v === null) { draft.value = currentText(keepFocus); return }
+      draft.value = keepFocus && props.displayDecimals != null ? String(v) : fmt(v)
+      if (!props.mixed && v === props.modelValue) return
+      emit('update:modelValue', v)
+      emit('commit')
+      if (props.keepFocusOnEnter || props.displayDecimals != null) {
+        await nextTick()
+        if (editing.value === keepFocus && !dragging.value && !dirty) draft.value = currentText(keepFocus)
+      }
+    }
+    async function onEnter(e) {
+      if (e.isComposing || props.disabled) return
+      e.preventDefault()
+      const input = e.currentTarget
+      if (!props.keepFocusOnEnter) { await confirm(false); input.blur(); return }
+      await confirm(true)
+      if (input === input.ownerDocument.activeElement) input.select()
+    }
+    function cancel(e) {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      editing.value = false
+      dirty = false
+      draft.value = currentText()
+      e.target.blur()
+    }
+    function down(e) {
+      if (editing.value || dragging.value || props.disabled || props.mixed || e.button !== 0 || !Number.isFinite(props.modelValue) || !Number.isFinite(e.clientX)) return
+      if (!acquirePointer(e.currentTarget, e, "Campo numérico")) return
+      pointerId = e.pointerId
+      dragging.value = true; moved = false; startX = e.clientX; startV = props.modelValue
+    }
+    function move(e) {
+      if (!dragging.value || props.disabled || e.pointerId !== pointerId) return
+      const dx = e.clientX - startX
+      if (Math.abs(dx) <= 1) return
+      const mult = e.shiftKey ? 0.1 : e.ctrlKey ? 10 : 1
+      const candidate = startV + dx * props.step * 0.5 * mult
+      if (!Number.isFinite(candidate)) return
+      const v = clampV(Number(candidate.toFixed(props.decimals)))
+      if (!Number.isFinite(v)) return
+      moved = true
+      draft.value = fmt(v)
+      emit('update:modelValue', v)
+    }
+    function up(e) { if (dragging.value && (!e || e.pointerId === pointerId)) { pointerId = null; dragging.value = false; if (moved) emit('commit') } }
+    </script>
+    <template>
+      <label class="nf" :class="{ drag: dragging, disabled }">
+        <span v-if="label" class="lbl" :style="color ? { background: color } : null" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @lostpointercapture="up">{{ label }}</span>
+        <input type="text" inputmode="decimal" :value="draft" :placeholder="mixed ? '—' : ''" :disabled="disabled" :aria-label="label || 'Valor numérico'" :step="step" @mousedown="onMouseDown" @focus="focus" @input="onInput" @blur="confirm()" @keydown.enter="onEnter" @keydown.esc="cancel" />
+      </label>
+    </template>
+    <style scoped>
+    .nf { display:flex; align-items:stretch; min-width:0; flex:1; }
+    .lbl { display:flex; align-items:center; justify-content:center; min-width:20px; padding:0 6px; font-size:11px; font-weight:600; color:#fff; background:var(--g-700); cursor:ew-resize; border-radius:4px 0 0 4px; user-select:none; touch-action:none; }
+    input { width:100%; min-width:0; border-radius:0 4px 4px 0; border-left:none; text-align:right; font-family:var(--font); font-size:12px; padding:4px 6px; }
+    .nf:not(:has(.lbl)) input { border-radius:4px; border-left:1px solid var(--hair); }
+    .drag .lbl { background:var(--blue) !important; }
+    .disabled .lbl { cursor: default; opacity: 0.5; }
+    </style>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-editor-ux-s01-g005.mjs:44:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: G005-09 · TextField evita perder cursor y soporta Escape
+ok 36 - G005-09 · TextField evita perder cursor y soporta Escape
+  ---
+  duration_ms: 0.947866
+  type: 'test'
+  ...
+# Subtest: G005-10 · Inspector y ParamForm consumen el campo compartido
+ok 37 - G005-10 · Inspector y ParamForm consumen el campo compartido
+  ---
+  duration_ms: 6.114975
+  type: 'test'
+  ...
+# Subtest: G005-11 · Viewport usa los tres toggles reales
+ok 38 - G005-11 · Viewport usa los tres toggles reales
+  ---
+  duration_ms: 0.700261
+  type: 'test'
+  ...
+# Subtest: G005-12 · SnapControls conserva ajustes sin duplicarlos en ScenePanel
+ok 39 - G005-12 · SnapControls conserva ajustes sin duplicarlos en ScenePanel
+  ---
+  duration_ms: 0.654474
+  type: 'test'
+  ...
+# Subtest: G005-13 · Object y MeshEdit respetan valores independientes
+not ok 40 - G005-13 · Object y MeshEdit respetan valores independientes
+  ---
+  duration_ms: 12.619724
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-editor-ux-s01-g005.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(src.includes(`snapEnabled(s, '${mode}')`))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-editor-ux-s01-g005.mjs:75:65)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: G005-14 · migra snapping antiguo cuando se normaliza el proyecto
+ok 41 - G005-14 · migra snapping antiguo cuando se normaliza el proyecto
+  ---
+  duration_ms: 2.084169
+  type: 'test'
+  ...
+# Subtest: G005-15 · pestaña Color contextual comparte el mismo color que Inspector
+ok 42 - G005-15 · pestaña Color contextual comparte el mismo color que Inspector
+  ---
+  duration_ms: 1.111232
+  type: 'test'
+  ...
+# Subtest: G005-16 · no se crea una segunda selección ni otro color persistente
+ok 43 - G005-16 · no se crea una segunda selección ni otro color persistente
+  ---
+  duration_ms: 0.250238
+  type: 'test'
+  ...
+# Subtest: Paleta compartida exacta de Edit Mesh
+ok 44 - Paleta compartida exacta de Edit Mesh
+  ---
+  duration_ms: 1.970652
+  type: 'test'
+  ...
+# Subtest: Los tres ejes individuales y múltiples comparten la paleta
+ok 45 - Los tres ejes individuales y múltiples comparten la paleta
+  ---
+  duration_ms: 0.443664
+  type: 'test'
+  ...
+# Subtest: Transformaciones y commits conservan rutas existentes
+ok 46 - Transformaciones y commits conservan rutas existentes
+  ---
+  duration_ms: 0.302706
+  type: 'test'
+  ...
+# Subtest: Identidad de nodo sin icono genérico redundante
+ok 47 - Identidad de nodo sin icono genérico redundante
+  ---
+  duration_ms: 1.021003
+  type: 'test'
+  ...
+# Subtest: Asignación de script única sin duplicar acción
+ok 48 - Asignación de script única sin duplicar acción
+  ---
+  duration_ms: 0.493873
+  type: 'test'
+  ...
+# Subtest: Modelo y nodo comparten una sola esfera y menú
+ok 49 - Modelo y nodo comparten una sola esfera y menú
+  ---
+  duration_ms: 0.541037
+  type: 'test'
+  ...
+# Subtest: Acciones de material conservan autoridad nativa y restauración exclusiva de slots
+ok 50 - Acciones de material conservan autoridad nativa y restauración exclusiva de slots
+  ---
+  duration_ms: 0.280133
+  type: 'test'
+  ...
+# Subtest: Drag and drop, propiedades PBR y Timeline conservados
+not ok 51 - Drag and drop, propiedades PBR y Timeline conservados
+  ---
+  duration_ms: 1.109985
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-node-inspector-professional-ux.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: 'setRainAudio'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-node-inspector-professional-ux.mjs:44:168)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Responsividad conserva los campos y las llaves
+ok 52 - Responsividad conserva los campos y las llaves
+  ---
+  duration_ms: 0.707241
+  type: 'test'
+  ...
+# Subtest: El estilo se limita a nodos, mantiene Escena y Audio
+ok 53 - El estilo se limita a nodos, mantiene Escena y Audio
+  ---
+  duration_ms: 0.680632
+  type: 'test'
+  ...
+# Subtest: Runner Electron construye el proyecto nativo y no oculta errores
+ok 54 - Runner Electron construye el proyecto nativo y no oculta errores
+  ---
+  duration_ms: 1.30368
+  type: 'test'
+  ...
+# Subtest: Bootstrap informa su estado antes de importar
+ok 55 - Bootstrap informa su estado antes de importar
+  ---
+  duration_ms: 3.27315
+  type: 'test'
+  ...
+# Subtest: Fallo de script de módulo informa URL y etapa
+ok 56 - Fallo de script de módulo informa URL y etapa
+  ---
+  duration_ms: 1.862673
+  type: 'test'
+  ...
+# Subtest: Error de importación rechazado conserva etapa y excepción
+ok 57 - Error de importación rechazado conserva etapa y excepción
+  ---
+  duration_ms: 1.499598
+  type: 'test'
+  ...
+# Subtest: Excepción global y rechazo no ocultos
+ok 58 - Excepción global y rechazo no ocultos
+  ---
+  duration_ms: 3.106265
+  type: 'test'
+  ...
+# Subtest: Progreso conserva comprobaciones y un fallo no se convierte en PASS
+ok 59 - Progreso conserva comprobaciones y un fallo no se convierte en PASS
+  ---
+  duration_ms: 1.128251
+  type: 'test'
+  ...
+# Subtest: Error de limpieza invalida un resultado exitoso
+ok 60 - Error de limpieza invalida un resultado exitoso
+  ---
+  duration_ms: 1.150865
+  type: 'test'
+  ...
+# Subtest: Carga de módulos bajo captura y 19 comprobaciones conservadas
+ok 61 - Carga de módulos bajo captura y 19 comprobaciones conservadas
+  ---
+  duration_ms: 0.511874
+  type: 'test'
+  ...
+# Subtest: Runner conserva stderr y stdout incluso con resultado estructurado
+ok 62 - Runner conserva stderr y stdout incluso con resultado estructurado
+  ---
+  duration_ms: 0.474489
+  type: 'test'
+  ...
+# Subtest: Resultado exitoso conserva datos originales y diagnósticos
+ok 63 - Resultado exitoso conserva datos originales y diagnósticos
+  ---
+  duration_ms: 1.658953
+  type: 'test'
+  ...
+# Subtest: Ausencia o corrupción de marcador conserva evidencia
+ok 64 - Ausencia o corrupción de marcador conserva evidencia
+  ---
+  duration_ms: 1.246075
+  type: 'test'
+  ...
+# Subtest: Runner conserva error original aunque también exista un resultado estructurado
+ok 65 - Runner conserva error original aunque también exista un resultado estructurado
+  ---
+  duration_ms: 0.328534
+  type: 'test'
+  ...
+# Subtest: SCENE-01 · Escena deja de mostrar el apartado Cuadrícula y snap
+ok 66 - SCENE-01 · Escena deja de mostrar el apartado Cuadrícula y snap
+  ---
+  duration_ms: 1.291622
+  type: 'test'
+  ...
+# Subtest: SCENE-02 · mantiene los controles del entorno y su GameManager
+not ok 67 - SCENE-02 · mantiene los controles del entorno y su GameManager
+  ---
+  duration_ms: 0.948867
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:21:1'
+  failureType: 'testCodeFailure'
+  error: 'Iluminación celestial'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:23:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: SCENE-03 · Toolbar conserva el SnapControls existente sin introducir un duplicado
+ok 68 - SCENE-03 · Toolbar conserva el SnapControls existente sin introducir un duplicado
+  ---
+  duration_ms: 0.269877
+  type: 'test'
+  ...
+# Subtest: SCENE-04 · SnapControls sigue administrando los tres modos y sus pasos
+ok 69 - SCENE-04 · SnapControls sigue administrando los tres modos y sus pasos
+  ---
+  duration_ms: 0.215497
+  type: 'test'
+  ...
+# Subtest: SCENE-05 · cuadrícula sigue en ViewBar como ajuste editorial
+not ok 70 - SCENE-05 · cuadrícula sigue en ViewBar como ajuste editorial
+  ---
+  duration_ms: 1.335607
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /'view\.grid', 'Rejilla \(G\)'/. Input:
+    
+    '<script setup>\n' +
+      '// Aspecto y escala se comparten entre la vista previa y la partida.\n' +
+      "import { computed, watch } from 'vue'\n" +
+      "import { store } from '../core/store.js'\n" +
+      "import { command, run } from '../core/commands.js'\n" +
+      "import { SHOW_FLAGS } from '../engine/runtime/viewport/view-settings.js'\n" +
+      "import { RENDERERS } from '../engine/runtime/render/config.js'\n" +
+      "import { VIEW_MODES } from '../engine/runtime/viewport/view-diagnostics-contract.js'\n" +
+      "import { GIZMO_CATEGORIES } from '../core/editor/gizmo-visibility.js'\n" +
+      "import { getAudio } from '../engine/runtime/audio/engine.js'\n" +
+      "import Icon from './Icon.vue'\n" +
+      '\n' +
+      "const ASPECTS = [['free', 'Libre'], ['16:9', '16:9'], ['16:10', '16:10'], ['21:9', '21:9'], ['4:3', '4:3'], ['3:2', '3:2'], ['1:1', '1:1'], ['9:16', '9:16 (vertical)']]\n" +
+      "const tab = computed(() => store.ui.mode === 'desktop' ? store.ui.viewTab : (store.play.on ? 'game' : store.gameView.on ? 'game' : 'scene'))\n" +
+      'const p = store.prefs\n' +
+      '\n' +
+      "const toggles = [['view.grid', 'Rejilla'], ['view.wire', 'Malla'], ['view.lights', 'Luces del proyecto'], ['view.terrain', 'Terreno']]\n" +
+      "const views = [['view.persp', 'Perspectiva'], ['view.top', 'Superior'], ['view.front', 'Frontal'], ['view.right', 'Lateral']]\n" +
+      '\n' +
+      'watch(() => p.gameMute, (m) => getAudio().setMuted(m))\n' +
+      'const modeStatus = computed(() => {\n' +
+      "  const mode = store.view.mode || 'lit'\n" +
+      "  if (mode === 'lit') return ''\n" +
+      "  return store.editor?.vp?.viewDiagnostics?.capability(mode)?.reason || ''\n" +
+      '})\n' +
+      'function selectViewMode(e) {\n' +
+      '  store.view.wireframe = false // el interruptor legacy no bloquea la selección de LOD real\n' +
+      '  store.view.mode = e.target.value\n' +
+      '}\n' +
+      "const scaleLabel = computed(() => (+p.gameScale).toFixed(2).replace(/\\.?0+$/, '') + '×')\n" +
+      '\n' +
+      '// Reutiliza el menú contextual único de Century: no hay segundo popover ni estado paralelo.\n' +
+      'function gizmoItems() {\n' +
+      '  return [\n' +
+      "    { heading: 'Gizmos de escena' },\n" +
+      "    { label: 'Mostrar gizmos', icon: 'eye', checked: p.showGizmos !== false,\n" +
+      '      keep: true, run: () => { p.showGizmos = p.showGizmos === false } },\n' +
+      '    { sep: true },\n' +
+      "    { heading: 'Visibilidad por tipo' },\n" +
+      '    ...GIZMO_CATEGORIES.map(({ id, label, icon }) => ({\n' +
+      '      label, icon, checked: p.gizmoCategories?.[id] !== false, keep: true,\n' +
+      '      run: () => { (p.gizmoCategories ??= {})[id] = p.gizmoCategories[id] === false },\n' +
+      '    })),\n' +
+      '  ]\n' +
+      '}\n' +
+      'function showItems() {\n' +
+      '  return [\n' +
+      "    { label: 'Postprocesamiento', checked: store.view.fx !== false, keep: true, run: () => { store.view.fx = store.view.fx === false } },\n" +
+      '    { sep: true },\n' +
+      '    ...SHOW_FLAGS.map(([key, label]) => ({ label, checked: store.view[key] !== false, keep: true, run: () => { store.view[key] = store.view[key] === false } })),\n' +
+      "    { sep: true }, { heading: 'Método de visualización' },\n" +
+      "    { label: 'Usar configuración del juego', checked: !store.view.renderMethod, run: () => { store.view.renderMethod = '' } },\n" +
+      '    ...RENDERERS.map(({ id, name }) => ({ label: name, checked: store.view.renderMethod === id, run: () => { store.view.renderMethod = id } })),\n' +
+      '  ]\n' +
+      '}\n' +
+      'function openShow(e) {\n' +
+      '  if (store.menu?.showFlags) { store.menu = null; return }\n' +
+      '  const rect = e.currentTarget.getBoundingClientRect()\n' +
+      '  store.addModal = null\n' +
+      '  store.menu = { showFlags: true, x: rect.left, y: rect.bottom + 2, items: showItems(), rebuild: showItems, returnFocus: e.currentTarget }\n' +
+      '}\n' +
+      'function openGizmos(e) {\n' +
+      '  if (store.menu?.gizmos) { store.menu = null; return }\n' +
+      '  const rect = e.currentTarget.getBoundingClientRect()\n' +
+      '  store.addModal = null\n' +
+      '  store.menu = { gizmos: true, x: rect.left, y: rect.bottom + 2,\n' +
+      '    items: gizmoItems(), rebuild: gizmoItems, returnFocus: e.currentTarget }\n' +
+      '}\n' +
+      '</script>\n' +
+      '\n' +
+      '<template>\n' +
+      `  <div class="vb" role="toolbar" :aria-label="tab === 'scene' ? 'Herramientas de la vista de edición' : 'Herramientas de la vista de juego'">\n` +
+      '\n' +
+      `    <template v-if="tab === 'scene'">\n` +
+      '      <div class="grp">\n' +
+      '        <button v-for="[id, t] in toggles" :key="id" class="ib" :class="{ on: command(id).checked() }" :data-tooltip="t" :aria-label="t" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>\n' +
+      '      </div>\n' +
+      '      <div class="grp">\n' +
+      '        <button v-for="[id, t] in views" :key="id" class="ib" :data-tooltip="`Vista ${t.toLowerCase()}`" :aria-label="`Vista ${t.toLowerCase()}`" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>\n' +
+      `        <button class="ib" data-tooltip="Encuadrar todo (F)" aria-label="Encuadrar todo" @click="run('view.frame')"><Icon name="frame" :size="14" /></button>\n` +
+      '      </div>\n' +
+      `      <label class="sel mode-sel" :data-tooltip="VIEW_MODES.find(m => m.id === (store.view.mode || 'lit'))?.label">\n` +
+      '        <span class="lb">Vista</span>\n' +
+      `        <select :value="store.view.mode || 'lit'" @change="selectViewMode" aria-label="Modo de visualización del renderer">\n` +
+      '          <option v-for="mode in VIEW_MODES" :key="mode.id" :value="mode.id">{{ mode.label }}</option>\n' +
+      '        </select>\n' +
+      '      </label>\n' +
+      '      <span v-if="modeStatus" class="mode-unavailable" :title="modeStatus">No disponible</span>\n' +
+      '      <button class="ib" :class="{ on: store.view.perf }" data-tooltip="GPU Profiler · F3 (mediciones reales por pasada)" aria-label="GPU Profiler" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="14" /></button>\n' +
+      '      <span class="grow"></span>\n' +
+      '      <div class="grp" aria-label="Opciones de visualización">\n' +
+      '        <button class="gizmo-trigger" :class="{ on: store.menu?.showFlags }" aria-label="Mostrar" aria-haspopup="menu" :aria-expanded="!!store.menu?.showFlags" @click="openShow"><Icon name="eye" :size="14" /><span>Mostrar</span><Icon name="chevd" :size="12" /></button>\n' +
+      '      </div>\n' +
+      '      <div class="grp" aria-label="Opciones de gizmos">\n' +
+      '        <button class="gizmo-trigger" :class="{ on: store.menu?.gizmos, muted: p.showGizmos === false }"\n' +
+      '          aria-label="Configurar gizmos" aria-haspopup="menu" :aria-expanded="!!store.menu?.gizmos"\n' +
+      '          data-tooltip="Mostrar y configurar gizmos de escena" @click="openGizmos">\n' +
+      '          <Icon name="eye" :size="14" /><span>Gizmos</span><Icon name="chevd" :size="12" />\n' +
+      '        </button>\n' +
+      '      </div>\n' +
+      '      <div class="grp" aria-label="Dispositivo de navegación">\n' +
+      `        <button class="ib" :class="{ on: p.navigation === 'trackpad' }"\n` +
+      '          :aria-label="`Navegación: ${p.navigation === \'trackpad\' ? \'trackpad\' : \'ratón\'}. Cambiar a ${p.navigation === \'trackpad\' ? \'ratón\' : \'trackpad\'}`"\n' +
+      `          :aria-pressed="p.navigation === 'trackpad'"\n` +
+      '          :data-tooltip="`Navegación: ${p.navigation === \'trackpad\' ? \'trackpad\' : \'ratón\'}. Pulsar para alternar`"\n' +
+      `          @click="run(p.navigation === 'trackpad' ? 'nav.mouse' : 'nav.trackpad')">\n` +
+      `          <Icon :name="p.navigation === 'trackpad' ? 'trackpad' : 'mouse'" :size="14" />\n` +
+      '        </button>\n' +
+      '      </div>\n' +
+      '    </template>\n' +
+      '\n' +
+      '    <template v-else>\n' +
+      '      <label class="sel" data-tooltip="Relación de aspecto de la pantalla del juego">\n' +
+      '        <span class="lb">Aspecto</span>\n' +
+      '        <select v-model="p.gameAspect" aria-label="Relación de aspecto">\n' +
+      '          <option v-for="[v, l] in ASPECTS" :key="v" :value="v">{{ l }}</option>\n' +
+      '        </select>\n' +
+      '      </label>\n' +
+      '      <label class="sel scale" data-tooltip="Escala de la pantalla del juego dentro de la vista">\n' +
+      '        <span class="lb">Escala</span>\n' +
+      '        <input v-model.number="p.gameScale" type="range" min="0.25" max="1" step="0.05" aria-label="Escala" />\n' +
+      '        <span class="val">{{ scaleLabel }}</span>\n' +
+      '      </label>\n' +
+      '      <button v-if="store.play.on" class="tg" :class="{ on: p.gameMaximize }" :aria-pressed="p.gameMaximize" data-tooltip="Oculta los paneles mientras juegas" @click="p.gameMaximize = !p.gameMaximize">Maximizar al jugar</button>\n' +
+      `      <button v-if="store.play.on" class="tg" :class="{ on: p.gameMute }" :aria-pressed="p.gameMute" data-tooltip="Silencia el audio del editor mientras juegas (no cambia el mezclador del proyecto)" @click="p.gameMute = !p.gameMute"><Icon :name="p.gameMute ? 'mute' : 'volume'" :size="13" />Silenciar</button>\n` +
+      '      <button class="tg" :class="{ on: store.view.perf }" :aria-pressed="store.view.perf" data-tooltip="Estadísticas de rendimiento" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="13" />Stats</button>\n' +
+      '      <span class="grow"></span>\n' +
+      '      <span v-if="store.play.on && store.play.paused" class="chip warn">En pausa</span>\n' +
+      '      <span v-if="store.play.on && !store.play.player" class="chip" data-tooltip="La escena no tiene un CharacterBody3D controlado">Sin jugador</span>\n' +
+      '    </template>\n' +
+      '  </div>\n' +
+      '</template>\n' +
+      '\n' +
+      '<style scoped>\n' +
+      '.vb { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; background: var(--g-850); border-bottom: 1px solid var(--hair); flex: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }\n' +
+      '.vb::-webkit-scrollbar { display: none; }\n' +
+      '.grp { display: flex; gap: 1px; padding: 1px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; flex: none; }\n' +
+      '.ib { width: 24px; height: 20px; padding: 0; border-color: transparent; background: transparent; color: var(--text-3); }\n' +
+      '.ib:hover { color: var(--text); background: var(--g-700); }\n' +
+      '.ib.on { color: var(--blue-hi); background: var(--blue-wash); }\n' +
+      '.gizmo-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 20px; padding: 0 6px; border: 0; background: transparent; color: var(--text-2); white-space: nowrap; font-size: 11px; }\n' +
+      '.gizmo-trigger:hover, .gizmo-trigger.on { background: var(--g-700); color: var(--text); }\n' +
+      '.gizmo-trigger.muted { color: var(--text-3); }\n' +
+      '.gizmo-trigger:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: -2px; }\n' +
+      '.grow { flex: 1; }\n' +
+      '.sel { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; color: var(--text-2); flex: none; }\n' +
+      '.sel.on { color: var(--amber); }\n' +
+      '.mode-sel select { max-width: 190px; }\n' +
+      '.mode-unavailable { font-size: 10px; color: var(--warn); white-space: nowrap; }\n' +
+      '.sel select { background: transparent; border: 0; height: 20px; padding: 0 '... 504 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <script setup>
+    // Aspecto y escala se comparten entre la vista previa y la partida.
+    import { computed, watch } from 'vue'
+    import { store } from '../core/store.js'
+    import { command, run } from '../core/commands.js'
+    import { SHOW_FLAGS } from '../engine/runtime/viewport/view-settings.js'
+    import { RENDERERS } from '../engine/runtime/render/config.js'
+    import { VIEW_MODES } from '../engine/runtime/viewport/view-diagnostics-contract.js'
+    import { GIZMO_CATEGORIES } from '../core/editor/gizmo-visibility.js'
+    import { getAudio } from '../engine/runtime/audio/engine.js'
+    import Icon from './Icon.vue'
+    
+    const ASPECTS = [['free', 'Libre'], ['16:9', '16:9'], ['16:10', '16:10'], ['21:9', '21:9'], ['4:3', '4:3'], ['3:2', '3:2'], ['1:1', '1:1'], ['9:16', '9:16 (vertical)']]
+    const tab = computed(() => store.ui.mode === 'desktop' ? store.ui.viewTab : (store.play.on ? 'game' : store.gameView.on ? 'game' : 'scene'))
+    const p = store.prefs
+    
+    const toggles = [['view.grid', 'Rejilla'], ['view.wire', 'Malla'], ['view.lights', 'Luces del proyecto'], ['view.terrain', 'Terreno']]
+    const views = [['view.persp', 'Perspectiva'], ['view.top', 'Superior'], ['view.front', 'Frontal'], ['view.right', 'Lateral']]
+    
+    watch(() => p.gameMute, (m) => getAudio().setMuted(m))
+    const modeStatus = computed(() => {
+      const mode = store.view.mode || 'lit'
+      if (mode === 'lit') return ''
+      return store.editor?.vp?.viewDiagnostics?.capability(mode)?.reason || ''
+    })
+    function selectViewMode(e) {
+      store.view.wireframe = false // el interruptor legacy no bloquea la selección de LOD real
+      store.view.mode = e.target.value
+    }
+    const scaleLabel = computed(() => (+p.gameScale).toFixed(2).replace(/\.?0+$/, '') + '×')
+    
+    // Reutiliza el menú contextual único de Century: no hay segundo popover ni estado paralelo.
+    function gizmoItems() {
+      return [
+        { heading: 'Gizmos de escena' },
+        { label: 'Mostrar gizmos', icon: 'eye', checked: p.showGizmos !== false,
+          keep: true, run: () => { p.showGizmos = p.showGizmos === false } },
+        { sep: true },
+        { heading: 'Visibilidad por tipo' },
+        ...GIZMO_CATEGORIES.map(({ id, label, icon }) => ({
+          label, icon, checked: p.gizmoCategories?.[id] !== false, keep: true,
+          run: () => { (p.gizmoCategories ??= {})[id] = p.gizmoCategories[id] === false },
+        })),
+      ]
+    }
+    function showItems() {
+      return [
+        { label: 'Postprocesamiento', checked: store.view.fx !== false, keep: true, run: () => { store.view.fx = store.view.fx === false } },
+        { sep: true },
+        ...SHOW_FLAGS.map(([key, label]) => ({ label, checked: store.view[key] !== false, keep: true, run: () => { store.view[key] = store.view[key] === false } })),
+        { sep: true }, { heading: 'Método de visualización' },
+        { label: 'Usar configuración del juego', checked: !store.view.renderMethod, run: () => { store.view.renderMethod = '' } },
+        ...RENDERERS.map(({ id, name }) => ({ label: name, checked: store.view.renderMethod === id, run: () => { store.view.renderMethod = id } })),
+      ]
+    }
+    function openShow(e) {
+      if (store.menu?.showFlags) { store.menu = null; return }
+      const rect = e.currentTarget.getBoundingClientRect()
+      store.addModal = null
+      store.menu = { showFlags: true, x: rect.left, y: rect.bottom + 2, items: showItems(), rebuild: showItems, returnFocus: e.currentTarget }
+    }
+    function openGizmos(e) {
+      if (store.menu?.gizmos) { store.menu = null; return }
+      const rect = e.currentTarget.getBoundingClientRect()
+      store.addModal = null
+      store.menu = { gizmos: true, x: rect.left, y: rect.bottom + 2,
+        items: gizmoItems(), rebuild: gizmoItems, returnFocus: e.currentTarget }
+    }
+    </script>
+    
+    <template>
+      <div class="vb" role="toolbar" :aria-label="tab === 'scene' ? 'Herramientas de la vista de edición' : 'Herramientas de la vista de juego'">
+    
+        <template v-if="tab === 'scene'">
+          <div class="grp">
+            <button v-for="[id, t] in toggles" :key="id" class="ib" :class="{ on: command(id).checked() }" :data-tooltip="t" :aria-label="t" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>
+          </div>
+          <div class="grp">
+            <button v-for="[id, t] in views" :key="id" class="ib" :data-tooltip="`Vista ${t.toLowerCase()}`" :aria-label="`Vista ${t.toLowerCase()}`" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>
+            <button class="ib" data-tooltip="Encuadrar todo (F)" aria-label="Encuadrar todo" @click="run('view.frame')"><Icon name="frame" :size="14" /></button>
+          </div>
+          <label class="sel mode-sel" :data-tooltip="VIEW_MODES.find(m => m.id === (store.view.mode || 'lit'))?.label">
+            <span class="lb">Vista</span>
+            <select :value="store.view.mode || 'lit'" @change="selectViewMode" aria-label="Modo de visualización del renderer">
+              <option v-for="mode in VIEW_MODES" :key="mode.id" :value="mode.id">{{ mode.label }}</option>
+            </select>
+          </label>
+          <span v-if="modeStatus" class="mode-unavailable" :title="modeStatus">No disponible</span>
+          <button class="ib" :class="{ on: store.view.perf }" data-tooltip="GPU Profiler · F3 (mediciones reales por pasada)" aria-label="GPU Profiler" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="14" /></button>
+          <span class="grow"></span>
+          <div class="grp" aria-label="Opciones de visualización">
+            <button class="gizmo-trigger" :class="{ on: store.menu?.showFlags }" aria-label="Mostrar" aria-haspopup="menu" :aria-expanded="!!store.menu?.showFlags" @click="openShow"><Icon name="eye" :size="14" /><span>Mostrar</span><Icon name="chevd" :size="12" /></button>
+          </div>
+          <div class="grp" aria-label="Opciones de gizmos">
+            <button class="gizmo-trigger" :class="{ on: store.menu?.gizmos, muted: p.showGizmos === false }"
+              aria-label="Configurar gizmos" aria-haspopup="menu" :aria-expanded="!!store.menu?.gizmos"
+              data-tooltip="Mostrar y configurar gizmos de escena" @click="openGizmos">
+              <Icon name="eye" :size="14" /><span>Gizmos</span><Icon name="chevd" :size="12" />
+            </button>
+          </div>
+          <div class="grp" aria-label="Dispositivo de navegación">
+            <button class="ib" :class="{ on: p.navigation === 'trackpad' }"
+              :aria-label="`Navegación: ${p.navigation === 'trackpad' ? 'trackpad' : 'ratón'}. Cambiar a ${p.navigation === 'trackpad' ? 'ratón' : 'trackpad'}`"
+              :aria-pressed="p.navigation === 'trackpad'"
+              :data-tooltip="`Navegación: ${p.navigation === 'trackpad' ? 'trackpad' : 'ratón'}. Pulsar para alternar`"
+              @click="run(p.navigation === 'trackpad' ? 'nav.mouse' : 'nav.trackpad')">
+              <Icon :name="p.navigation === 'trackpad' ? 'trackpad' : 'mouse'" :size="14" />
+            </button>
+          </div>
+        </template>
+    
+        <template v-else>
+          <label class="sel" data-tooltip="Relación de aspecto de la pantalla del juego">
+            <span class="lb">Aspecto</span>
+            <select v-model="p.gameAspect" aria-label="Relación de aspecto">
+              <option v-for="[v, l] in ASPECTS" :key="v" :value="v">{{ l }}</option>
+            </select>
+          </label>
+          <label class="sel scale" data-tooltip="Escala de la pantalla del juego dentro de la vista">
+            <span class="lb">Escala</span>
+            <input v-model.number="p.gameScale" type="range" min="0.25" max="1" step="0.05" aria-label="Escala" />
+            <span class="val">{{ scaleLabel }}</span>
+          </label>
+          <button v-if="store.play.on" class="tg" :class="{ on: p.gameMaximize }" :aria-pressed="p.gameMaximize" data-tooltip="Oculta los paneles mientras juegas" @click="p.gameMaximize = !p.gameMaximize">Maximizar al jugar</button>
+          <button v-if="store.play.on" class="tg" :class="{ on: p.gameMute }" :aria-pressed="p.gameMute" data-tooltip="Silencia el audio del editor mientras juegas (no cambia el mezclador del proyecto)" @click="p.gameMute = !p.gameMute"><Icon :name="p.gameMute ? 'mute' : 'volume'" :size="13" />Silenciar</button>
+          <button class="tg" :class="{ on: store.view.perf }" :aria-pressed="store.view.perf" data-tooltip="Estadísticas de rendimiento" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="13" />Stats</button>
+          <span class="grow"></span>
+          <span v-if="store.play.on && store.play.paused" class="chip warn">En pausa</span>
+          <span v-if="store.play.on && !store.play.player" class="chip" data-tooltip="La escena no tiene un CharacterBody3D controlado">Sin jugador</span>
+        </template>
+      </div>
+    </template>
+    
+    <style scoped>
+    .vb { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; background: var(--g-850); border-bottom: 1px solid var(--hair); flex: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+    .vb::-webkit-scrollbar { display: none; }
+    .grp { display: flex; gap: 1px; padding: 1px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; flex: none; }
+    .ib { width: 24px; height: 20px; padding: 0; border-color: transparent; background: transparent; color: var(--text-3); }
+    .ib:hover { color: var(--text); background: var(--g-700); }
+    .ib.on { color: var(--blue-hi); background: var(--blue-wash); }
+    .gizmo-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 20px; padding: 0 6px; border: 0; background: transparent; color: var(--text-2); white-space: nowrap; font-size: 11px; }
+    .gizmo-trigger:hover, .gizmo-trigger.on { background: var(--g-700); color: var(--text); }
+    .gizmo-trigger.muted { color: var(--text-3); }
+    .gizmo-trigger:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: -2px; }
+    .grow { flex: 1; }
+    .sel { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; color: var(--text-2); flex: none; }
+    .sel.on { color: var(--amber); }
+    .mode-sel select { max-width: 190px; }
+    .mode-unavailable { font-size: 10px; color: var(--warn); white-space: nowrap; }
+    .sel select { background: transparent; border: 0; height: 20px; padding: 0 2px; color: var(--text); font-size: 12px; cursor: pointer; }
+    .sel .lb { color: var(--text-3); }
+    .sel .val { min-width: 34px; color: var(--text-2); }
+    .scale input[type='range'] { width: 90px; }
+    .tg { height: 22px; padding: 0 9px; background: var(--g-900); flex: none; color: var(--text-2); }
+    .chip { font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--hair); color: var(--text-3); flex: none; }
+    .chip.warn { color: var(--warn); border-color: rgba(227, 179, 65, .5); }
+    </style>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:44:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SCENE-06 · se mantiene el estado legado de snapping
+ok 71 - SCENE-06 · se mantiene el estado legado de snapping
+  ---
+  duration_ms: 0.250819
+  type: 'test'
+  ...
+# Subtest: SCENE-07 · los tres pasos continúan funcionando sin necesidad de Escena
+ok 72 - SCENE-07 · los tres pasos continúan funcionando sin necesidad de Escena
+  ---
+  duration_ms: 0.394611
+  type: 'test'
+  ...
+# Subtest: SCENE-08 · se conserva la migración de valores antiguos en proyectos existentes
+ok 73 - SCENE-08 · se conserva la migración de valores antiguos en proyectos existentes
+  ---
+  duration_ms: 0.32577
+  type: 'test'
+  ...
+# Subtest: SCENE-09 · Editor y Mesh Edit siguen consumiendo un único snap
+not ok 74 - SCENE-09 · Editor y Mesh Edit siguen consumiendo un único snap
+  ---
+  duration_ms: 2.774055
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'src/core/mesh/session.js - translate'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:73:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SCENE-10 · el bloque de exportación obsoleto sigue íntegro y su import no queda roto
+not ok 75 - SCENE-10 · el bloque de exportación obsoleto sigue íntegro y su import no queda roto
+  ---
+  duration_ms: 2.452686
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /import \{[^\n]*updateSettings[^\n]*\} from '\.\.\/core\/store\.js'/. Input:
+    
+    '<script setup>\n' +
+      "import { store, commit, bakeSceneTerrain, clearSceneTerrainBake } from '../core/store.js'\n" +
+      "import { ref } from 'vue'\n" +
+      "import NumberField from './NumberField.vue'\n" +
+      "import Icon from './Icon.vue'\n" +
+      "import ParamForm from './ParamForm.vue'\n" +
+      "import SceneStreaming from './SceneStreaming.vue'\n" +
+      "import { LEVEL_PARAMS } from '../engine/runtime/scene/level-settings.js'\n" +
+      "import { resolveScenePlayerNode } from '../core/project.js'\n" +
+      "import { nodeEffectiveActive } from '../engine/runtime/nodes/hierarchy.js'\n" +
+      "import { sceneGameConfig } from '../engine/runtime/game-manager.js'\n" +
+      "import { SCENE_FADE_DEFAULTS, normalizeSceneTransitions } from '../engine/runtime/events/scene-transitions.js'\n" +
+      "import { activeScene, assignScenePlayerNode, assignScenePlayerSpawnMode } from '../core/store.js'\n" +
+      '// Presentación y referencias del nivel.\n' +
+      '\n' +
+      'const env = () => store.project.environment\n' +
+      '// Fuente configurada en la escena. El estado efectivo en Play puede incluir cambios por script.\n' +
+      'const playerStatus = () => resolveScenePlayerNode(activeScene(), store.project?.objects || [])\n' +
+      "const playerBodies = () => (store.project?.objects || []).filter(o => o.type === 'characterbody3d')\n" +
+      'const playerAvailable = (o) => nodeEffectiveActive(store.project?.objects || [], o)\n' +
+      'const playerHint = () => ({\n' +
+      "  missing: 'Referencia inexistente. El personaje pudo eliminarse o cambiar de ID al actualizar un Prefab.',\n" +
+      "  inactive: 'El personaje o alguno de sus padres está desactivado.',\n" +
+      "  'wrong-type': 'La referencia ya no corresponde a CharacterBody3D.',\n" +
+      "  ambiguous: 'Existen IDs duplicados en la escena.',\n" +
+      "  invalid: 'Referencia inválida.',\n" +
+      "})[playerStatus().status] || ''\n" +
+      'const transitions = () => normalizeSceneTransitions(activeScene()?.transitions)\n' +
+      'const changeTransition = (patch, save = true) => {\n' +
+      '  const scene = activeScene()\n' +
+      '  if (!scene) return\n' +
+      '  scene.transitions = { ...transitions(), ...patch }\n' +
+      "  if (save) commit('Transiciones de escena')\n" +
+      '}\n' +
+      "const finishTransition = () => commit('Transiciones de escena')\n" +
+      '// Las secciones de Escena usan <details> nativo y la preferencia de plegado ya existente.\n' +
+      '// La clave depende del apartado, nunca del título ni del identificador de la escena.\n' +
+      'const sceneFoldKey = (id) => `fold:scene:${id}`\n' +
+      'const sceneFoldOpen = (id, initiallyOpen = false) => {\n' +
+      '  const folds = store.prefs.inspFold || {}\n' +
+      '  const key = sceneFoldKey(id)\n' +
+      '  return Object.prototype.hasOwnProperty.call(folds, key) ? !folds[key] : initiallyOpen\n' +
+      '}\n' +
+      'const rememberSceneFold = (event) => {\n' +
+      '  const el = event.target\n' +
+      "  if (!el?.matches?.('details[data-scene-fold]') || el.dataset.sceneSearch === 'true') return\n" +
+      '  const id = el.dataset.sceneFold\n' +
+      "  if (el.open === sceneFoldOpen(id, el.dataset.foldDefault === 'open')) return\n" +
+      '  store.prefs.inspFold = { ...(store.prefs.inspFold || {}), [sceneFoldKey(id)]: !el.open }\n' +
+      '}\n' +
+      'const terrainHeightError = ref(0.08)\n' +
+      'const terrainPaintError = ref(0.06)\n' +
+      'const terrainBakeTotals = () => {\n' +
+      '  const list = store.pieces?.filter(p => p.enabled !== false) || []\n' +
+      '  return { total: list.reduce((v,p)=>v+(p.bakeInfo?.sourceTriangles || 2*p.segments*p.segmentsZ),0),\n' +
+      '    baked: list.reduce((v,p)=>v+(p.bakeInfo?.triangles || 2*p.segments*p.segmentsZ),0),\n' +
+      '    count: list.filter(p => p.terrainBake).length,\n' +
+      '    blocked: list.filter(p => p.terrainBake && p.bakeInfo && !p.bakeInfo.index).length,\n' +
+      '    patches: list.reduce((n,p) => n + (p.bakeInfo?.patches || 0), 0) }\n' +
+      '}\n' +
+      'const doBakeTerrain = () => bakeSceneTerrain({ heightError: terrainHeightError.value, paintError: terrainPaintError.value })\n' +
+      '</script>\n' +
+      '\n' +
+      '<template>\n' +
+      '  <div class="sp" data-scene-inspector @toggle.capture="rememberSceneFold">\n' +
+      `    <details class="ownership-group" data-owner-group="scene" data-scene-fold="group-scene" data-fold-default="open" :open="sceneFoldOpen('group-scene', true)">\n` +
+      '      <summary class="owner-heading"><Icon name="scene" :size="13" aria-hidden="true" /><strong>Escena</strong></summary>\n' +
+      `    <details class="gm-section scene-section" data-scene-fold="scene-player" data-fold-default="open" :open="sceneFoldOpen('scene-player', true)">\n` +
+      '      <summary><Icon name="spawn" :size="13" aria-hidden="true" />Personaje controlado</summary>\n' +
+      '      <div class="row"><span>Aparición del jugador</span>\n' +
+      `        <select :value="activeScene()?.playerSpawnMode === 'api' ? 'api' : 'node'" :disabled="store.locked || store.play?.on || store.filmMode" @change="assignScenePlayerSpawnMode($event.target.value)">\n` +
+      '          <option value="node">Jugador designado / sin jugador</option>\n' +
+      `          <option value="api" :disabled="!!activeScene()?.playerNodeId || sceneGameConfig(store.project).config.player !== 'native'">Aparición por API</option>\n` +
+      '        </select>\n' +
+      '      </div>\n' +
+      `      <p v-if="activeScene()?.playerSpawnMode === 'api'" class="hint keep" role="status">Sin jugador inicial · game.spawnPlayer()</p>\n` +
+      '      <div class="row"><span data-tooltip="Identidad por escena. El personaje designado será el jugador en Play.">CharacterBody3D</span>\n' +
+      `        <select :value="activeScene()?.playerNodeId || ''" :disabled="store.locked || store.play?.on || store.filmMode || activeScene()?.playerSpawnMode === 'api'" @change="assignScenePlayerNode($event.target.value)">\n` +
+      '          <option value="">Sin asignar (no selecciona automáticamente)</option>\n' +
+      '          <option v-if="playerStatus().id && !playerBodies().some(o => o.id === playerStatus().id)" :value="playerStatus().id">Referencia no disponible · {{ playerStatus().id }}</option>\n' +
+      `          <option v-for="o in playerBodies()" :key="o.id" :value="o.id" :disabled="!playerAvailable(o)">{{ o.name }} · {{ o.id }}{{ !playerAvailable(o) ? ' (inactivo)' : '' }}</option>\n` +
+      '        </select>\n' +
+      '      </div>\n' +
+      '      <p v-if="playerHint()" class="hint warn" role="status">{{ playerHint() }} Conserva la referencia hasta que la corrijas explícitamente.</p>\n' +
+      '\n' +
+      '    </details>\n' +
+      `    <details class="gm-section scene-section" data-scene-fold="streaming" :open="sceneFoldOpen('streaming')">\n` +
+      '      <summary><Icon name="layers" :size="13" aria-hidden="true" />Streaming de escenas</summary>\n' +
+      '      <SceneStreaming />\n' +
+      '    </details>\n' +
+      `    <details class="gm-section scene-section" data-scene-fold="scene-transitions" data-fold-default="open" :open="sceneFoldOpen('scene-transitions', true)">\n` +
+      '      <summary><Icon name="play" :size="13" aria-hidden="true" />Transiciones de pantalla</summary>\n' +
+      '      <div class="section-actions"><button class="small-reset" @click="changeTransition({ ...SCENE_FADE_DEFAULTS })">Restablecer</button></div>\n' +
+      '      <div class="row"><span>Fade In al entrar</span><input type="checkbox" :checked="transitions().enter" @change="changeTransition({ enter: $event.target.checked })" /></div>\n' +
+      '      <div class="row"><span>Duración de entrada (s)</span><NumberField :modelValue="transitions().inSeconds" :min="0" :max="60" :step="0.1" :disabled="!transitions().enter" @update:modelValue="changeTransition({ inSeconds: +$event }, false)" @commit="finishTransition" /></div>\n' +
+      '      <div class="row"><span>Espera inicial (s)</span><NumberField :modelValue="transitions().delay" :min="0" :max="60" :step="0.1" :disabled="!transitions().enter" @update:modelValue="changeTransition({ delay: +$event }, false)" @commit="finishTransition" /></div>\n' +
+      '      <div class="row"><span>Fade Out al salir</span><input type="checkbox" :checked="transitions().exit" @change="changeTransition({ exit: $event.target.checked })" /></div>\n' +
+      '      <div class="row"><span>Duración de salida (s)</span><NumberField :modelValue="transitions().outSeconds" :min="0" :max="60" :step="0.1" :disabled="!transitions().exit" @update:modelValue="changeTransition({ outSeconds: +$event }, false)" @commit="finishTransition" /></div>\n' +
+      '      <div class="row"><span>Color</span><ColorInput :value="transitions().color" @input="changeTransition({ color: $event.target.value }, false)" @change="finishTransition" /></div>\n' +
+      '      <div class="row"><span>Ritmo</span><select :value="transitions().curve" @change="changeTransition({ curve: $event.target.value })">\n' +
+      '        <option value="linear">Lineal</option><option value="ease-in-out">Suave · entrada y salida</option><option value="ease-in">Aceleración</option><option value="ease-out">Desaceleración</option>\n' +
+      '      </select></div>\n' +
+      '    </details>\n' +
+      `    <details class="fold" data-scene-fold="scene-terrain-bake" :open="sceneFoldOpen('scene-terrain-bake')">\n` +
+      '      <summary><Icon name="terrain" :size="13" aria-hidden="true" />Hornear Mapa · geometría <small style="opacity:.7">TriangHor</small></summary>\n' +
+      '      <div class="row"><span>Error altura (m)</span><input type="number" min="0" max="10" step="0.01" v-model.number="terrainHeightError" /></div>\n' +
+      '      <div class="row"><span>Error pintura (0–1)</span><input type="number" min="0" max="1" step="0.01" v-model.number="terrainPaintError" /></div>\n' +
+      '      <div class="terrain-bake-actions">\n' +
+      `        <button type="button" class="primary terrain-bake-action" :disabled="!store.pieces?.some(p=>p.enabled) || store.terrainBakeProgress?.active" @click="doBakeTerrain">{{ store.terrainBakeProgress?.active ? 'TriangHor…' : 'Hornear mapa' }}</button>\n` +
+      '        <button v-if="terrainBakeTotals().count" type="button" class="terrain-bake-action" data-tooltip="Restaurar índices originales" aria-label="Restaurar índices originales" @click="clearSceneTerrainBake">Restaurar</button>\n' +
+      '      </div>\n' +
+      '      <div v-if="store.terrainBakeProgress?.active" class="terrain-bake-stats" role="status"><span>Procesando</span><b>{{ store.terrainBakeProgress.done }}/{{ store.terrainBakeProgress.total }}</b></div>\n' +
+      '      <div v-if="terrainBakeTotals().count" class="terrain-bake-stats" aria-label="Resultado de horneado">\n' +
+      '        <span>Piezas <b>{{ terrainBakeTotals().count }}</b></span>\n' +
+      "        <span>Triángulos <b>{{ terrainBakeTotals().baked.toLocaleString('es') }} / {{ terrainBakeTotals().total.toLocaleString('es') }}</b></span>\n" +
+      '        <span>Reducción <b>{{ Math.round(100 * (1 - terrainBakeTotals().baked / Math.max(1, terrainBakeTotals().total))) }} %</b></span>\n' +
+      '      </div>\n' +
+      '      <div v-if="terrainBakeTotals().blocked" class="terrain-bake-warning" role="st'... 7169 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <script setup>
+    import { store, commit, bakeSceneTerrain, clearSceneTerrainBake } from '../core/store.js'
+    import { ref } from 'vue'
+    import NumberField from './NumberField.vue'
+    import Icon from './Icon.vue'
+    import ParamForm from './ParamForm.vue'
+    import SceneStreaming from './SceneStreaming.vue'
+    import { LEVEL_PARAMS } from '../engine/runtime/scene/level-settings.js'
+    import { resolveScenePlayerNode } from '../core/project.js'
+    import { nodeEffectiveActive } from '../engine/runtime/nodes/hierarchy.js'
+    import { sceneGameConfig } from '../engine/runtime/game-manager.js'
+    import { SCENE_FADE_DEFAULTS, normalizeSceneTransitions } from '../engine/runtime/events/scene-transitions.js'
+    import { activeScene, assignScenePlayerNode, assignScenePlayerSpawnMode } from '../core/store.js'
+    // Presentación y referencias del nivel.
+    
+    const env = () => store.project.environment
+    // Fuente configurada en la escena. El estado efectivo en Play puede incluir cambios por script.
+    const playerStatus = () => resolveScenePlayerNode(activeScene(), store.project?.objects || [])
+    const playerBodies = () => (store.project?.objects || []).filter(o => o.type === 'characterbody3d')
+    const playerAvailable = (o) => nodeEffectiveActive(store.project?.objects || [], o)
+    const playerHint = () => ({
+      missing: 'Referencia inexistente. El personaje pudo eliminarse o cambiar de ID al actualizar un Prefab.',
+      inactive: 'El personaje o alguno de sus padres está desactivado.',
+      'wrong-type': 'La referencia ya no corresponde a CharacterBody3D.',
+      ambiguous: 'Existen IDs duplicados en la escena.',
+      invalid: 'Referencia inválida.',
+    })[playerStatus().status] || ''
+    const transitions = () => normalizeSceneTransitions(activeScene()?.transitions)
+    const changeTransition = (patch, save = true) => {
+      const scene = activeScene()
+      if (!scene) return
+      scene.transitions = { ...transitions(), ...patch }
+      if (save) commit('Transiciones de escena')
+    }
+    const finishTransition = () => commit('Transiciones de escena')
+    // Las secciones de Escena usan <details> nativo y la preferencia de plegado ya existente.
+    // La clave depende del apartado, nunca del título ni del identificador de la escena.
+    const sceneFoldKey = (id) => `fold:scene:${id}`
+    const sceneFoldOpen = (id, initiallyOpen = false) => {
+      const folds = store.prefs.inspFold || {}
+      const key = sceneFoldKey(id)
+      return Object.prototype.hasOwnProperty.call(folds, key) ? !folds[key] : initiallyOpen
+    }
+    const rememberSceneFold = (event) => {
+      const el = event.target
+      if (!el?.matches?.('details[data-scene-fold]') || el.dataset.sceneSearch === 'true') return
+      const id = el.dataset.sceneFold
+      if (el.open === sceneFoldOpen(id, el.dataset.foldDefault === 'open')) return
+      store.prefs.inspFold = { ...(store.prefs.inspFold || {}), [sceneFoldKey(id)]: !el.open }
+    }
+    const terrainHeightError = ref(0.08)
+    const terrainPaintError = ref(0.06)
+    const terrainBakeTotals = () => {
+      const list = store.pieces?.filter(p => p.enabled !== false) || []
+      return { total: list.reduce((v,p)=>v+(p.bakeInfo?.sourceTriangles || 2*p.segments*p.segmentsZ),0),
+        baked: list.reduce((v,p)=>v+(p.bakeInfo?.triangles || 2*p.segments*p.segmentsZ),0),
+        count: list.filter(p => p.terrainBake).length,
+        blocked: list.filter(p => p.terrainBake && p.bakeInfo && !p.bakeInfo.index).length,
+        patches: list.reduce((n,p) => n + (p.bakeInfo?.patches || 0), 0) }
+    }
+    const doBakeTerrain = () => bakeSceneTerrain({ heightError: terrainHeightError.value, paintError: terrainPaintError.value })
+    </script>
+    
+    <template>
+      <div class="sp" data-scene-inspector @toggle.capture="rememberSceneFold">
+        <details class="ownership-group" data-owner-group="scene" data-scene-fold="group-scene" data-fold-default="open" :open="sceneFoldOpen('group-scene', true)">
+          <summary class="owner-heading"><Icon name="scene" :size="13" aria-hidden="true" /><strong>Escena</strong></summary>
+        <details class="gm-section scene-section" data-scene-fold="scene-player" data-fold-default="open" :open="sceneFoldOpen('scene-player', true)">
+          <summary><Icon name="spawn" :size="13" aria-hidden="true" />Personaje controlado</summary>
+          <div class="row"><span>Aparición del jugador</span>
+            <select :value="activeScene()?.playerSpawnMode === 'api' ? 'api' : 'node'" :disabled="store.locked || store.play?.on || store.filmMode" @change="assignScenePlayerSpawnMode($event.target.value)">
+              <option value="node">Jugador designado / sin jugador</option>
+              <option value="api" :disabled="!!activeScene()?.playerNodeId || sceneGameConfig(store.project).config.player !== 'native'">Aparición por API</option>
+            </select>
+          </div>
+          <p v-if="activeScene()?.playerSpawnMode === 'api'" class="hint keep" role="status">Sin jugador inicial · game.spawnPlayer()</p>
+          <div class="row"><span data-tooltip="Identidad por escena. El personaje designado será el jugador en Play.">CharacterBody3D</span>
+            <select :value="activeScene()?.playerNodeId || ''" :disabled="store.locked || store.play?.on || store.filmMode || activeScene()?.playerSpawnMode === 'api'" @change="assignScenePlayerNode($event.target.value)">
+              <option value="">Sin asignar (no selecciona automáticamente)</option>
+              <option v-if="playerStatus().id && !playerBodies().some(o => o.id === playerStatus().id)" :value="playerStatus().id">Referencia no disponible · {{ playerStatus().id }}</option>
+              <option v-for="o in playerBodies()" :key="o.id" :value="o.id" :disabled="!playerAvailable(o)">{{ o.name }} · {{ o.id }}{{ !playerAvailable(o) ? ' (inactivo)' : '' }}</option>
+            </select>
+          </div>
+          <p v-if="playerHint()" class="hint warn" role="status">{{ playerHint() }} Conserva la referencia hasta que la corrijas explícitamente.</p>
+    
+        </details>
+        <details class="gm-section scene-section" data-scene-fold="streaming" :open="sceneFoldOpen('streaming')">
+          <summary><Icon name="layers" :size="13" aria-hidden="true" />Streaming de escenas</summary>
+          <SceneStreaming />
+        </details>
+        <details class="gm-section scene-section" data-scene-fold="scene-transitions" data-fold-default="open" :open="sceneFoldOpen('scene-transitions', true)">
+          <summary><Icon name="play" :size="13" aria-hidden="true" />Transiciones de pantalla</summary>
+          <div class="section-actions"><button class="small-reset" @click="changeTransition({ ...SCENE_FADE_DEFAULTS })">Restablecer</button></div>
+          <div class="row"><span>Fade In al entrar</span><input type="checkbox" :checked="transitions().enter" @change="changeTransition({ enter: $event.target.checked })" /></div>
+          <div class="row"><span>Duración de entrada (s)</span><NumberField :modelValue="transitions().inSeconds" :min="0" :max="60" :step="0.1" :disabled="!transitions().enter" @update:modelValue="changeTransition({ inSeconds: +$event }, false)" @commit="finishTransition" /></div>
+          <div class="row"><span>Espera inicial (s)</span><NumberField :modelValue="transitions().delay" :min="0" :max="60" :step="0.1" :disabled="!transitions().enter" @update:modelValue="changeTransition({ delay: +$event }, false)" @commit="finishTransition" /></div>
+          <div class="row"><span>Fade Out al salir</span><input type="checkbox" :checked="transitions().exit" @change="changeTransition({ exit: $event.target.checked })" /></div>
+          <div class="row"><span>Duración de salida (s)</span><NumberField :modelValue="transitions().outSeconds" :min="0" :max="60" :step="0.1" :disabled="!transitions().exit" @update:modelValue="changeTransition({ outSeconds: +$event }, false)" @commit="finishTransition" /></div>
+          <div class="row"><span>Color</span><ColorInput :value="transitions().color" @input="changeTransition({ color: $event.target.value }, false)" @change="finishTransition" /></div>
+          <div class="row"><span>Ritmo</span><select :value="transitions().curve" @change="changeTransition({ curve: $event.target.value })">
+            <option value="linear">Lineal</option><option value="ease-in-out">Suave · entrada y salida</option><option value="ease-in">Aceleración</option><option value="ease-out">Desaceleración</option>
+          </select></div>
+        </details>
+        <details class="fold" data-scene-fold="scene-terrain-bake" :open="sceneFoldOpen('scene-terrain-bake')">
+          <summary><Icon name="terrain" :size="13" aria-hidden="true" />Hornear Mapa · geometría <small style="opacity:.7">TriangHor</small></summary>
+          <div class="row"><span>Error altura (m)</span><input type="number" min="0" max="10" step="0.01" v-model.number="terrainHeightError" /></div>
+          <div class="row"><span>Error pintura (0–1)</span><input type="number" min="0" max="1" step="0.01" v-model.number="terrainPaintError" /></div>
+          <div class="terrain-bake-actions">
+            <button type="button" class="primary terrain-bake-action" :disabled="!store.pieces?.some(p=>p.enabled) || store.terrainBakeProgress?.active" @click="doBakeTerrain">{{ store.terrainBakeProgress?.active ? 'TriangHor…' : 'Hornear mapa' }}</button>
+            <button v-if="terrainBakeTotals().count" type="button" class="terrain-bake-action" data-tooltip="Restaurar índices originales" aria-label="Restaurar índices originales" @click="clearSceneTerrainBake">Restaurar</button>
+          </div>
+          <div v-if="store.terrainBakeProgress?.active" class="terrain-bake-stats" role="status"><span>Procesando</span><b>{{ store.terrainBakeProgress.done }}/{{ store.terrainBakeProgress.total }}</b></div>
+          <div v-if="terrainBakeTotals().count" class="terrain-bake-stats" aria-label="Resultado de horneado">
+            <span>Piezas <b>{{ terrainBakeTotals().count }}</b></span>
+            <span>Triángulos <b>{{ terrainBakeTotals().baked.toLocaleString('es') }} / {{ terrainBakeTotals().total.toLocaleString('es') }}</b></span>
+            <span>Reducción <b>{{ Math.round(100 * (1 - terrainBakeTotals().baked / Math.max(1, terrainBakeTotals().total))) }} %</b></span>
+          </div>
+          <div v-if="terrainBakeTotals().blocked" class="terrain-bake-warning" role="status">Sin reducción: {{ terrainBakeTotals().blocked }} pieza(s)</div>
+        </details>
+        </details>
+        <details class="ownership-group" data-owner-group="world" data-scene-fold="group-world" data-fold-default="open" :open="sceneFoldOpen('group-world', true)">
+          <summary class="owner-heading"><Icon name="globe" :size="13" aria-hidden="true" /><strong>Presentación del nivel</strong></summary>
+        <details class="fold" data-scene-fold="world-level" :open="sceneFoldOpen('world-level')"><summary><Icon name="sliders" :size="13" aria-hidden="true" />Nivel</summary>
+          <ParamForm :params="LEVEL_PARAMS" :values="env().level" @commit="commit('Presentación del nivel')" />
+        </details>
+    
+    
+        </details>
+      </div>
+    </template>
+    
+    <style scoped>
+    .terrain-bake-actions { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:6px; margin:9px 0 6px; }
+    .terrain-bake-actions > :only-child { grid-column:1 / -1; }
+    .terrain-bake-action { min-width:0; width:100%; white-space:normal; overflow-wrap:anywhere; min-height:30px; padding:5px 7px; cursor:pointer; transition:background-color 110ms ease, border-color 110ms ease, filter 110ms ease; }
+    .terrain-bake-action:hover:not(:disabled) { filter:brightness(1.12); }
+    .terrain-bake-action:active:not(:disabled) { filter:brightness(.86); }
+    .terrain-bake-action:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+    .terrain-bake-action:disabled { cursor:not-allowed; opacity:.48; }
+    .terrain-bake-stats { display:grid; grid-template-columns: 1fr auto; gap:3px 10px; margin-top:8px; color:var(--text-3); font-size:11px; }
+    .terrain-bake-stats span { display:contents; }
+    .terrain-bake-stats b { color:var(--text); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+    .terrain-bake-warning { margin-top:5px; color:var(--amber); font-size:11px; }
+    @media (max-width:300px) { .terrain-bake-actions { grid-template-columns:minmax(0,1fr); } }
+    .ownership-group { margin: 8px 8px 10px; border: 1px solid var(--hair); border-radius: 4px; overflow: hidden; min-width: 0; }
+    .owner-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; padding: 8px 10px; background: var(--g-800); border-bottom: 1px solid var(--hair); cursor: pointer; }
+    .owner-heading strong { font-size: 12px; color: var(--text); }
+    .owner-heading span { font-size: 10px; color: var(--text-3); }
+    .owner-note { padding: 6px 8px; margin: 2px 0 8px; border-left: 2px solid var(--hair); background: var(--g-800); color: var(--text-3); font-size: 11px; line-height: 1.45; }
+    .sp { min-width: 0; overflow-wrap: anywhere; }
+    .sp :deep(select), .sp :deep(input) { min-width: 0; max-width: 100%; }
+    @media (max-width: 450px) { .row { grid-template-columns: minmax(0, 96px) minmax(0, 1fr); } }
+    .section-actions { display: flex; justify-content: flex-end; margin: 2px 0 8px; }
+    .small-reset { font-size: 10px; padding: 3px 7px; opacity: 0.85; }
+    .fold, .scene-section { padding: 8px 10px; border-bottom: 1px solid var(--hair); }
+    .fold > summary, .subfold > summary, .scene-section > summary { cursor: pointer; font-size: 12px; color: var(--text-2); font-weight: 600; padding: 4px 0; }
+    .subfold { margin-top: 7px; margin-bottom: 8px; padding: 4px 0; }
+    section { padding: 8px 10px 10px; border-bottom: 1px solid var(--hair); }
+    h4 { margin: 2px 0 8px; font-size: 12px; font-weight: 600; color: var(--text-3); }
+    .sp details > summary { list-style: none; display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .sp details > summary::-webkit-details-marker { display: none; }
+    .sp details > summary::before { content: ''; display: inline-block; width: 6px; height: 6px; flex: none; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 100ms ease; }
+    .sp details[open] > summary::before { transform: rotate(45deg); }
+    .sp details > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .fold-status { margin-left: auto; font-size: 10px; font-weight: 500; color: var(--text-3); }
+    .fold-status.warn { color: var(--text); }
+    .sp output { font-size: 11px; color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
+    
+    .row { display: grid; grid-template-columns: minmax(0, 96px) minmax(0, 1fr); align-items: center; gap: 8px; margin-bottom: 6px; }
+    .row > span { color: var(--text-3); font-size: 12px; }
+    .row input[type='text'], .row select { width: 100%; }
+    .hint { margin: 4px 0 0; font-size: 11px; color: var(--text-3); }
+    
+    .sp { container: scene-inspector / inline-size; }
+    .sp details[hidden] { display: none !important; }
+    .ownership-group { margin: 5px 5px 10px; border-color: transparent; }
+    .owner-heading { background: transparent; border-bottom-color: var(--hair); padding: 5px 3px; }
+    .owner-heading strong { font-size: 11px; text-transform: uppercase; letter-spacing: .035em; color: var(--text-3); }
+    .fold, .scene-section { margin: 3px 0; padding: 0 4px 4px; border: 0; }
+    .fold > summary, .scene-section > summary { background: var(--g-800); border-radius: 4px; padding: 6px; margin-bottom: 5px; color: var(--text); }
+    .subfold { border-top: 1px solid var(--hair); padding: 4px 0; margin: 5px 0; }
+    .subfold > summary { padding: 5px 2px; font-size: 11px; }
+    .sp details > summary > svg { flex: none; color: var(--text-3); }
+    .row { grid-template-columns: minmax(0, var(--lf-property-label-width, 112px)) minmax(0, 1fr); gap: 6px; min-height: 25px; margin-bottom: 3px; }
+    .row > span { overflow-wrap: anywhere; line-height: 1.25; }
+    .row select { text-overflow: ellipsis; }
+    .scene-range { display: grid; grid-template-columns: minmax(0, 1fr) minmax(44px, 64px); align-items: center; gap: 4px; min-width: 0; }
+    .scene-range > input { width: 100%; min-width: 0; }
+    .scene-range :deep(.nf) { min-width: 0; }
+    .scene-range :deep(.nf input) { padding: 3px 4px; font-variant-numeric: tabular-nums; }
+    .scene-clock { background: var(--g-900); border: 1px solid var(--hair); border-radius: 4px; padding: 7px; margin-bottom: 6px; }
+    .clock-head, .clock-ticks { display: flex; justify-content: space-between; gap: 3px; color: var(--text-3); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .clock-head { margin-bottom: 6px; }
+    .clock-band { position: relative; margin: 0 3px; height: 25px; border-radius: 3px; background: linear-gradient(90deg,#29334e 0%,#29334e 14%,#c38d71 25%,#82b3d5 50%,#ba886a 75%,#29334e 86%); }
+    .clock-band i { position: absolute; top: -2px; bottom: -2px; width: 2px; transform: translateX(-50%); background: white; box-shadow: 0 0 2px #111; }
+    .clock-ticks { margin: 4px 0 5px; }
+    .section-actions { margin: 2px 0 5px; }
+    .small-reset { padding: 3px 6px; }
+    .owner-note { background: transparent; border-left: 2px solid var(--hair); padding: 3px 5px; margin: 2px 0 5px; }
+    .bkbtns, .btns { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+    .bkbtns > button, .btns > button { flex: 1; min-width: 0; white-space: normal; }
+    @container scene-inspector (max-width: 260px) {
+      .row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      .row > input[type='checkbox'] { justify-self: start; }
+      .terrain-bake-actions { grid-template-columns: minmax(0, 1fr); }
+      .owner-heading { flex-wrap: wrap; }
+    }
+    </style>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:79:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SCENE-11 · el retiro de controles no modifica el estado serializado de Escena
+not ok 76 - SCENE-11 · el retiro de controles no modifica el estado serializado de Escena
+  ---
+  duration_ms: 0.651139
+  type: 'test'
+  location: '/tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /updateEnvironment\(patch\)/. Input:
+    
+    '<script setup>\n' +
+      "import { store, commit, bakeSceneTerrain, clearSceneTerrainBake } from '../core/store.js'\n" +
+      "import { ref } from 'vue'\n" +
+      "import NumberField from './NumberField.vue'\n" +
+      "import Icon from './Icon.vue'\n" +
+      "import ParamForm from './ParamForm.vue'\n" +
+      "import SceneStreaming from './SceneStreaming.vue'\n" +
+      "import { LEVEL_PARAMS } from '../engine/runtime/scene/level-settings.js'\n" +
+      "import { resolveScenePlayerNode } from '../core/project.js'\n" +
+      "import { nodeEffectiveActive } from '../engine/runtime/nodes/hierarchy.js'\n" +
+      "import { sceneGameConfig } from '../engine/runtime/game-manager.js'\n" +
+      "import { SCENE_FADE_DEFAULTS, normalizeSceneTransitions } from '../engine/runtime/events/scene-transitions.js'\n" +
+      "import { activeScene, assignScenePlayerNode, assignScenePlayerSpawnMode } from '../core/store.js'\n" +
+      '// Presentación y referencias del nivel.\n' +
+      '\n' +
+      'const env = () => store.project.environment\n' +
+      '// Fuente configurada en la escena. El estado efectivo en Play puede incluir cambios por script.\n' +
+      'const playerStatus = () => resolveScenePlayerNode(activeScene(), store.project?.objects || [])\n' +
+      "const playerBodies = () => (store.project?.objects || []).filter(o => o.type === 'characterbody3d')\n" +
+      'const playerAvailable = (o) => nodeEffectiveActive(store.project?.objects || [], o)\n' +
+      'const playerHint = () => ({\n' +
+      "  missing: 'Referencia inexistente. El personaje pudo eliminarse o cambiar de ID al actualizar un Prefab.',\n" +
+      "  inactive: 'El personaje o alguno de sus padres está desactivado.',\n" +
+      "  'wrong-type': 'La referencia ya no corresponde a CharacterBody3D.',\n" +
+      "  ambiguous: 'Existen IDs duplicados en la escena.',\n" +
+      "  invalid: 'Referencia inválida.',\n" +
+      "})[playerStatus().status] || ''\n" +
+      'const transitions = () => normalizeSceneTransitions(activeScene()?.transitions)\n' +
+      'const changeTransition = (patch, save = true) => {\n' +
+      '  const scene = activeScene()\n' +
+      '  if (!scene) return\n' +
+      '  scene.transitions = { ...transitions(), ...patch }\n' +
+      "  if (save) commit('Transiciones de escena')\n" +
+      '}\n' +
+      "const finishTransition = () => commit('Transiciones de escena')\n" +
+      '// Las secciones de Escena usan <details> nativo y la preferencia de plegado ya existente.\n' +
+      '// La clave depende del apartado, nunca del título ni del identificador de la escena.\n' +
+      'const sceneFoldKey = (id) => `fold:scene:${id}`\n' +
+      'const sceneFoldOpen = (id, initiallyOpen = false) => {\n' +
+      '  const folds = store.prefs.inspFold || {}\n' +
+      '  const key = sceneFoldKey(id)\n' +
+      '  return Object.prototype.hasOwnProperty.call(folds, key) ? !folds[key] : initiallyOpen\n' +
+      '}\n' +
+      'const rememberSceneFold = (event) => {\n' +
+      '  const el = event.target\n' +
+      "  if (!el?.matches?.('details[data-scene-fold]') || el.dataset.sceneSearch === 'true') return\n" +
+      '  const id = el.dataset.sceneFold\n' +
+      "  if (el.open === sceneFoldOpen(id, el.dataset.foldDefault === 'open')) return\n" +
+      '  store.prefs.inspFold = { ...(store.prefs.inspFold || {}), [sceneFoldKey(id)]: !el.open }\n' +
+      '}\n' +
+      'const terrainHeightError = ref(0.08)\n' +
+      'const terrainPaintError = ref(0.06)\n' +
+      'const terrainBakeTotals = () => {\n' +
+      '  const list = store.pieces?.filter(p => p.enabled !== false) || []\n' +
+      '  return { total: list.reduce((v,p)=>v+(p.bakeInfo?.sourceTriangles || 2*p.segments*p.segmentsZ),0),\n' +
+      '    baked: list.reduce((v,p)=>v+(p.bakeInfo?.triangles || 2*p.segments*p.segmentsZ),0),\n' +
+      '    count: list.filter(p => p.terrainBake).length,\n' +
+      '    blocked: list.filter(p => p.terrainBake && p.bakeInfo && !p.bakeInfo.index).length,\n' +
+      '    patches: list.reduce((n,p) => n + (p.bakeInfo?.patches || 0), 0) }\n' +
+      '}\n' +
+      'const doBakeTerrain = () => bakeSceneTerrain({ heightError: terrainHeightError.value, paintError: terrainPaintError.value })\n' +
+      '</script>\n' +
+      '\n' +
+      '<template>\n' +
+      '  <div class="sp" data-scene-inspector @toggle.capture="rememberSceneFold">\n' +
+      `    <details class="ownership-group" data-owner-group="scene" data-scene-fold="group-scene" data-fold-default="open" :open="sceneFoldOpen('group-scene', true)">\n` +
+      '      <summary class="owner-heading"><Icon name="scene" :size="13" aria-hidden="true" /><strong>Escena</strong></summary>\n' +
+      `    <details class="gm-section scene-section" data-scene-fold="scene-player" data-fold-default="open" :open="sceneFoldOpen('scene-player', true)">\n` +
+      '      <summary><Icon name="spawn" :size="13" aria-hidden="true" />Personaje controlado</summary>\n' +
+      '      <div class="row"><span>Aparición del jugador</span>\n' +
+      `        <select :value="activeScene()?.playerSpawnMode === 'api' ? 'api' : 'node'" :disabled="store.locked || store.play?.on || store.filmMode" @change="assignScenePlayerSpawnMode($event.target.value)">\n` +
+      '          <option value="node">Jugador designado / sin jugador</option>\n' +
+      `          <option value="api" :disabled="!!activeScene()?.playerNodeId || sceneGameConfig(store.project).config.player !== 'native'">Aparición por API</option>\n` +
+      '        </select>\n' +
+      '      </div>\n' +
+      `      <p v-if="activeScene()?.playerSpawnMode === 'api'" class="hint keep" role="status">Sin jugador inicial · game.spawnPlayer()</p>\n` +
+      '      <div class="row"><span data-tooltip="Identidad por escena. El personaje designado será el jugador en Play.">CharacterBody3D</span>\n' +
+      `        <select :value="activeScene()?.playerNodeId || ''" :disabled="store.locked || store.play?.on || store.filmMode || activeScene()?.playerSpawnMode === 'api'" @change="assignScenePlayerNode($event.target.value)">\n` +
+      '          <option value="">Sin asignar (no selecciona automáticamente)</option>\n' +
+      '          <option v-if="playerStatus().id && !playerBodies().some(o => o.id === playerStatus().id)" :value="playerStatus().id">Referencia no disponible · {{ playerStatus().id }}</option>\n' +
+      `          <option v-for="o in playerBodies()" :key="o.id" :value="o.id" :disabled="!playerAvailable(o)">{{ o.name }} · {{ o.id }}{{ !playerAvailable(o) ? ' (inactivo)' : '' }}</option>\n` +
+      '        </select>\n' +
+      '      </div>\n' +
+      '      <p v-if="playerHint()" class="hint warn" role="status">{{ playerHint() }} Conserva la referencia hasta que la corrijas explícitamente.</p>\n' +
+      '\n' +
+      '    </details>\n' +
+      `    <details class="gm-section scene-section" data-scene-fold="streaming" :open="sceneFoldOpen('streaming')">\n` +
+      '      <summary><Icon name="layers" :size="13" aria-hidden="true" />Streaming de escenas</summary>\n' +
+      '      <SceneStreaming />\n' +
+      '    </details>\n' +
+      `    <details class="gm-section scene-section" data-scene-fold="scene-transitions" data-fold-default="open" :open="sceneFoldOpen('scene-transitions', true)">\n` +
+      '      <summary><Icon name="play" :size="13" aria-hidden="true" />Transiciones de pantalla</summary>\n' +
+      '      <div class="section-actions"><button class="small-reset" @click="changeTransition({ ...SCENE_FADE_DEFAULTS })">Restablecer</button></div>\n' +
+      '      <div class="row"><span>Fade In al entrar</span><input type="checkbox" :checked="transitions().enter" @change="changeTransition({ enter: $event.target.checked })" /></div>\n' +
+      '      <div class="row"><span>Duración de entrada (s)</span><NumberField :modelValue="transitions().inSeconds" :min="0" :max="60" :step="0.1" :disabled="!transitions().enter" @update:modelValue="changeTransition({ inSeconds: +$event }, false)" @commit="finishTransition" /></div>\n' +
+      '      <div class="row"><span>Espera inicial (s)</span><NumberField :modelValue="transitions().delay" :min="0" :max="60" :step="0.1" :disabled="!transitions().enter" @update:modelValue="changeTransition({ delay: +$event }, false)" @commit="finishTransition" /></div>\n' +
+      '      <div class="row"><span>Fade Out al salir</span><input type="checkbox" :checked="transitions().exit" @change="changeTransition({ exit: $event.target.checked })" /></div>\n' +
+      '      <div class="row"><span>Duración de salida (s)</span><NumberField :modelValue="transitions().outSeconds" :min="0" :max="60" :step="0.1" :disabled="!transitions().exit" @update:modelValue="changeTransition({ outSeconds: +$event }, false)" @commit="finishTransition" /></div>\n' +
+      '      <div class="row"><span>Color</span><ColorInput :value="transitions().color" @input="changeTransition({ color: $event.target.value }, false)" @change="finishTransition" /></div>\n' +
+      '      <div class="row"><span>Ritmo</span><select :value="transitions().curve" @change="changeTransition({ curve: $event.target.value })">\n' +
+      '        <option value="linear">Lineal</option><option value="ease-in-out">Suave · entrada y salida</option><option value="ease-in">Aceleración</option><option value="ease-out">Desaceleración</option>\n' +
+      '      </select></div>\n' +
+      '    </details>\n' +
+      `    <details class="fold" data-scene-fold="scene-terrain-bake" :open="sceneFoldOpen('scene-terrain-bake')">\n` +
+      '      <summary><Icon name="terrain" :size="13" aria-hidden="true" />Hornear Mapa · geometría <small style="opacity:.7">TriangHor</small></summary>\n' +
+      '      <div class="row"><span>Error altura (m)</span><input type="number" min="0" max="10" step="0.01" v-model.number="terrainHeightError" /></div>\n' +
+      '      <div class="row"><span>Error pintura (0–1)</span><input type="number" min="0" max="1" step="0.01" v-model.number="terrainPaintError" /></div>\n' +
+      '      <div class="terrain-bake-actions">\n' +
+      `        <button type="button" class="primary terrain-bake-action" :disabled="!store.pieces?.some(p=>p.enabled) || store.terrainBakeProgress?.active" @click="doBakeTerrain">{{ store.terrainBakeProgress?.active ? 'TriangHor…' : 'Hornear mapa' }}</button>\n` +
+      '        <button v-if="terrainBakeTotals().count" type="button" class="terrain-bake-action" data-tooltip="Restaurar índices originales" aria-label="Restaurar índices originales" @click="clearSceneTerrainBake">Restaurar</button>\n' +
+      '      </div>\n' +
+      '      <div v-if="store.terrainBakeProgress?.active" class="terrain-bake-stats" role="status"><span>Procesando</span><b>{{ store.terrainBakeProgress.done }}/{{ store.terrainBakeProgress.total }}</b></div>\n' +
+      '      <div v-if="terrainBakeTotals().count" class="terrain-bake-stats" aria-label="Resultado de horneado">\n' +
+      '        <span>Piezas <b>{{ terrainBakeTotals().count }}</b></span>\n' +
+      "        <span>Triángulos <b>{{ terrainBakeTotals().baked.toLocaleString('es') }} / {{ terrainBakeTotals().total.toLocaleString('es') }}</b></span>\n" +
+      '        <span>Reducción <b>{{ Math.round(100 * (1 - terrainBakeTotals().baked / Math.max(1, terrainBakeTotals().total))) }} %</b></span>\n' +
+      '      </div>\n' +
+      '      <div v-if="terrainBakeTotals().blocked" class="terrain-bake-warning" role="st'... 7169 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <script setup>
+    import { store, commit, bakeSceneTerrain, clearSceneTerrainBake } from '../core/store.js'
+    import { ref } from 'vue'
+    import NumberField from './NumberField.vue'
+    import Icon from './Icon.vue'
+    import ParamForm from './ParamForm.vue'
+    import SceneStreaming from './SceneStreaming.vue'
+    import { LEVEL_PARAMS } from '../engine/runtime/scene/level-settings.js'
+    import { resolveScenePlayerNode } from '../core/project.js'
+    import { nodeEffectiveActive } from '../engine/runtime/nodes/hierarchy.js'
+    import { sceneGameConfig } from '../engine/runtime/game-manager.js'
+    import { SCENE_FADE_DEFAULTS, normalizeSceneTransitions } from '../engine/runtime/events/scene-transitions.js'
+    import { activeScene, assignScenePlayerNode, assignScenePlayerSpawnMode } from '../core/store.js'
+    // Presentación y referencias del nivel.
+    
+    const env = () => store.project.environment
+    // Fuente configurada en la escena. El estado efectivo en Play puede incluir cambios por script.
+    const playerStatus = () => resolveScenePlayerNode(activeScene(), store.project?.objects || [])
+    const playerBodies = () => (store.project?.objects || []).filter(o => o.type === 'characterbody3d')
+    const playerAvailable = (o) => nodeEffectiveActive(store.project?.objects || [], o)
+    const playerHint = () => ({
+      missing: 'Referencia inexistente. El personaje pudo eliminarse o cambiar de ID al actualizar un Prefab.',
+      inactive: 'El personaje o alguno de sus padres está desactivado.',
+      'wrong-type': 'La referencia ya no corresponde a CharacterBody3D.',
+      ambiguous: 'Existen IDs duplicados en la escena.',
+      invalid: 'Referencia inválida.',
+    })[playerStatus().status] || ''
+    const transitions = () => normalizeSceneTransitions(activeScene()?.transitions)
+    const changeTransition = (patch, save = true) => {
+      const scene = activeScene()
+      if (!scene) return
+      scene.transitions = { ...transitions(), ...patch }
+      if (save) commit('Transiciones de escena')
+    }
+    const finishTransition = () => commit('Transiciones de escena')
+    // Las secciones de Escena usan <details> nativo y la preferencia de plegado ya existente.
+    // La clave depende del apartado, nunca del título ni del identificador de la escena.
+    const sceneFoldKey = (id) => `fold:scene:${id}`
+    const sceneFoldOpen = (id, initiallyOpen = false) => {
+      const folds = store.prefs.inspFold || {}
+      const key = sceneFoldKey(id)
+      return Object.prototype.hasOwnProperty.call(folds, key) ? !folds[key] : initiallyOpen
+    }
+    const rememberSceneFold = (event) => {
+      const el = event.target
+      if (!el?.matches?.('details[data-scene-fold]') || el.dataset.sceneSearch === 'true') return
+      const id = el.dataset.sceneFold
+      if (el.open === sceneFoldOpen(id, el.dataset.foldDefault === 'open')) return
+      store.prefs.inspFold = { ...(store.prefs.inspFold || {}), [sceneFoldKey(id)]: !el.open }
+    }
+    const terrainHeightError = ref(0.08)
+    const terrainPaintError = ref(0.06)
+    const terrainBakeTotals = () => {
+      const list = store.pieces?.filter(p => p.enabled !== false) || []
+      return { total: list.reduce((v,p)=>v+(p.bakeInfo?.sourceTriangles || 2*p.segments*p.segmentsZ),0),
+        baked: list.reduce((v,p)=>v+(p.bakeInfo?.triangles || 2*p.segments*p.segmentsZ),0),
+        count: list.filter(p => p.terrainBake).length,
+        blocked: list.filter(p => p.terrainBake && p.bakeInfo && !p.bakeInfo.index).length,
+        patches: list.reduce((n,p) => n + (p.bakeInfo?.patches || 0), 0) }
+    }
+    const doBakeTerrain = () => bakeSceneTerrain({ heightError: terrainHeightError.value, paintError: terrainPaintError.value })
+    </script>
+    
+    <template>
+      <div class="sp" data-scene-inspector @toggle.capture="rememberSceneFold">
+        <details class="ownership-group" data-owner-group="scene" data-scene-fold="group-scene" data-fold-default="open" :open="sceneFoldOpen('group-scene', true)">
+          <summary class="owner-heading"><Icon name="scene" :size="13" aria-hidden="true" /><strong>Escena</strong></summary>
+        <details class="gm-section scene-section" data-scene-fold="scene-player" data-fold-default="open" :open="sceneFoldOpen('scene-player', true)">
+          <summary><Icon name="spawn" :size="13" aria-hidden="true" />Personaje controlado</summary>
+          <div class="row"><span>Aparición del jugador</span>
+            <select :value="activeScene()?.playerSpawnMode === 'api' ? 'api' : 'node'" :disabled="store.locked || store.play?.on || store.filmMode" @change="assignScenePlayerSpawnMode($event.target.value)">
+              <option value="node">Jugador designado / sin jugador</option>
+              <option value="api" :disabled="!!activeScene()?.playerNodeId || sceneGameConfig(store.project).config.player !== 'native'">Aparición por API</option>
+            </select>
+          </div>
+          <p v-if="activeScene()?.playerSpawnMode === 'api'" class="hint keep" role="status">Sin jugador inicial · game.spawnPlayer()</p>
+          <div class="row"><span data-tooltip="Identidad por escena. El personaje designado será el jugador en Play.">CharacterBody3D</span>
+            <select :value="activeScene()?.playerNodeId || ''" :disabled="store.locked || store.play?.on || store.filmMode || activeScene()?.playerSpawnMode === 'api'" @change="assignScenePlayerNode($event.target.value)">
+              <option value="">Sin asignar (no selecciona automáticamente)</option>
+              <option v-if="playerStatus().id && !playerBodies().some(o => o.id === playerStatus().id)" :value="playerStatus().id">Referencia no disponible · {{ playerStatus().id }}</option>
+              <option v-for="o in playerBodies()" :key="o.id" :value="o.id" :disabled="!playerAvailable(o)">{{ o.name }} · {{ o.id }}{{ !playerAvailable(o) ? ' (inactivo)' : '' }}</option>
+            </select>
+          </div>
+          <p v-if="playerHint()" class="hint warn" role="status">{{ playerHint() }} Conserva la referencia hasta que la corrijas explícitamente.</p>
+    
+        </details>
+        <details class="gm-section scene-section" data-scene-fold="streaming" :open="sceneFoldOpen('streaming')">
+          <summary><Icon name="layers" :size="13" aria-hidden="true" />Streaming de escenas</summary>
+          <SceneStreaming />
+        </details>
+        <details class="gm-section scene-section" data-scene-fold="scene-transitions" data-fold-default="open" :open="sceneFoldOpen('scene-transitions', true)">
+          <summary><Icon name="play" :size="13" aria-hidden="true" />Transiciones de pantalla</summary>
+          <div class="section-actions"><button class="small-reset" @click="changeTransition({ ...SCENE_FADE_DEFAULTS })">Restablecer</button></div>
+          <div class="row"><span>Fade In al entrar</span><input type="checkbox" :checked="transitions().enter" @change="changeTransition({ enter: $event.target.checked })" /></div>
+          <div class="row"><span>Duración de entrada (s)</span><NumberField :modelValue="transitions().inSeconds" :min="0" :max="60" :step="0.1" :disabled="!transitions().enter" @update:modelValue="changeTransition({ inSeconds: +$event }, false)" @commit="finishTransition" /></div>
+          <div class="row"><span>Espera inicial (s)</span><NumberField :modelValue="transitions().delay" :min="0" :max="60" :step="0.1" :disabled="!transitions().enter" @update:modelValue="changeTransition({ delay: +$event }, false)" @commit="finishTransition" /></div>
+          <div class="row"><span>Fade Out al salir</span><input type="checkbox" :checked="transitions().exit" @change="changeTransition({ exit: $event.target.checked })" /></div>
+          <div class="row"><span>Duración de salida (s)</span><NumberField :modelValue="transitions().outSeconds" :min="0" :max="60" :step="0.1" :disabled="!transitions().exit" @update:modelValue="changeTransition({ outSeconds: +$event }, false)" @commit="finishTransition" /></div>
+          <div class="row"><span>Color</span><ColorInput :value="transitions().color" @input="changeTransition({ color: $event.target.value }, false)" @change="finishTransition" /></div>
+          <div class="row"><span>Ritmo</span><select :value="transitions().curve" @change="changeTransition({ curve: $event.target.value })">
+            <option value="linear">Lineal</option><option value="ease-in-out">Suave · entrada y salida</option><option value="ease-in">Aceleración</option><option value="ease-out">Desaceleración</option>
+          </select></div>
+        </details>
+        <details class="fold" data-scene-fold="scene-terrain-bake" :open="sceneFoldOpen('scene-terrain-bake')">
+          <summary><Icon name="terrain" :size="13" aria-hidden="true" />Hornear Mapa · geometría <small style="opacity:.7">TriangHor</small></summary>
+          <div class="row"><span>Error altura (m)</span><input type="number" min="0" max="10" step="0.01" v-model.number="terrainHeightError" /></div>
+          <div class="row"><span>Error pintura (0–1)</span><input type="number" min="0" max="1" step="0.01" v-model.number="terrainPaintError" /></div>
+          <div class="terrain-bake-actions">
+            <button type="button" class="primary terrain-bake-action" :disabled="!store.pieces?.some(p=>p.enabled) || store.terrainBakeProgress?.active" @click="doBakeTerrain">{{ store.terrainBakeProgress?.active ? 'TriangHor…' : 'Hornear mapa' }}</button>
+            <button v-if="terrainBakeTotals().count" type="button" class="terrain-bake-action" data-tooltip="Restaurar índices originales" aria-label="Restaurar índices originales" @click="clearSceneTerrainBake">Restaurar</button>
+          </div>
+          <div v-if="store.terrainBakeProgress?.active" class="terrain-bake-stats" role="status"><span>Procesando</span><b>{{ store.terrainBakeProgress.done }}/{{ store.terrainBakeProgress.total }}</b></div>
+          <div v-if="terrainBakeTotals().count" class="terrain-bake-stats" aria-label="Resultado de horneado">
+            <span>Piezas <b>{{ terrainBakeTotals().count }}</b></span>
+            <span>Triángulos <b>{{ terrainBakeTotals().baked.toLocaleString('es') }} / {{ terrainBakeTotals().total.toLocaleString('es') }}</b></span>
+            <span>Reducción <b>{{ Math.round(100 * (1 - terrainBakeTotals().baked / Math.max(1, terrainBakeTotals().total))) }} %</b></span>
+          </div>
+          <div v-if="terrainBakeTotals().blocked" class="terrain-bake-warning" role="status">Sin reducción: {{ terrainBakeTotals().blocked }} pieza(s)</div>
+        </details>
+        </details>
+        <details class="ownership-group" data-owner-group="world" data-scene-fold="group-world" data-fold-default="open" :open="sceneFoldOpen('group-world', true)">
+          <summary class="owner-heading"><Icon name="globe" :size="13" aria-hidden="true" /><strong>Presentación del nivel</strong></summary>
+        <details class="fold" data-scene-fold="world-level" :open="sceneFoldOpen('world-level')"><summary><Icon name="sliders" :size="13" aria-hidden="true" />Nivel</summary>
+          <ParamForm :params="LEVEL_PARAMS" :values="env().level" @commit="commit('Presentación del nivel')" />
+        </details>
+    
+    
+        </details>
+      </div>
+    </template>
+    
+    <style scoped>
+    .terrain-bake-actions { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:6px; margin:9px 0 6px; }
+    .terrain-bake-actions > :only-child { grid-column:1 / -1; }
+    .terrain-bake-action { min-width:0; width:100%; white-space:normal; overflow-wrap:anywhere; min-height:30px; padding:5px 7px; cursor:pointer; transition:background-color 110ms ease, border-color 110ms ease, filter 110ms ease; }
+    .terrain-bake-action:hover:not(:disabled) { filter:brightness(1.12); }
+    .terrain-bake-action:active:not(:disabled) { filter:brightness(.86); }
+    .terrain-bake-action:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+    .terrain-bake-action:disabled { cursor:not-allowed; opacity:.48; }
+    .terrain-bake-stats { display:grid; grid-template-columns: 1fr auto; gap:3px 10px; margin-top:8px; color:var(--text-3); font-size:11px; }
+    .terrain-bake-stats span { display:contents; }
+    .terrain-bake-stats b { color:var(--text); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+    .terrain-bake-warning { margin-top:5px; color:var(--amber); font-size:11px; }
+    @media (max-width:300px) { .terrain-bake-actions { grid-template-columns:minmax(0,1fr); } }
+    .ownership-group { margin: 8px 8px 10px; border: 1px solid var(--hair); border-radius: 4px; overflow: hidden; min-width: 0; }
+    .owner-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; padding: 8px 10px; background: var(--g-800); border-bottom: 1px solid var(--hair); cursor: pointer; }
+    .owner-heading strong { font-size: 12px; color: var(--text); }
+    .owner-heading span { font-size: 10px; color: var(--text-3); }
+    .owner-note { padding: 6px 8px; margin: 2px 0 8px; border-left: 2px solid var(--hair); background: var(--g-800); color: var(--text-3); font-size: 11px; line-height: 1.45; }
+    .sp { min-width: 0; overflow-wrap: anywhere; }
+    .sp :deep(select), .sp :deep(input) { min-width: 0; max-width: 100%; }
+    @media (max-width: 450px) { .row { grid-template-columns: minmax(0, 96px) minmax(0, 1fr); } }
+    .section-actions { display: flex; justify-content: flex-end; margin: 2px 0 8px; }
+    .small-reset { font-size: 10px; padding: 3px 7px; opacity: 0.85; }
+    .fold, .scene-section { padding: 8px 10px; border-bottom: 1px solid var(--hair); }
+    .fold > summary, .subfold > summary, .scene-section > summary { cursor: pointer; font-size: 12px; color: var(--text-2); font-weight: 600; padding: 4px 0; }
+    .subfold { margin-top: 7px; margin-bottom: 8px; padding: 4px 0; }
+    section { padding: 8px 10px 10px; border-bottom: 1px solid var(--hair); }
+    h4 { margin: 2px 0 8px; font-size: 12px; font-weight: 600; color: var(--text-3); }
+    .sp details > summary { list-style: none; display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .sp details > summary::-webkit-details-marker { display: none; }
+    .sp details > summary::before { content: ''; display: inline-block; width: 6px; height: 6px; flex: none; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 100ms ease; }
+    .sp details[open] > summary::before { transform: rotate(45deg); }
+    .sp details > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .fold-status { margin-left: auto; font-size: 10px; font-weight: 500; color: var(--text-3); }
+    .fold-status.warn { color: var(--text); }
+    .sp output { font-size: 11px; color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
+    
+    .row { display: grid; grid-template-columns: minmax(0, 96px) minmax(0, 1fr); align-items: center; gap: 8px; margin-bottom: 6px; }
+    .row > span { color: var(--text-3); font-size: 12px; }
+    .row input[type='text'], .row select { width: 100%; }
+    .hint { margin: 4px 0 0; font-size: 11px; color: var(--text-3); }
+    
+    .sp { container: scene-inspector / inline-size; }
+    .sp details[hidden] { display: none !important; }
+    .ownership-group { margin: 5px 5px 10px; border-color: transparent; }
+    .owner-heading { background: transparent; border-bottom-color: var(--hair); padding: 5px 3px; }
+    .owner-heading strong { font-size: 11px; text-transform: uppercase; letter-spacing: .035em; color: var(--text-3); }
+    .fold, .scene-section { margin: 3px 0; padding: 0 4px 4px; border: 0; }
+    .fold > summary, .scene-section > summary { background: var(--g-800); border-radius: 4px; padding: 6px; margin-bottom: 5px; color: var(--text); }
+    .subfold { border-top: 1px solid var(--hair); padding: 4px 0; margin: 5px 0; }
+    .subfold > summary { padding: 5px 2px; font-size: 11px; }
+    .sp details > summary > svg { flex: none; color: var(--text-3); }
+    .row { grid-template-columns: minmax(0, var(--lf-property-label-width, 112px)) minmax(0, 1fr); gap: 6px; min-height: 25px; margin-bottom: 3px; }
+    .row > span { overflow-wrap: anywhere; line-height: 1.25; }
+    .row select { text-overflow: ellipsis; }
+    .scene-range { display: grid; grid-template-columns: minmax(0, 1fr) minmax(44px, 64px); align-items: center; gap: 4px; min-width: 0; }
+    .scene-range > input { width: 100%; min-width: 0; }
+    .scene-range :deep(.nf) { min-width: 0; }
+    .scene-range :deep(.nf input) { padding: 3px 4px; font-variant-numeric: tabular-nums; }
+    .scene-clock { background: var(--g-900); border: 1px solid var(--hair); border-radius: 4px; padding: 7px; margin-bottom: 6px; }
+    .clock-head, .clock-ticks { display: flex; justify-content: space-between; gap: 3px; color: var(--text-3); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .clock-head { margin-bottom: 6px; }
+    .clock-band { position: relative; margin: 0 3px; height: 25px; border-radius: 3px; background: linear-gradient(90deg,#29334e 0%,#29334e 14%,#c38d71 25%,#82b3d5 50%,#ba886a 75%,#29334e 86%); }
+    .clock-band i { position: absolute; top: -2px; bottom: -2px; width: 2px; transform: translateX(-50%); background: white; box-shadow: 0 0 2px #111; }
+    .clock-ticks { margin: 4px 0 5px; }
+    .section-actions { margin: 2px 0 5px; }
+    .small-reset { padding: 3px 6px; }
+    .owner-note { background: transparent; border-left: 2px solid var(--hair); padding: 3px 5px; margin: 2px 0 5px; }
+    .bkbtns, .btns { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+    .bkbtns > button, .btns > button { flex: 1; min-width: 0; white-space: normal; }
+    @container scene-inspector (max-width: 260px) {
+      .row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      .row > input[type='checkbox'] { justify-self: start; }
+      .terrain-bake-actions { grid-template-columns: minmax(0, 1fr); }
+      .owner-heading { flex-wrap: wrap; }
+    }
+    </style>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-inspector/scripts/test-scene-inspector-s01-g001.mjs:86:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..76
+# tests 76
+# suites 0
+# pass 67
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 232.250729

@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 03/12/2026
+Descripcion del archivo: Comprueba gestos nativos sobre los editores productivos de animación. -->
+<html><head><meta charset="utf-8"></head><body><div id="viewport" style="width:640px;height:400px"></div><div id="app"></div><pre id="graph-authoring-result">Preparando</pre>
+<script>window.__lfNativeKeyReady=new Promise(resolve=>window.resolveGraphReady=resolve)</script>
+<script type="module">
+import { createApp, h, nextTick } from 'vue'
+import '/apps/shared/ui/styles.css'
+import AnimationTreeEditor from '/apps/editor/ui/components/AnimationTreeEditor.vue'
+import { Editor } from '/apps/authoring/editor.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { createProjectData } from '/apps/authoring/project.js'
+import { store, setEditor, resetHistory, cancelPendingAutosave } from '/apps/authoring/store.js'
+import { createBlendTree, openBlendTree, editBlendTree, blendTreeEditor } from '/apps/authoring/state/blend-trees.js'
+import { newBlendTree, newBlendNode } from '/engine/runtime/anim/blend-tree.js'
+const result=document.querySelector('#graph-authoring-result'),checks=[],pointerTrace=[],diagnostics=[]
+const clone=value=>JSON.parse(JSON.stringify(value))
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+let app,id,editor,cleanupPromise
+const stage='.states-workspace .animation-graph-viewport',graphStage='.blend-content .animation-graph-viewport'
+const read=()=>store.project.blendTrees.find(r=>r.id===id).graph
+const machine=()=>read().nodes.find(n=>n.id==='fsm')
+const button=label=>[...document.querySelectorAll('.blend-toolbar button')].find(b=>b.textContent.trim()===label)
+const visible=selector=>!!document.querySelector(selector)?.getClientRects().length
+const check=(name,pass,detail)=>{checks.push({name,pass:!!pass,...(detail===undefined?{}:{detail:clone(detail)})});return !!pass}
+const settled=async()=>{await nextTick();await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));await nextTick()}
+const ready=async selector=>{const end=performance.now()+10000;while(!visible(selector)){if(performance.now()>end)throw Error('No está visible: '+selector);await new Promise(requestAnimationFrame)}}
+const key=(key,code,keyCode,modifiers=0,focus)=>({key,code,keyCode,modifiers,...(focus?{focus}:{})})
+const press=(selector,extra={})=>({type:'mousePressed',button:'left',buttons:1,selector,trace:true,...extra})
+const release=(selector,extra={})=>({type:'mouseReleased',button:'left',selector,trace:true,...extra})
+const move=(selector,extra={})=>({type:'mouseMoved',button:'none',buttons:1,selector,trace:true,...extra})
+const pair=(keyName,code,keyCode,modifiers=0)=>['keyDown','keyUp'].map(type=>({type,key:keyName,code,keyCode,modifiers}))
+const pointerTypes=['pointerdown','pointerup','pointercancel','gotpointercapture','lostpointercapture']
+function tracePointer(event){
+ const target=event.target,hit=document.elementFromPoint(event.clientX,event.clientY)
+ const describe=el=>el?.outerHTML?.slice(0,220)??null
+ pointerTrace.push({type:event.type,trusted:event.isTrusted,pointerId:event.pointerId,x:event.clientX,y:event.clientY,target:describe(target),hit:describe(hit),captured:target?.hasPointerCapture?.(event.pointerId)??false})
+ if(pointerTrace.length>80)pointerTrace.shift()
+}
+const cleanup=()=>cleanupPromise??=(async()=>{
+ for(const type of pointerTypes)document.removeEventListener(type,tracePointer,true)
+ try{app?.unmount();app=null}finally{
+   cancelPendingAutosave()
+   if(editor){const instance=editor;editor=null;try{await instance.player.stop()}finally{try{instance.dispose()}finally{setEditor(null)}}}
+ }
+})()
+try {
+ store.project=createProjectData('QA Graph Authoring','empty');store.project.objects=[];store.project.terrain.enabled=false;store.project.render.lod=false;store.project.render.staticOcclusion=false;store.locked=false;store.ui.mode='desktop'
+ editor=new Editor(document.querySelector('#viewport'));setEditor(editor)
+ const terrain=new Terrain(32,8,store.project.terrain.layers);terrain.enabled=false
+ try{await editor.loadScene({terrain:terrain.serialize(),settings:store.project.settings})}finally{terrain.dispose()}
+ editor.syncAll();editor.syncEnvironment();resetHistory()
+ const g=newBlendTree();g.nodes.push({...newBlendNode('animation',g.nodes),id:'a',name:'Animation',x:20,y:100},{...newBlendNode('animation',g.nodes),id:'b',name:'Spare',x:20,y:250},{...newBlendNode('stateMachine',g.nodes),id:'fsm',name:'States',x:320,y:71,states:[{id:'idle',name:'Idle',x:0,y:0},{id:'walk',name:'Walk',x:330,y:0},{id:'talk',name:'Talk',x:330,y:200}],inputs:['a',null,null],initialState:'idle',transitions:[{from:'idle',to:'walk',fade:.35,mode:'atEnd',conditions:[{condition:'speed',operator:'>',threshold:.2},{logic:'OR',conditions:[{condition:'talking',operator:'==',threshold:true},{condition:'radio',operator:'==',threshold:true}]},{condition:'velocity',projection:'length',operator:'>',threshold:.1}],style:{type:'straight',color:'#8caacc'}}]});g.nodes[0].x=640;g.nodes[0].y=42;g.nodes[0].inputs=['fsm'];g.parameters=[{id:'speed',name:'Speed',type:'number',default:0},{id:'talking',name:'Talking',type:'bool',default:false},{id:'radio',name:'Radio',type:'bool',default:false},{id:'velocity',name:'Velocity',type:'vec3',default:[0,0,0]}];g.editor={annotations:[],cables:{a:{type:'straight',color:'#abcdef'}}}
+ id=createBlendTree('Assets','Native.blendtree',g).id;openBlendTree(id)
+ app=createApp({render:()=>h(AnimationTreeEditor,{resourceRecord:store.project.blendTrees.find(r=>r.id===id),writable:true,onChange:({patch,label})=>editBlendTree(blendTreeEditor.value,patch.treeRoot,label)})});app.mount('#app')
+ await ready(stage);await settled()
+ for(const type of pointerTypes)document.addEventListener(type,tracePointer,true)
+ const originalTransition=clone(machine().transitions[0]),originalStyle=clone(read().editor.cables.a)
+ window.__lfNativeKeySteps=[key('A','KeyA',65,8,stage),key('Escape','Escape',27),key('A','KeyA',65,8,graphStage),key('Escape','Escape',27)]
+ window.__lfNativeKeyAfter=async i=>{await settled();let ok=false
+   if(i===0)ok=check('Shift+A nativo en máquina de estados',visible('.states-workspace .animation-context-menu input'))
+   if(i===1){ok=check('Escape cierra menú de estados',!visible('.states-workspace .animation-context-menu'));button('Ver árbol completo').click();await ready(graphStage);await settled()}
+   if(i===2)ok=check('Shift+A nativo en árbol completo',visible('.blend-content .animation-context-menu input'))
+   if(i===3){ok=check('Escape cierra menú de árbol',!visible('.blend-content .animation-context-menu'));button('‹ Volver').click();await ready(stage);await settled()}
+   return {ok,checks}
+ }
+ const stateWire='.state-wires .animation-cable[data-transition-index="0"]'
+ const graphWire=(source,port)=>`.blend-links .animation-cable[data-cable-source="${source}"][data-cable-target="fsm"][data-cable-port="${port}"]`
+ const endpoint=(wire,end)=>wire+` .cable-end-handle[data-endpoint="${end}"]`
+ const stateCard=id=>`.state-card[data-state-id="${id}"]`
+ const input=(id,port)=>`[data-blend-input="${id}"][data-blend-port="${port}"]`
+ const output=id=>`[data-blend-output="${id}"]`
+ const steps=[],assertions=new Map()
+ function add(items,verify){steps.push(...items);if(verify){steps.at(-1).verify=true;assertions.set(steps.length-1,verify)}}
+ function selectWire(wire,verify,keys){const hit=wire+' .animation-cable-hit';add([press(hit,{hitTest:true,pathFraction:.3}),release(hit,{pathFraction:.3,...(keys?{keys}:{})})],verify)}
+ function dragEnd(wire,end,target,verify,extra={}){const handle=endpoint(wire,end);add([press(handle,{hitTest:true}),move(target,extra),release(target,{hitTest:true,allowCableOverlay:true,...extra})],verify)}
+ function click(selector,verify,extra={}){add([press(selector,extra),release(selector,extra)],verify)}
+ function shortcut(selector,name,code,keyCode,modifiers,verify){add([press(selector,{x:.035,y:.035}),release(selector,{x:.035,y:.035,keys:pair(name,code,keyCode,modifiers)})],verify)}
+ const observed=async predicate=>{const deadline=performance.now()+3000;while(!predicate()&&performance.now()<deadline)await new Promise(requestAnimationFrame);return predicate()}
+ const wheel=(selector,deltaY,extra={})=>({type:'mouseWheel',button:'none',selector,deltaY,hitTest:true,trace:true,...extra})
+ const transformOf=selector=>document.querySelector(selector+' .animation-graph-surface')?.style.transform
+ function menuWheel(view,label,onDone) {
+   const menuSelector=view+' .animation-context-menu',list=menuSelector+' .animation-context-results'
+   let before,scroll
+   shortcut(view,'A','KeyA',65,8,()=>{
+     const el=document.querySelector(list);before=transformOf(view);scroll=el?.scrollTop
+     check(label+' · catálogo desbordado',!!el&&el.scrollHeight>el.clientHeight,{
+       rows:el?.querySelectorAll('button').length,height:el?.clientHeight,scrollHeight:el?.scrollHeight,focus:document.activeElement?.outerHTML?.slice(0,180),
+     })
+   })
+   add([wheel(list,1200)],async()=>{const el=document.querySelector(list);check(label+' · rueda desplaza catálogo',await observed(()=>el.scrollTop>scroll),{before:scroll,after:el.scrollTop});check(label+' · zoom intacto',transformOf(view)===before)})
+   add([wheel(list,1200)],async()=>{const el=document.querySelector(list);check(label+' · límite inferior sin zoom',await observed(()=>Math.abs(el.scrollHeight-el.clientHeight-el.scrollTop)<2)&&transformOf(view)===before)})
+   add([wheel(list,-1200)],async()=>{const el=document.querySelector(list);check(label+' · límite superior sin zoom',await observed(()=>el.scrollTop<2)&&transformOf(view)===before)})
+   add([press(menuSelector+' input',{hitTest:true}),release(menuSelector+' input',{keys:pair('Escape','Escape',27)})],()=>check(label+' · menú cierra',!visible(menuSelector)))
+   add([wheel(view,-160,{x:.035,y:.035,hitTest:true})],()=>check(label+' · rueda en pizarra cambia zoom',transformOf(view)!==before))
+   shortcut(view,'Home','Home',36,0,async()=>{check(label+' · encuadrar restaura vista',!!transformOf(view));await onDone?.()})
+ }
+ function stateEdge(from,to,label){
+   const actual=machine().transitions[0],expected={...originalTransition,from,to}
+   check(label+' · origen',actual?.from===from,{expected:from,actual:actual?.from})
+   check(label+' · destino',actual?.to===to,{expected:to,actual:actual?.to})
+   check(label+' · duración',actual?.fade===originalTransition.fade,{expected:originalTransition.fade,actual:actual?.fade})
+   check(label+' · modo',actual?.mode===originalTransition.mode,{expected:originalTransition.mode,actual:actual?.mode})
+   check(label+' · condiciones y estilo',same(actual,expected),{expected,actual})
+ }
+ selectWire(stateWire,()=>{check('Cable de estado seleccionable por puntero nativo',visible(endpoint(stateWire,'to')));check('Inspector muestra selector de vector y grupo lógico',!!document.querySelector('.typed-condition-editor select[aria-label="Proyección vectorial"]')&&document.querySelectorAll('.typed-condition-editor select[aria-label="Operador lógico"]').length===2)})
+ dragEnd(stateWire,'to',stateCard('talk'),()=>stateEdge('idle','talk','Reconexión de destino'))
+ dragEnd(stateWire,'from',stateCard('walk'),()=>stateEdge('walk','talk','Reconexión de origen'))
+ dragEnd(stateWire,'to','.states-pane',()=>stateEdge('walk','talk','Soltar sobre panel conserva transición'))
+ // Escape debe cancelar la captura sin perder la transición.
+ add([press(endpoint(stateWire,'to'),{hitTest:true}),move(stateCard('idle'),{keys:pair('Escape','Escape',27)}),release(stateCard('idle'),{hitTest:true})],()=>stateEdge('walk','talk','Escape durante reconexión'))
+ selectWire(stateWire,()=>check('Delete nativo elimina transición y conserva estados',machine().transitions.length===0&&machine().states.length===3),pair('Delete','Delete',46))
+ shortcut(stage,'z','KeyZ',90,2,()=>stateEdge('walk','talk','Undo recupera transición'))
+ shortcut(stage,'z','KeyZ',90,10,()=>check('Redo elimina la misma transición',machine().transitions.length===0&&machine().states.length===3))
+ shortcut(stage,'z','KeyZ',90,2,async()=>{stateEdge('walk','talk','Undo recupera antes de cambiar vista');button('Ver árbol completo').click();await ready(graphStage);await settled()})
+ selectWire(graphWire('a',0),()=>check('Cable de árbol completo seleccionable',visible(endpoint(graphWire('a',0),'to'))))
+ dragEnd(graphWire('a',0),'to',input('fsm',1),()=>{
+   check('Reconexión de puerto de destino',same(machine().inputs,[null,'a',null]),{actual:machine().inputs})
+   check('Estilo de conexión conservado',same(read().editor.cables.a,originalStyle))
+ })
+ dragEnd(graphWire('a',1),'from',output('b'),()=>{
+   check('Reconexión de puerto de origen',same(machine().inputs,[null,'b',null]),{actual:machine().inputs})
+   check('Estilo trasladado al nuevo origen',same(read().editor.cables.b,originalStyle)&&!read().editor.cables.a)
+ })
+ dragEnd(graphWire('b',1),'to',input('output',0),()=>check('Puerto ocupado no reemplaza las conexiones originales',same(machine().inputs,[null,'b',null])&&read().nodes[0].inputs[0]==='fsm'))
+ selectWire(graphWire('b',1),()=>check('Delete nativo desconecta cable de árbol sin borrar nodos',read().nodes.length===4&&read().nodes.flatMap(n=>n.inputs).filter(Boolean).length===1),pair('Delete','Delete',46))
+ shortcut(graphStage,'z','KeyZ',90,2,()=>check('Undo nativo recupera puerto y estilo',same(machine().inputs,[null,'b',null])&&same(read().editor.cables.b,originalStyle)))
+ let beforeMove
+ add([press(graphStage,{x:.035,y:.035}),move(graphStage,{x:.96,y:.90}),release(graphStage,{x:.96,y:.90})],()=>{check('Arrastre rectangular nativo selecciona ambos nodos', ['a','b'].every(id=>!!document.querySelector(`.blend-node.selected:has(${output(id)})`)));beforeMove=read().nodes.map(n=>({id:n.id,x:n.x,y:n.y}))})
+ const spare=output('b') // El encabezado se obtiene de su puerto, no de coordenadas fijas.
+ const spareHeader=`.blend-node:has(${spare}) .node-label`
+ // Arrastre del encabezado seleccionado hacia el espacio libre; conservar desplazamientos relativos.
+ add([press(spareHeader,{hitTest:true}),move(graphStage,{x:.65,y:.75}),release(graphStage,{x:.65,y:.75})],()=>{
+   const current=read().nodes.map(n=>({id:n.id,x:n.x,y:n.y})),a=beforeMove.find(n=>n.id==='a'),b=beforeMove.find(n=>n.id==='b'),na=current.find(n=>n.id==='a'),nb=current.find(n=>n.id==='b')
+   check('Movimiento colectivo nativo conserva la distancia entre nodos',na.x-a.x===nb.x-b.x&&na.y-a.y===nb.y-b.y&&(nb.x!==b.x||nb.y!==b.y),{before:beforeMove,current})
+ })
+ menuWheel(graphStage,'Árbol completo',async()=>{button('‹ Volver').click();await ready(stage);await settled()})
+ menuWheel(stage,'Estados')
+ let panelTransform, panelScroll
+ selectWire(stateWire,()=>{const el=document.querySelector('.states-pane');panelTransform=transformOf(stage);panelScroll=el.scrollTop;check('Inspector de transición posee desplazamiento',el.scrollHeight>el.clientHeight)})
+ add([wheel('.states-pane',1200,{x:.85,y:.85})],async()=>{const el=document.querySelector('.states-pane');check('Rueda en Inspector desplaza propiedades sin zoom',await observed(()=>el.scrollTop>panelScroll)&&transformOf(stage)===panelTransform)})
+ add([wheel('.states-pane',-1200,{x:.85,y:.85})],async()=>{const el=document.querySelector('.states-pane');check('Límite superior del Inspector no hace zoom',await observed(()=>el.scrollTop<2)&&transformOf(stage)===panelTransform)})
+ const rootLogic='.typed-condition-editor .condition-root > .condition-heading select'
+ add([press(rootLogic,{hitTest:true}),release(rootLogic,{keys:[...pair('Home','Home',36),...pair('ArrowDown','ArrowDown',40),...pair('Enter','Enter',13)]})],()=>check('Cambio nativo de operador lógico raíz persiste',machine().transitions[0].conditionLogic==='OR'))
+ const stateHit=stateWire+' .animation-cable-hit'
+ let movedCable
+ const originalCable = () => machine().transitions[0].style.points || []
+ add([press(stateHit,{hitTest:true,pathFraction:.4}),move(stage,{x:.48,y:.57}),release(stage,{x:.48,y:.57})],()=>{
+   movedCable=clone(originalCable())
+   check('Arrastrar mueve el recorrido en conjunto y guarda dos apoyos',movedCable.length>=2)
+   check('Entry, Any State, Exit y minimapa están en el grafo', ['@entry','@any','@exit'].every(id=>visible(`[data-state-id="${id}"]`))&&visible(stage+' .animation-minimap'))
+   check('El estado ofrece cuatro lados de anclaje',document.querySelectorAll(stateCard('talk')+' [data-anchor-side]').length===4)
+ })
+ const undoControl='.blend-toolbar button[aria-label="Deshacer"]'
+ const redoControl='.blend-toolbar button[aria-label="Rehacer"]'
+ const toolbarShortcut=(name,code,k,focus,verify)=>add([press(stage,{x:.035,y:.035}),
+   release(stage,{x:.035,y:.035,keys:[{...key(name,code,k,2,focus),type:'keyDown'},{...key(name,code,k,2),type:'keyUp'}]})],verify)
+ toolbarShortcut('z','KeyZ',90,undoControl,
+   ()=>check('Ctrl+Z en la barra deshace el desplazamiento completo',originalCable().length===0))
+ toolbarShortcut('y','KeyY',89,redoControl,
+   ()=>check('Ctrl+Y en la barra recupera el recorrido exacto',same(originalCable(),movedCable)))
+ window.__lfNativePointerSteps=steps
+ window.__lfNativePointerAfter=async(i,point)=>{
+   await settled()
+   const before=checks.length
+   try {
+     await assertions.get(i)?.()
+     const actual={index:i,point,events:pointerTrace.splice(0),transitions:clone(machine().transitions),inputs:clone(machine().inputs)}
+     diagnostics.push(actual)
+     const ok=checks.length>before&&checks.slice(before).every(c=>c.pass)
+     if(!ok||i===steps.length-1){
+       await cleanup();result.dataset.pass=String(ok&&checks.every(c=>c.pass));result.textContent=JSON.stringify({pass:result.dataset.pass==='true',checks,diagnostics})
+     }
+     return clone({ok,checks,diagnostics:ok?undefined:diagnostics.slice(-2)})
+   } catch(error){await cleanup();return clone({ok:false,checks,error:String(error.stack||error),point,events:pointerTrace,diagnostics:diagnostics.slice(-2)})}
+ }
+ window.resolveGraphReady()
+} catch(error){
+ let cleanupError
+ try{await cleanup()}catch(cause){cleanupError=String(cause.stack||cause)}
+ result.dataset.pass='false';result.textContent=JSON.stringify({pass:false,checks,error:String(error.stack||error),cleanupError});window.resolveGraphReady()
+}
+window.addEventListener('beforeunload',()=>{void cleanup().catch(error=>console.error(error))})
+</script></body></html>

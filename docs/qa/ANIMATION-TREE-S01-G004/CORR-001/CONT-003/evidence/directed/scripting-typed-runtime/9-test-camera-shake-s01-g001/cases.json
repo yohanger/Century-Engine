@@ -1,0 +1,226 @@
+{
+  "counts": {
+    "tests": 21,
+    "failed": 0,
+    "passed": 21,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 21,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 26.146372,
+  "cases": [
+    {
+      "name": "SHAKE-01 normaliza parámetros no finitos sin NaN",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.441483,
+      "error": null
+    },
+    {
+      "name": "SHAKE-02 oscilación determinista vuelve a cero tras un ciclo",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 33,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.662656,
+      "error": null
+    },
+    {
+      "name": "SHAKE-03 rotación se convierte de grados a radianes",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 38,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.136715,
+      "error": null
+    },
+    {
+      "name": "SHAKE-04 Blend In controla inicio progresivo",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 39,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.165297,
+      "error": null
+    },
+    {
+      "name": "SHAKE-05 efecto no repetido termina al completar ciclo",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.265976,
+      "error": null
+    },
+    {
+      "name": "SHAKE-06 sin autoPlay o desactivado no produce offset",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 49,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.109674,
+      "error": null
+    },
+    {
+      "name": "SHAKE-07 Camera3D explícita recibe únicamente su efecto",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 53,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.944263,
+      "error": null
+    },
+    {
+      "name": "SHAKE-08 objetivo de cámara de escena usa ID estable",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 58,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.286199,
+      "error": null
+    },
+    {
+      "name": "SHAKE-09 referencia inexistente no se aplica a otra cámara",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 64,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.620366,
+      "error": null
+    },
+    {
+      "name": "SHAKE-10 cámara principal desactiva shakes asociados a otra cámara",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 68,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.427287,
+      "error": null
+    },
+    {
+      "name": "SHAKE-11 cámara de Film Maker o Timeline permanece intacta",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 72,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.197145,
+      "error": null
+    },
+    {
+      "name": "SHAKE-12 suma de nodos sin duplicar estado de cámara",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 77,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.205135,
+      "error": null
+    },
+    {
+      "name": "SHAKE-13 pausa congela fase y fotograma de paso avanza una vez",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 82,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.797369,
+      "error": null
+    },
+    {
+      "name": "SHAKE-14 foco ausente no detiene la oscilación; pausa modal sí",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 91,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.246508,
+      "error": null
+    },
+    {
+      "name": "SHAKE-15 nodo oculto no altera cámara ni acumula fase",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 98,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.146696,
+      "error": null
+    },
+    {
+      "name": "SHAKE-16 registro y default del nodo están declarados en los módulos nativos",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 102,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.420049,
+      "error": null
+    },
+    {
+      "name": "SHAKE-17 el Inspector permite elegir cámara y editar la receta",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 109,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.64976,
+      "error": null
+    },
+    {
+      "name": "SHAKE-18 composición al final de frame, posterior a Timeline/Film Maker/indicadores",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 114,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.313267,
+      "error": null
+    },
+    {
+      "name": "SHAKE-19 Player mezcla mecanismo nativo y reinicia al comenzar o detener",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 120,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.398918,
+      "error": null
+    },
+    {
+      "name": "SHAKE-20 no hay nuevo estado físico ni cambios de jerarquía",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 127,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.383622,
+      "error": null
+    },
+    {
+      "name": "SHAKE-21 restaura la pose base antes de interacción, audio y raycasts",
+      "file": "/tmp/ce003/scripts/test-camera-shake-s01-g001.mjs",
+      "line": 132,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.24224,
+      "error": null
+    }
+  ]
+}

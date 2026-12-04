@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 01/12/2026
+Descripcion del archivo: Verifica Code productivo, IndexedDB y archivo lfproj en almacenamiento real. -->
+<html lang="es"><head><meta charset="utf-8"><title>QA documentos de Code</title></head><body>
+<div id="viewport" style="width:320px;height:180px;position:relative"></div><div id="code"></div><div id="questions"></div><pre id="code-tabs-persistence-result">Inicializando</pre>
+<script type="module">
+import {createApp,nextTick} from 'vue'
+import {EditorView} from '@codemirror/view'
+import {EditorSelection} from '@codemirror/state'
+import {startCompletion,completionStatus,selectedCompletion} from '@codemirror/autocomplete'
+import {indentUnit} from '@codemirror/language'
+import {Editor} from '/apps/authoring/editor.js'
+import {Terrain} from '/engine/runtime/geometry/terrain.js'
+import {makeObject} from '/engine/runtime/nodes/index.js'
+import {store,createProjectData,setEditor,markDirty,saveAll,saveScriptDocument,openScriptEditor,setScriptCode,createScript,cancelPendingAutosave,resetHistory,resumePlayWorldPersistence,preparePlayWorldPersistence} from '/apps/authoring/store.js'
+import {getConfirmedProject,deleteProject} from '/apps/authoring/db.js'
+import {activateCodeDock} from '/apps/authoring/editor/view-dock-session.js'
+import {parseLfproj} from '/apps/authoring/lfproj.js'
+import {formatCode} from '/apps/authoring/editor/jsintel.js'
+import {PlayWorld} from '/apps/authoring/editor/play-world.js'
+import Code from '/apps/editor/ui/components/ScriptEditor.vue'
+import AskWindows from '/apps/editor/ui/components/AskWindows.vue'
+import '/apps/shared/ui/styles.css'
+const result=document.querySelector('#code-tabs-persistence-result'),checks=[]
+let app,questions,editor,project,root,folder,world
+const check=(name,pass,detail='')=>{checks.push({name,pass:!!pass,detail:String(detail)});result.dataset.stage=name;if(!pass)throw Error(name+': '+detail)}
+const tick=async()=>{await nextTick();await new Promise(requestAnimationFrame);await nextTick()}
+const until=async(predicate,label)=>{const deadline=performance.now()+10000;while(!predicate()){if(performance.now()>deadline)throw Error(label);await tick()}}
+const view=()=>EditorView.findFromDOM(document.querySelector('.edwin.se .cm-editor'))
+const status=()=>document.querySelector('.edwin.se .save-status')?.textContent.trim()
+const script=id=>project.scripts.find(s=>s.id===id)
+const tab=id=>[...document.querySelectorAll('.document-tab')].find(e=>e.querySelector('.tab-filename').textContent===script(id).name)
+const button=label=>[...document.querySelectorAll('[data-ask] button')].find(b=>b.textContent.trim()===label)
+const pick=async label=>{await until(()=>button(label),`No aparece ${label}`);button(label).click();await tick()}
+const diskProject=async()=>parseLfproj(await (await (await folder.getFileHandle('project.lfproj')).getFile()).arrayBuffer())
+const close=async id=>{tab(id).querySelector('.tab-close').click();await tick()}
+async function cleanup(){
+ if(world){store.project=project;world.close();world=null}
+ app?.unmount();questions?.unmount();cancelPendingAutosave()
+ try{await preparePlayWorldPersistence()}catch(e){console.error(e)}
+ editor?.dispose();setEditor(null);if(project)await deleteProject(project.id)
+ if(root&&folder)await root.removeEntry(folder.name,{recursive:true})
+}
+function finish(error){result.dataset.pass=String(!error&&checks.every(c=>c.pass));result.textContent=JSON.stringify({pass:!error&&checks.every(c=>c.pass),checks,error:error&&String(error.stack||error),gl:'CodeMirror, IndexedDB y OPFS reales; selector de directorio inyectado'})}
+const focus='.edwin.se .cm-content'
+window.__lfNativeKeyReady=(async()=>{try{
+ root=await navigator.storage.getDirectory();window.showDirectoryPicker=async()=>root
+ store.project=createProjectData('QA Code documentos','empty-project',{renderer:'compat'});project=store.project;store.locked=false;store.ui.mode='desktop';store.ready=true
+ project.terrain.enabled=false;project.scripts=[{id:'a',name:'A.js',folder:'Assets',execution:'node',code:'game.wait(1)\n'},{id:'b',name:'B.js',folder:'Assets',execution:'global',code:'const b = 1\n'}]
+ project.objects.push(makeObject('node3d','node3d',{id:'n',name:'Original'}))
+ editor=new Editor(document.querySelector('#viewport'));setEditor(editor)
+ const terrain=new Terrain(32,8,project.terrain.layers);terrain.enabled=false;await editor.loadScene({terrain:terrain.serialize(),settings:project.settings});terrain.dispose();editor.syncAll();resetHistory()
+ check('Guardado inicial productivo',await saveAll())
+ for await(const entry of root.values())if(entry.kind==='directory')folder=entry
+ check('Archivo real de proyecto',!!folder)
+ store.scriptEditId='a';activateCodeDock(store)
+ app=createApp(Code);app.mount('#code');questions=createApp(AskWindows);questions.mount('#questions');await until(()=>view()&&status()==='Guardado','No carga revisión confirmada')
+ check('A inicialmente guardado',status()==='Guardado')
+ project.objects.find(o=>o.id==='n').name='Pendiente';markDirty();await tick();check('Cambiar escena no ensucia A',status()==='Guardado'&&store.unsavedChanges)
+ openScriptEditor('b');await tick();check('Dos pestañas',document.querySelectorAll('.document-tab').length===2&&tab('a')&&tab('b'))
+ setScriptCode('b','const b = 2\n');await tick();check('B modificado',status()==='Sin guardar'&&tab('b').querySelector('.tab-dirty')&&!tab('a').querySelector('.tab-dirty'))
+ openScriptEditor('a');await tick();setScriptCode('a','game.wai');await tick();view().dispatch({selection:EditorSelection.cursor(8)});startCompletion(view());await until(()=>completionStatus(view().state)==='active'&&selectedCompletion(view().state)?.label==='wait','No aparece wait')
+ const ready=performance.now();await until(()=>performance.now()-ready>=75,'Selección activa')
+ window.__lfNativeKeySteps=[{key:'Tab',code:'Tab',keyCode:9,focus},{key:'s',code:'KeyS',keyCode:83,modifiers:2,focus},{key:'Tab',code:'Tab',keyCode:9,focus},{key:'Tab',code:'Tab',keyCode:9,focus},{key:'w',code:'KeyW',keyCode:87,modifiers:2,focus}]
+ window.__lfNativeKeyAfter=async i=>{try{
+  await tick()
+  if(i===0){check('Tab acepta IntelliSense',view().state.doc.toString()==='game.wait()');check('Tab sitúa cursor en argumentos',view().state.selection.main.head===10)}
+  if(i===1){await until(()=>status()==='Guardado','Guardado independiente no confirmado');let cp=await getConfirmedProject(project.id),disk=await diskProject();check('Checkpoint A actualizado',cp.project.scripts.find(s=>s.id==='a').code==='game.wait()');check('B no confirmado',cp.project.scripts.find(s=>s.id==='b').code==='const b = 1\n');check('Escena anterior en archivo y checkpoint',disk.scenes.get(project.activeSceneId).objects.find(o=>o.id==='n').name==='Original'&&cp.scenes[0].objects.find(o=>o.id==='n').name==='Original');check('Archivo A actualizado sin B',disk.meta.scripts.find(s=>s.id==='a').code==='game.wait()'&&disk.meta.scripts.find(s=>s.id==='b').code==='const b = 1\n');check('Cambios ajenos siguen en memoria',script('b').code==='const b = 2\n'&&project.objects.find(o=>o.id==='n').name==='Pendiente'&&store.unsavedChanges);check('B conserva indicador',tab('b').querySelector('.tab-dirty'));setScriptCode('a','');await tick();view().dispatch({selection:EditorSelection.cursor(0)});store.prefs.codeIndentStyle='spaces';store.prefs.codeIndentSize=4;await tick();check('Preferencia no cambia contenido',script('a').code==='')}
+  if(i===2){check('Tab sin sugerencia aplica cuatro espacios',view().state.doc.toString()==='    '&&view().state.facet(indentUnit)==='    ',JSON.stringify(view().state.doc.toString()));setScriptCode('a','');await tick();view().dispatch({selection:EditorSelection.cursor(0)});store.prefs.codeIndentStyle='tabs';await tick()}
+  if(i===3){check('Tabulación real y ancho cuatro',view().state.doc.toString()==='\t'&&view().state.tabSize===4,JSON.stringify(view().state.doc.toString()));const formatted=await formatCode('function f(){return 1}', 'nodeScript',{useTabs:true,tabWidth:4});check('Prettier respeta tabulación',formatted.includes('\n\treturn 1'));setScriptCode('a','game.wait()');await until(()=>status()==='Guardado','Regreso a contenido guardado no limpia estado');openScriptEditor('b');await tick()}
+  if(i===4){await pick('Cancelar');check('Cancelar protege documento',tab('b')&&script('b').code==='const b = 2\n');await close('b');await pick('Descartar');await until(()=>!tab('b'),'No cierra B');check('Descartar conserva recurso B y restaura revisión',script('b').code==='const b = 1\n'&&store.scriptEditId==='a');const newDoc=createScript('Assets','C.js','global');openScriptEditor(newDoc.id);await tick();setScriptCode(newDoc.id,'const c = 3\n');check('Guardar documento nuevo',await saveScriptDocument(newDoc.id));const cp=await getConfirmedProject(project.id);check('Nuevo documento persistido',cp.project.scripts.some(s=>s.id===newDoc.id&&s.code==='const c = 3\n')&&(await diskProject()).meta.scripts.some(s=>s.id===newDoc.id));await until(()=>status()==='Guardado','No se actualiza estado del nuevo documento');await close(newDoc.id);await until(()=>!tab(newDoc.id),'No cierra C');await close('a');await until(()=>!tab('a'),'No cierra A');check('Última pestaña vuelve a Inicio sin eliminar recursos',!store.scriptEditId&&project.scripts.length===3&&document.querySelector('.welcome-tab'));openScriptEditor('a');await tick();cancelPendingAutosave();await preparePlayWorldPersistence();world=new PlayWorld(project,editor.serializeTerrain());store.playPreparing=true;store.project=world.project;await tick();check('Code conserva autoría y bloquea edición durante PlayWorld',view().state.readOnly&&view().state.doc.toString()==='game.wait()');setScriptCode('a','prohibido');check('Autoría y mundo de ejecución protegidos',project.scripts[0].code==='game.wait()'&&world.project.scripts[0].code==='game.wait()');store.project=project;world.close();world=null;store.playPreparing=false;resumePlayWorldPersistence();await tick();check('Code vuelve a edición sin perder documento',!view().state.readOnly&&view().state.doc.toString()==='game.wait()');await cleanup();finish()}
+  return {ok:true}
+ }catch(error){await cleanup();finish(error);return {ok:true}}}
+}catch(error){await cleanup();finish(error)}})()
+</script></body></html>

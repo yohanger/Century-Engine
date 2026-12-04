@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>PostProcessVolume</title><style>#viewport,#runtime{width:320px;height:240px;position:relative}pre{white-space:pre-wrap}</style></head><body><div id="viewport"></div><div id="runtime"></div><pre id="postprocess-volume-result">Running</pre>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Comprueba la transición espacial de postproceso en el framebuffer de los mundos productivos. -->
+<script type="module">
+import * as THREE from 'three'
+import { Editor } from '/apps/authoring/editor.js'
+import { createProjectData, splitProject } from '/apps/authoring/project.js'
+import { store, setEditor, createGameManager, assignSceneGameManager } from '/apps/authoring/store.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import { rendererPreset } from '/engine/runtime/render/config.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { writePackage } from '/engine/runtime/package/format.js'
+import { openGame } from '/engine/runtime/package/game.js'
+import { createStorage } from '/apps/runtime-app/storage.js'
+import { postVolumeSpace } from '/engine/runtime/render/postvolume-space.js'
+const out=document.getElementById('postprocess-volume-result'),checks=[],frames={},metrics={};let editor,game,terrain,failure,device
+const check=(name,pass,detail)=>{const item={name,pass:!!pass,detail};checks.push(item);out.dataset.stage=name;out.textContent=JSON.stringify({checks});console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:item}));if(!pass)throw Error(name)}
+const methods=['compat','mobile','forward'],base=method=>({...rendererPreset(method),ao:0,bloom:0,autoExposure:0,dofBlur:0,vignette:0,grain:0,saturation:1,contrast:1,tintStrength:0,chromatic:0,performanceAuto:false,exposure:1,tonemap:'lineal',resScale:1,sharpen:0})
+const pixels=(graph,key,draw=()=>graph.vp.pipeline.draw())=>{const r=graph.vp.pipeline.renderer,gl=r.getContext(),canvas=r.domElement;r.setRenderTarget(null);draw();const p=new Uint8Array(16*16*4);gl.readPixels(Math.floor(canvas.width/2)-8,Math.floor(canvas.height/2)-8,16,16,gl.RGBA,gl.UNSIGNED_BYTE,p);if(gl.getError()!==gl.NO_ERROR)throw Error('GL readback');frames[key]=Array.from(p);let chroma=0;for(let i=0;i<p.length;i+=4)chroma+=Math.max(p[i],p[i+1],p[i+2])-Math.min(p[i],p[i+1],p[i+2]);return chroma/256}
+const sample=(graph,key,x,play=null)=>{const camera=play?play.cam:graph.vp.camera;camera.position.set(x,0,0);camera.lookAt(x,0,-8);camera.updateMatrixWorld(true);if(play)play._profVolumesTick(.016);else graph._postVolumeEditorTick(.016);const chroma=pixels(graph,key);return {chroma,saturation:graph.vp.pipeline.requestedConfig.saturation,profile:graph.vp.pipeline.config.profile}}
+const path=(graph,key,play=null)=>{
+ const volume=(play?.project||graph.host.project).objects.find(o=>o.id==='volume'),xs=[6,5,4,3,0,-4,-6];volume.props.enabled=false
+ const reference=xs.map((x,i)=>sample(graph,key+'-ref-'+i,x,play));volume.props.enabled=true
+ const data=xs.map((x,i)=>sample(graph,key+'-'+i,x,play));metrics[key]={data,reference};const delta=data.map((v,i)=>v.chroma-reference[i].chroma)
+ check(key+': fuera y borde conservan color',reference.every(v=>v.chroma>20)&&data[0].saturation===1&&data[1].saturation===1&&Math.abs(delta[0])<3&&Math.abs(delta[1])<3,{data,reference,delta});check(key+': influencia parcial y núcleo desaturado',Math.abs(data[2].saturation-.5)<1e-8&&data[2].chroma>data[3].chroma+5&&delta[2]<-5&&data[3].chroma<3&&data[4].chroma<3,{data,reference,delta});check(key+': salida simétrica',Math.abs(data[5].saturation-.5)<1e-8&&Math.abs(data[5].chroma/reference[5].chroma-data[2].chroma/reference[2].chroma)<.03&&Math.abs(delta[6])<3,{data,reference,delta});return data
+}
+try{
+ const p=createProjectData('QA PostProcessVolume','empty');p.terrain.enabled=false;p.render=base('compat');p.profiles=[{id:'grade',name:'Interior.post',fx:{color:{on:true,saturation:0,contrast:1}}}]
+ p.objects=[makeObject('primitive','box',{id:'wall',position:[0,0,-8],scale:[40,20,.2],mobility:'Static',color:'#d44c22',mat:{shader:'builtin:standard',mapFactors:{emissionColor:'#d44c22',emissionIntensity:1}}}),makeObject('postvolume',undefined,{id:'volume',scale:[10,8,8],props:{profile:'grade',enabled:true,shape:'box',blendMode:'spatial',blendDistance:2,blendTime:0}}),makeObject('camera',undefined,{id:'camera',position:[6,0,0],props:{main:true,fov:70}})]
+ store.project=p;store.locked=false;Object.assign(store.view,{renderMethod:'',mode:'lit',grid:false,fx:true,showColorGrade:true});editor=new Editor(document.getElementById('viewport'));setEditor(editor)
+ terrain=new Terrain(32,8,p.terrain.layers);terrain.enabled=false;await editor.loadScene({terrain:terrain.serialize(),settings:p.settings});terrain.dispose();terrain=null;editor.syncAll();editor.syncEnvironment();await Promise.all([...editor.resources.mapLoading.values()]);const gl=editor.vp.pipeline.renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');device=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):null
+ const root=editor.nodes.get('volume'),obj=p.objects.find(o=>o.id==='volume'),space=postVolumeSpace(root.userData.visual,obj);root.updateWorldMatrix(true,true);check('Guía interior mundial corresponde a seis metros',root.userData.postInnerGuide.visible&&Math.abs(new THREE.Vector3().setFromMatrixColumn(root.userData.postInnerGuide.matrixWorld,0).length()-6)<1e-6,{scale:space.innerScale})
+ root.userData.visual.visible=false;editor.vp.overlay.visible=false
+ for(const method of methods){p.render=base(method);editor.applyRender();path(editor,'Editor-'+method);check(method+': método original preservado',editor.vp.pipeline.config.profile===p.render.profile)}
+ p.render=base('compat');editor.applyRender();sample(editor,'instant-before',6);obj.props.blendMode='instant';editor.syncAll();root.userData.visual.visible=false;const immediate=sample(editor,'instant-inside',4.99);check('Instantáneo aplica perfil apenas cruza límite',immediate.saturation===0&&immediate.chroma<3,immediate);obj.props.blendMode='spatial';editor.syncAll();root.userData.visual.visible=false
+ const manager=createGameManager();assignSceneGameManager(manager.id)
+ const camera=p.objects.find(o=>o.id==='camera')
+ const managerPlayer=manager.player
+ manager.player='none'
+ p.profiles.push({id:'camera-grade',name:'Cámara.post',fx:{color:{on:true,saturation:.8,contrast:1}}})
+ camera.position=[4,0,0];camera.props.profile='camera-grade';obj.props.blendTime=4
+ editor.syncAll();store.ready=true
+ check('La vista previa usa el compositor de la cámara del juego',editor.setGameView(true)&&!!editor.vp.drawEditorPreview)
+ const previewChroma=pixels(editor,'camera-preview',()=>editor.vp._render())
+ const previewSaturation=editor.vp.pipeline.requestedConfig.saturation
+ await editor.player.start()
+ check('Play inicia en la misma cámara',editor.player.on&&Math.abs(editor.player.cam.position.x-4)<1e-8,editor.player.cam.position.toArray())
+ const playChroma=pixels(editor,'camera-play',()=>editor.vp._render())
+ const maxDelta=Math.max(...frames['camera-preview'].map((v,i)=>Math.abs(v-frames['camera-play'][i])))
+ check('Vista previa y Play producen los mismos píxeles desde la cámara inicial',
+   Math.abs(previewSaturation-.4)<1e-8&&Math.abs(previewSaturation-editor.vp.pipeline.requestedConfig.saturation)<1e-8&&maxDelta<=2,
+   {previewSaturation,playSaturation:editor.vp.pipeline.requestedConfig.saturation,previewChroma,playChroma,maxDelta})
+ await editor.player.stop()
+ manager.player=managerPlayer
+ camera.position=[6,0,0];delete camera.props.profile;obj.props.blendTime=0;editor.syncAll()
+ for(const method of methods){
+   store.project.render=base(method);editor.applyRender();await editor.player.start();check('Play '+method+' inicia',editor.player.on);path(editor,'Play-'+method,editor.player);await editor.player.stop();check('Play '+method+' restaura mundo editorial',!editor.player.on)
+   const {meta,scene}=splitProject(store.project,editor.serializeTerrain()),bytes=await writePackage({data:meta,scenes:[{id:meta.activeSceneId,name:'QA',data:scene}],files:new Map()});game=await openGame({container:document.getElementById('runtime'),bytes,storage:createStorage()});await game.start();check('Runtime '+method+' inicia PlayMode',game.player.on);path(game.graph,'Runtime-'+method,game.player);await game.dispose();game=null
+ }
+}catch(error){failure=String(error.stack||error)}finally{const cleanup=[];try{await game?.dispose()}catch(e){cleanup.push({name:'game',error:String(e)})};for(const [name,r] of [['terrain',terrain],['editor',editor]])try{if(r?.player?.on)await r.player.stop();r?.dispose()}catch(e){cleanup.push({name,error:String(e)})}setEditor(null);checks.push({name:'cleanup',pass:cleanup.length===0,detail:cleanup});out.textContent=JSON.stringify({pass:!failure&&cleanup.length===0,checks,error:failure,renderer:device,frames,metrics});out.dataset.pass=String(!failure&&cleanup.length===0)}
+</script></body></html>

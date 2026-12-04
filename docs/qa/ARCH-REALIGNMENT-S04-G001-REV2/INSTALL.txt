@@ -1,0 +1,17 @@
+npm ci --ignore-scripts --no-audit --no-fund --fetch-retries=0 --fetch-timeout=3000: intento interrumpido por timeout; no se instalaron dependencias utilizables.
+1236 http fetch GET https://registry.npmjs.org/zip-stream/-/zip-stream-4.1.1.tgz attempt 1 failed with EAI_AGAIN
+1237 http fetch GET https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz attempt 1 failed with EAI_AGAIN
+1238 http fetch GET https://registry.npmjs.org/yazl/-/yazl-2.5.1.tgz attempt 1 failed with EAI_AGAIN
+1239 http fetch GET https://registry.npmjs.org/yauzl/-/yauzl-3.4.0.tgz attempt 1 failed with EAI_AGAIN
+1240 http fetch GET https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz attempt 1 failed with EAI_AGAIN
+1241 http fetch GET https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz attempt 1 failed with EAI_AGAIN
+1242 http fetch GET https://registry.npmjs.org/yargs/-/yargs-17.7.3.tgz attempt 1 failed with EAI_AGAIN
+1243 http fetch GET https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz attempt 1 failed with EAI_AGAIN
+1244 http fetch GET https://registry.npmjs.org/xmlbuilder/-/xmlbuilder-15.1.1.tgz attempt 1 failed with EAI_AGAIN
+1245 http fetch GET https://registry.npmjs.org/xml2js/-/xml2js-0.5.0.tgz attempt 1 failed with EAI_AGAIN
+1246 http fetch GET https://registry.npmjs.org/wsl-utils/-/wsl-utils-1.0.1.tgz attempt 1 failed with EAI_AGAIN
+1247 http fetch GET https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz attempt 1 failed with EAI_AGAIN
+1248 http fetch GET https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz attempt 1 failed with EAI_AGAIN
+1249 http fetch GET https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz attempt 1 failed with EAI_AGAIN
+1250 http fetch GET https://registry.npmjs.org/wide-align/-/wide-align-1.1.5.tgz attempt 1 failed with EAI_AGAIN
+node_modules incompleto eliminado de la entrega.

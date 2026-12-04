@@ -1,0 +1,1566 @@
+{
+  "schema": "century-radiance-playground-diagnostics/v1",
+  "timestamp": "2026-11-28T15:29:42.859Z",
+  "radiance": {
+    "state": "ready",
+    "generation": 1,
+    "initializeCalls": 1,
+    "resets": 0,
+    "contextLosses": 0,
+    "contextRestores": 0,
+    "lastError": null,
+    "capabilities": {
+      "webgl2": true,
+      "renderer": "Brave",
+      "vendor": "Brave",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "maxTextureSize": 16384,
+      "maxCubeMapTextureSize": 16384,
+      "maxDrawBuffers": 8,
+      "maxColorAttachments": 8,
+      "maxCombinedTextureImageUnits": 32,
+      "colorBufferFloat": true,
+      "timerQuery": true,
+      "offscreenCanvas": true,
+      "diagnosticColorFormat": "RGBA8",
+      "diagnosticHdrFormat": "RGBA16F"
+    },
+    "backend": {
+      "name": "webgl2",
+      "initialized": true,
+      "disposed": false,
+      "contextLost": false,
+      "allocations": 4,
+      "releases": 0,
+      "liveResources": 4,
+      "framebufferChecks": 2,
+      "framebufferFailures": 0
+    },
+    "worker": {
+      "state": "ready",
+      "started": 3,
+      "completed": 3,
+      "cancelled": 0,
+      "failed": 0,
+      "inFlight": 0,
+      "transferredBytes": 3640,
+      "progressEvents": 334
+    }
+  },
+  "spatial": {
+    "ready": true,
+    "mode": "none",
+    "registry": {
+      "revision": 351,
+      "spatialRevision": 342,
+      "staticRevision": 6,
+      "geometries": 1,
+      "materials": 8,
+      "primitives": 8,
+      "uniqueTriangles": 12,
+      "instanceTriangles": 96,
+      "blasNodes": 7,
+      "tlasNodes": 15,
+      "blasBuilds": 1,
+      "tlasBuilds": 1,
+      "refits": 334,
+      "refitNodes": 1336,
+      "regions": 0,
+      "microchunks": 0,
+      "rays": 0,
+      "volumeQueries": 3,
+      "buildMs": 717.3000000119209,
+      "blasBuildMs": 716.5999999940395,
+      "tlasBuildMs": 0.7000000178813934,
+      "workerBuilds": 1,
+      "refitMs": 5.200000017881393,
+      "queryMs": 1.4000000059604645,
+      "pendingBuilds": 0,
+      "discardedBuilds": 0
+    },
+    "lastRay": null,
+    "regionPoint": null
+  },
+  "lighting": {
+    "directEnabled": true,
+    "profile": "Compatibility",
+    "lights": [
+      {
+        "mobility": "Stationary",
+        "enabled": true,
+        "castShadow": true,
+        "shadowExtent": 9,
+        "shadowBias": -0.00015,
+        "shadowNormalBias": 0.02,
+        "range": 9,
+        "innerAngle": 0.3490658503988659,
+        "outerAngle": 0.6283185307179586,
+        "direction": [
+          -0.45267873021259264,
+          -0.8148217143826667,
+          -0.3621429841700741
+        ],
+        "priority": 3,
+        "id": "sun",
+        "kind": "Directional",
+        "color": [
+          1,
+          0.775822218312646,
+          0.508881320845802
+        ],
+        "intensity": 3.2,
+        "position": [
+          5,
+          9,
+          4
+        ]
+      },
+      {
+        "mobility": "Stationary",
+        "enabled": true,
+        "castShadow": true,
+        "shadowExtent": 9,
+        "shadowBias": -0.00015,
+        "shadowNormalBias": 0.02,
+        "range": 9,
+        "innerAngle": 0.3490658503988659,
+        "outerAngle": 0.6283185307179586,
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "priority": 2,
+        "id": "point",
+        "kind": "Point",
+        "color": [
+          0.21586050010324417,
+          0.623960391667596,
+          1
+        ],
+        "intensity": 28,
+        "position": [
+          2,
+          3.2,
+          1.5
+        ]
+      },
+      {
+        "mobility": "Movable",
+        "enabled": false,
+        "castShadow": true,
+        "shadowExtent": 9,
+        "shadowBias": -0.00015,
+        "shadowNormalBias": 0.02,
+        "range": 9,
+        "innerAngle": 0.3490658503988659,
+        "outerAngle": 0.6283185307179586,
+        "direction": [
+          0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "priority": 1,
+        "id": "spot",
+        "kind": "Spot",
+        "color": [
+          1,
+          0.623960391667596,
+          0.3231432091022285
+        ],
+        "intensity": 40,
+        "position": [
+          -3,
+          3,
+          2
+        ]
+      }
+    ],
+    "registry": {
+      "revision": 4,
+      "bakeRevision": 3,
+      "lights": 3,
+      "enabled": true,
+      "active": 2
+    },
+    "shadows": {
+      "enabled": true,
+      "budget": {
+        "resolution": 512,
+        "maxLights": 2,
+        "maxFaces": 7,
+        "maxTexels": 2359296
+      },
+      "maxTextureSize": 16384,
+      "assigned": 2,
+      "faces": 7,
+      "reservedTexels": 2359296,
+      "denied": [],
+      "invalidations": 446,
+      "submitted": 442,
+      "planBuilds": 227,
+      "planningMs": 62.599999874830246,
+      "fullMembershipQueries": 6,
+      "incrementalMembershipChecks": 672,
+      "entries": [
+        {
+          "id": "sun",
+          "resolution": 512,
+          "faces": 1,
+          "reservedTexels": 262144,
+          "token": 445,
+          "needsUpdate": false,
+          "affectedPrimitives": 8
+        },
+        {
+          "id": "point",
+          "resolution": 512,
+          "faces": 6,
+          "reservedTexels": 2097152,
+          "token": 446,
+          "needsUpdate": false,
+          "affectedPrimitives": 8
+        }
+      ]
+    },
+    "adapter": {
+      "nativeLights": 3,
+      "shadowTargets": 2,
+      "releases": 2,
+      "skippedSubmissions": 0
+    },
+    "benchmark": null,
+    "lastCompleteBenchmark": null,
+    "lastCompleteLightmapBenchmark": null,
+    "lastCompleteIndirectBenchmark": null,
+    "lastCompleteEnvironmentBenchmark": null
+  },
+  "lightmass": {
+    "state": "complete",
+    "progress": 1,
+    "builds": 1,
+    "published": 1,
+    "discarded": 0,
+    "valid": true,
+    "result": {
+      "sceneRevision": 6,
+      "lightRevision": 3,
+      "settings": {
+        "samples": 1080,
+        "rays": 16,
+        "bounces": 1,
+        "seed": 1,
+        "maxRays": 2000000,
+        "maxLightTests": 8000000,
+        "importance": null,
+        "importanceWeight": 4
+      },
+      "samples": 1080,
+      "stats": {
+        "rays": 28631,
+        "hits": 13589,
+        "occluded": 5765,
+        "lightTests": 15648,
+        "trajectories": 17280,
+        "surfaceTriangles": 72,
+        "importanceSamples": 0,
+        "prepareMs": 5.199999988079071,
+        "transportMs": 2500.199999988079
+      },
+      "encodedBytes": 244217
+    },
+    "snapshotBytes": 1456,
+    "snapshotMs": 5.699999988079071,
+    "workerWallMs": 2590.9000000059605,
+    "publicationMs": 18.700000017881393,
+    "totalMs": 2615.5,
+    "lastError": null
+  },
+  "lightmaps": {
+    "mode": "hybrid",
+    "registry": {
+      "state": "complete",
+      "progress": 1,
+      "builds": 1,
+      "published": 1,
+      "valid": true,
+      "width": 81,
+      "height": 72,
+      "charts": 72,
+      "coveredTexels": 1080,
+      "rgba16fBytes": 93312,
+      "totalMs": 2768.699999988079,
+      "planMs": 30.69999998807907,
+      "fingerprintMs": 98.19999998807907,
+      "transportWallMs": 2631.5,
+      "assemblyMs": 7.899999976158142,
+      "lastError": null
+    },
+    "adapter": {
+      "boundMeshes": 6,
+      "textureResident": true,
+      "allocatedBytes": 46656,
+      "staticDirectTextureResident": false,
+      "composition": "indirect-only; native direct retained",
+      "lastError": null
+    }
+  },
+  "indirect": {
+    "mode": "on",
+    "registry": {
+      "state": "complete",
+      "progress": 1,
+      "builds": 1,
+      "published": 1,
+      "valid": true,
+      "probes": 600,
+      "usableProbes": 572,
+      "safeCells": 333,
+      "packedBytes": 29796,
+      "cacheEntries": 2,
+      "hits": 17,
+      "misses": 336,
+      "lookupMs": 15.59999993443489,
+      "totalMs": 1490.5,
+      "stats": {
+        "rays": 17626,
+        "hits": 5692,
+        "occluded": 852,
+        "lightTests": 9680,
+        "trajectories": 9152,
+        "totalMs": 1344.199999988079
+      },
+      "lastError": null
+    },
+    "adapter": {
+      "incrementalUpdates": 241,
+      "incrementalQueries": 327,
+      "boundMeshes": 1,
+      "composition": "indirect-sh-l1; native direct retained",
+      "lastError": null
+    }
+  },
+  "environment": {
+    "mode": "on",
+    "skyEnabled": true,
+    "skyRevision": 1,
+    "registry": {
+      "revision": 2,
+      "captures": 2
+    },
+    "captures": [
+      {
+        "id": "room-sphere",
+        "center": [
+          -2,
+          1.5,
+          0
+        ],
+        "priority": 1,
+        "blend": 1,
+        "shape": "Sphere",
+        "radius": 4
+      },
+      {
+        "id": "room-sphere1",
+        "center": [
+          -2,
+          1.5,
+          0
+        ],
+        "priority": 1,
+        "blend": 1,
+        "shape": "Box",
+        "halfExtent": [
+          4,
+          2,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "adapter": {
+      "incrementalUpdates": 320,
+      "visibilityBuilds": 1,
+      "visibilityValid": true,
+      "visibilityRays": 3468,
+      "skyResident": true,
+      "registeredCaptures": 2,
+      "publishedCaptures": 2,
+      "residentCaptures": 2,
+      "captureRestores": 0,
+      "captureImports": 0,
+      "capturesValid": true,
+      "captureBuilds": 1,
+      "captureMs": 4169.4000000059605,
+      "boundMeshes": 8,
+      "selectedCaptureSlots": 12,
+      "reflectionDepthRays": 12288,
+      "estimatedDepthBytes": 49152,
+      "estimatedRawBytes": 1179648,
+      "estimatedColorBytes": 2064384,
+      "lastError": null,
+      "hdrReadback": "RGBA16F -> packed RGBA8 binary16",
+      "captureError": null,
+      "captureEvents": [
+        {
+          "stage": "preflight",
+          "face": null,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-framebuffer",
+          "face": 0,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-render",
+          "face": 0,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "packed-framebuffer",
+          "face": 0,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "pack",
+          "face": 0,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "rgba8-readback",
+          "face": 0,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-framebuffer",
+          "face": 1,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-render",
+          "face": 1,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "packed-framebuffer",
+          "face": 1,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "pack",
+          "face": 1,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "rgba8-readback",
+          "face": 1,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-framebuffer",
+          "face": 2,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-render",
+          "face": 2,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "packed-framebuffer",
+          "face": 2,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "pack",
+          "face": 2,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "rgba8-readback",
+          "face": 2,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-framebuffer",
+          "face": 3,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-render",
+          "face": 3,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "packed-framebuffer",
+          "face": 3,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "pack",
+          "face": 3,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "rgba8-readback",
+          "face": 3,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-framebuffer",
+          "face": 4,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-render",
+          "face": 4,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "packed-framebuffer",
+          "face": 4,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "pack",
+          "face": 4,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "rgba8-readback",
+          "face": 4,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-framebuffer",
+          "face": 5,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "hdr-render",
+          "face": 5,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "packed-framebuffer",
+          "face": 5,
+          "errors": [],
+          "framebufferStatus": 36053,
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "pack",
+          "face": 5,
+          "errors": [],
+          "capture": "room-sphere1"
+        },
+        {
+          "stage": "rgba8-readback",
+          "face": 5,
+          "errors": [],
+          "capture": "room-sphere1"
+        }
+      ],
+      "captureHistory": {
+        "total": 3,
+        "failures": 0,
+        "lastFailure": null,
+        "attempts": [
+          {
+            "id": 1,
+            "capture": "Sky Light",
+            "generation": 1,
+            "status": "PASS",
+            "durationMs": 388.40000000596046,
+            "error": null,
+            "events": [
+              {
+                "stage": "preflight",
+                "face": null,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 0,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 0,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 1,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 1,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 2,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 2,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 3,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 3,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 4,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 4,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 5,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 5,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 5,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 5,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 5,
+                "errors": []
+              }
+            ],
+            "droppedEvents": 0
+          },
+          {
+            "id": 2,
+            "capture": "room-sphere",
+            "generation": 1,
+            "status": "PASS",
+            "durationMs": 511.89999997615814,
+            "error": null,
+            "events": [
+              {
+                "stage": "preflight",
+                "face": null,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 0,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 0,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 1,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 1,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 2,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 2,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 3,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 3,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 4,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 4,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 5,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 5,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 5,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 5,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 5,
+                "errors": []
+              }
+            ],
+            "droppedEvents": 0
+          },
+          {
+            "id": 3,
+            "capture": "room-sphere1",
+            "generation": 1,
+            "status": "PASS",
+            "durationMs": 133.30000001192093,
+            "error": null,
+            "events": [
+              {
+                "stage": "preflight",
+                "face": null,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 0,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 0,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 0,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 1,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 1,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 1,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 2,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 2,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 2,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 3,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 3,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 3,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 4,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 4,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 4,
+                "errors": []
+              },
+              {
+                "stage": "hdr-framebuffer",
+                "face": 5,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "hdr-render",
+                "face": 5,
+                "errors": []
+              },
+              {
+                "stage": "packed-framebuffer",
+                "face": 5,
+                "errors": [],
+                "framebufferStatus": 36053
+              },
+              {
+                "stage": "pack",
+                "face": 5,
+                "errors": []
+              },
+              {
+                "stage": "rgba8-readback",
+                "face": 5,
+                "errors": []
+              }
+            ],
+            "droppedEvents": 0
+          }
+        ]
+      },
+      "runtime": {
+        "frames": 0,
+        "updates": 0,
+        "skips": 0,
+        "stages": {
+          "environmentSync": {
+            "calls": 17,
+            "totalMs": 1618.999999910593,
+            "maxMs": 1601.2999999821186,
+            "lastMs": 0.29999998211860657,
+            "meanMs": 95.23529411238782
+          },
+          "captureDependencies": {
+            "calls": 6,
+            "totalMs": 7.100000023841858,
+            "maxMs": 5.4000000059604645,
+            "lastMs": 0.7000000178813934,
+            "meanMs": 1.1833333373069763
+          },
+          "prepareSky": {
+            "calls": 16,
+            "totalMs": 1596.5,
+            "maxMs": 1596.300000011921,
+            "lastMs": 0,
+            "meanMs": 99.78125
+          },
+          "spatialSelection": {
+            "calls": 374,
+            "totalMs": 23.000000059604645,
+            "maxMs": 0.5999999940395355,
+            "lastMs": 0,
+            "meanMs": 0.06149732636257926
+          }
+        }
+      }
+    },
+    "lastError": null
+  },
+  "gameplayBenchmark": {
+    "status": "ABORTED",
+    "reason": "intervalo RAF inválido",
+    "progress": 0.6681818181818182,
+    "phases": [
+      {
+        "phase": "rest",
+        "samples": 90,
+        "raf": {
+          "samples": 90,
+          "p50": 16.699999999953434,
+          "p95": 17
+        },
+        "refitCpu": {
+          "samples": 90,
+          "p50": 0,
+          "p95": 0
+        },
+        "motionCpu": {
+          "samples": 90,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000001788139343
+        },
+        "lightingCpu": {
+          "samples": 90,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999998211860657
+        },
+        "compositionCpu": {
+          "samples": 90,
+          "p50": 0,
+          "p95": 0.10000002384185791
+        },
+        "renderCpu": {
+          "samples": 90,
+          "p50": 0.9000000059604645,
+          "p95": 1.4000000059604645
+        },
+        "gpuRender": {
+          "samples": 90,
+          "p50": 3.825392,
+          "p95": 6.52501
+        },
+        "shadowSubmissions": 0,
+        "incrementalPrimitives": 0,
+        "fullUpdates": 0
+      },
+      {
+        "phase": "camera",
+        "samples": 90,
+        "raf": {
+          "samples": 90,
+          "p50": 16.70000000001164,
+          "p95": 16.900000000023283
+        },
+        "refitCpu": {
+          "samples": 90,
+          "p50": 0,
+          "p95": 0
+        },
+        "motionCpu": {
+          "samples": 90,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000001788139343
+        },
+        "lightingCpu": {
+          "samples": 90,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896
+        },
+        "compositionCpu": {
+          "samples": 90,
+          "p50": 0,
+          "p95": 0.10000002384185791
+        },
+        "renderCpu": {
+          "samples": 90,
+          "p50": 0.9000000059604645,
+          "p95": 1.4000000059604645
+        },
+        "gpuRender": {
+          "samples": 90,
+          "p50": 5.913191,
+          "p95": 12.198359
+        },
+        "shadowSubmissions": 0,
+        "incrementalPrimitives": 0,
+        "fullUpdates": 0
+      },
+      {
+        "phase": "door",
+        "samples": 90,
+        "raf": {
+          "samples": 90,
+          "p50": 16.70000000001164,
+          "p95": 33.300000000046566
+        },
+        "refitCpu": {
+          "samples": 90,
+          "p50": 0,
+          "p95": 0.09999999403953552
+        },
+        "motionCpu": {
+          "samples": 90,
+          "p50": 0.29999998211860657,
+          "p95": 0.4000000059604645
+        },
+        "lightingCpu": {
+          "samples": 90,
+          "p50": 0.4000000059604645,
+          "p95": 0.5
+        },
+        "compositionCpu": {
+          "samples": 90,
+          "p50": 0.30000001192092896,
+          "p95": 0.7000000178813934
+        },
+        "renderCpu": {
+          "samples": 90,
+          "p50": 2.300000011920929,
+          "p95": 3.300000011920929
+        },
+        "gpuRender": {
+          "samples": 90,
+          "p50": 16.610413,
+          "p95": 19.911069
+        },
+        "shadowSubmissions": 180,
+        "incrementalPrimitives": 88,
+        "fullUpdates": 2
+      },
+      {
+        "phase": "multi-on",
+        "samples": 90,
+        "raf": {
+          "samples": 90,
+          "p50": 16.699999999953434,
+          "p95": 16.79999999998836
+        },
+        "refitCpu": {
+          "samples": 90,
+          "p50": 0,
+          "p95": 0.09999999403953552
+        },
+        "motionCpu": {
+          "samples": 90,
+          "p50": 0.29999998211860657,
+          "p95": 0.5
+        },
+        "lightingCpu": {
+          "samples": 90,
+          "p50": 0.30000001192092896,
+          "p95": 0.5999999940395355
+        },
+        "compositionCpu": {
+          "samples": 90,
+          "p50": 0.30000001192092896,
+          "p95": 0.7000000178813934
+        },
+        "renderCpu": {
+          "samples": 90,
+          "p50": 1.7000000178813934,
+          "p95": 3.699999988079071
+        },
+        "gpuRender": {
+          "samples": 90,
+          "p50": 13.398872,
+          "p95": 17.117234
+        },
+        "shadowSubmissions": 180,
+        "incrementalPrimitives": 176,
+        "fullUpdates": 2
+      },
+      {
+        "phase": "multi-shadows-off",
+        "samples": 0,
+        "raf": null,
+        "refitCpu": null,
+        "motionCpu": null,
+        "lightingCpu": null,
+        "compositionCpu": null,
+        "renderCpu": null,
+        "gpuRender": null,
+        "shadowSubmissions": 0,
+        "incrementalPrimitives": 0,
+        "fullUpdates": 0
+      },
+      {
+        "phase": "multi-environment-off",
+        "samples": 0,
+        "raf": null,
+        "refitCpu": null,
+        "motionCpu": null,
+        "lightingCpu": null,
+        "compositionCpu": null,
+        "renderCpu": null,
+        "gpuRender": null,
+        "shadowSubmissions": 0,
+        "incrementalPrimitives": 0,
+        "fullUpdates": 0
+      }
+    ]
+  },
+  "gpuTimer": {
+    "supported": true,
+    "pending": 0,
+    "dropped": 0,
+    "disjoint": 0
+  },
+  "compositionRuntime": {
+    "frames": 11615,
+    "updates": 230,
+    "skips": 11385,
+    "stages": {
+      "revisionCheck": {
+        "calls": 11615,
+        "totalMs": 520.0000011026859,
+        "maxMs": 1.800000011920929,
+        "lastMs": 0.09999999403953552,
+        "meanMs": 0.044769694455676794
+      },
+      "detach": {
+        "calls": 17,
+        "totalMs": 0.9000000059604645,
+        "maxMs": 0.19999998807907104,
+        "lastMs": 0,
+        "meanMs": 0.05294117682120379
+      },
+      "lightmaps": {
+        "calls": 17,
+        "totalMs": 10.199999988079071,
+        "maxMs": 7.199999988079071,
+        "lastMs": 0,
+        "meanMs": 0.5999999992987689
+      },
+      "indirect": {
+        "calls": 17,
+        "totalMs": 6.799999982118607,
+        "maxMs": 2.300000011920929,
+        "lastMs": 0.10000002384185791,
+        "meanMs": 0.3999999989481533
+      },
+      "environment": {
+        "calls": 17,
+        "totalMs": 1619.3999999165535,
+        "maxMs": 1601.2999999821186,
+        "lastMs": 0.29999998211860657,
+        "meanMs": 95.25882352450314
+      },
+      "update": {
+        "calls": 230,
+        "totalMs": 1714.7000000178814,
+        "maxMs": 1601.5,
+        "lastMs": 0.5,
+        "meanMs": 7.455217391382093
+      },
+      "revisionCommit": {
+        "calls": 230,
+        "totalMs": 2.8000000417232513,
+        "maxMs": 0.20000001788139343,
+        "lastMs": 0,
+        "meanMs": 0.012173913224883702
+      },
+      "incrementalIndirect": {
+        "calls": 220,
+        "totalMs": 25.200000196695328,
+        "maxMs": 2,
+        "lastMs": 0.19999998807907104,
+        "meanMs": 0.11454545543952421
+      },
+      "incrementalEnvironment": {
+        "calls": 213,
+        "totalMs": 40.19999995827675,
+        "maxMs": 2.800000011920929,
+        "lastMs": 0,
+        "meanMs": 0.18873239417031337
+      }
+    },
+    "incrementalFrames": 213,
+    "fullFrames": 17,
+    "incrementalPrimitives": 320
+  },
+  "playground": {
+    "lighting": "Century Radiance direct authority / Three.js PBR + hybrid lightmaps + indirect SH + environment",
+    "doorOpen": false,
+    "selected": null,
+    "viewport": {
+      "width": 749,
+      "height": 334
+    },
+    "performance": {
+      "frames": {
+        "samples": 28,
+        "fps": 55.97760895641613,
+        "rafMs": 17.86428571428613,
+        "renderCpuMs": 1.417857143495764
+      },
+      "gpuTimeMs": null,
+      "gpuMemoryBytes": null,
+      "drawCalls": 8,
+      "triangles": 96,
+      "geometries": 8,
+      "textures": 12
+    }
+  },
+  "log": [
+    {
+      "timestamp": "2026-11-28T15:24:23.914Z",
+      "level": "Info",
+      "message": "Registro espacial construido mediante Worker"
+    },
+    {
+      "timestamp": "2026-11-28T15:24:23.916Z",
+      "level": "Info",
+      "message": "WebGL 2 inicializado. Directa y sombras bajo autoridad de Radiance."
+    },
+    {
+      "timestamp": "2026-11-28T15:24:24.012Z",
+      "level": "Info",
+      "message": "Estado del módulo: ready"
+    },
+    {
+      "timestamp": "2026-11-28T15:24:43.727Z",
+      "level": "Info",
+      "message": "Cielo HDR capturado; pulsa Aplicar Sky Light"
+    },
+    {
+      "timestamp": "2026-11-28T15:24:48.494Z",
+      "level": "Info",
+      "message": "Sky Light aplicado; revisa visibilidad y vigencia de datos horneados"
+    },
+    {
+      "timestamp": "2026-11-28T15:25:07.300Z",
+      "level": "Info",
+      "message": "Visibilidad ambiental publicada"
+    },
+    {
+      "timestamp": "2026-11-28T15:25:23.335Z",
+      "level": "Info",
+      "message": "Lightmaps: construcción explícita iniciada"
+    },
+    {
+      "timestamp": "2026-11-28T15:25:26.111Z",
+      "level": "Info",
+      "message": "Lightmaps: atlas HDR publicado"
+    },
+    {
+      "timestamp": "2026-11-28T15:25:29.853Z",
+      "level": "Info",
+      "message": "Indirect Lighting Cache: construcción explícita iniciada"
+    },
+    {
+      "timestamp": "2026-11-28T15:25:31.347Z",
+      "level": "Info",
+      "message": "Indirect Lighting Cache: volumen SH publicado"
+    },
+    {
+      "timestamp": "2026-11-28T15:26:00.713Z",
+      "level": "Info",
+      "message": "Captura registrada; pulsa Build Reflection Captures"
+    },
+    {
+      "timestamp": "2026-11-28T15:26:09.192Z",
+      "level": "Info",
+      "message": "Captura registrada; pulsa Build Reflection Captures"
+    },
+    {
+      "timestamp": "2026-11-28T15:26:33.638Z",
+      "level": "Info",
+      "message": "Reflection Environment: capturas HDR publicadas"
+    },
+    {
+      "timestamp": "2026-11-28T15:29:39.017Z",
+      "level": "Error",
+      "message": "Gameplay benchmark: intervalo RAF inválido"
+    }
+  ]
+}

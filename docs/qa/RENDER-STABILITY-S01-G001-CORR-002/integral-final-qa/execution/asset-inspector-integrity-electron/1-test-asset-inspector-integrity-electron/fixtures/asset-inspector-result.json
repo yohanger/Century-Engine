@@ -1,0 +1,25 @@
+{
+  "ok": false,
+  "status": "ENVIRONMENT",
+  "stage": "dependencies",
+  "fixture": "scripts/fixtures/editor/asset-inspector-integrity.html",
+  "budgets": {
+    "server": null,
+    "startup": null,
+    "prepare": null,
+    "execute": null,
+    "validate": null,
+    "cleanup": 10000
+  },
+  "sourceDifferences": [],
+  "readiness": null,
+  "phases": {},
+  "elapsedMs": 1,
+  "vite": "",
+  "error": {
+    "name": "Error",
+    "message": "[ENVIRONMENT] Falta Vite; ejecutar npm ci antes del QA",
+    "stack": "Error: [ENVIRONMENT] Falta Vite; ejecutar npm ci antes del QA\n    at qaError (file:///tmp/ce_integral_runner/scripts/qa-http-ready.mjs:10:24)\n    at verifyWebGL (file:///tmp/ce_integral_runner/scripts/qa-electron-webgl-runner.mjs:159:32)\n    at TestContext.<anonymous> (file:///tmp/ce_integral_runner/scripts/test-asset-inspector-integrity-electron.mjs:7:9)\n    at Test.runInAsyncScope (node:async_hooks:214:14)\n    at Test.run (node:internal/test_runner/test:1047:25)\n    at Test.start (node:internal/test_runner/test:944:17)\n    at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)"
+  },
+  "cleanupError": null
+}

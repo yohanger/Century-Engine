@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 01/12/2026
+Descripcion del archivo: Comprueba el Prefab FPS de autoría con entrada nativa y ciclo Play. -->
+<html lang="es"><head><meta charset="utf-8"><title>QA FPS autorado</title></head><body>
+<div id="viewport" style="width:640px;height:400px"></div><pre id="fps-authored-result">Preparando</pre>
+<script type="module">
+import { Editor } from '/apps/authoring/editor.js'
+import { createProjectData } from '/apps/authoring/project.js'
+import { store,setEditor,resetHistory,cancelPendingAutosave,instantiatePrefab } from '/apps/authoring/store.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+const out=document.querySelector('#fps-authored-result'), checks=[]
+let editor, play, body, camera, root, original, terrain, startPos, initialRot, world
+function check(name,pass,detail=''){checks.push({name,pass:!!pass,detail:String(detail)});out.dataset.stage=name}
+function finish(error){out.dataset.pass=String(!error&&checks.every(c=>c.pass));out.textContent=JSON.stringify({pass:!error&&checks.every(c=>c.pass),checks,error:error&&String(error.stack||error),log:store.log.slice(-20)})}
+async function until(predicate,label,ms=8000){const deadline=performance.now()+ms;while(!predicate()){if(performance.now()>deadline)throw Error(label+'; '+JSON.stringify({focus:play?.state.focus,camera:play?.game?.api.camera.active,control:play?.game?.api.input.controlMode,log:store.log.slice(-5)}));await new Promise(requestAnimationFrame)}}
+async function cleanup(){cancelPendingAutosave();if(editor){await editor.player.stop();editor.dispose();setEditor(null);editor=null}terrain?.dispose()}
+window.__lfNativePointerReady=(async()=>{
+ try {
+  store.project=createProjectData('QA FPS autorado','empty');store.locked=false;store.ui.mode='desktop';store.project.terrain.enabled=false
+  store.project.objects.push(makeObject('staticbody3d','staticbody3d',{id:'floor',position:[0,-.5,0]}),makeObject('collisionshape3d','collisionshape3d',{id:'floor-shape',parentId:'floor',props:{shape:{type:'BoxShape3D',size:[40,1,40]},disabled:false}}))
+  original=store.project;editor=new Editor(document.querySelector('#viewport'));setEditor(editor)
+  terrain=new Terrain(64,8,original.terrain.layers);terrain.enabled=false;await editor.loadScene({terrain:terrain.serialize(),settings:original.settings});terrain.dispose();terrain=null
+  editor.syncAll();editor.syncEnvironment();resetHistory()
+  root=instantiatePrefab(original.prefabs.find(p=>p.name==='Personaje FPS').id,{position:[0,1,0],select:false})
+  cancelPendingAutosave()
+  const o=original.objects.find(o=>o.parentId===root.id&&o.type==='characterbody3d'), c=original.objects.find(x=>x.parentId===o.id&&x.type==='camera')
+  check('Prefab productivo colocado desde Project',!!root.prefabId&&o.scriptIds.length===3)
+  const capsule=original.objects.find(x=>x.parentId===o.id&&x.type==='collisionshape3d')
+  const outline=editor.nodes.get(capsule.id)?.userData.physicsOutline
+  check('Cápsula visual alineada a pies',Math.abs(outline?.position.y-.9)<1e-7,outline?.position.y)
+  check('Camera3D hija principal',c.props.main===true)
+  check('Sin GameManager asignado',!original.scenes[0].worldSettings?.gameManagerId)
+  play=editor.player;await play.start();world=play.phys
+  check('PlayWorld separado',play.on&&store.project!==original)
+  body=play.game.api.node(o.id);camera=play.game.api.node(c.id)
+  check('Handles y Jolt reales',body?.is_valid()&&camera?.is_valid()&&world.nodeSpatial.characters.has(o.id))
+  check('Cámara base sin adquisición artificial',play.game.api.camera.active?.id===camera.id)
+  check('Contexto de interacción de script real',play._interactions?.size===1)
+  await until(()=>body.onFloor,'El personaje no aterrizó');check('Contacto Jolt',body.onFloor)
+  startPos=body.worldPosition;initialRot=body.rotation
+  check('Pies en suelo físico',Math.abs(startPos[1])<.10,startPos[1])
+  check('Altura natural de cámara en suelo',Math.abs(camera.worldPosition[1]-1.65)<.10,camera.worldPosition[1])
+  const selector='#viewport canvas', key=(type,key,code,keyCode,modifiers=0)=>({type,key,code,keyCode,modifiers})
+  window.__lfNativePointerSteps=[
+   {type:'mousePressed',selector,button:'left',buttons:1,hitTest:true},
+   {type:'mouseReleased',selector,button:'left',verify:true},
+   {type:'mouseMoved',selector,button:'none',x:.65,y:.55,keys:[key('keyDown','w','KeyW',87)],verify:true},
+   {type:'mouseMoved',selector,button:'none',x:.75,y:.6,keys:[key('keyUp','w','KeyW',87),key('keyDown','Control','ControlLeft',17,2)],verify:true},
+   {type:'mouseMoved',selector,button:'none',x:.75,y:.6,keys:[key('keyUp','Control','ControlLeft',17)],verify:true},
+  ]
+  window.__lfNativePointerAfter=async i=>{try{
+   if(i===1){await until(()=>play.state.focus,'Sin foco del canvas');check('Foco de entrada real',play.state.focus);await until(()=>document.pointerLockElement===play.dom,'Captura del puntero no disponible');check('Captura efectiva del puntero',document.pointerLockElement===play.dom);await until(()=>performance.now()-(play._lockAt||0)>=150,'Protección de captura inicial')}
+   if(i===2){await until(()=>Math.hypot(body.worldPosition[0]-startPos[0],body.worldPosition[2]-startPos[2])>.25,'Locomoción W no efectiva');check('Entrada W mueve CharacterBody3D',play.input.anyPressed('move_forward')&&Math.hypot(body.velocity[0],body.velocity[2])>0);check('Movimiento real con Jolt',Math.hypot(body.worldPosition[0]-startPos[0],body.worldPosition[2]-startPos[2])>.25)}
+   if(i===3){await until(()=>Math.abs(body.rotation[1]-initialRot[1])>.01||Math.abs(camera.rotation[0])>.01,'Ratón no rota la cámara');check('Ratón nativo rota el jugador/cámara',Math.abs(body.rotation[1]-initialRot[1])>.01||Math.abs(camera.rotation[0])>.01);await until(()=>play.input.anyPressed('crouch'),'Control nativo no alcanza InputMap');check('Control nativo llega a acción crouch',play.input.anyPressed('crouch'));await until(()=>camera.position[1]<1.45,'Cámara no baja al agacharse');check('Agacharse modifica posición de Camera3D',camera.position[1]<1.45)}
+   if(i===4){await until(()=>Math.abs(camera.position[1]-1.65)<.02,'Cámara no recupera altura');check('Recuperación de altura al levantarse',Math.abs(camera.position[1]-1.65)<.02);play.pause();check('Pause limpia entrada y suspende control',play.paused&&!play.input.anyPressed('move_forward'));play.pause();check('Resume reanuda',!play.paused);await play.stop();check('Stop restaura autoría y libera Jolt',store.project===original&&world.disposed&&!body.is_valid()&&!play._inputDocument);await cleanup();finish()}
+   return {ok:true}
+  }catch(e){await cleanup();finish(e);return {ok:true}}}
+ }catch(e){await cleanup();finish(e)}
+})()
+</script></body></html>

@@ -1,0 +1,3 @@
+vendor/century-radiance/adapters/three/ThreeLightingAdapter.ts 0 []
+vendor/century-radiance/tests/browser/Lighting.browser.ts 0 []
+host and fixture syntax PASS

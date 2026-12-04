@@ -1,0 +1,56 @@
+{
+  "counts": {
+    "tests": 4,
+    "failed": 0,
+    "passed": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 4,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 12.931932,
+  "cases": [
+    {
+      "name": "Los puertos numéricos permiten las conversiones del compilador y rechazan tipos ajenos",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-connections.mjs",
+      "line": 8,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.532825,
+      "error": null
+    },
+    {
+      "name": "Los ciclos se rechazan sin eliminar una conexión existente",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-connections.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.525554,
+      "error": null
+    },
+    {
+      "name": "El origen fragmentario no se puede conectar a Vertex Output directa o transitivamente",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-connections.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.453294,
+      "error": null
+    },
+    {
+      "name": "Un nodo de superficie no puede introducirse en el grafo de postprocesado",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-connections.mjs",
+      "line": 34,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.306603,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "bacf022d4c64b9f8686571e6f4cb633f33db826d2fb8b10e56d3895dd10c674b",
+  "sourceFiles": 1752,
+  "profile": "resource-creation-activation",
+  "startedAt": "2026-12-01T02:58:24.448Z",
+  "selection": [],
+  "results": [
+    {
+      "status": "ENVIRONMENT",
+      "reason": "Falta vite; instalar dependencias fijadas por lockfile",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "host-build",
+      "objective": "Compilación Editor y Runtime",
+      "backend": null,
+      "durationMs": 0
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-resource-creation-activation-separation.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 14,
+            "topLevel": 14,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "resource-creation-node",
+      "objective": "Creación independiente y rutas editoriales",
+      "backend": null,
+      "durationMs": 72
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-timeline-library-assets-s06-g001.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "resource-creation-timeline-node",
+      "objective": "Timeline, persistencia e historial",
+      "backend": null,
+      "durationMs": 39
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-resource-creation-activation-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "resource-creation-electron/1-test-resource-creation-activation-electron/fixtures/resource-creation-result.json"
+          ]
+        },
+        {
+          "file": "scripts/test-timeline-library-assets-s06-g001-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "resource-creation-electron/2-test-timeline-library-assets-s06-g001-electron/fixtures/timeline-library-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "resource-creation-electron",
+      "objective": "Project y Timeline reales",
+      "backend": null,
+      "durationMs": 127
+    }
+  ],
+  "coverageGaps": [
+    "QA manual: crear Cinematic, escena, recursos desde inspectores, Code y comprobar ausencia de ventanas/foco; verificar persistencia local y costes comparativos."
+  ],
+  "finishedAt": "2026-12-01T02:58:24.689Z",
+  "status": "ENVIRONMENT",
+  "sourceDifferences": []
+}

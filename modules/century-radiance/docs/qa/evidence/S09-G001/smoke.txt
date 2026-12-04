@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: TOOL-01 npm electron/start/filmmaker conservan el mismo launcher
+ok 1 - TOOL-01 npm electron/start/filmmaker conservan el mismo launcher
+  ---
+  duration_ms: 5.329152
+  type: 'test'
+  ...
+# Subtest: TOOL-02 arranque normal abre Electron local sin servidor Vite ni recompilación
+ok 2 - TOOL-02 arranque normal abre Electron local sin servidor Vite ni recompilación
+  ---
+  duration_ms: 206.042162
+  type: 'test'
+  ...
+# Subtest: TOOL-03 FilmMaker conserva su entrada nativa sin servidor Vite
+ok 3 - TOOL-03 FilmMaker conserva su entrada nativa sin servidor Vite
+  ---
+  duration_ms: 253.372433
+  type: 'test'
+  ...
+# Subtest: TOOL-04 --built conserva el alias de dist existente
+ok 4 - TOOL-04 --built conserva el alias de dist existente
+  ---
+  duration_ms: 208.138334
+  type: 'test'
+  ...
+# Subtest: TOOL-05 sin build se bloquea con error claro y sin abrir Electron ni Vite
+ok 5 - TOOL-05 sin build se bloquea con error claro y sin abrir Electron ni Vite
+  ---
+  duration_ms: 47.135884
+  type: 'test'
+  ...
+# Subtest: TOOL-06 --build es la ruta de compilación explícita (con simulador Vite)
+ok 6 - TOOL-06 --build es la ruta de compilación explícita (con simulador Vite)
+  ---
+  duration_ms: 228.9052
+  type: 'test'
+  ...
+# Subtest: TOOL-07 distribución conserva build previo y empaquetado
+ok 7 - TOOL-07 distribución conserva build previo y empaquetado
+  ---
+  duration_ms: 0.35095
+  type: 'test'
+  ...
+# Subtest: TOOL-08 los grupos históricos de QA siguen presentes
+ok 8 - TOOL-08 los grupos históricos de QA siguen presentes
+  ---
+  duration_ms: 2.362095
+  type: 'test'
+  ...
+# Subtest: TOOL-09 el runner de desarrollo conserva el bloqueo ante fallo Vite
+ok 9 - TOOL-09 el runner de desarrollo conserva el bloqueo ante fallo Vite
+  ---
+  duration_ms: 0.371721
+  type: 'test'
+  ...
+# Subtest: TOOL-10 flags WebGPU conservados en ambas rutas
+ok 10 - TOOL-10 flags WebGPU conservados en ambas rutas
+  ---
+  duration_ms: 1.837032
+  type: 'test'
+  ...
+# Subtest: TOOL-11 fallo del servidor Vite afecta a electron:dev, pero no al modo normal
+ok 11 - TOOL-11 fallo del servidor Vite afecta a electron:dev, pero no al modo normal
+  ---
+  duration_ms: 308.357256
+  type: 'test'
+  ...
+# Subtest: TOOL-12 fuente alterada = advertencia desactualizada y apertura permitida
+ok 12 - TOOL-12 fuente alterada = advertencia desactualizada y apertura permitida
+  ---
+  duration_ms: 62.9906
+  type: 'test'
+  ...
+# Subtest: TOOL-13 falta manifiesto legado = estado NO VERIFICABLE, sin falsa antigüedad
+ok 13 - TOOL-13 falta manifiesto legado = estado NO VERIFICABLE, sin falsa antigüedad
+  ---
+  duration_ms: 114.371089
+  type: 'test'
+  ...
+# Subtest: TOOL-14 manifiesto dañado = NO VERIFICABLE, sin bloquear
+ok 14 - TOOL-14 manifiesto dañado = NO VERIFICABLE, sin bloquear
+  ---
+  duration_ms: 93.063478
+  type: 'test'
+  ...
+# Subtest: TOOL-15 versión de paquete divergente = desactualizada
+ok 15 - TOOL-15 versión de paquete divergente = desactualizada
+  ---
+  duration_ms: 103.600415
+  type: 'test'
+  ...
+# Subtest: TOOL-16 bundle enlazado ausente = bloqueo de build incompleta
+ok 16 - TOOL-16 bundle enlazado ausente = bloqueo de build incompleta
+  ---
+  duration_ms: 56.274084
+  type: 'test'
+  ...
+# Subtest: TOOL-17 VITE_DEV_URL heredada no cambia modo a servidor Vite
+ok 17 - TOOL-17 VITE_DEV_URL heredada no cambia modo a servidor Vite
+  ---
+  duration_ms: 88.583863
+  type: 'test'
+  ...
+# Subtest: TOOL-18 la huella es invariante a mtime y detecta archivos nuevos
+ok 18 - TOOL-18 la huella es invariante a mtime y detecta archivos nuevos
+  ---
+  duration_ms: 5.094984
+  type: 'test'
+  ...
+# Subtest: TOOL-19 FilmMaker sin artefacto propio se bloquea aunque exista Editor
+ok 19 - TOOL-19 FilmMaker sin artefacto propio se bloquea aunque exista Editor
+  ---
+  duration_ms: 78.109922
+  type: 'test'
+  ...
+# Subtest: Se reutilizan los tipos water y fluidcontainer3d sin registrar un tipo de agua adicional
+ok 20 - Se reutilizan los tipos water y fluidcontainer3d sin registrar un tipo de agua adicional
+  ---
+  duration_ms: 19.966812
+  type: 'test'
+  ...
+# Subtest: El agua histórica conserva WaterWorld, modelos, superficies y controles del Editor
+ok 21 - El agua histórica conserva WaterWorld, modelos, superficies y controles del Editor
+  ---
+  duration_ms: 17.098653
+  type: 'test'
+  ...
+# Subtest: Play utiliza la autoridad física antigua y su puente de terreno
+ok 22 - Play utiliza la autoridad física antigua y su puente de terreno
+  ---
+  duration_ms: 1.793626
+  type: 'test'
+  ...
+# Subtest: Century Fluids queda conservada en vendor pero no como dependencia activa del ejecutable
+ok 23 - Century Fluids queda conservada en vendor pero no como dependencia activa del ejecutable
+  ---
+  duration_ms: 9.766268
+  type: 'test'
+  ...
+# Subtest: Las superficies, el exportador heredado y la API de scripts recuperan sus dependencias
+ok 24 - Las superficies, el exportador heredado y la API de scripts recuperan sus dependencias
+  ---
+  duration_ms: 2.590009
+  type: 'test'
+  ...
+# Subtest: El estado Deprecated y la suspensión se explican en documentos sin eliminar contratos anteriores
+ok 25 - El estado Deprecated y la suspensión se explican en documentos sin eliminar contratos anteriores
+  ---
+  duration_ms: 0.792346
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2204.75857

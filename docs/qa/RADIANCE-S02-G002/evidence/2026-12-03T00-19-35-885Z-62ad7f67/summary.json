@@ -1,0 +1,90 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "11069863a140defcdfa5e20664696f943a859845d082ef7e7dc4f130723c99ff",
+  "sourceFiles": 1827,
+  "profile": "radiance-parity",
+  "startedAt": "2026-12-03T00:19:35.987Z",
+  "selection": [
+    "radiance-library-environment-electron"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "reason": null,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-build",
+      "objective": "Compilación de la biblioteca",
+      "backend": null,
+      "durationMs": 2275
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-library-environment-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 2,
+            "topLevel": 2,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 42,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "radiance-library-environment-electron/1-test-radiance-library-environment-electron/fixtures/radiance-library-result.json",
+            "radiance-library-environment-electron/1-test-radiance-library-environment-electron/fixtures/radiance-material-slots-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 42,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-library-environment-electron",
+      "objective": "Contribución óptica de la biblioteca",
+      "backend": "swiftshader",
+      "durationMs": 15022
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-03T00:19:53.285Z",
+  "status": "PASS",
+  "sourceDifferences": []
+}

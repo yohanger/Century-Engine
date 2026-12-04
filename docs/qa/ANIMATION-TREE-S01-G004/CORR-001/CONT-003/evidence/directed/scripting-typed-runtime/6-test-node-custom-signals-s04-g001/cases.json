@@ -1,0 +1,206 @@
+{
+  "counts": {
+    "tests": 19,
+    "failed": 0,
+    "passed": 19,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 19,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 49.391904,
+  "cases": [
+    {
+      "name": "SIG-01 · declaración, conexión y argumentos en el mismo runtime",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 40,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 8.12832,
+      "error": null
+    },
+    {
+      "name": "SIG-02 · nombres vacíos, repetidos y no declarados se rechazan",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.03284,
+      "error": null
+    },
+    {
+      "name": "SIG-03 · receptor exige método publicado y referencia vigente",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 51,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.595051,
+      "error": null
+    },
+    {
+      "name": "SIG-04 · conexión duplicada no crea dos entregas",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 58,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.381027,
+      "error": null
+    },
+    {
+      "name": "SIG-05 · desconexión explícita es idempotente",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 63,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.234556,
+      "error": null
+    },
+    {
+      "name": "SIG-06 · destruir emisor limpia las conexiones salientes",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 69,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.861434,
+      "error": null
+    },
+    {
+      "name": "SIG-07 · destruir receptor limpia ambas direcciones",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 75,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.65938,
+      "error": null
+    },
+    {
+      "name": "SIG-08 · reutilización del ID no recupera conexiones viejas",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 80,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.668651,
+      "error": null
+    },
+    {
+      "name": "SIG-09 · cambiar de escena invalida conexiones desmontadas",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 85,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.882328,
+      "error": null
+    },
+    {
+      "name": "SIG-10 · reparentar y reintegrar no retiene conexiones anteriores",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 90,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.021946,
+      "error": null
+    },
+    {
+      "name": "SIG-11 · Stop/Play libera conexiones y no revive handles",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 95,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.920661,
+      "error": null
+    },
+    {
+      "name": "SIG-12 · varios receptores mantienen orden de conexión",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 102,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.88266,
+      "error": null
+    },
+    {
+      "name": "SIG-13 · excepción síncrona de receptor no detiene otros",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 107,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.21215,
+      "error": null
+    },
+    {
+      "name": "SIG-14 · Promise rechazada se reporta sin bloquear receptor siguiente",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 112,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.658716,
+      "error": null
+    },
+    {
+      "name": "SIG-15 · desconexión y conexión durante emisión respetan instantánea",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 117,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.980848,
+      "error": null
+    },
+    {
+      "name": "SIG-16 · señales anidadas ejecutan instantáneas independientes",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 124,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.539486,
+      "error": null
+    },
+    {
+      "name": "SIG-17 · señal local no altera bus global y sin callbacks no hay barridos",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 129,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.55595,
+      "error": null
+    },
+    {
+      "name": "SIG-18 · fallo de evaluación y limpieza no retienen suscripciones",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 136,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.75035,
+      "error": null
+    },
+    {
+      "name": "SIG-19 · firma de tipos y puntos de integración reutilizados",
+      "file": "/tmp/ce003/scripts/test-node-custom-signals-s04-g001.mjs",
+      "line": 140,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.993445,
+      "error": null
+    }
+  ]
+}

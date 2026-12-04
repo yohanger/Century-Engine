@@ -1,0 +1,924 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "9d78baff08aa5d2bd1524270376e0ea08eefe1748528f7cf17b5afc884652247",
+  "sourceFiles": 1850,
+  "profile": "animation-tree",
+  "startedAt": "2026-12-03T16:52:40.317Z",
+  "selection": [],
+  "results": [
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-animation-tree-authority.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 6,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "animation-tree-authority",
+      "objective": "Contratos de recursos, parámetros y comandos",
+      "backend": null,
+      "durationMs": 133
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-animation-blend-tree.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-animation-tree-integral.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-event-order.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-event-match.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 25,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 25,
+            "topLevel": 25,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "animation-tree-core",
+      "objective": "Grafo y poses",
+      "backend": null,
+      "durationMs": 393
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-event-graphic-locomotion.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "event-graphic-locomotion",
+      "objective": "Rutas y locomoción de gráficos",
+      "backend": null,
+      "durationMs": 50
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-animation-tree-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "animation-tree-electron/1-test-animation-tree-electron/fixtures/animation-tree-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "animation-tree-electron",
+      "objective": "Editor, Events y paquete",
+      "backend": "swiftshader",
+      "durationMs": 108
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 48,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-node-catalog-classification.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-add-menu.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 15,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 15,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-editor-add-menu-corr-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 15,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 15,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-editor-addmenu-categories-corr-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 18,
+            "topLevel": 18,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "node-catalog-registry",
+      "objective": "Catálogo",
+      "backend": null,
+      "durationMs": 496
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-typed-node-api-scripting.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-typed-node-api-context.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "scripting-typed-analysis",
+      "objective": "API y análisis",
+      "backend": null,
+      "durationMs": 184
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 140,
+        "failed": 3,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-typed-node-api-runtime.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 3,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 3,
+            "topLevel": 3,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-generic-gameplay-character-jolt.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-node-script-s05-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 25,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 25,
+            "topLevel": 25,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-node-script-lifecycle-dispatch-corr-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 24,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 24,
+            "topLevel": 24,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-node-area-signal-bridge-s05-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 18,
+            "topLevel": 18,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-node-custom-signals-s04-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 19,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 19,
+            "topLevel": 19,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-node-signals-native-catalog-s01-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 18,
+            "topLevel": 18,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-node-signals-audio-s02-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 15,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 15,
+            "topLevel": 15,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-camera-shake-s01-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 21,
+            "topLevel": 21,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "scripting-typed-runtime",
+      "objective": "Regresión de scripts",
+      "backend": null,
+      "durationMs": 9265
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-typed-node-api-typescript.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-fps-native-player-s16-g003-corr001-node-owner-types.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "scripting-typed-typescript",
+      "objective": "Tipos TS",
+      "backend": null,
+      "durationMs": 120
+    },
+    {
+      "status": "FAIL",
+      "reason": "Salida 127",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "host-build",
+      "objective": "Editor y Runtime",
+      "backend": null,
+      "durationMs": 135
+    },
+    {
+      "status": "FAIL",
+      "reason": "Salida 2",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-build",
+      "objective": "Compilar autoridad Radiance",
+      "backend": null,
+      "durationMs": 2872
+    },
+    {
+      "status": "BLOCKED",
+      "reason": "Prerrequisitos: radiance-build",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-work-budget",
+      "objective": "Planificación y regresiones de transporte",
+      "backend": null,
+      "durationMs": 0
+    },
+    {
+      "status": "BLOCKED",
+      "reason": "Prerrequisitos: radiance-build",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-integration",
+      "objective": "Integración de Radiance en Century",
+      "backend": null,
+      "durationMs": 0
+    },
+    {
+      "status": "BLOCKED",
+      "reason": "Prerrequisitos: radiance-build",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-integration-electron",
+      "objective": "Radiance en Electron",
+      "backend": "swiftshader",
+      "durationMs": 0
+    }
+  ],
+  "coverageGaps": [
+    "CONT-002: grafos anidados, composición de autoridad Timeline/FilmMaker, filtros y sincronización de todas las pistas, editor y preview exhaustivos, locomoción gráfica exhaustiva, IntelliSense interactivo, distribución autónoma y hardware objetivo pendientes.",
+    "Radiance: reproducción con The Room actual no disponible; coste físico GPU/VRAM y validación de configuraciones que superan el presupuesto total real pendientes."
+  ],
+  "finishedAt": "2026-12-03T16:52:54.083Z",
+  "status": "FAIL",
+  "sourceDifferences": []
+}

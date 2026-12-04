@@ -1,0 +1,308 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "0e8eabf867dd9963a9edc3e32532095decd956e6f5458f9b865142f76e1156ce",
+  "sourceFiles": 1856,
+  "profile": "animation-tree",
+  "startedAt": "2026-12-03T17:55:45.164Z",
+  "selection": [
+    "animation-graph-authoring",
+    "animation-tree-authority",
+    "animation-tree-core",
+    "animation-tree-electron"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-animation-graph-authoring.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 21,
+            "topLevel": 21,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "animation-graph-authoring",
+      "objective": "Selección, conexiones, geometría, persistencia y autoría colectiva",
+      "backend": null,
+      "durationMs": 202
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-animation-tree-authority.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 6,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "animation-tree-authority",
+      "objective": "Contratos de recursos, parámetros y comandos",
+      "backend": null,
+      "durationMs": 129
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-animation-blend-tree.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-animation-tree-integral.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-event-order.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-event-match.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 25,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 25,
+            "topLevel": 25,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "animation-tree-core",
+      "objective": "Grafo y poses",
+      "backend": null,
+      "durationMs": 546
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-animation-tree-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 2,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 2,
+            "topLevel": 2,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "animation-tree-electron/1-test-animation-tree-electron/fixtures/animation-tree-result.json",
+            "animation-tree-electron/1-test-animation-tree-electron/fixtures/graph-authoring-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "animation-tree-electron",
+      "objective": "Editor, Events y paquete",
+      "backend": "swiftshader",
+      "durationMs": 112
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-03T17:55:46.157Z",
+  "status": "ENVIRONMENT",
+  "sourceDifferences": []
+}

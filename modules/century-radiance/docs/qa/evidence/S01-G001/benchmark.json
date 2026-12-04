@@ -1,0 +1,123 @@
+{
+  "environment": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "scope": "CPU only, synthetic disjoint triangles/instances; no GPU or target hardware claim",
+  "instances": [
+    {
+      "instances": 100,
+      "trianglesUnique": 1,
+      "tlasNodes": 199,
+      "registerMs": 0.23696600000000245,
+      "tlasWallMs": 0.39440299999999695,
+      "refit": {
+        "samples": 300,
+        "p50Ms": 0.004306999999997174,
+        "p95Ms": 0.007802000000005194
+      },
+      "ray": {
+        "samples": 300,
+        "p50Ms": 0.0023939999999953443,
+        "p95Ms": 0.004647000000005619
+      },
+      "refits": 300,
+      "refitNodes": 2316,
+      "buildsBefore": {
+        "blas": 1,
+        "tlas": 1
+      },
+      "buildsAfter": {
+        "blas": 1,
+        "tlas": 1
+      }
+    },
+    {
+      "instances": 1000,
+      "trianglesUnique": 1,
+      "tlasNodes": 1999,
+      "registerMs": 4.061408,
+      "tlasWallMs": 3.203417999999999,
+      "refit": {
+        "samples": 300,
+        "p50Ms": 0.00658899999999818,
+        "p95Ms": 0.009134000000003084
+      },
+      "ray": {
+        "samples": 300,
+        "p50Ms": 0.0034459999999967295,
+        "p95Ms": 0.004407000000000494
+      },
+      "refits": 300,
+      "refitNodes": 3290,
+      "buildsBefore": {
+        "blas": 1,
+        "tlas": 1
+      },
+      "buildsAfter": {
+        "blas": 1,
+        "tlas": 1
+      }
+    },
+    {
+      "instances": 10000,
+      "trianglesUnique": 1,
+      "tlasNodes": 19999,
+      "registerMs": 27.231584000000005,
+      "tlasWallMs": 46.067051000000006,
+      "refit": {
+        "samples": 300,
+        "p50Ms": 0.004966999999993504,
+        "p95Ms": 0.007520999999997002
+      },
+      "ray": {
+        "samples": 300,
+        "p50Ms": 0.0042860000000075615,
+        "p95Ms": 0.005188000000003967
+      },
+      "refits": 300,
+      "refitNodes": 4313,
+      "buildsBefore": {
+        "blas": 1,
+        "tlas": 1
+      },
+      "buildsAfter": {
+        "blas": 1,
+        "tlas": 1
+      }
+    }
+  ],
+  "geometry": [
+    {
+      "triangles": 1000,
+      "blasNodes": 511,
+      "buildMs": 3.276978999999983,
+      "ray": {
+        "samples": 300,
+        "p50Ms": 0.003725000000002865,
+        "p95Ms": 0.004557000000005473
+      }
+    },
+    {
+      "triangles": 10000,
+      "blasNodes": 7711,
+      "buildMs": 22.526376999999997,
+      "ray": {
+        "samples": 300,
+        "p50Ms": 0.003155000000020891,
+        "p95Ms": 0.005178000000000793
+      }
+    },
+    {
+      "triangles": 100000,
+      "blasNodes": 65535,
+      "buildMs": 334.41308200000003,
+      "ray": {
+        "samples": 300,
+        "p50Ms": 0.005738999999948646,
+        "p95Ms": 0.008883999999966363
+      }
+    }
+  ]
+}

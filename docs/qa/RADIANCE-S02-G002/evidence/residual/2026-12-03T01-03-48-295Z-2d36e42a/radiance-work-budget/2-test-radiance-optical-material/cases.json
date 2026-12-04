@@ -1,0 +1,96 @@
+{
+  "counts": {
+    "tests": 8,
+    "failed": 0,
+    "passed": 8,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 8,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 268.674712,
+  "cases": [
+    {
+      "name": "Los mapas y atributos de vértice modifican las muestras ópticas en el punto de impacto",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.928404,
+      "error": null
+    },
+    {
+      "name": "Emisión texturizada se transporta al receptor con Worker y semilla reales",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 64.736087,
+      "error": null
+    },
+    {
+      "name": "Consumidor Three conserva los canales UV y detecta cambios sin reconstruir snapshots por frame",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.425804,
+      "error": null
+    },
+    {
+      "name": "Los grupos nativos conservan la identidad de cada triángulo y material en el Worker",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 51.980161,
+      "error": null
+    },
+    {
+      "name": "Normal Map altera irradiancia del Worker sin alterar la normal de intersección",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 53,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 59.462311,
+      "error": null
+    },
+    {
+      "name": "Receptores con morph y esqueleto actualizan sus límites sin reconstruir BLAS ni hornear la pose",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 66,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.316729,
+      "error": null
+    },
+    {
+      "name": "Shader Graph aporta salidas compiladas y parámetros reales al transporte",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 72,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 62.387119,
+      "error": null
+    },
+    {
+      "name": "Batch estático conserva instancias ajenas a Radiance y recupera solo la fuente requerida",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 81,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 11.141218,
+      "error": null
+    }
+  ]
+}

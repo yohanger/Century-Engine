@@ -1,0 +1,834 @@
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>set LF_QA_REPORT_DIR=%CD%\qa-reports
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- scene-fixture-diagnostics
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs scene-fixture-diagnostics
+
+✔ Respuesta HTTP de 1.2 segundos no se aborta ni se reintenta (1392.5603ms)
+✔ Readiness HTTP no transforma ni consume la página de fixture (27.7725ms)
+✔ Servidor ajeno con HTTP 200 no acredita disponibilidad (15.1861ms)
+✔ Cabecera válida con cuerpo incorrecto no acredita identidad (10.836ms)
+✔ HTTP 503 y redirección se registran sin reintentos (17.0042ms)
+✔ Conexión rechazada se conserva hasta que el listener inicia (457.164ms)
+✔ Presupuesto agotado durante respuesta conserva timeout y evidencia HTTP (279.3128ms)
+✔ Cancelación interrumpe petición activa sin esperar el presupuesto (9.5216ms)
+✔ Cierre inesperado de proceso interrumpe espera HTTP y conserva código (400.2247ms)
+✔ Cierre de conexión HTTP durante respuesta conserva excepción real (22.395ms)
+✔ Proceso real acredita etapas completas y un resultado íntegro (100.0918ms)
+✔ Un resultado PASS no acredita etapas omitidas (83.9684ms)
+✔ Transición de etapa inválida no acredita resultado (77.4089ms)
+✔ Timeout de preparación termina proceso, conserva stdout y etapa (337.2656ms)
+✔ Timeout de ejecución no se confunde con fallo de aserción (354.3524ms)
+✔ Cancelación termina proceso y conserva clasificación (327.0783ms)
+✔ Proceso terminado sin marcador conserva código y stderr (93.459ms)
+✔ Resultado funcional fallido conserva aserción, no reintenta (89.1953ms)
+✔ Presupuestos independientes validan entradas inválidas (1.0397ms)
+✔ Informe JSON existe incluso antes de iniciar Vite (12.4789ms)
+✔ Timeout conserva el último progreso parcial sin acreditarlo como PASS (348.145ms)
+✔ Bootstrap informa su estado antes de importar (6.1983ms)
+✔ Fallo de script de módulo informa URL y etapa (2.8268ms)
+✔ Error de importación rechazado conserva etapa y excepción (3.2386ms)
+✔ Excepción global y rechazo no ocultos (2.5511ms)
+✔ Progreso conserva comprobaciones y un fallo no se convierte en PASS (2.7123ms)
+✔ Error de limpieza invalida un resultado exitoso (1.5497ms)
+✔ Carga de módulos bajo captura y 19 comprobaciones conservadas (0.862ms)
+✔ Runner conserva stderr y stdout incluso con resultado estructurado (0.7575ms)
+✔ Resultado exitoso conserva datos originales y diagnósticos (4.8749ms)
+✔ Ausencia o corrupción de marcador conserva evidencia (4.3741ms)
+✔ Runner conserva error original aunque también exista un resultado estructurado (0.4731ms)
+✔ El marcador exitoso no acredita un proceso que terminó con error (0.3466ms)
+✔ Una comprobación fallida invalida un marcador exitoso (0.3802ms)
+✔ Timeout, cancelación y problema del entorno conservan clasificación y etapa (0.411ms)
+✔ El protocolo no acepta resultados múltiples o estados ausentes (0.8562ms)
+✔ El runner especializado conserva su contrato de resultado sin campo pass (0.3347ms)
+✔ Ctrl+C no se registra como fallo funcional (0.7068ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4794.4014
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- toolbar-build-popup-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs toolbar-build-popup-electron
+
+Electron WebGL: Toolbar Vue / DOM / entradas CDP; verificaciones: 20
+✔ Build y Snap: menús visibles, interacción nativa y redimensionamiento (39673.1398ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39853.1578
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- node-inspector-professional-ux-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs node-inspector-professional-ux-electron
+
+✖ Inspector de nodos real: ejes, materiales, scripts, historial y responsividad (27932.0001ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28117.4981
+
+✖ failing tests:
+
+test at scripts\test-node-inspector-professional-ux-electron.mjs:3:1
+✖ Inspector de nodos real: ejes, materiales, scripts, historial y responsividad (27932.0001ms)
+  Error: [FAIL] {
+    "status": "FAIL",
+    "stage": "validate",
+    "reloads": null,
+    "stages": [
+      {
+        "phase": "startup",
+        "atMs": 0
+      },
+      {
+        "phase": "prepare",
+        "atMs": 420
+      },
+      {
+        "phase": "execute",
+        "atMs": 8660
+      },
+      {
+        "phase": "validate",
+        "atMs": 24206
+      }
+    ],
+    "progress": null,
+    "result": {
+      "pass": false,
+      "stage": "check:18:Inspector estrecho sin desbordar",
+      "checks": [
+        {
+          "name": "Identidad editable sin icono genérico",
+          "pass": true
+        },
+        {
+          "name": "Estado, grupos y capas accesibles sin bloqueo ni propiedades retiradas",
+          "pass": true
+        },
+        {
+          "name": "Posición, rotación y tamaño XYZ coloreados",
+          "pass": true
+        },
+        {
+          "name": "Foco efectivo y selección nativa",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "value": "0",
+            "active": true,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              }
+            ],
+            "undo": false
+          }
+        },
+        {
+          "name": "Transformación X usa valor y commit existentes",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "value": "2.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Undo transformación",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "value": "0",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              }
+            ],
+            "undo": false
+          }
+        },
+        {
+          "name": "Redo transformación",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "value": "2.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Enter confirma una segunda edición sin alterar YZ",
+          "pass": true,
+          "detail": {
+            "expected": 3.5,
+            "position": [
+              3.5,
+              0,
+              0
+            ],
+            "value": "3.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "3",
+                "value": "2.5"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "3"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "3."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "value": "3.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "3.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Enter registra una sola operación de historial",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "value": "2.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "3",
+                "value": "2.5"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "3"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "3."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "value": "3.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "3.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Secuencia nativa completada",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "value": "2.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "3",
+                "value": "2.5"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "3"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "3."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "value": "3.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "3.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Material local esférico sin tarjeta redundante",
+          "pass": true
+        },
+        {
+          "name": "Menú nativo conserva acciones",
+          "pass": true
+        },
+        {
+          "name": "Un selector de script sin botón duplicado",
+          "pass": true
+        },
+        {
+          "name": "Asociación de script real",
+          "pass": true
+        },
+        {
+          "name": "Plegado nativo persistente",
+          "pass": true
+        },
+        {
+          "name": "Node3D comparte paleta",
+          "pass": true
+        },
+        {
+          "name": "Multiselección comparte paleta y Mobility sin propiedades retiradas",
+          "pass": true
+        },
+        {
+          "name": "Inspector estrecho sin desbordar",
+          "pass": false
+        }
+      ],
+      "error": "Error: Inspector estrecho sin desbordar\n    at check (http://127.0.0.1:44336/scripts/fixtures/editor/node-inspector-professional-ux.html?html-proxy&index=0.js:3:159)\n    at http://127.0.0.1:44336/scripts/fixtures/editor/node-inspector-professional-ux.html?html-proxy&index=0.js:70:130"
+    },
+    "error": null,
+    "diagnostics": {
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "\\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"5\\\",\\n            \\\"value\\\": \\\"2.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"Tab\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"blur\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"focus\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"a\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"3\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\".\\\",\\n            \\\"value\\\": \\\"3\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"5\\\",\\n            \\\"value\\\": \\\"3.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"Enter\\\",\\n            \\\"value\\\": \\\"3.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"blur\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.5\\\"\\n          }\\n        ],\\n        \\\"undo\\\": true\\n      }\\n    },\\n    {\\n      \\\"name\\\": \\\"Secuencia nativa completada\\\",\\n      \\\"pass\\\": true,\\n      \\\"detail\\\": {\\n        \\\"expected\\\": 2.5,\\n        \\\"position\\\": [\\n          2.5,\\n          0,\\n          0\\n        ],\\n        \\\"value\\\": \\\"2.5\\\",\\n        \\\"active\\\": false,\\n        \\\"documentFocused\\\": true,\\n        \\\"events\\\": [\\n          {\\n            \\\"type\\\": \\\"focus\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"0\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"a\\\",\\n            \\\"value\\\": \\\"0\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"2\\\",\\n            \\\"value\\\": \\\"0\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\".\\\",\\n            \\\"value\\\": \\\"2\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"5\\\",\\n            \\\"value\\\": \\\"2.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"Tab\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"blur\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"focus\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"a\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"3\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\".\\\",\\n            \\\"value\\\": \\\"3\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"5\\\",\\n            \\\"value\\\": \\\"3.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"Enter\\\",\\n            \\\"value\\\": \\\"3.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"blur\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.5\\\"\\n          }\\n        ],\\n        \\\"undo\\\": true\\n      }\\n    },\\n    {\\n      \\\"name\\\": \\\"Material local esférico sin tarjeta redundante\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Menú nativo conserva acciones\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Un selector de script sin botón duplicado\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Asociación de script real\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Plegado nativo persistente\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Node3D comparte paleta\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Multiselección comparte paleta y Mobility sin propiedades retiradas\\\",\\n      \\\"pass\\\": true\\n    }\\n  ]\\n}\"}}\nLF_WEBGL_QA_STAGE:validate\n",
+      "stderr": "[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+    },
+    "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m1254\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44336\u001b[22m/\u001b[39m\n"
+  }
+      at qaError (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-http-ready.mjs:10:24)
+      at run (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:167:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async verifyWebGL (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:170:69)
+      at async TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/test-node-inspector-professional-ux-electron.mjs:4:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    status: 'FAIL',
+    evidence: { result: { ok: false, data: [Object], status: 'FAIL', diagnostics: [Object], stage: 'validate', stages: [Array] } },
+    [cause]: null
+  }
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- radiance-integration-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs radiance-integration-electron
+
+Electron WebGL: WebGL 2.0 (OpenGL ES 3.0 Chromium); verificaciones: 38
+✔ Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime (42790.1157ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42965.864
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>

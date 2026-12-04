@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Mide la continuidad espacial del destello de luces productivas mediante secuencias WebGL. -->
+<html lang="es"><meta charset="utf-8"><title>Lens Flare QA</title><pre id="lensflare-edge-result">Running</pre><script type="module">
+import * as THREE from 'three'
+import { makeObject, getDef } from '/engine/runtime/nodes/index.js'
+import { LookPipeline } from '/engine/runtime/render/look.js'
+import { lightMult } from '/engine/runtime/render/lightfx.js'
+const out=document.getElementById('lensflare-edge-result'),checks=[],sequences={},framesPNG={}
+const check=(name,pass,detail)=>{checks.push({name,pass:!!pass,detail});out.dataset.stage=name;console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:checks.at(-1)}))}
+let renderer,target,root,scene,occluder,device,failure
+try {
+ renderer=new THREE.WebGLRenderer({antialias:false});renderer.setSize(256,192);renderer.setClearColor(0,1);document.body.appendChild(renderer.domElement)
+ const gl=renderer.getContext(),dbg=gl.getExtension('WEBGL_debug_renderer_info');device=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)
+ scene=new THREE.Scene();const obj=makeObject('light','omni',{id:'flare',position:[0,0,-5],color:'#ffffff'});Object.assign(obj.light,{flareOn:true,flareSize:96,flareIntensity:1,energy:1.5})
+ const def=getDef('light');root=def.build(obj);def.update(root,obj);root.userData.visual.visible=false;scene.add(root)
+ const light=root.userData.light,flare=root.userData.flare,element=root.userData.flareElements[0],camera=new THREE.PerspectiveCamera(60,256/192,.1,100)
+ const look=new LookPipeline({scene,camera,playing:false},{}),key=look._key()
+ const copy=renderer.copyFramebufferToTexture.bind(renderer);let copies=0;renderer.copyFramebufferToTexture=(...args)=>{copies++;return copy(...args)}
+ function resize(w,h){target?.dispose();target=new THREE.WebGLRenderTarget(w,h);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ function aim(x,y){const f=camera.projectionMatrix.elements;camera.quaternion.setFromUnitVectors(new THREE.Vector3(x/f[0],y/f[5],-1).normalize(),new THREE.Vector3(0,0,-1));camera.updateMatrixWorld(true)}
+ function sample(x,y,label){aim(x,y);copies=0;renderer.setRenderTarget(target);renderer.render(scene,camera);const data=new Uint8Array(target.width*target.height*4);renderer.readRenderTargetPixels(target,0,0,target.width,target.height,data);let peak=0,sum=0;for(let i=0;i<data.length;i+=4){peak=Math.max(peak,data[i]);sum+=data[i]}if(gl.getError()!==gl.NO_ERROR)throw Error('Error WebGL');if(label){const c=document.createElement('canvas');c.width=target.width;c.height=target.height;const ctx=c.getContext('2d'),pixels=ctx.createImageData(c.width,c.height);for(let row=0;row<c.height;row++)pixels.data.set(data.subarray((c.height-row-1)*c.width*4,(c.height-row)*c.width*4),row*c.width*4);ctx.putImageData(pixels,0,0);framesPNG[label]=c.toDataURL('image/png')}return {peak,sum,copies}}
+ resize(256,192);const center=sample(0,0);check('dispersión visible con un núcleo contenido',center.peak>12&&center.peak<80,center)
+ for(const [w,h,fov] of [[256,192,60],[320,180,45]]){
+  resize(w,h);camera.fov=fov;camera.updateProjectionMatrix();const ref=sample(0,0)
+  for(const [name,axis,sign] of [['top',1,1],['bottom',1,-1],['left',0,-1],['right',0,1]]){
+   const dim=axis?h:w;const distances=[64,48,40,32,24,16,12,9,8,4,0,-8];const frames=distances.map(d=>{const v=sign*(1-2*d/dim);return {d,...sample(axis?0:v,axis?v:0,w===256&&name==='top'&&[64,32,16,9].includes(d)?`top-${d}`:null)}});sequences[`${w}x${h}-${name}`]=frames
+   const near=frames.find(f=>f.d===12),last=frames.find(f=>f.d===9),outside=frames.at(-1),mid=frames.find(f=>f.d===32)
+   check(`${name} ${w}x${h}: atenuación antes del límite`,mid.peak>near.peak&&near.peak<ref.peak*.25&&last.peak<=near.peak&&outside.sum===0,{ref:ref.peak,mid,near,last,outside})
+   check(`${name} ${w}x${h}: copias existentes sin ampliación`,frames.every(f=>f.copies<=2),frames.map(f=>f.copies))
+   const reverse=distances.slice().reverse().map(d=>{const v=sign*(1-2*d/dim);return sample(axis?0:v,axis?v:0).sum});check(`${name} ${w}x${h}: entrada reversible`,reverse.every((v,i)=>Math.abs(v-frames[frames.length-1-i].sum)<=1))
+  }
+ }
+ for(const [sx,sy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){const values=[64,32,16,9,0,-8].map(d=>sample(sx*(1-2*d/target.width),sy*(1-2*d/target.height)));check(`diagonal ${sx},${sy}: salida progresiva`,values[0].peak>values[1].peak&&values[1].peak>values[2].peak&&values[2].peak>values[3].peak&&values.at(-1).sum===0,values)}
+ const before=sample(0,0);occluder=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({color:0}));occluder.position.z=-2;scene.add(occluder);const hidden=sample(0,0);scene.remove(occluder);check('oclusor opaco conserva autoridad',hidden.sum===0&&before.sum>0,{before,hidden})
+ const initialColor=element.color.clone();for(const t of [0,.3,.6,1]){light.intensity=1.5*Math.PI*lightMult(5,t,1,1,0);root.userData.refreshLightEffects();const expected=light.intensity>0.001;const frame=sample(0,0);check(`estrobo sin amortiguación ${t}`,flare.visible===expected&&(expected?frame.sum>0:frame.sum===0)&&element.color.equals(initialColor),{intensity:light.intensity,frame})}
+ light.intensity=1.5*Math.PI;root.userData.refreshLightEffects();check('color original no mutado por el encuadre',element.color.equals(initialColor));light.intensity=0;root.userData.refreshLightEffects();check('clave de pipeline estable durante apagado temporal',look._key()===key)
+ light.intensity=1.5*Math.PI;root.userData.refreshLightEffects();camera.rotation.set(0,Math.PI,0);camera.updateMatrixWorld(true);renderer.setRenderTarget(target);renderer.render(scene,camera);const p=new Uint8Array(target.width*target.height*4);renderer.readRenderTargetPixels(target,0,0,target.width,target.height,p);check('sin destello detrás de cámara',p.every((v,i)=>i%4===3||v===0))
+
+ function reflectionEnergy(sourceX, reflectionX) {
+   sample(sourceX,0)
+   const pixels=new Uint8Array(24*24*4)
+   const x=Math.round((reflectionX+1)*target.width/2)-12
+   renderer.readRenderTargetPixels(target,x,target.height/2-12,24,24,pixels)
+   let energy=0
+   for(let i=0;i<pixels.length;i+=4) energy+=Math.max(0,pixels[i+1]-pixels[i])
+   return energy
+ }
+ const sourceX=.44, reflectedX=sourceX*(1-2*.76)
+ const reflectedLeft=reflectionEnergy(sourceX,reflectedX)
+ const reflectedRight=reflectionEnergy(-sourceX,-reflectedX)
+ const wrongSide=reflectionEnergy(sourceX,-reflectedX)
+ check('el reflejo de color cruza el eje al mover la cámara',reflectedLeft>200&&reflectedRight>200&&wrongSide<reflectedLeft*.25,
+   {reflectedLeft,reflectedRight,wrongSide})
+ const aligned=reflectionEnergy(0,0)
+ check('los reflejos se atenúan cuando se alinean con la fuente',aligned<reflectedLeft*.2,{aligned,reflectedLeft})
+
+ const foreground=new THREE.Mesh(new THREE.PlaneGeometry(.045,.045),new THREE.MeshBasicMaterial({color:0}))
+ const depth=.15
+ foreground.position.set(reflectedX*depth/camera.projectionMatrix.elements[0],0,-depth)
+ scene.add(camera)
+ camera.add(foreground)
+ const overForeground=reflectionEnergy(sourceX,reflectedX)
+ foreground.position.x=sourceX*depth/camera.projectionMatrix.elements[0]
+ const behindForeground=reflectionEnergy(sourceX,reflectedX)
+ camera.remove(foreground)
+ scene.remove(camera)
+ foreground.geometry.dispose()
+ foreground.material.dispose()
+ check('el reflejo se superpone al primer plano con la fuente visible',overForeground>reflectedLeft*.9,
+   {overForeground,reflectedLeft})
+ check('ocultar la fuente atenúa también los reflejos internos',behindForeground<reflectedLeft*.1,
+   {behindForeground,reflectedLeft})
+
+ const near=sample(0,0)
+ camera.position.z=15
+ const far=sample(0,0)
+ camera.position.z=0
+ check('la distancia atenúa la luz que entra en la lente',far.peak<near.peak*.55&&far.peak>0,{far,near})
+
+ const spot=makeObject('light','spot',{id:'spot-flare',position:[0,0,-5],rotation:[0,180,0],color:'#ffffff'})
+ Object.assign(spot.light,{flareOn:true,energy:3,spotAngle:40})
+ const spotRoot=def.build(spot)
+ def.update(spotRoot,spot)
+ spotRoot.userData.visual.visible=false
+ scene.add(spotRoot)
+ root.visible=false
+ const facing=sample(0,0)
+ spot.rotation=[0,0,0]
+ def.update(spotRoot,spot)
+ const rear=sample(0,0)
+ scene.remove(spotRoot)
+ spotRoot.userData.disposeLightEffects()
+ check('la óptica del foco responde al ángulo del haz',facing.peak>12&&rear.sum===0,{facing,rear})
+} catch(e){failure=String(e.stack||e)}finally{root?.userData.disposeLightEffects();occluder?.geometry.dispose();occluder?.material.dispose();target?.dispose();renderer?.dispose();const pass=!failure&&checks.length>=32&&checks.every(c=>c.pass);out.textContent=JSON.stringify({pass,checks,sequences,framesPNG,renderer:device,error:failure});out.dataset.pass=String(pass)}
+</script></html>

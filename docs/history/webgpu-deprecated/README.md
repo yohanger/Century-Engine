@@ -1,0 +1,1 @@
+WebGPU deprecated por CR-CA-020. Archivos fuente originales de `src/engine/runtime/render/`, preservados byte a byte como texto histórico, sin ruta de ejecución activa. Sus dependencias ambientales se conservan en los SOURCE_BASELINE históricos. WebGL2 es el backend activo.

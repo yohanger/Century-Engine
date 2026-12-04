@@ -1,0 +1,66 @@
+{
+  "counts": {
+    "tests": 5,
+    "failed": 0,
+    "passed": 5,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 5,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 183.511183,
+  "cases": [
+    {
+      "name": "Los mapas y atributos de vértice modifican las muestras ópticas en el punto de impacto",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 21,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.85938,
+      "error": null
+    },
+    {
+      "name": "Emisión texturizada se transporta al receptor con Worker y semilla reales",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 64.093208,
+      "error": null
+    },
+    {
+      "name": "Consumidor Three conserva los canales UV y detecta cambios sin reconstruir snapshots por frame",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.18499,
+      "error": null
+    },
+    {
+      "name": "Los grupos nativos conservan la identidad de cada triángulo y material en el Worker",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 46.556373,
+      "error": null
+    },
+    {
+      "name": "Normal Map altera irradiancia del Worker sin alterar la normal de intersección",
+      "file": "/tmp/ce_rad/scripts/test-radiance-optical-material.mjs",
+      "line": 52,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 57.795997,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "base": "/mnt/data/CENTURY_ENGINE_GAMEPLAY_S01_G001_CONSUMERS_PARTIAL_SOURCE_BASELINE(2).zip",
+  "baseSha256": "8b85192b3b35aff0d31a94cd25c99778c4fd5c870d8d0ea74815369a4abc6620",
+  "modified": [
+    "docs/qa/GAMEPLAY-S01-G001/R01-R194.csv"
+  ],
+  "new": [
+    "docs/qa/GAMEPLAY-S01-G001/exceptional-closure/windows-final.log",
+    "docs/qa/GAMEPLAY-S01-G001/exceptional-closure/windows-final-summary.json",
+    "docs/qa/GAMEPLAY-S01-G001/exceptional-closure/CLOSURE.md",
+    "docs/qa/GAMEPLAY-S01-G001/exceptional-closure/generic-gameplay-result.json",
+    "docs/architecture/CE-GAMEPLAY-CA-004-EXCEPTIONAL-CLOSURE-AND-ROADMAP-CONTINUITY.md",
+    "CENTURY_ENGINE_LEDGER_OPERATIVO_01_GAMEPLAY_CIERRE_EXCEPCIONAL.xlsx",
+    "docs/qa/GAMEPLAY-S01-G001/exceptional-closure/DELTA.json"
+  ],
+  "removed": [],
+  "sourceSha256": "4ad965afb370efbc21d5b90218471353c62a72db892b3b36c06b3d1fc665b6d8"
+}

@@ -1,0 +1,2 @@
+# CE-EDITOR-STARTUP-CA-001
+Ratificado 30/11/2026, declaración integral cláusulas 24–66, 147–152. Extender carga existente: preparación de recursos requeridos y primer fotograma vigente; sin forzar builds ni módulos innecesarios. Error y cancelación no equivalen a disponibilidad. Progreso real. Conserva diseño y autoridades existentes. Declaración íntegra: CENTURY-ENGINE-RENDER-STABILITY-S01-G001-CORR-002_INTEGRAL_RATIFIED.md.

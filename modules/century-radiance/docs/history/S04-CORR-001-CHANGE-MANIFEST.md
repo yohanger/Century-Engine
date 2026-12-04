@@ -1,0 +1,3 @@
+# S04-G001-CORR-001 change manifest
+
+Input S04 SOURCE_BASELINE SHA-256 `8b1417e1dce8944bcdbb370cf15c3dafe9684a6898e582c7c01cd886a3dc0f11`. Apply relative to independent module root. S04 original manifest and change record preserved. No deletions. Core src/ and previous Node tests untouched; no new dependency versions. Adapter source changes and browser fixtures for selective Static diffuse, same native provider; Playground hybrid benchmark records actual composition. S04 partial holder approval recorded; correction source implemented, graphical QA pending; Gate open. Full source hashes in ledger/SOURCE-MANIFEST.json.

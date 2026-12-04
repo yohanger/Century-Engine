@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- @author: ArielByx
+     Fecha: 29/11/2026
+     Descripcion del archivo: Comprueba los paneles reales de World Settings, GameManager y agua mediante Vue y el editor. -->
+<html lang="es"><head><meta charset="utf-8"><title>World Settings QA</title><style>#viewport,#runtime{width:320px;height:240px}#app{display:flex;gap:12px}#app>section{width:296px;max-height:620px;overflow:auto}pre{white-space:pre-wrap}</style></head>
+<body><div id="viewport"></div><div id="runtime"></div><div id="app"></div><pre id="world-settings-responsibility-result">Cargando…</pre>
+<script>
+const result = document.getElementById('world-settings-responsibility-result')
+const checks = []
+function finish(pass,error) {
+  if (result.dataset.pass === 'false') return
+  result.dataset.pass = String(pass)
+  result.textContent = JSON.stringify({pass,checks,...(error ? {error:String(error.stack || error)} : {})},null,2)
+}
+window.addEventListener('error', e => { if (e.error || e.message) finish(false,e.error || e.message); else if (e.target?.tagName === 'SCRIPT') finish(false,`No se pudo cargar ${e.target.src}`) },true)
+window.addEventListener('unhandledrejection', e => finish(false,e.reason))
+</script>
+<script type="module">
+import { createApp, h, nextTick, ref } from 'vue'
+import '/apps/shared/ui/styles.css'
+import WorldSettingsPanel from '/apps/editor/ui/components/WorldSettingsPanel.vue'
+import GameManagerEditor from '/apps/editor/ui/components/GameManagerEditor.vue'
+import GameSettingsModal from '/apps/editor/ui/components/GameSettingsModal.vue'
+import WaterPanel from '/apps/editor/ui/components/WaterPanel.vue'
+import ColorInput from '/apps/editor/ui/components/ColorInput.vue'
+import { Editor } from '/apps/authoring/editor.js'
+import { createProjectData, splitProject } from '/apps/authoring/project.js'
+import { store, setEditor, resetHistory, cancelPendingAutosave } from '/apps/authoring/store.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { sceneGameConfig } from '/engine/runtime/game-manager.js'
+import { readPackage, writePackage } from '/engine/runtime/package/format.js'
+import { openGame } from '/engine/runtime/package/game.js'
+import { createStorage } from '/apps/runtime-app/storage.js'
+const check=(name,pass)=>{checks.push({name,pass:!!pass});result.dataset.stage=name;result.textContent=JSON.stringify({checks});console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:{name,pass:!!pass}}));if(!pass)throw Error(name)}
+const q=s=>document.querySelector(s)
+const tick=async()=>{await nextTick();await new Promise(resolve=>requestAnimationFrame(resolve));await nextTick()}
+const choose=async(el,value)=>{el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));await tick()}
+let editor,terrain,app,runtime,failure
+try {
+  const project=createProjectData('World Settings QA','empty-project');project.terrain.enabled=false
+  project.objects=[makeObject('water','water',{id:'lake',props:{shape:'rect',width:8,length:8,res:1}})]
+  store.project=project;store.locked=false;store.play.on=false;store.filmMode=false
+  editor=new Editor(q('#viewport'));setEditor(editor)
+  terrain=new Terrain(64,8,project.terrain.layers);terrain.enabled=false
+  await editor.loadScene({terrain:terrain.serialize(),settings:project.settings});terrain.dispose();terrain=null
+  editor.syncAll();editor.syncEnvironment();resetHistory()
+  const settings=ref(false)
+  app=createApp({setup:()=>()=>h('main',{style:{display:'flex',gap:'12px'}},[
+    h('section',{style:{width:'296px'}},[h(WorldSettingsPanel)]),
+    h('section',{style:{width:'296px'}},[store.projSel?.kind==='gamemanager'?h(GameManagerEditor,{key:store.projSel.id,managerId:store.projSel.id}):null]),
+    h('section',{style:{width:'296px'}},[h(WaterPanel,{obj:store.project.objects.find(o=>o.id==='lake'),keyable:()=>false,marked:()=>false})]),
+    settings.value?h(GameSettingsModal):null])})
+  app.component('ColorInput',ColorInput);app.config.errorHandler=error=>{finish(false,error);throw error};app.mount('#app');await tick()
+  const ws=q('[data-testid="world-settings-panel"]')
+  const modeSelector=ws.querySelector('select[aria-label="GameMode"]')
+  check('World Settings: selección directa, sin jugador ni agua',ws.querySelectorAll('select[aria-label="GameMode"]').length===1&&[...ws.querySelectorAll('input')].every(input=>input.id.startsWith('lighting-'))&&!/agua|jugador|predeterminado del proyecto/i.test(ws.textContent))
+  const lightQuality=ws.querySelector('#world-lighting-quality')
+  await choose(lightQuality,'Medium')
+  check('World Settings publica el preset de Lightmass de la escena',store.project.scenes[0].worldSettings.lightingQuality==='Medium')
+  ws.querySelector('.btns button').click();await tick()
+  const id=store.project.scenes[0].worldSettings.gameManagerId
+  check('Creación real y selección del recurso',!!id&&store.projSel.id===id&&sceneGameConfig(store.project).manager.id===id)
+  const gm=q('[data-testid="gamemanager-player-rules"]')
+  check('Reglas visibles sin activar sobrescritura',!!gm&&gm.querySelectorAll('input[type=checkbox]').length===5&&gm.querySelectorAll('.nf input').length===2)
+  const run=[...gm.querySelectorAll('.row')].find(row=>row.querySelector('label')?.textContent.trim()==='Puede correr')
+  run.querySelector('input').click();await tick()
+  check('Editar permiso modifica solo GameManager',sceneGameConfig(store.project).playerRules.canRun===false&&store.project.game.playerRules?.canRun!==false)
+  const shared=q('[data-testid="water-shared-settings"]'),before=JSON.stringify(store.project.gameManagers)
+  check('Agua tiene sus propios ajustes de mapa',!!shared&&shared.textContent.includes('Ajustes compartidos'))
+  shared.querySelector('input[type=checkbox]').click();await tick()
+  check('Agua conserva autoridad independiente',store.project.environment.wfOn===false&&JSON.stringify(store.project.gameManagers)===before)
+  settings.value=true;await tick()
+  check('No hay configuración global alternativa',!q('select[aria-label="GameMode predeterminado"]')&&!Object.hasOwn(store.project,'defaultGameManagerId')&&!Object.hasOwn(store.project.game,'playerRules'))
+  await choose(modeSelector,'')
+  check('Sin asignar conserva reglas nativas sin recurso',sceneGameConfig(store.project).manager===null&&sceneGameConfig(store.project).playerRules.speedScale===1)
+  const originalProject=store.project,originalScope=editor.resources
+  const started=await editor.player.start()
+  check('Play real sin GameManager utiliza reglas nativas',started!==false&&editor.player.on&&store.play.on&&editor.player.gameMode.resource===null)
+  await editor.player.stop();await tick()
+  check('Stop restaura autoría sin asignación implícita',!editor.player.on&&!store.play.on&&store.project===originalProject&&editor.resources===originalScope&&sceneGameConfig(store.project).manager===null)
+  const optional=splitProject(store.project,editor.serializeTerrain())
+  const bytes=await writePackage({data:{...optional.meta,gameManagers:[]},scenes:[{id:optional.meta.activeSceneId,name:'QA',data:optional.scene}],files:new Map()})
+  const optionalPackage=await readPackage(bytes)
+  check('Exportación ZIP real conserva ausencia de GameManager asignado',sceneGameConfig(optionalPackage.game,optional.meta.activeSceneId).manager===null&&optionalPackage.game.scenes[0].worldSettings.gameManagerId===''&&optionalPackage.game.gameManagers.length===0)
+  await choose(q('[data-testid="world-settings-panel"] select[aria-label="GameMode"]'),id)
+  const {meta,scene}=splitProject(store.project,editor.serializeTerrain())
+  const pkg=await readPackage(await writePackage({data:meta,scenes:[{id:meta.activeSceneId,name:'QA',data:scene}],files:new Map()}))
+  const content=await pkg.scene(meta.activeSceneId)
+  check('Paquete real conserva selección, reglas y calidad de Lightmass',sceneGameConfig(pkg.game,meta.activeSceneId).manager.id===id&&sceneGameConfig(pkg.game,meta.activeSceneId).playerRules.canRun===false&&pkg.game.scenes[0].worldSettings.lightingQuality==='Medium')
+  check('Paquete conserva agua independiente',content.environment.wfOn===false&&!Object.hasOwn(content.environment.level,'canRun'))
+  check('Contexto WebGL sin error',editor.vp.pipeline.renderer.getContext().getError()===editor.vp.pipeline.renderer.getContext().NO_ERROR)
+  app.unmount();app=null;cancelPendingAutosave();editor.dispose();editor=null;setEditor(null)
+  runtime=await openGame({container:q('#runtime'),bytes,storage:createStorage()})
+  const runtimeStarted=await runtime.start()
+  check('Runtime desde paquete real inicia sin GameManager asignado',runtimeStarted!==false&&runtime.player.on&&runtime.player.gameMode.resource===null&&runtime.host.project.scenes[0].worldSettings.gameManagerId===''&&runtime.host.project.gameManagers.length===0)
+  const runtimeScope=runtime.graph.resources, runtimePlayer=runtime.player
+  await runtime.dispose();runtime=null
+  check('Runtime independiente libera su sesión al terminar',runtimeScope.closed&&!runtimePlayer.on)
+} catch(error){failure=error}
+finally{
+  const errors=failure?[failure]:[]
+  try{await runtime?.dispose()}catch(error){errors.push(error)}
+  try{app?.unmount()}catch(error){errors.push(error)}
+  try{cancelPendingAutosave();terrain?.dispose();if(editor){await editor.player.stop();editor.dispose()}}catch(error){errors.push(error)}
+  setEditor(null)
+  finish(errors.length===0,errors.length?new AggregateError(errors,errors.map(e=>String(e.stack||e)).join('\n')):null)
+}
+</script></body></html>

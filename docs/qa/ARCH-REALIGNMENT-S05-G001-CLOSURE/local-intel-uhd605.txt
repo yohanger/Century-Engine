@@ -1,0 +1,735 @@
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>cd vendor\century-radiance
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>set RADIANCE_QA_GPU=1
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>npm run qa:webgl
+
+> @century/radiance@0.0.8-s07.2 qa:webgl
+> npm run build:playground && node tools/RunWebGL2QA.mjs
+
+
+> @century/radiance@0.0.8-s07.2 build:playground
+> vite build
+
+vite v6.4.6 building for production...
+✓ 73 modules transformed.
+build/playground/index.html                                 0.37 kB │ gzip:   0.24 kB
+build/playground/tests/browser/index.html                   0.40 kB │ gzip:   0.29 kB
+build/playground/examples/playground/index.html            18.34 kB │ gzip:   4.77 kB
+build/playground/assets/RadianceWorker-geraEZcz.js         36.46 kB
+build/playground/assets/playground-CuKGO-OR.css             5.62 kB │ gzip:   1.91 kB
+build/playground/assets/webglQa-CAK3vhfZ.js                58.83 kB │ gzip:  19.15 kB
+build/playground/assets/playground-fa0xq9zQ.js             84.41 kB │ gzip:  24.19 kB
+build/playground/assets/ThreeIndirectAdapter-CXHBTQCK.js  762.42 kB │ gzip: 204.22 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.98s
+{
+  "pass": true,
+  "traceEnabled": false,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "graphics": {
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "unmaskedRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "checks": [
+    {
+      "name": "consumer-state-isolation",
+      "pass": true,
+      "detail": "READ/DRAW, unpack buffer and texture units"
+    },
+    {
+      "name": "glsl-compile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "webgl2-context",
+      "pass": true,
+      "detail": "Google Inc. (Intel) · ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "glsl-es-300",
+      "pass": true,
+      "detail": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)"
+    },
+    {
+      "name": "diagnostic-framebuffer",
+      "pass": true,
+      "detail": "{\"name\":\"webgl2\",\"initialized\":true,\"disposed\":false,\"contextLost\":false,\"allocations\":4,\"releases\":0,\"liveResources\":4,\"framebufferChecks\":2,\"framebufferFailures\":0}"
+    },
+    {
+      "name": "transfer-detaches-input",
+      "pass": true,
+      "detail": "input.byteLength=0"
+    },
+    {
+      "name": "worker-roundtrip",
+      "pass": true,
+      "detail": "bytes=4"
+    },
+    {
+      "name": "worker-cancellation",
+      "pass": true,
+      "detail": "cancelled=true"
+    },
+    {
+      "name": "spatial-worker-build",
+      "pass": true,
+      "detail": "Worker published BLAS"
+    },
+    {
+      "name": "spatial-shared-geometry",
+      "pass": true,
+      "detail": "one BLAS, two instances"
+    },
+    {
+      "name": "spatial-refit-and-ray",
+      "pass": true,
+      "detail": "refit and actual hit"
+    },
+    {
+      "name": "spatial-region",
+      "pass": true,
+      "detail": "occupied microchunks only"
+    },
+    {
+      "name": "lightmass-worker-publish",
+      "pass": true,
+      "detail": "Worker result published"
+    },
+    {
+      "name": "lightmass-dark-plane",
+      "pass": true,
+      "detail": "parallel directional source, no artificial energy"
+    },
+    {
+      "name": "lightmass-movable-stability",
+      "pass": true,
+      "detail": "movable transform did not invalidate bake"
+    },
+    {
+      "name": "lightmass-cancel-preserves-result",
+      "pass": true,
+      "detail": "cancelled request not published"
+    },
+    {
+      "name": "lightmass-stale-no-auto-build",
+      "pass": true,
+      "detail": "static revision invalidated without auto bake"
+    },
+    {
+      "name": "context-loss-observed",
+      "pass": true,
+      "detail": "losses=1"
+    },
+    {
+      "name": "context-restored",
+      "pass": true,
+      "detail": "generation=2"
+    },
+    {
+      "name": "lighting-context-invalidation",
+      "pass": true,
+      "detail": "CPU light retained; shadow invalidated"
+    },
+    {
+      "name": "spatial-survives-context-loss",
+      "pass": true,
+      "detail": "CPU registry remains resident"
+    },
+    {
+      "name": "lightmass-reset-clears",
+      "pass": true,
+      "detail": "CPU bake state reset"
+    },
+    {
+      "name": "lighting-reset-clears",
+      "pass": true,
+      "detail": "CPU lights and plan reset"
+    },
+    {
+      "name": "spatial-reset-clears",
+      "pass": true,
+      "detail": "CPU scene reset"
+    },
+    {
+      "name": "reset-releases-resources",
+      "pass": true,
+      "detail": "{\"name\":\"webgl2\",\"initialized\":false,\"disposed\":false,\"contextLost\":false,\"allocations\":8,\"releases\":4,\"liveResources\":0,\"framebufferChecks\":4,\"framebufferFailures\":0}"
+    },
+    {
+      "name": "dispose-releases-resources",
+      "pass": true,
+      "detail": "{\"name\":\"webgl2\",\"initialized\":false,\"disposed\":true,\"contextLost\":false,\"allocations\":12,\"releases\":8,\"liveResources\":0,\"framebufferChecks\":6,\"framebufferFailures\":0}"
+    },
+    {
+      "name": "lighting-pixel-shadow",
+      "pass": true,
+      "detail": "RGB sum off=1398462, on=1398408"
+    },
+    {
+      "name": "lighting-native-submission",
+      "pass": true,
+      "detail": "Native target and observed submission"
+    },
+    {
+      "name": "lighting-cached-shadow",
+      "pass": true,
+      "detail": "Stable shadow reused"
+    },
+    {
+      "name": "lighting-optical-no-rebuild",
+      "pass": true,
+      "detail": "Color and intensity do not rebuild"
+    },
+    {
+      "name": "lighting-moved-occluder",
+      "pass": true,
+      "detail": "Moved geometry updates native shadow"
+    },
+    {
+      "name": "lighting-native-types",
+      "pass": true,
+      "detail": "Three native lights and mapped parameters"
+    },
+    {
+      "name": "lighting-budget-native-targets",
+      "pass": true,
+      "detail": "3 maps, 8 shadow views"
+    },
+    {
+      "name": "lighting-direct-off",
+      "pass": true,
+      "detail": "Direct disabled and shadow targets released"
+    },
+    {
+      "name": "lighting-remove-provider",
+      "pass": true,
+      "detail": "Removed native light and target"
+    },
+    {
+      "name": "lighting-native-unbounded-attenuation",
+      "pass": true,
+      "detail": "RGB square=103158, linear=300870"
+    },
+    {
+      "name": "lighting-dispose",
+      "pass": true,
+      "detail": "No owned direct lights or maps remain"
+    },
+    {
+      "name": "lighting-adopts-native-emitter",
+      "pass": true,
+      "detail": "Identity, transform hierarchy, cookie, units and auxiliary contribution"
+    },
+    {
+      "name": "lighting-adopted-direct-switch",
+      "pass": true,
+      "detail": "Only the adopted emitter follows the registry policy"
+    },
+    {
+      "name": "lighting-adopted-dispose-restores-host",
+      "pass": true,
+      "detail": "Borrowed objects and shadow map restored"
+    },
+    {
+      "name": "lighting-borrowed-directional-projection",
+      "pass": true,
+      "detail": "Same descriptor controls the native directional emitter and PCF"
+    },
+    {
+      "name": "lighting-borrowed-directional-intersection-parity",
+      "pass": true,
+      "detail": "Maximum 8-bit difference at each intersection pose: 0,0,0,0"
+    },
+    {
+      "name": "lighting-borrowed-directional-stability",
+      "pass": true,
+      "detail": "Stable map and pixels after returning from intersection"
+    },
+    {
+      "name": "lighting-borrowed-directional-real-shadow",
+      "pass": true,
+      "detail": "Directional map changes actual receiver pixels"
+    },
+    {
+      "name": "lightmap-worker-atlas",
+      "pass": true,
+      "detail": "actual Worker texel bake"
+    },
+    {
+      "name": "lightmap-dark-no-energy",
+      "pass": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "lightmap-pbr-pixel",
+      "pass": true,
+      "detail": "pixel red=63"
+    },
+    {
+      "name": "lightmap-native-energy",
+      "pass": true,
+      "detail": "linear target expected ~64; got 63"
+    },
+    {
+      "name": "lightmap-original-uv-preserved",
+      "pass": true,
+      "detail": "original geometry unchanged"
+    },
+    {
+      "name": "lightmap-off-restores",
+      "pass": true,
+      "detail": "original bindings restored"
+    },
+    {
+      "name": "lightmap-generation-rebind",
+      "pass": true,
+      "detail": "generation change recreated texture"
+    },
+    {
+      "name": "lightmap-stale-unbind",
+      "pass": true,
+      "detail": "stale atlas not consumed"
+    },
+    {
+      "name": "static-diffuse-directional-mask",
+      "pass": true,
+      "detail": "{\"original\":{\"left\":[83,83,124],\"right\":[83,83,124]},\"removed\":{\"left\":[83,83,7],\"right\":[83,83,124]},\"adapter\":{\"boundMeshes\":1,\"textureResident\":true,\"allocatedBytes\":2048,\"staticDirectTextureResident\":true,\"composition\":\"static-diffuse-baked; indirect-baked; native specular and dynamic direct retained\",\"lastError\":null}}"
+    },
+    {
+      "name": "static-diffuse-movable-native",
+      "pass": true,
+      "detail": "{\"original\":{\"left\":[83,83,124],\"right\":[83,83,124]},\"removed\":{\"left\":[83,83,7],\"right\":[83,83,124]}}"
+    },
+    {
+      "name": "static-diffuse-real-atlas",
+      "pass": true,
+      "detail": "{\"original\":{\"left\":[83,83,124],\"right\":[83,83,124]},\"removed\":{\"left\":[83,83,7],\"right\":[83,83,124]},\"baked\":{\"left\":[83,83,125],\"right\":[83,83,124]}}"
+    },
+    {
+      "name": "static-diffuse-shadow-order-change",
+      "pass": true,
+      "detail": "same composition after native light order changes"
+    },
+    {
+      "name": "static-diffuse-metal-specular",
+      "pass": true,
+      "detail": "{\"metalNative\":{\"left\":[149,149,37],\"right\":[149,149,37]},\"metalHybrid\":{\"left\":[149,149,37],\"right\":[149,149,37]}}"
+    },
+    {
+      "name": "static-diffuse-point-mask",
+      "pass": true,
+      "detail": "{\"a\":{\"left\":[83,83,90],\"right\":[83,83,49]},\"b\":{\"left\":[83,83,5],\"right\":[83,83,49]}}"
+    },
+    {
+      "name": "static-diffuse-spot-mask",
+      "pass": true,
+      "detail": "{\"a\":{\"left\":[83,83,90],\"right\":[83,83,38]},\"b\":{\"left\":[83,83,5],\"right\":[83,83,38]}}"
+    },
+    {
+      "name": "static-diffuse-loss-releases-owned-bindings",
+      "pass": true,
+      "detail": "owned bindings released during loss; host and CPU atlas preserved"
+    },
+    {
+      "name": "static-diffuse-generation-rebind",
+      "pass": true,
+      "detail": "actual context restoration and both textures recreated"
+    },
+    {
+      "name": "static-diffuse-global-off",
+      "pass": true,
+      "detail": "direct switch does not leave baked direct"
+    },
+    {
+      "name": "static-diffuse-layer-fallback",
+      "pass": true,
+      "detail": "excluded Static light cannot consume full baked direct"
+    },
+    {
+      "name": "static-diffuse-stale-fallback",
+      "pass": true,
+      "detail": "stale revisions restore native bindings"
+    },
+    {
+      "name": "static-diffuse-no-gl-error",
+      "pass": true,
+      "detail": "{\"code\":0,\"hex\":\"0x0\",\"contextLost\":false}"
+    },
+    {
+      "name": "ilc-browser-worker",
+      "pass": true,
+      "detail": "real SH bake"
+    },
+    {
+      "name": "ilc-pixel-transfer",
+      "pass": true,
+      "detail": "{\"off\":[0,34,0],\"on\":[179,34,0]}"
+    },
+    {
+      "name": "ilc-composes-consumer-pbr",
+      "pass": true,
+      "detail": "compile, render and cache key survive binding"
+    },
+    {
+      "name": "ilc-native-direct-retained",
+      "pass": true,
+      "detail": "{\"off\":[0,34,0],\"on\":[179,34,0]}"
+    },
+    {
+      "name": "ilc-material-restored",
+      "pass": true,
+      "detail": "OFF restores exact material"
+    },
+    {
+      "name": "ilc-outside-fallback",
+      "pass": true,
+      "detail": "zero SH, no bake, no extrapolation"
+    },
+    {
+      "name": "ilc-movement-rebind",
+      "pass": true,
+      "detail": "same lighting on return without rebuild"
+    },
+    {
+      "name": "ilc-coverage-crossing-material-identity",
+      "pass": true,
+      "detail": "coverage transitions only update SH uniforms"
+    },
+    {
+      "name": "ilc-runtime-cache",
+      "pass": true,
+      "detail": "no runtime raycasts"
+    },
+    {
+      "name": "ilc-import",
+      "pass": true,
+      "detail": "validated volume import"
+    },
+    {
+      "name": "ilc-stale-fallback",
+      "pass": true,
+      "detail": "static edit restores native"
+    },
+    {
+      "name": "ilc-no-gl-error",
+      "pass": true,
+      "detail": "GL error state clear"
+    },
+    {
+      "name": "ilc-environment-incremental-composition",
+      "pass": true,
+      "detail": "{\"outsideOK\":true,\"returnOK\":true,\"stable\":true,\"outsideCovered\":false,\"initial\":[179,34,0],\"outside\":[0,34,0],\"inside\":[179,34,0],\"environment\":2,\"ilc\":2}"
+    },
+    {
+      "name": "visual-ao-ilc-environment-preserved",
+      "pass": true,
+      "detail": "{\"initial\":[179,34,0],\"afterAO\":[179,34,0],\"aoOff\":[218,103,0],\"aoOn\":[218,103,0],\"aoProtected\":1,\"passes\":0}"
+    },
+    {
+      "name": "visual-ilc-environment-coexistence",
+      "pass": true,
+      "detail": "{\"initial\":[179,34,0],\"after\":[179,34,0]}"
+    },
+    {
+      "name": "ilc-environment-foreign-material-rejected",
+      "pass": true,
+      "detail": "unowned replacement still requires reconciliation"
+    },
+    {
+      "name": "ilc-environment-incremental-gl-integrity",
+      "pass": true,
+      "detail": "host restored and GL error state clear"
+    },
+    {
+      "name": "environment-sky-pixel",
+      "pass": true,
+      "detail": "{\"off\":[0,0,0],\"on\":[0,0,203]}"
+    },
+    {
+      "name": "environment-diffuse-suppression",
+      "pass": true,
+      "detail": "{\"on\":[0,0,203],\"suppressed\":[0,0,7]}"
+    },
+    {
+      "name": "environment-baked-diffuse-energy-retained",
+      "pass": true,
+      "detail": "{\"bakedOnly\":[39,0,0],\"combined\":[39,0,7]}"
+    },
+    {
+      "name": "environment-pbr-native-sky-parity",
+      "pass": true,
+      "detail": "{\"patched\":[0,0,194],\"native\":[0,0,194]}"
+    },
+    {
+      "name": "environment-metal-specular-retained",
+      "pass": true,
+      "detail": "{\"metal\":[0,0,204],\"metalBaked\":[0,0,204]}"
+    },
+    {
+      "name": "environment-hdr-captures",
+      "pass": true,
+      "detail": "explicit sphere and box cubemap capture"
+    },
+    {
+      "name": "environment-capture-archive",
+      "pass": true,
+      "detail": "no recapture on import"
+    },
+    {
+      "name": "environment-invalid-archive-atomic",
+      "pass": true,
+      "detail": "failed archive preserves resident captures"
+    },
+    {
+      "name": "environment-capture-resource-rehydration",
+      "pass": true,
+      "detail": "resource release and rehydration, not an actual lost context"
+    },
+    {
+      "name": "environment-local-reflection-pixel",
+      "pass": true,
+      "detail": "{\"metal\":[0,0,204],\"reflected\":[252,0,3]}"
+    },
+    {
+      "name": "environment-real-context-restore",
+      "pass": true,
+      "detail": "{\"reflected\":[252,0,3],\"restored\":[252,0,3]}"
+    },
+    {
+      "name": "visual-hdr-capture-isolation",
+      "pass": true,
+      "detail": "{\"reflected\":[252,0,3],\"after\":[252,0,3]}"
+    },
+    {
+      "name": "environment-incremental-transform",
+      "pass": true,
+      "detail": "only receiver uniforms; no material/hook replacement or capture"
+    },
+    {
+      "name": "environment-camera-no-recapture",
+      "pass": true,
+      "detail": "no capture triggered by camera"
+    },
+    {
+      "name": "environment-stale-fallback",
+      "pass": true,
+      "detail": "[0,0,0]"
+    },
+    {
+      "name": "environment-native-material-restored",
+      "pass": true,
+      "detail": "exact original hooks restored"
+    },
+    {
+      "name": "environment-captured-scene",
+      "pass": true,
+      "detail": "background capture excludes near geometry"
+    },
+    {
+      "name": "environment-sky-cached-shadow-regression",
+      "pass": true,
+      "detail": "fresh auxiliary capture and renderer shadow state restored"
+    },
+    {
+      "name": "environment-capture-history-independent",
+      "pass": true,
+      "detail": "independent capture records including resource rehydration"
+    },
+    {
+      "name": "environment-hdr-import",
+      "pass": true,
+      "detail": "{\"north\":[1.003921627998352,0,0],\"south\":[0,0,2.007843255996704]}"
+    },
+    {
+      "name": "environment-exr-import",
+      "pass": true,
+      "detail": "{\"north\":[1,0,0],\"south\":[0,0,2]}"
+    },
+    {
+      "name": "environment-hdr-over-one",
+      "pass": true,
+      "detail": "{\"background\":[4,0.5,0.125],\"events\":31}"
+    },
+    {
+      "name": "environment-hdr-face-orientation",
+      "pass": true,
+      "detail": "{\"quadrant\":[0.125,4,0.5],\"opposite\":[4,0.5,0.125]}"
+    },
+    {
+      "name": "environment-texture-identity",
+      "pass": true,
+      "detail": "missing content hash rejected; changed source version invalidates"
+    },
+    {
+      "name": "environment-shared-material-isolated",
+      "pass": true,
+      "detail": "independent per-object uniforms, exact host material restored"
+    },
+    {
+      "name": "environment-external-map-fallback",
+      "pass": true,
+      "detail": "external authority preserved; compatible wall still attached"
+    },
+    {
+      "name": "environment-occluded-priority-fallback-pixel",
+      "pass": true,
+      "detail": "{\"unblocked\":[250,0,0],\"scope\":\"black sky, blocked high priority, red visible low priority\"}"
+    },
+    {
+      "name": "environment-no-gl-error",
+      "pass": true,
+      "detail": "GL error state clear"
+    },
+    {
+      "name": "environment-native-overlay-cache-isolation",
+      "pass": true,
+      "detail": "{\"hostRestored\":true,\"stable\":true,\"unblocked\":[250,0,0],\"resumed\":[250,0,0]}"
+    },
+    {
+      "name": "environment-native-overlay-no-gl-error",
+      "pass": true,
+      "detail": "GL error state clear after native/overlay transition"
+    },
+    {
+      "name": "visual-native-bypass",
+      "pass": true,
+      "detail": "{\"native\":[255,175,105],\"off\":[255,175,105]}"
+    },
+    {
+      "name": "visual-manual-exposure",
+      "pass": true,
+      "detail": "{\"dim\":[202,0,10],\"bright\":[255,213,155]}"
+    },
+    {
+      "name": "visual-auto-exposure-adaptation",
+      "pass": true,
+      "detail": "{\"manualDark\":[27,27,27],\"autoDark\":[90,90,90],\"manualBright\":[243,243,243],\"transition\":[250,250,250],\"autoBright\":[200,200,200]}"
+    },
+    {
+      "name": "visual-grading-pixel",
+      "pass": true,
+      "detail": "{\"gray\":[225,225,225]}"
+    },
+    {
+      "name": "visual-hdr-bloom-threshold",
+      "pass": true,
+      "detail": "{\"dark\":[0,0,0],\"halo\":[78,0,0],\"rejected\":[0,0,0]}"
+    },
+    {
+      "name": "visual-stable-targets",
+      "pass": true,
+      "detail": "{\"passes\":4,\"allocations\":7,\"releases\":4,\"targets\":3,\"autoExposureResident\":false,\"msaaRequested\":4,\"msaaSamples\":4,\"msaaSupported\":[16,8,4,2],\"antialiasMode\":\"MSAA HDR\",\"ao\":{\"targets\":0,\"allocations\":0,\"releases\":0,\"width\":0,\"height\":0,\"estimatedBytes\":0,\"receivers\":0,\"protectedReceivers\":0,\"unsupported\":0,\"occluders\":0,\"variants\":0},\"estimatedBytes\":249856,\"maxPixels\":2097152}"
+    },
+    {
+      "name": "visual-bloom-off-releases",
+      "pass": true,
+      "detail": "bloom targets released, grading retained"
+    },
+    {
+      "name": "visual-resize-budget",
+      "pass": true,
+      "detail": "{\"passes\":4,\"allocations\":10,\"releases\":7,\"targets\":3,\"autoExposureResident\":false,\"msaaRequested\":4,\"msaaSamples\":4,\"msaaSupported\":[16,8,4,2],\"antialiasMode\":\"MSAA HDR\",\"ao\":{\"targets\":0,\"allocations\":0,\"releases\":0,\"width\":0,\"height\":0,\"estimatedBytes\":0,\"receivers\":0,\"protectedReceivers\":0,\"unsupported\":0,\"occluders\":0,\"variants\":0},\"estimatedBytes\":234240,\"maxPixels\":2097152}"
+    },
+    {
+      "name": "visual-renderer-state",
+      "pass": true,
+      "detail": "native renderer state preserved"
+    },
+    {
+      "name": "visual-unsupported-view-rejected",
+      "pass": true,
+      "detail": "partial viewport not silently rendered"
+    },
+    {
+      "name": "visual-msaa-hdr-resolve",
+      "pass": true,
+      "detail": "{\"noMsaa\":0,\"withMsaa\":60,\"samples\":4,\"supported\":[16,8,4,2],\"mode\":\"MSAA HDR\"}"
+    },
+    {
+      "name": "visual-ao-indirect-contact",
+      "pass": true,
+      "detail": "{\"nearOff\":[171,171,171],\"nearOn\":[155,155,155],\"farOff\":[171,171,171],\"farOn\":[171,171,171],\"backgroundOff\":[0,0,0],\"backgroundOn\":[0,0,0],\"ao\":{\"targets\":1,\"allocations\":1,\"releases\":0,\"width\":32,\"height\":32,\"estimatedBytes\":8192,\"receivers\":2,\"protectedReceivers\":0,\"unsupported\":0,\"occluders\":2,\"variants\":2}}"
+    },
+    {
+      "name": "visual-ao-direct-preserved",
+      "pass": true,
+      "detail": "{\"directOff\":[170,170,170],\"directOn\":[170,170,170]}"
+    },
+    {
+      "name": "visual-ao-baked-preserved",
+      "pass": true,
+      "detail": "{\"bakedOff\":[171,171,171],\"bakedOn\":[171,171,171],\"ao\":{\"targets\":1,\"allocations\":5,\"releases\":4,\"width\":32,\"height\":32,\"estimatedBytes\":8192,\"receivers\":1,\"protectedReceivers\":1,\"unsupported\":0,\"occluders\":2,\"variants\":1}}"
+    },
+    {
+      "name": "visual-ao-resource-lifecycle",
+      "pass": true,
+      "detail": "{\"aoFirst\":{\"targets\":1,\"allocations\":5,\"releases\":4,\"width\":32,\"height\":32,\"estimatedBytes\":8192,\"receivers\":2,\"protectedReceivers\":0,\"unsupported\":0,\"occluders\":2,\"variants\":2},\"aoStable\":{\"targets\":1,\"allocations\":5,\"releases\":4,\"width\":32,\"height\":32,\"estimatedBytes\":8192,\"receivers\":2,\"protectedReceivers\":0,\"unsupported\":0,\"occluders\":2,\"variants\":2},\"stableHost\":true}"
+    },
+    {
+      "name": "visual-ao-helper-isolation",
+      "pass": true,
+      "detail": "{\"prepasses\":2,\"preserved\":true,\"helperRestored\":true,\"propagated\":true}"
+    },
+    {
+      "name": "visual-pre-loss-gl-integrity",
+      "pass": true,
+      "detail": "no unexpected error before deliberate context loss"
+    },
+    {
+      "name": "visual-real-context-recovery",
+      "pass": true,
+      "detail": "{\"recoveryTrace\":{\"lossEvent\":true,\"lossPrevented\":true,\"lossCode\":37442,\"restoreRequest\":true,\"restoreRequestCode\":0,\"restoreEvent\":true},\"lossReleased\":true,\"restored\":true,\"resources\":{\"passes\":4,\"allocations\":24,\"releases\":21,\"targets\":3,\"autoExposureResident\":false,\"msaaRequested\":4,\"msaaSamples\":4,\"msaaSupported\":[16,8,4,2],\"antialiasMode\":\"MSAA HDR\",\"ao\":{\"targets\":0,\"allocations\":6,\"releases\":6,\"width\":0,\"height\":0,\"estimatedBytes\":0,\"receivers\":0,\"protectedReceivers\":0,\"unsupported\":0,\"occluders\":0,\"variants\":0},\"estimatedBytes\":249856,\"maxPixels\":2097152}}"
+    },
+    {
+      "name": "visual-ao-real-context-recovery",
+      "pass": true,
+      "detail": "{\"nearOn\":[155,155,155],\"aoRestored\":[155,155,155],\"ao\":{\"targets\":1,\"allocations\":7,\"releases\":6,\"width\":32,\"height\":32,\"estimatedBytes\":8192,\"receivers\":2,\"protectedReceivers\":0,\"unsupported\":0,\"occluders\":2,\"variants\":2}}"
+    },
+    {
+      "name": "visual-reset-bypass",
+      "pass": true,
+      "detail": "owned resources released"
+    },
+    {
+      "name": "visual-borrowed-hdr-adaptation",
+      "pass": true,
+      "detail": "{\"bytes\":[64,64,64,128],\"borrowed\":{\"passes\":2,\"allocations\":27,\"releases\":25,\"targets\":2,\"autoExposureResident\":true,\"msaaRequested\":4,\"msaaSamples\":0,\"msaaSupported\":[16,8,4,2],\"antialiasMode\":\"native without MSAA\",\"ao\":{\"targets\":0,\"allocations\":7,\"releases\":7,\"width\":0,\"height\":0,\"estimatedBytes\":0,\"receivers\":0,\"protectedReceivers\":0,\"unsupported\":0,\"occluders\":0,\"variants\":0},\"estimatedBytes\":16,\"maxPixels\":2097152}}"
+    },
+    {
+      "name": "visual-borrowed-hdr-reuses-targets",
+      "pass": true,
+      "detail": "borrowed scene buffers not acquired"
+    },
+    {
+      "name": "visual-borrowed-hdr-rejects-alias",
+      "pass": true,
+      "detail": "same source and destination rejected"
+    },
+    {
+      "name": "visual-borrowed-hdr-disposal",
+      "pass": true,
+      "detail": "borrowed targets remain usable"
+    },
+    {
+      "name": "visual-dispose-gl-integrity",
+      "pass": true,
+      "detail": "owned resources released and GL error state clear"
+    }
+  ],
+  "qaRequestedBackend": "browser-default (hardware not guaranteed)"
+}
+[15184:17436:1129/233930.332:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[15184:17436:1129/233930.394:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[15184:17436:1129/233930.687:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[15184:17436:1129/233930.843:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+[15184:17436:1129/233930.843:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>

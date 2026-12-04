@@ -1,0 +1,121 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Radiance optical parity QA</title><style>#viewport,#runtime{width:240px;height:180px}</style></head><body><div id="viewport"></div><div id="runtime"></div><pre id="radiance-parity-result">Running</pre>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Verificación óptica y restauración de capturas nativas entre mundos. -->
+<script type="module">
+import * as THREE from 'three'
+import { Editor } from '/apps/authoring/editor.js'
+import { createProjectData, splitProject } from '/apps/authoring/project.js'
+import { store, setEditor, createGameManager, assignSceneGameManager } from '/apps/authoring/store.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import { rendererPreset } from '/engine/runtime/render/config.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { SceneGraph } from '/engine/runtime/scene-graph.js'
+import { createPackageHost } from '/engine/runtime/package/host.js'
+import { readPackage, writePackage } from '/engine/runtime/package/format.js'
+import { ClusterMeshes } from '/engine/runtime/clusters/cluster-mesh.js'
+import { captureHostSpatial } from '/engine/integrations/radiance/spatial-snapshot.js'
+import { captureDependencyRecord } from '/modules/century-radiance/adapters/three/CaptureDependencies.ts'
+import { sampleCube } from '/engine/integrations/radiance/public-api.ts'
+const out=document.getElementById('radiance-parity-result'),checks=[],frames={},metrics={},packages={}
+const check=(name,pass,detail)=>{const item={name,pass:!!pass,detail};checks.push(item);out.dataset.stage=name;out.textContent=JSON.stringify({checks});console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:item}));if(!pass)throw Error(name)}
+const query=new URLSearchParams(location.search),boxCapture=query.get('capture')==='box',forward=query.get('render')==='forward';if(boxCapture||forward)out.id=`radiance-${forward?'forward-':''}${boxCapture?'box-':''}parity-result`
+let editor,runtime,packageHost,terrain,device,failure
+const cleanup=[]
+const pixels=graph=>{
+  const renderer=graph.vp.pipeline.renderer,gl=renderer.getContext(),canvas=renderer.domElement
+  graph.vp.camera.position.set(0,0,2.4);graph.vp.camera.lookAt(0,0,0);graph.vp.camera.updateMatrixWorld(true)
+  renderer.setRenderTarget(null)
+  graph.vp.pipeline.draw()
+  const data=new Uint8Array(32*32*4);gl.readPixels(Math.floor(canvas.width/2)-16,Math.floor(canvas.height/2)-16,32,32,gl.RGBA,gl.UNSIGNED_BYTE,data)
+  if(gl.getError()!==gl.NO_ERROR)throw Error('Framebuffer GL error')
+  return data
+}
+const difference=(a,b)=>{let changed=0,max=0;for(let i=0;i<a.length;i+=4){let d=Math.max(...[0,1,2].map(c=>Math.abs(a[i+c]-b[i+c])));if(d>2)changed++;max=Math.max(max,d)}return {changedPixels:changed,maxDelta:max}}
+const raw=graph=>{const r=graph.vp.pipeline.renderer,t=new THREE.WebGLRenderTarget(32,32),p=new Uint8Array(32*32*4);const prior=r.getRenderTarget();try{graph.radiance.drawDirect(true,()=>{r.setRenderTarget(t);r.render(graph.vp.scene,graph.vp.camera);r.readRenderTargetPixels(t,0,0,32,32,p)});return p}finally{r.setRenderTarget(prior);t.dispose()}}
+const save=(key,p)=>{frames[key]=Array.from(p);return p}
+try {
+ const project=createProjectData('Radiance parity','empty');project.terrain.enabled=false;project.render=rendererPreset(forward?'forward':'compat')
+ const wall=makeObject('primitive','box',{id:'wall',position:[0,0,3.5],scale:[5,5,.2],mobility:'Static',color:'#ff0000',mat:{shader:'builtin:standard',mapFactors:{emissionColor:'#ff0000',emissionIntensity:3},maps:{albedo:'qa-texture'}}})
+ const receiver=makeObject('primitive','sphere',{id:'receiver',mobility:'Movable',scale:[1.3,1.3,1.3],color:'#ffffff',metallic:1,roughness:.18,mat:{shader:'builtin:standard'}})
+ const sky=makeObject('skyMap',undefined,{id:'sky',materialId:'sky-material'}),light=makeObject('skyLight',undefined,{id:'sky-light',mobility:'Static',props:{source:'SpecifiedCubemap',skyMapId:'sky',intensity:1,lowerHemisphereBlack:false}})
+ const capture=makeObject(boxCapture?'boxReflectionCapture':'sphereReflectionCapture',undefined,{id:'capture',position:[0,0,0],scale:[10,10,10],props:{priority:1,blend:1,...(boxCapture?{volumeBounds:[-.5,-.5,-.5,.6,.5,.5]}:{})}})
+ const event=makeObject('event',undefined,{id:'movable-event',position:[12,0,0],mobility:'Movable'})
+ project.objects=[wall,receiver,sky,light,capture,event]
+ project.materials.push({id:'sky-material',name:'Sky.material',mat:{shader:'builtin:skybox',environment:{assetId:'qa-hdr',mapping:'auto'}}})
+ project.assets.push({id:'qa-hdr',name:'sky.json',kind:'texture'},{id:'qa-texture',name:'wall.png',kind:'texture'})
+ const cube={size:1,rgb:[.02,.04,.07,.04,.02,.07,.02,.02,.04,.02,.02,.04,.02,.04,.02,.04,.02,.02]},hdr=new TextEncoder().encode(JSON.stringify(cube))
+ const textureCanvas=document.createElement('canvas');textureCanvas.width=textureCanvas.height=4;const ctx=textureCanvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,4,4)
+ const blob=await new Promise(resolve=>textureCanvas.toBlob(resolve,'image/png')),bytes=new Uint8Array(await blob.arrayBuffer()),image=await createImageBitmap(blob)
+ store.project=project;store.locked=false;editor=new Editor(document.getElementById('viewport'));setEditor(editor)
+ const oldData=editor.host.assetData.bind(editor.host),oldImage=editor.host.assetImage.bind(editor.host)
+ editor.host.assetData=async(id,...args)=>id==='qa-hdr'?{name:'sky.json',bytes:hdr}:id==='qa-texture'?{name:'wall.png',bytes}:oldData(id,...args)
+ editor.host.assetImage=async(id,...args)=>id==='qa-texture'?image:oldImage(id,...args)
+ terrain=new Terrain(64,8,project.terrain.layers);terrain.enabled=false;await editor.loadScene({terrain:terrain.serialize(),settings:project.settings});terrain.dispose();terrain=null
+ editor.syncAll();editor.syncEnvironment();await Promise.all([...editor.resources.mapLoading.values()])
+ const gl=editor.vp.pipeline.renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');device=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):null
+ const wallMesh=editor.nodes.get('wall').getObjectByProperty('isMesh',true),uuid=wallMesh.uuid,wallMaterial=wallMesh.material
+ check('actual native texture loaded',!!wallMaterial.map&&wallMaterial.map.image.width===4)
+ // La prueba de autoridad usa el Worker y BatchedMesh reales; la capacidad multi_draw se fija solo en este host aislado para recorrer la transición en cualquier GPU.
+ const clusterRoot=new THREE.Group(),clusterGeometry=new THREE.SphereGeometry(1,40,24),clusterMaterial=new THREE.MeshStandardMaterial(),clusterMesh=new THREE.Mesh(clusterGeometry,clusterMaterial)
+ clusterRoot._lfNodeOwner={id:'cluster-receiver',type:'primitive'};clusterRoot.add(clusterMesh)
+ let opticalOwner=false,workerDone;const workerReady=new Promise(resolve=>{workerDone=resolve})
+ const clusters=new ClusterMeshes({scene:clusterRoot,supportsMultiDraw:true,scenePixelHeight:360,requiresSourceMesh:mesh=>opticalOwner&&editor.radiance.requiresSourceMesh(mesh),retainGeometry:()=>{},releaseGeometry:g=>g.dispose(),requestRender:workerDone},1)
+ const clusterCamera=new THREE.PerspectiveCamera(60,1,.1,100);clusterCamera.position.set(0,0,5);clusterCamera.lookAt(0,0,0);clusterCamera.updateMatrixWorld(true)
+ try {
+   check('cluster source eligible before optical ownership',clusters.add(clusterMesh)&&!clusters.isDirect(clusterMesh))
+   clusters.update(clusterCamera,performance.now());await workerReady;clusters.update(clusterCamera,performance.now())
+   check('real BatchedMesh replaces source before optical ownership',clusterMesh._lfClusterBatch?.isBatchedMesh===true&&!clusterMesh.visible)
+   opticalOwner=true;clusters.reconcileSourceOwnership();clusters.update(clusterCamera,performance.now())
+   check('optical authority restores source mesh and full index',clusters.isDirect(clusterMesh)&&clusterMesh.visible&&!clusterMesh._lfClusterBatch&&clusterMesh.geometry===clusterGeometry&&clusterGeometry.index.count===40*2*23*3)
+ }finally{clusters.dispose();clusterGeometry.dispose();clusterMaterial.dispose()}
+
+ await editor.radiance.prepareScene(true)
+ const before=save('before',pixels(editor));const initial=await editor.radiance.prepare()
+ if(boxCapture){const c=initial.reflections.list()[0];check('edited box descriptor is consumed',c.shape==='Box'&&Math.abs(c.center[0]-.5)<1e-6&&Math.abs(c.halfExtent[0]-5.5)<1e-6,c)}
+ check('Sky Light uses native shared source',initial.lights.hasSky()&&initial.reflections.list().length===1)
+ sky.rotation=[0,90,0];editor.syncAll();await editor.radiance.prepareScene(true)
+ const rotated=initial.lights.getSky().cube;check('SkyMap world rotation changes sampled sky',Math.abs(sampleCube(rotated,[0,0,-1])[0]-.02)<1e-6&&Math.abs(sampleCube(rotated,[0,0,-1])[1]-.04)<1e-6)
+ sky.rotation=[0,0,0];editor.syncAll();await editor.radiance.prepareScene(true)
+ const start=performance.now();await editor.radiance.buildEnvironment({publish:payload=>{project.environment.radianceEnvironment=payload}});metrics.buildMs=performance.now()-start
+ const archive=project.environment.radianceEnvironment,record=JSON.parse(archive)
+ check('real archive has textured static dependency, visibility and capture',!!record.visibility&&!!record.captures&&/^[a-f0-9]{64}$/.test(wallMaterial.map.userData.radianceContentSHA256))
+ const spatial=captureHostSpatial(editor),receiverMesh=editor.nodes.get('receiver').getObjectByProperty('isMesh',true)
+ check('native receiver remains in spatial registry and rendered source',spatial.receivers.has(receiverMesh)&&receiverMesh.visible&&!receiverMesh._lfClusterBatch,{omissions:spatial.omissions})
+ const built=save('built',pixels(editor));save('rawBuilt',raw(editor));const delta=difference(before,built);metrics.environment=editor.radiance.diagnostics();metrics.cubeMax=Math.max(...JSON.parse(record.captures).payload.captures[0].cube.rgb);metrics.wall={emissive:wallMaterial.emissive.toArray(),intensity:wallMaterial.emissiveIntensity};metrics.receiver=editor.nodes.get('receiver').getObjectByProperty('isMesh',true).material.metalness
+ check('local reflection changes actual final framebuffer',delta.changedPixels>10&&delta.maxDelta>4,delta)
+ check('built optical resources valid',editor.radiance.diagnostics().environment?.capturesValid&&editor.radiance.diagnostics().environment?.visibilityValid)
+ const epoch=editor.radiance.diagnostics().context.spatialEpoch
+ const mountedEvent=project.objects.find(node=>node.id===event.id)
+ mountedEvent.position=[15,0,0]
+ editor.syncObject(event.id)
+ const movedEvent=pixels(editor),afterEvent=editor.radiance.diagnostics()
+ check('moving a logical event preserves the optical epoch, captures and scene pixels',
+   afterEvent.context.spatialEpoch===epoch&&afterEvent.environmentConfigured&&afterEvent.environment?.capturesValid&&difference(built,movedEvent).maxDelta<=2,
+   {epoch,after:afterEvent.context.spatialEpoch,difference:difference(built,movedEvent)})
+ const manager=createGameManager();manager.player='none';assignSceneGameManager(manager.id)
+ const {meta,scene}=splitProject(project,editor.serializeTerrain()),pkg=await readPackage(await writePackage({data:meta,scenes:[{id:meta.activeSceneId,name:'QA',data:scene}],files:new Map([['qa-hdr',hdr],['qa-texture',bytes]])}))
+ packageHost=createPackageHost({pkg,storage:localStorage});runtime=new SceneGraph(document.getElementById('runtime'),packageHost);await packageHost.attach(runtime)
+ await Promise.all([...runtime.resources.mapLoading.values()]);await runtime.radiance.prepareScene(true)
+ const runtimeWall=runtime.nodes.get('wall').getObjectByProperty('isMesh',true)
+ check('package reconstructs distinct native mesh and same texture content',uuid!==runtimeWall.uuid&&wallMaterial.map.userData.radianceContentSHA256===runtimeWall.material.map.userData.radianceContentSHA256)
+ const restored=runtime.radiance.diagnostics();const dep=(graph)=>[...captureHostSpatial(graph).receivers].filter(([,v])=>v.mobility!=='Movable').map(([m,v])=>captureDependencyRecord(m,true,m.material.envMap,v.id));metrics.deps={editor:dep(editor),runtime:dep(runtime)};metrics.registry={editor:{sky:initial.lights.getSky(),captures:initial.reflections.list(),shadows:initial.shadows.configurationKey(),shadowPlan:initial.shadows.capturePlan()},runtime:{sky:(await runtime.radiance.prepare()).lights.getSky(),captures:(await runtime.radiance.prepare()).reflections.list(),shadows:(await runtime.radiance.prepare()).shadows.configurationKey(),shadowPlan:(await runtime.radiance.prepare()).shadows.capturePlan()}};metrics.runtimeError=restored.environmentError;check('package restores visibility and real capture without rebuilding',restored.environment?.capturesValid&&restored.environment?.visibilityValid&&restored.environment?.captureImports===1&&restored.environment?.captureBuilds===0,restored.environment)
+ const packed=save('package',pixels(runtime));save('rawPackage',raw(runtime));metrics.packageDraw={diag:runtime.radiance.diagnostics(),camera:runtime.vp.camera.matrixWorld.elements.slice(),projection:runtime.vp.camera.projectionMatrix.elements.slice(),render:runtime.host.project.render};check('package reflection contributes actual framebuffer',difference(before,packed).changedPixels>10,difference(before,packed))
+ packageHost.project.environment.radianceEnvironment=JSON.stringify({...record,captures:'invalid capture archive'})
+ await runtime.radiance.prepareScene(true);const rejected=runtime.radiance.diagnostics();check('corrupted capture does not erase valid visibility',!!rejected.environmentError&&rejected.environment?.visibilityValid&&!rejected.environment?.capturesValid&&rejected.environment?.residentCaptures===0,rejected.environment)
+ const stripped=save('rejected',pixels(runtime));save('rawRejected',raw(runtime));metrics.rejectedDraw=runtime.radiance.diagnostics();check('isolated reflection contribution in same runtime world',difference(packed,stripped).changedPixels>10,difference(packed,stripped))
+ packageHost.project.environment.radianceEnvironment=archive;await runtime.radiance.prepareScene(true);check('valid archive can be restored again',runtime.radiance.diagnostics().environment?.capturesValid)
+ check('restored pixels are stable',difference(packed,pixels(runtime)).maxDelta<=2,difference(packed,pixels(runtime)))
+ if(query.get('standalone')==='1'){
+   scene.objects.push(makeObject('camera',undefined,{id:'qa-camera',position:[0,0,2.4],props:{main:true,fov:70}}));meta.game.title='Radiance parity'
+   const encode=bytes=>{let value='';for(let offset=0;offset<bytes.length;offset+=16384)value+=String.fromCharCode(...bytes.subarray(offset,offset+16384));return btoa(value)}
+   const options={data:meta,scenes:[{id:meta.activeSceneId,name:'QA',data:scene}],files:new Map([['qa-hdr',hdr],['qa-texture',bytes]])}
+   packages.withCapture=encode(await writePackage(options));scene.environment.radianceEnvironment=JSON.stringify({...record,captures:null});packages.withoutCapture=encode(await writePackage(options))
+ }
+ image.close()
+}catch(error){failure=String(error.stack||error)}finally{
+ for(const [name,resource] of [['runtime',runtime],['packageHost',packageHost],['terrain',terrain],['editor',editor]]){try{resource?.dispose()}catch(error){cleanup.push({name,error:String(error)})}}
+ checks.push({name:'cleanup',pass:cleanup.length===0,detail:cleanup})
+ out.textContent=JSON.stringify({pass:!failure&&cleanup.length===0,checks,error:failure,renderer:device,frames,metrics,packages});out.dataset.pass=String(!failure&&cleanup.length===0)
+}
+</script></body></html>

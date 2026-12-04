@@ -1,0 +1,149 @@
+{
+  "base": "CENTURY_ENGINE_MATERIALS_S02_G001_CORR002_PARTIAL_SOURCE_BASELINE.zip",
+  "baseSha256": "2491b6964214af5d09c831712fd360d175d6ba2219b16f8bcd8019a12fb9a061",
+  "modified": [
+    {
+      "path": "scripts/qa-suites.json",
+      "before": "2ce862a4b113ba1e720f13cec68764dcbc85739d5f3d8b59eff8d4c65a0e7dff",
+      "after": "682c779d6fd3e193ac4f60c4d788b6c4406c3e52437f9af085547d6d05d3e12b"
+    },
+    {
+      "path": "scripts/test-model-material-inspector-ux-electron.mjs",
+      "before": "0f5ed7c27aefb4787e24534991449049b374e1ddc0077ffa758a5f88989f6ffa",
+      "after": "c071eee8c400d6a14c126532946d165da2889cb0fae9a494513673ed5e7ed5f6"
+    },
+    {
+      "path": "src/components/Inspector.vue",
+      "before": "65a4a60bcb06c94f09b20df5f6cfd5a22d1d285ef75413004f048a3dd94e262a",
+      "after": "270cfab9a959f9aa6b94ff7666ee664c7730db900d9df75bb5feb46e8a4236d6"
+    },
+    {
+      "path": "src/components/InspectorDock.vue",
+      "before": "d6bdab823c2852a42f0511d67951078608d68840920a4ced452f0644e59a0ede",
+      "after": "b58b145bb2c27e155ee7f01b1857a898b7dcb28a7f779ea4d4e5eb8416ea20ce"
+    },
+    {
+      "path": "src/components/MaterialSection.vue",
+      "before": "a574080569dfae50589c0adc0353dc1376c018e1f857931c7b6cf4025e22a646",
+      "after": "7d94f29d1686f628d177a47a046d5c4b0f717e34bba8ef09021b041673bc073e"
+    },
+    {
+      "path": "src/components/MaterialShader.vue",
+      "before": "bf5060e6792781a5cc6de5ae0c810c3717d320053b4826b372aa3846375a865e",
+      "after": "68703e71f97653cd19a1a2670439e4f08f93d1502c354c41fa4ee18a83201083"
+    },
+    {
+      "path": "src/components/ProjectPanel.vue",
+      "before": "84d2c70e6bc9c39ce5b4b10515c03b1d1db460dec51eb2272d6b952d6f702c61",
+      "after": "6e67752641e458e922748994c6eec92a9d434cbc2966b4f4eed3a7f3912c75b8"
+    },
+    {
+      "path": "src/core/state/assets.js",
+      "before": "8712f5ca39f6244564635212742f6d31a61561c495f0082212108a28e6c691f9",
+      "after": "88b62fa60b1975dd06c603506c4631b15b6d3c7f78c3b8280c873016f6912780"
+    },
+    {
+      "path": "src/core/state/filesystem.js",
+      "before": "223356cfda8bb4cfff0cfa6dd10797a7d9591b62dc0a0fbeb94d5fcb51fdc741",
+      "after": "76b4b0b13854d113cabc68fd6863a750caf6f81cb51a5a294f194131d9def0b3"
+    },
+    {
+      "path": "src/core/state/history.js",
+      "before": "0cc02d4c092d6414d2862ce165b542521bd119f2ce1c7b9fbac1de91eddfeb03",
+      "after": "b8e72d00b60a3358b6b0a2c7f548cceb6dd5d5d7f412e25b807edbdeb634b9cf"
+    },
+    {
+      "path": "src/core/state/shaders.js",
+      "before": "a43a4e583404147afcabb85c249de7b687a48bf18179320068cb5c568739be17",
+      "after": "a24688e18148774e2283e32c398e3d688b3ddcfb179132fbbb0eaea0f5fab5a3"
+    },
+    {
+      "path": "src/engine/runtime/radiance/environment-session.js",
+      "before": "0ee0180aba2bdfa890f937f377eaba1eeb2d41cc73cbcdb2e0a50e0649e33f6a",
+      "after": "9bff9c38ccc50bba68ca1e4a36e6f43d471154912d8a8eba8d7f557a039128ba"
+    },
+    {
+      "path": "src/engine/runtime/radiance/public-api.ts",
+      "before": "9e573363f263c69bd7a14ab2cbfc510fdf01c2e9fa04111be9e69fedfa205ed8",
+      "after": "4fc9d6078c20a3526ff516af65698ee3a98b0e2f6d07132a7b413c17575b71c2"
+    },
+    {
+      "path": "src/engine/runtime/render/material-resource.js",
+      "before": "8d2fd3a0e64031093df3099f6399d40e2b96d3ef5d8dcdd9e8f238803c167ef7",
+      "after": "1d1eec42d8880a1ab7c2cf692493fbc1ba5aab59eafc4876254d8a849a8e8590"
+    }
+  ],
+  "added": [
+    {
+      "path": "docs/architecture/CENTURY-ENGINE-MATERIALS-S02-G001-CORR-003-ASSET-INSPECTOR-SELECTION-AND-TEXTURE-IMPORT-INTEGRITY_CONTRACT.md",
+      "sha256": "987e1c09505dc5918159c7a978f88a061fe540ecadadb63d5226af20d52f4c2a"
+    },
+    {
+      "path": "docs/ledger/CE_ENGINE_MATERIALS_S02_G001_CORR003_LEDGER.xlsx",
+      "sha256": "36667ec70e47603846aaade3788b6d922e6fbd1a05014bc33bcafc71ec34f54a"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/QA.md",
+      "sha256": "1c7c34922601ceec8e7fd0ccbef48ad02d54aae65e48c97105b1c55e23d52ea1"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/build.log",
+      "sha256": "ad93033e7f39a0f04a1ed40edf91f741c64cfbf9fa5ed37ad17f38e46626cd7c"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/corr002-local.log",
+      "sha256": "447dca7c5a4a24e45a33f9832e498295ff9cb50a81155c81aa1a77b78f63f064"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/electron.log",
+      "sha256": "6f617ad085cfaf86efdaa5ce97eb26a8f2feb2c0e924ce3c83a7b186e3ec4683"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/network.log",
+      "sha256": "64e94f5cfa2230fac999af0d455d631e5a9dd47528b2eb8457795bce14c5dbae"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/node.log",
+      "sha256": "527842b425d69999d66e54e7a5f6104a68827b83a86670de6c3ee3b74dd81f4c"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/npm.log",
+      "sha256": "ead7d2cb9935dfb72cdaa68c446f8550b215546f277c70ab9d0135de967677cc"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/qa-transport.log",
+      "sha256": "fc26f5d9c0e2a364151dd92b81e80be9143ce6881f5e712805faaac06a60217a"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-003/syntax.log",
+      "sha256": "d018d3bca08366e826eeb23e5bf8b7620d2e5bfdfe843dab2a29fcbfcd634d6e"
+    },
+    {
+      "path": "scripts/fixtures/editor/asset-inspector-integrity.html",
+      "sha256": "d7f94d62ffcff22615b7479c8daec2dad4273819c949616dd99eb9db9afcd21b"
+    },
+    {
+      "path": "scripts/test-asset-inspector-integrity-electron.mjs",
+      "sha256": "d56eeef52d40f5a3e8c30086a7a06c583395051ba6e2d644adcf23488d3817c3"
+    },
+    {
+      "path": "scripts/test-asset-inspector-integrity.mjs",
+      "sha256": "cc66c5a9545e7ec03e5573992830d84c9e58c431550710f1e758d22f6441dbc5"
+    },
+    {
+      "path": "src/components/AssetInspector.vue",
+      "sha256": "67369fcb5f941710ae05a6cfad4ecdd06da740b4ec61b3afd89a27a217703cee"
+    },
+    {
+      "path": "src/components/ShaderResourceInspector.vue",
+      "sha256": "ee9d70749a767bd15cfb82b3bc3e23fe02620295d6f9b961c9a3a64e58933791"
+    },
+    {
+      "path": "src/engine/runtime/render/environment-texture.js",
+      "sha256": "33a34e1af142431081dda3588ae88dbc4b7cd2e86846a0035a8a99ecbe784068"
+    }
+  ],
+  "deleted": [],
+  "state": "PARTIAL",
+  "radianceUnchanged": 528
+}

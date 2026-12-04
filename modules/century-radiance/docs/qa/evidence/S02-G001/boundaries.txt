@@ -1,0 +1,5 @@
+
+> @century/radiance@0.0.3-s02 verify:imports
+> node tools/CheckBoundaries.mjs
+
+PASS: resolved source imports respect the independent module boundary

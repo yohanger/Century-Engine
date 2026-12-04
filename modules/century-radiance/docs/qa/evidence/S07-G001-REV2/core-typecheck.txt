@@ -1,0 +1,1 @@
+PASS: core strict typecheck (TS 5.8.3 alternative)

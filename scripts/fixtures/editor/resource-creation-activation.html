@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 30/11/2026
+Descripcion del archivo: Comprueba la creación real de recursos en Project y la activación editorial explícita. -->
+<html lang="es"><head><meta charset="utf-8"><title>Creación de recursos</title></head><body><pre id="resource-creation-result">Preparando…</pre><div id="app" style="width:800px;height:500px"></div><script type="module">
+import '/apps/shared/ui/styles.css'
+import {createApp,nextTick,markRaw} from 'vue'
+import ProjectPanel from '/apps/editor/ui/components/ProjectPanel.vue'
+import {store,createProjectData,configureHistory,resetHistory,undo,redo,cancelPendingAutosave,closeShaderEditor,closeUiEditor} from '/apps/authoring/store.js'
+import {allEntries} from '/apps/authoring/project.js'
+import {command} from '/apps/authoring/commands.js'
+import {dialogs} from '/apps/authoring/dialogs.js'
+const out=document.querySelector('#resource-creation-result'),checks=[]
+const check=(name,pass)=>{checks.push({name,pass:!!pass});out.dataset.stage=name;out.dataset.checks=String(checks.length);console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:{name,pass:!!pass}}));if(!pass)throw Error(name)}
+const tick=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
+const tile=()=>document.querySelector('.tile.sel')
+const editorState=()=>JSON.stringify({modal:store.modal,shader:store.shaderEditId,workspace:store.ui.shaderWorkspace,script:store.scriptEditId,ui:store.uiEditId,timeline:store.timelineId,scene:store.project.activeSceneId,view:store.ui.viewTab,bottom:store.prefs.bottomTab,dock:store.prefs.dockLayout})
+const leaves=items=>items.flatMap(it=>it.children?leaves(it.children):it.label?[it]:[])
+async function create(label,kind){
+ store.projFolder='Assets';await tick();const before=editorState(),count=allEntries(store.project,{includeTemporal:true}).filter(e=>e.kind===kind).length
+ document.querySelector('button[aria-label="Crear"]').click();const item=leaves(store.menu.items).find(i=>i.label===label);if(!item)throw Error(label)
+ store.menu=null;const pending=item.run();if(label==='Timeline'){await nextTick();if(!dialogs.list.length)throw Error('Falta diálogo de nombre');dialogs.list.at(-1).done('QA Timeline')}
+ await pending;await tick();const selected=store.projSel,entry=allEntries(store.project,{includeTemporal:true}).find(e=>e.kind===kind&&e.id===selected?.id)
+ check(label+': crea y selecciona una identidad en Project',!!entry&&allEntries(store.project,{includeTemporal:true}).filter(e=>e.kind===kind).length===count+1&&store.projFolder===entry.folder&&(tile()?.querySelector('.lbl')?.textContent.trim()===entry.name||tile()?.querySelector('input.rn')?.value===entry.name.replace(/\.[^.]+$/, '')))
+ check(label+': no cambia editor, documento, escena ni docking',editorState()===before)
+ return entry
+}
+let app
+try{
+ store.locked=false;store.play.on=false;store.edit.on=false;store.project=createProjectData('Resource Creation QA');store.project.objects=[]
+ store.ui.mode='desktop';store.ui.viewTab='scene';store.modal=null;store.shaderEditId=null;store.ui.shaderWorkspace=false;store.uiEditId=null;store.scriptEditId=null;store.timelineId=null;store.projFolder='Assets';store.projSel=null
+ store.editor=markRaw({snapshotTerrain:()=>store.project.terrain,serializeTerrain:()=>store.project.terrain,syncAll(){},syncObject(){},syncEnvironment(){},setSelection(){},restoreTerrain(){},applyView(){},refreshMaterials(){}})
+ configureHistory({save(){},hasDisk:()=>false,markPending(){}});resetHistory()
+ app=createApp(ProjectPanel);app.mount('#app');await tick()
+ const shader=await create('Shader (.glsl)','shader')
+ tile().dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));await tick();check('Doble clic activa el shader seleccionado',store.shaderEditId===shader.id&&store.modal==='shader');closeShaderEditor()
+ const graph=await create('Shader Graph · Material','shader');const graphId=graph.id
+ check('Shader Graph tiene fuente visual y GLSL',!!graph.ref.graph&&typeof graph.ref.code==='string')
+ await create('Shader Graph · Post Processing','shader');const material=await create('Material (.material)','material');
+ const graphContent=JSON.stringify(store.project.shaders.find(s=>s.id===graphId).graph)
+ undo();await tick();check('Undo elimina el material creado sin alterar el grafo',!store.project.materials.some(m=>m.id===material.id)&&JSON.stringify(store.project.shaders.find(s=>s.id===graphId)?.graph)===graphContent)
+ redo();await tick();check('Redo recupera el material por ID y conserva el grafo',store.project.materials.some(m=>m.id===material.id)&&JSON.stringify(store.project.shaders.find(s=>s.id===graphId)?.graph)===graphContent)
+await create('Perfil de post-proceso (.post)','profile');await create('Líquido (.liquid)','liquid');await create('Efecto VFX (.vfx)','vfx');await create('GameManager (.gamemanager)','gamemanager')
+ const ui=await create('Interfaz (.ui)','ui');tile().dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));await tick();check('Doble clic abre interfaz existente',store.uiEditId===ui.id&&store.modal==='ui');closeUiEditor()
+ await create('Timeline','timeline');tile().dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));await tick();check('Doble clic activa Timeline',store.timelineId===store.projSel.id)
+ await create('Script de Nodo (.js)','script');const rename=document.querySelector('input.rn');if(rename){rename.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await tick()}
+ const before=editorState();command('game.shaderGraph').run();await tick();check('Comando principal crea y selecciona sin abrir',store.projSel.kind==='shader'&&!!store.project.shaders.find(s=>s.id===store.projSel.id)?.graph&&editorState()===before)
+ command('game.uidoc').run();await tick();check('Comando principal crea UI sin abrir',store.projSel.kind==='ui'&&editorState()===before)
+ command('game.shader').run();await tick();check('Comando principal crea shader sin abrir',store.projSel.kind==='shader'&&editorState()===before)
+ out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,gl:'ProjectPanel y estado de autoría productivos',checks})
+}catch(error){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(error.stack||error)})}
+finally{cancelPendingAutosave();app?.unmount();store.menu=null}
+</script></body></html>

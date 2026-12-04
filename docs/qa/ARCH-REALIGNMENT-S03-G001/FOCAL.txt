@@ -1,0 +1,74 @@
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs architecture-realignment-gamemode
+
+TAP version 13
+# Subtest: GM3-01: resource shared by maps, private runtime rules and explicit selection
+ok 1 - GM3-01: resource shared by maps, private runtime rules and explicit selection
+  ---
+  duration_ms: 1.686805
+  type: 'test'
+  ...
+# Subtest: GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled
+ok 2 - GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled
+  ---
+  duration_ms: 0.978867
+  type: 'test'
+  ...
+# Subtest: GM3-03: controller confirms only validated physical character and releases it
+ok 3 - GM3-03: controller confirms only validated physical character and releases it
+  ---
+  duration_ms: 0.295405
+  type: 'test'
+  ...
+# Subtest: GM3-04: live scripting rules modify only current GameMode and reject missing authority
+ok 4 - GM3-04: live scripting rules modify only current GameMode and reject missing authority
+  ---
+  duration_ms: 0.293383
+  type: 'test'
+  ...
+# Subtest: GM3-05: authored FPS locomotion consumes run, jump and speed rules
+ok 5 - GM3-05: authored FPS locomotion consumes run, jump and speed rules
+  ---
+  duration_ms: 2.285829
+  type: 'test'
+  ...
+# Subtest: GM3-06: native crouch obeys GameMode and physical shape boundary
+ok 6 - GM3-06: native crouch obeys GameMode and physical shape boundary
+  ---
+  duration_ms: 0.503871
+  type: 'test'
+  ...
+# Subtest: GM3-07: scene exit precedes physical teardown and new scripts start after setup
+ok 7 - GM3-07: scene exit precedes physical teardown and new scripts start after setup
+  ---
+  duration_ms: 0.869522
+  type: 'test'
+  ...
+# Subtest: GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose
+ok 8 - GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose
+  ---
+  duration_ms: 1.06653
+  type: 'test'
+  ...
+# Subtest: GM3-09: one physical authority and no legacy player factory
+ok 9 - GM3-09: one physical authority and no legacy player factory
+  ---
+  duration_ms: 0.835551
+  type: 'test'
+  ...
+# Subtest: GM3-10: save prevalidation preserves native identity and API prefab revision
+ok 10 - GM3-10: save prevalidation preserves native identity and API prefab revision
+  ---
+  duration_ms: 0.858396
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 83.887062

@@ -1,0 +1,875 @@
+{
+  "gate": "CENTURY-ENGINE-RADIANCE-S02-G001-CONT-002-FINAL-CAPABILITY-CONSUMPTION-AND-LENSFLARE-STABILITY",
+  "state": "BLOCKED",
+  "implementation": "PARCIAL",
+  "approval": "PENDIENTE",
+  "counts": {
+    "node": 223,
+    "electron": 7,
+    "graphicalChecks": 237,
+    "tasksPass": 14,
+    "tasksTotal": 15
+  },
+  "runSummaries": {
+    "node": {
+      "run": "2026-12-02T23-40-25-124Z-16b0c1b9",
+      "sourceSha256": "991b1c8597c6c9283520afc9332e208769b27ab64e3e8151cb63ace405326bf3",
+      "sourceFiles": 1825,
+      "sourceDifferences": [],
+      "status": "PASS"
+    },
+    "flare-final": {
+      "run": "2026-12-02T23-41-51-653Z-5b75cf2f",
+      "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+      "sourceFiles": 1825,
+      "sourceDifferences": [],
+      "status": "PASS"
+    },
+    "parity": {
+      "run": "2026-12-02T23-41-59-980Z-957e0b03",
+      "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+      "sourceFiles": 1825,
+      "sourceDifferences": [],
+      "status": "PASS"
+    },
+    "integration": {
+      "run": "2026-12-02T23-42-36-743Z-ed4750e7",
+      "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+      "sourceFiles": 1825,
+      "sourceDifferences": [],
+      "status": "PASS"
+    },
+    "build": {
+      "run": "2026-12-02T23-43-21-085Z-b7bac8b3",
+      "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+      "sourceFiles": 1825,
+      "sourceDifferences": [],
+      "status": "PASS"
+    },
+    "pointer-node": {
+      "run": "2026-12-02T23-44-53-651Z-b2bac1a7",
+      "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+      "sourceFiles": 1825,
+      "sourceDifferences": [],
+      "status": "PASS"
+    },
+    "pointer-electron": {
+      "run": "2026-12-02T23-47-02-063Z-7f2f0643",
+      "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+      "sourceFiles": 1825,
+      "sourceDifferences": [],
+      "status": "PASS"
+    }
+  },
+  "latestCompletedTasks": {
+    "radiance-build": {
+      "run": "2026-12-02T23-42-36-743Z-ed4750e7",
+      "status": "PASS",
+      "reason": null,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-build",
+      "objective": "Compilación de la biblioteca",
+      "backend": null,
+      "durationMs": 1934
+    },
+    "radiance-library-node": {
+      "run": "2026-12-02T23-40-25-124Z-16b0c1b9",
+      "status": "PASS",
+      "counts": {
+        "passed": 105,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-library-regression.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 105,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 105,
+            "topLevel": 105,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-library-node",
+      "objective": "Regresión productiva de la biblioteca",
+      "backend": null,
+      "durationMs": 1089
+    },
+    "radiance-integration": {
+      "run": "2026-12-02T23-40-25-124Z-16b0c1b9",
+      "status": "PASS",
+      "counts": {
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-integration.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 27,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 27,
+            "topLevel": 27,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-integration",
+      "objective": "Regresión de consumidores",
+      "backend": null,
+      "durationMs": 327
+    },
+    "radiance-work-budget": {
+      "run": "2026-12-02T23-40-25-124Z-16b0c1b9",
+      "status": "PASS",
+      "counts": {
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-work-budget.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 8,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-radiance-optical-material.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 3,
+            "topLevel": 3,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-radiance-transport-regression.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 39,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 39,
+            "topLevel": 39,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-work-budget",
+      "objective": "Lightmass y transporte",
+      "backend": null,
+      "durationMs": 9246
+    },
+    "radiance-parity-node": {
+      "run": "2026-12-02T23-40-25-124Z-16b0c1b9",
+      "status": "PASS",
+      "counts": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-parity.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 5,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-parity-node",
+      "objective": "Identidad y archivos",
+      "backend": null,
+      "durationMs": 163
+    },
+    "three-context-ownership-patch": {
+      "run": "2026-12-02T23-41-51-653Z-5b75cf2f",
+      "status": "PASS",
+      "counts": {
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-three-context-ownership-patch.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-three-addon-ownership.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "three-context-ownership-patch",
+      "objective": "Regresión de addons Three.js",
+      "backend": null,
+      "durationMs": 164
+    },
+    "radiance-lensflare-electron": {
+      "run": "2026-12-02T23-41-51-653Z-5b75cf2f",
+      "status": "PASS",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-lensflare-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 37,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "radiance-lensflare-electron/1-test-radiance-lensflare-electron/fixtures/lensflare-edge-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 37,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-lensflare-electron",
+      "objective": "Continuidad del destello y preservación de iluminación intencionada",
+      "backend": "swiftshader",
+      "durationMs": 2594
+    },
+    "radiance-parity-electron": {
+      "run": "2026-12-02T23-41-59-980Z-957e0b03",
+      "status": "PASS",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-parity-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 2,
+            "topLevel": 2,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 37,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "radiance-parity-electron/1-test-radiance-parity-electron/fixtures/radiance-box-parity-result.json",
+            "radiance-parity-electron/1-test-radiance-parity-electron/fixtures/radiance-parity-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 37,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-parity-electron",
+      "objective": "Contribución y persistencia óptica",
+      "backend": "swiftshader",
+      "durationMs": 15072
+    },
+    "radiance-library-environment-electron": {
+      "run": "2026-12-02T23-41-59-980Z-957e0b03",
+      "status": "PASS",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-library-environment-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 32,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "radiance-library-environment-electron/1-test-radiance-library-environment-electron/fixtures/radiance-library-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 32,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-library-environment-electron",
+      "objective": "Contribución óptica de la biblioteca",
+      "backend": "swiftshader",
+      "durationMs": 10610
+    },
+    "radiance-integration-electron": {
+      "run": "2026-12-02T23-42-36-743Z-ed4750e7",
+      "status": "PASS",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-integration-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 74,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "radiance-integration-electron/1-test-radiance-integration-electron/fixtures/radiance-integration-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 74,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-integration-electron",
+      "objective": "Regresión gráfica extensa",
+      "backend": "swiftshader",
+      "durationMs": 26451
+    },
+    "host-build": {
+      "run": "2026-12-02T23-43-21-085Z-b7bac8b3",
+      "status": "PASS",
+      "reason": null,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "host-build",
+      "objective": "Compilación Editor y Runtime",
+      "backend": null,
+      "durationMs": 28674
+    },
+    "mesh-local-view": {
+      "run": "2026-12-02T23-44-53-651Z-b2bac1a7",
+      "status": "PASS",
+      "counts": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-mesh-local-view.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "mesh-local-view",
+      "objective": "Regresión del aislamiento editorial",
+      "backend": null,
+      "durationMs": 76
+    },
+    "mesh-modal-pointer-authority": {
+      "run": "2026-12-02T23-44-53-651Z-b2bac1a7",
+      "status": "PASS",
+      "counts": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-mesh-modal-pointer-authority.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "mesh-modal-pointer-authority",
+      "objective": "Regresión de propiedad del puntero",
+      "backend": null,
+      "durationMs": 3078
+    },
+    "mesh-modal-pointer-authority-electron": {
+      "run": "2026-12-02T23-47-02-063Z-7f2f0643",
+      "status": "PASS",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-mesh-modal-pointer-authority-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 32,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "mesh-modal-pointer-authority-electron/1-test-mesh-modal-pointer-authority-electron/fixtures/mesh-modal-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 32,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "mesh-modal-pointer-authority-electron",
+      "objective": "Regresión nativa de la propiedad del puntero",
+      "backend": "swiftshader",
+      "durationMs": 4611
+    }
+  },
+  "volumeIncomplete": {
+    "run": "2026-12-02T23-44-08-791Z-3bb7a5c1",
+    "firstFixture": "PASS",
+    "firstChecks": 25,
+    "secondFixture": "ENVIRONMENT",
+    "outerExecution": "TIMEOUT",
+    "reason": "Límite externo 40 s; conexión X perdida; no summary final; no se atribuye a defecto de producto.",
+    "previousEvidence": "CORR-001 QA nativo 29 checks; aprobación manual ratificada."
+  },
+  "productionSourceNotes": "La ejecución Node antecede a la ampliación exclusiva del fixture de Lens Flare (diagonales y PNG); producción sin cambios después. No presentar como una única ejecución integral.",
+  "knownWarnings": [
+    "Node Type Stripping experimental",
+    "CSP de Electron y DBus de entorno heredados",
+    "TransformControls de CORR-001 sin diagnóstico aislado"
+  ],
+  "coverageGaps": [
+    "Normal Map y salidas procedurales Shader Graph",
+    "Materiales múltiples, transparencia y receptores deformados/instanciados/agrupados",
+    "Rect Area Light y adaptación incremental integral",
+    "Lens Flare en múltiples fuentes y runtime autónomo; no todos los caminos Forward+",
+    "GPU física, VRAM, hardware objetivo, The Room actual y fuente independiente posterior no disponibles para QA funcional integral",
+    "Advertencia TransformControls pendiente, no se acredita cero advertencias propias"
+  ]
+}

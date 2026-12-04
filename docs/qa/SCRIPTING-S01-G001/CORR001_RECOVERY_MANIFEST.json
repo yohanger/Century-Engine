@@ -1,0 +1,2280 @@
+{
+  "date": "01/12/2026",
+  "status": "IMPLEMENTACIÓN PARCIAL / QA FAIL",
+  "cumulativeBase": {
+    "name": "CENTURY_ENGINE_GAMEPLAY_S01_G001_CONSUMERS_PARTIAL_SOURCE_BASELINE.zip",
+    "sha256": "44d1ed052eb6a44641ba1264ebebf098d1ea7f239477c83a4b06d0bf455387a2",
+    "files": 6150
+  },
+  "incrementalBase": {
+    "name": "CENTURY_SCRIPTING_S01_G001_CORR001_SOURCE_BASELINE.zip",
+    "sha256": "02e21f417cc0a79ef85573ed444f7d946b9973e4e36dc37d984ef839bac44c30",
+    "files": 6356
+  },
+  "sourceFilesExcludingThisManifest": 6455,
+  "deleted": 0,
+  "deltaCumulativeExcludingThisManifest": [
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_CONTINUATION.xlsx",
+      "before": null,
+      "after": "9ed424997efb644f8ba65f5775c4e64cc15103b9cd6ee4f20e848875a630ce3e"
+    },
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_CONTINUITY.xlsx",
+      "before": null,
+      "after": "1ecd74d9748eecab4aeac7d377c31b8191335950e33aecb78b425915c4989cf0"
+    },
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_CORR001.xlsx",
+      "before": null,
+      "after": "60ea03c6852f53fdd6d7291c463bb46e6d18e6aefacaed042eb38f7e74a59657"
+    },
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_CORR001_RECOVERY.xlsx",
+      "before": null,
+      "after": "c17c6987fb7c81f1051af4ee747d1b8635f3e773d0f8a2d9467269d730519183"
+    },
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_TYPED_API_PARTIAL.xlsx",
+      "before": null,
+      "after": "1a6f8b1c324c78839e6c161be4dd9a750aa4d7d651ff13101ef3a1536659fa0f"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-004/EXCEPTIONAL_CLOSURE_TRACEABILITY_332.csv",
+      "before": "c6bda150e1b572285ca33b9c578a05090f23d7f0e2bea20c2f5e0faf2d46a833",
+      "after": "6a8d853b0e816848fc40c1af4723a8045f746b548740787fbcdef7a88ab39acf"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-004/windows-final-consolidation-summary.json",
+      "before": null,
+      "after": "d84dc1345bb8cea2fdc5bb8374bc48872ec626833664edff02850428583df2c3"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CONTINUATION_IMPLEMENTATION.md",
+      "before": null,
+      "after": "804c73efd6a49b54da7b7f9cfabac60222b8165be9605b2c97c9d371ca4b41e6"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CONTINUITY_DOCUMENTARY_MANIFEST.json",
+      "before": null,
+      "after": "bddbb54a798ddb0cbe81a1719f711e22abd71dd44e0c0a3d2f802d5e09be4454"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CONTINUITY_RECONCILIATION.md",
+      "before": null,
+      "after": "0d3844685d33eacdea326e12e61aef97ca47ac127a38831e1f733ffe097fb308"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CORR001_IMPLEMENTATION.md",
+      "before": null,
+      "after": "e871ac8e29eac5a2b1adf745ccd63508a175b6d53881dc75ed6fb83864e903b3"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CORR001_MANIFEST.json",
+      "before": null,
+      "after": "a626390f128cc2bd0d0220fad37f2f3017c3a63008037c120c98ffa270ea5c1e"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CORR001_RECOVERED_ENVIRONMENT.md",
+      "before": null,
+      "after": "7fb7227b15440dc1d3be2d7a94f12d29061afb88db2b73aa706cf3a2e58089ad"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/IMPLEMENTATION_PROGRESS.md",
+      "before": null,
+      "after": "5d4c5899cbaa8f15d60a9c9c2285c27b3b5fa024c97da11f64acb58eed65c9ab"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/PUBLIC_CAPABILITIES_AUDIT.csv",
+      "before": null,
+      "after": "7706882c9f488a5f5784f971554a83fb1ac2f51d9eefd932851a7e79de094c19"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/TYPED_API_CONTINUATION_MANIFEST.json",
+      "before": null,
+      "after": "e81e4a3584250c2d357d3edca306d3973f263eff702b29a5aa4499a675a3058d"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/TYPED_API_PARTIAL_MANIFEST.json",
+      "before": null,
+      "after": "de87886c09c1c6df7a226bea1462bc21c1840b52ff0061300d3f99acac81624f"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab.log",
+      "before": null,
+      "after": "1d419e29c90dd7da446905b80d6cd8999e2a1ef3ccea90a1225f1ebfc53e52f7"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-area-signal-bridge-s05-g001.log",
+      "before": null,
+      "after": "66bfdb54615398e938b2ca4170d1fc9a741de508179ee3ae8de4665c9e83e9b4"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-custom-signals-s04-g001.log",
+      "before": null,
+      "after": "b4a2829902b818a63baa3507b0cd083205c9af15e422b6f802fa86b6ce14105b"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-signals-audio-s02-g001.log",
+      "before": null,
+      "after": "fd75b42b149fffe09b17d46ec72b0f18ff2f2af2ba749d6542493215452e511e"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-signals-native-catalog-s01-g001.log",
+      "before": null,
+      "after": "5bd2dbf4ec6b714090f11afcb16034f3f92b0e76a9f2d1f473abcb3cd8dbbdc7"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-script-intellisense-jsdoc-s06-corr001.log",
+      "before": null,
+      "after": "e6b850a37f609e9f9183adefae7fa8e2229fc3801405e523a36d14bffeecbb34"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/docs-web.log",
+      "before": null,
+      "after": "b9df6ac125e0c091e287a17119a82c51c5d1040c40b44d358b1602ca04eee3fe"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/projection-benchmark.json",
+      "before": null,
+      "after": "2f5d65fdcb067173523b65171c657773ffc30487da8e9f1fbbcf5e86103ecaac"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/corr001-evidence/benchmark-source.txt",
+      "before": null,
+      "after": "0287fa526cf5ba4c80fce386f1e97396b4824f2b7ecbcefb226af7a00791e97a"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/corr001-evidence/benchmark.json",
+      "before": null,
+      "after": "df6df553c86f2c421cb0d0d07cfb419d789553a240f9b3de2996f6cd73236620"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/corr001-evidence/ce_corr_context.log",
+      "before": null,
+      "after": "1bc83e0af647054659cff034274b3d77330b8596f96faf1d060947645d8e72a7"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/corr001-evidence/ce_corr_nested.log",
+      "before": null,
+      "after": "2d651f8906397b01a3d0f4771105118d551c9f7e0f9778b63243328be27cebcd"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/corr001-evidence/ce_corr_signals.log",
+      "before": null,
+      "after": "79b6cb3b41e0eee85a0ad0d49c59e019664b1895e8581eba8a309a2a6910a717"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/corr001-evidence/ce_corr_tree.log",
+      "before": null,
+      "after": "c95c8df26af8c33f4cef7acc6ae48742c078e382fda339fe5295b08ca557eded"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/corr001-evidence/ce_corr_ts.log",
+      "before": null,
+      "after": "e5f047a64c87caabd26f89dac80ff4bf98b4e95a26d916d6e24dc33dc0d2530b"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/corr001-evidence/ce_corr_vsix.log",
+      "before": null,
+      "after": "df9c1969b6d554b87628b84a6d6b562c1efe4b4544bae1a32996d08a84e95d43"
+    },
+    {
+      "path": "docs/referencia/api.md",
+      "before": "c07ee544967b11fb2f51a3d52e1f9a6f7cadc120aec95b4e05edb2a52cf6cc78",
+      "after": "cd093e54a310e6996b8d3b346ab677ba4ff7dd992debe8710a83b97f52a25495"
+    },
+    {
+      "path": "public/docs/content.js",
+      "before": "74ddec9209753218f8634030b66f40d4adce374c213a608b747df6ad160107d8",
+      "after": "e96f5d636d9be8835b2eed117d528cf9e23cb609f69155821ec71322040783e4"
+    },
+    {
+      "path": "scripts/fixtures/editor/documentation-api-s01-g001.html",
+      "before": "e38e4f3ae352bcc19321c65a631aa28e492745a3d94839f065bff7075124d352",
+      "after": "eb33919b29a680bc8f147640c130bbc55b98280b2b1d9ffcc19babcf4e0804d2"
+    },
+    {
+      "path": "scripts/fixtures/editor/node-multiscript-s01-g002.html",
+      "before": "0536a8c0fc245444e2a7640c2ea3a0f676d255a8e3b21586c0ff54ad208964c9",
+      "after": "224440fd1a65f2579c47dfc3afe0cb487fa2b9408fa1535749f6b54b5462d3e5"
+    },
+    {
+      "path": "scripts/fixtures/virtual-ts-path.mjs",
+      "before": null,
+      "after": "5a4d3d1e20a9f1cecb71de98c1a771014ee7c44342e3977c52e521193517f61c"
+    },
+    {
+      "path": "scripts/qa-suites.json",
+      "before": "eaff4da82757c313a12097bfb268da3cb5a3ba7e746361c5b513e9ac8e801be5",
+      "after": "d40dba1c854740de3f3835d8737eb272f8dcadf63e0ca0e46c7a85ee89107253"
+    },
+    {
+      "path": "scripts/sync-extension.mjs",
+      "before": "bde1b07e60093f92840d6f2a7a0f51aaf438066d33723420fec1adcbad722b73",
+      "after": "aeb6227c4deb0bf440d6113ed5856e0138ebf579b6b33931af1926fc56f85f47"
+    },
+    {
+      "path": "scripts/test-architecture-realignment-world-settings.mjs",
+      "before": "889b95b409aed26d26924b19669ea1f23c92b2668bdfd7cbd10b8feafeebdb65",
+      "after": "c24a75a03ffa1fc9e697847546bc9d203d0087bb463ac384feb4a97554b9b307"
+    },
+    {
+      "path": "scripts/test-documentation-api-s01-g001-electron.mjs",
+      "before": "e336a9e96cecf148b63fcbaf52e097de9aa8a35981f8d7c9df0a3065f2533caa",
+      "after": "57ca3c198e2f2c8d1d7b5689706674ece5555ee13704fdc9bb6810dda5b3c119"
+    },
+    {
+      "path": "scripts/test-documentation-api-s01-g001.mjs",
+      "before": "2f662405f8aea0558684a3859db337cd098762fe2e4a719af416cba8f4660e85",
+      "after": "18470269e189a1d3121afed39e917655cc1818983d9c35a775d0a592416a040c"
+    },
+    {
+      "path": "scripts/test-fps-native-player-s16-g003-corr001-node-owner-types.mjs",
+      "before": "808508ef242e9561c8f6f70caebb9a5b1853127e37dbb1c9f4678209e1439add",
+      "after": "afd31b1e56c9aa9c864799414ff3579a23fa215c3836b8976098ebbb74fc16bb"
+    },
+    {
+      "path": "scripts/test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab.mjs",
+      "before": "379d7d53e7f2969418f16bc2f0304da309612cf78980ced28267b2cfc7e997e2",
+      "after": "545f59b531d6be890fa6ce7a54ba4e27e18ff833829152f29b7722bb4042131f"
+    },
+    {
+      "path": "scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "before": "ca0e2f3c38cd3c905960d4901139f4d57b496a2b36d9509013960e9ff46630f1",
+      "after": "8aab845bf9b3ab73b980072b920a95fc369548631ad6b864f34b28fffbca6fe5"
+    },
+    {
+      "path": "scripts/test-node-custom-signals-s04-g001.mjs",
+      "before": "982d947cad36d8d4df12d28a25dfd7b356eeda439a2dbe0f78b7b3ecf23b18b2",
+      "after": "02eaedaa2f620e8629ba736374b80b3ce5959d5265e9ec79921e25ff20bc7189"
+    },
+    {
+      "path": "scripts/test-node-multiscript-electron-s01-g002.mjs",
+      "before": "e22ceba516700b7f26c91e801a0bb2705857ce404aeb9496414c0cb1683b5b2f",
+      "after": "a4357838a23dd0d525b4467bfd3d07799f1da999333446fbc6099ecd44da8677"
+    },
+    {
+      "path": "scripts/test-node-script-s05-g001.mjs",
+      "before": "3b5994bc3a334faa8e83dc960c04e2ead293d501ba8c159bad4b2c3e684c2d0e",
+      "after": "1fc1789b173b86581dcc59d1f038f81562293686dfec50fb24b6f0dff11fb3cb"
+    },
+    {
+      "path": "scripts/test-node-signals-audio-s02-g001.mjs",
+      "before": "16ec6013de164a1f3f4ee37d143b23ad4453da80429752cfbc8d4f5fc3cc7e99",
+      "after": "c57f5f71b3ff75599a8450f37e1a09accc3258577c2e6b86a2a66c97cdcc6597"
+    },
+    {
+      "path": "scripts/test-resource-inspector-g003.mjs",
+      "before": "871586a003f1f5321c09f7571318d95bdb097d5c0b74a7a9d60e153e63e8d140",
+      "after": "02e0528b2ebaba7ff87f8001bdb2b88176521fbc1a0d2cdf6135fa8ed941498f"
+    },
+    {
+      "path": "scripts/test-scene-instancing-g001.mjs",
+      "before": "f00a860ff6eb044348eeebc03c0707129af1c76b40884cd4dc450656548ca22a",
+      "after": "f6bf65669f620b65622655a23ec442c8d3912a5d69607ed3daea51c9f4a27815"
+    },
+    {
+      "path": "scripts/test-script-intellisense-jsdoc-s06-corr001.mjs",
+      "before": "90a85012c077a2c03c351405c2ed6b3c015ad11ee42532cd64d6f5972906ac77",
+      "after": "0769a9b1a704d6247daf5f79d7d4324c8e4849b58804c6e842a6a737565cbb3b"
+    },
+    {
+      "path": "scripts/test-typed-node-api-context.mjs",
+      "before": null,
+      "after": "afaff556d97fe75ee4c70bee94a2f7600b05debe7a30abbe405260a1e72e9661"
+    },
+    {
+      "path": "scripts/test-typed-node-api-runtime.mjs",
+      "before": null,
+      "after": "7e45df4bd6181a5c730b61a84767ec2e67c4c8c2baaf5d20173e5ee87b1b28eb"
+    },
+    {
+      "path": "scripts/test-typed-node-api-scripting.mjs",
+      "before": null,
+      "after": "a8933a11f4335655835f3480b9ff9a7a59329aba4ca5d6721490a8a361941390"
+    },
+    {
+      "path": "scripts/test-typed-node-api-typescript.mjs",
+      "before": null,
+      "after": "d8db45d9bd7a8f3628587d8206b310cee4fcc347c5e26979ab0653ad5bffa2ea"
+    },
+    {
+      "path": "scripts/test-vscode-project-workspace-s01-g001.mjs",
+      "before": "86af8b4ed69d235e02da8731cb4b129109787c256a7cfcfd70d0d18c9a6a1ebd",
+      "after": "887a56a6b328e792bc1ffbfc7b68790a920d6c47c073e8b55219f9f8782579aa"
+    },
+    {
+      "path": "src/components/ScriptEditor.vue",
+      "before": "f98b61cc5c33639011c44d1014c78dcb9c8d2a957c90c5bf451886c4f227d137",
+      "after": "9260f7fba633adc46c2d10c9c3e73cdabe6197ea3122999a3a12fd42586b26da"
+    },
+    {
+      "path": "src/core/editor/analysis.js",
+      "before": "4940077e25615ab23caeadd1dfe9adf72d6bdd43efc57875f177a80678a37be1",
+      "after": "6e6e6969865211cdbaea2686db0edfc1118529c833917ea7a2e8e6e145e61c07"
+    },
+    {
+      "path": "src/core/editor/jsintel.js",
+      "before": "8805a9d9338eae2673e506d59762b67a2049aec0482a29dda277ffaf6fe159de",
+      "after": "f2387d863036dec3e5059c4bd0332f8ce78791331f682e0590b046f8e67f0809"
+    },
+    {
+      "path": "src/core/editor/types-dts.js",
+      "before": "beb853df39384dcb509b62c96fc9517053ea52e6d5227ff926d62b2da628fa0f",
+      "after": "e9274e2ea8710e9879ab47fee5b002561aedefc34bc2ca57ff307139dd3e83c0"
+    },
+    {
+      "path": "src/core/editor/types.js",
+      "before": "b090dccad1445514285eadc1622d39723915d1ec93a654270b43a52170ba2488",
+      "after": "8b07b520870f4b10ce87078f6123f85e017d06ef712d44b0b805f3c6b68226a6"
+    },
+    {
+      "path": "src/core/events/game-api.d.ts",
+      "before": "e05e8f98f307dfb1e6bfed31cecfa053588ec9b455f0958cfd22c5756e089e46",
+      "after": "05be458f0a1cc99feb99504f38d771dc05345a1373a2adc9970594cfa6a52850"
+    },
+    {
+      "path": "src/core/events/node-handle-types.js",
+      "before": null,
+      "after": "260b54b2b797da7c248bf0ae03a7a83af6d326c85abb0a1dee678a2de4bbd4ea"
+    },
+    {
+      "path": "src/core/state/vscode.js",
+      "before": "280b1246003395e4684d36217040008da51d5fc2c5c210d610baf4ec7f6239c1",
+      "after": "cf9a17a154a10a7ec3567fe92b7b03176ed9c5d617d7464b3cfb931e8993dacd"
+    },
+    {
+      "path": "src/core/vscode/files.js",
+      "before": "16fb71f0021ee4d6c4dc1156c2e5b5ce4bee9414ff54ccfc07572344ee59014f",
+      "after": "87b0224a09a351b83638abca233dc88ba736e164b3f7cc8ef55ccf3564b02812"
+    },
+    {
+      "path": "src/engine/runtime/events/play-nodes.js",
+      "before": "6e338a95d065225059c95dd5408774d70f6a5cbcd4f3411f0dae315b17bdad2d",
+      "after": "072b27b0557d07f1ac2c231b690ea446588245026ee371a6af10d3f227d41b34"
+    },
+    {
+      "path": "src/engine/runtime/scene/instance-tree.js",
+      "before": null,
+      "after": "0d4bf1bf15d235108bf0ec1e2849fdd1ff30dc2a3f14fa13957d46ca27f1895c"
+    },
+    {
+      "path": "src/engine/runtime/scene/instances.js",
+      "before": "6c402dd0bea4adc7df1802554fb549be82e522dbef0369425aa59f0c4cd1e174",
+      "after": "7959126fcdedf80f9b6b08caa776732e1e2c3877eda9fdbf6054ad3d83bf4734"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/baseline-regressions.log",
+      "before": null,
+      "after": "5979a4f328561979692816fcc147a84c31ed1e627f07842db40336450121c6f2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/docs-generation.log",
+      "before": null,
+      "after": "7b54e64057baac074f933590c8bea37116f83eb6fecdce9d885687100eb1a1e7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/docs-web-environment.log",
+      "before": null,
+      "after": "b9df6ac125e0c091e287a17119a82c51c5d1040c40b44d358b1602ca04eee3fe"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/profile-list.log",
+      "before": null,
+      "after": "58462c8bdbc81e0ff0ee5ca9defa8efea024e390390875148e5a670ddf136fd2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/run.log",
+      "before": null,
+      "after": "854d3a051a0775e47191bcb48e67615de12c0980dc7d40907f79afbf33024c8e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "36f52f57e29d364dbfa0b9b52995a5de206e3cd4dff36dd2908480f922cf6522"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "3d527ce054b6ecee2896c6468d9de30c2fc955f89a0bdeeba316fe998f837527"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "6ac84cb188534a82dd164232aa1a331fe64e59358dc9cb053b08a09fdc7e426c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "1cba4ab33b0ce6ad336ccb78d5b9b54b1b6f66b2be4571b991ed7741e99945cc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "dd89b5804b7ba1344e2aafb1bef6cf3cb449311aa3fadce5609dd9f00caafe5e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "ca0c6263a476e308d76031789041cb606369b911e41d3a6a1d35b93dcbf06b6b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "d36779827b2f07418c74812b926002f21de3a7382cebbab686fab25edf08bc6f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "76d499b80967c796f999a28aaf2a4b327e55354c4c9570fadc6a64930d8aedf1"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "4c431b317ba287728dffb6412d80f587f2c277a932813294e6b1202c29132624"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "1bea5b304f04ca9bba35b17d72136b56a985c25252b18de50b6b5435cbce63be"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "e7cf24a2e7cd3cddf93a75e54b8f8c8c75201b09382b26d934d7f165a9994227"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "4b38f0202e36ea512f91f9fc43e2d3fc14a79820fe63b66bc5865f687e456e51"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "14edc1ea8401196e4d3272d06b04432640f09adb35b3bd85bb4a3743551069ea"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "4ce01b3d02f7afd56fd3d0634b0e8eb10b4b4f70857f4634fed128a0b6319e62"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/summary.json",
+      "before": null,
+      "after": "e6b3b7f02db5379f4270f079257a91be814b2195c45d86c338550ba4665c5510"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/typescript-declarations.log",
+      "before": null,
+      "after": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/typescript-version.log",
+      "before": null,
+      "after": "9265ac58ff367868abd52fc852ecff28622facad715e3c3a0fcf92c4ca2d86e2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/run.log",
+      "before": null,
+      "after": "d7e05987abf26c204629d662aafbb3fa9e3fa9bcc05150ff338433ca7d3ed3eb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "397faa5f634dcc37a9958977670ee60cf1d7234ca6db773d658840cf7ab0b8d8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "3b7c13ffe5db952be78520329d3f678ef48cba11fa11e7d48907a1b7fb39e16e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "faf36b4799b9597a430a93f1b8b91fd25359a5c9a04fa13734bb3b4e0fe31663"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "0f8d972fc9ece6f11e8931b5537761c5f0eb41e08e3f338fad831d2b117ef7f3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "96500f0488d09e94c47d55bcfc562639d4fe996ff7da55e4e44f71a9e2ab8911"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "beecef2f4481389a018489760c7f0e240b22955c14529a39608818830bd9bf24"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "4e8f897dec3ada807c7c9026735feaa2ac89c8a055f6a8dcee387a18e4844535"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "a43f912132959668b3dfe88994e1fac01c8f6bc9a97cc866ef9e9aa45f8eea2e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "0fc08638de260b9e1baa0800ead7e20b15587cd262c331450a48da891775e7b7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "698a225ff568a75d65debd0cbfd9af4e28889722ab9add484cd8281c8cb109f9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "7aa347a600d4b7e461d9ac09d5e8798242ea19ac2a96b5bd455864696b4230d2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "4fdeb5ab9e57cc6033847f074e35eff108a11567dbd716d9c6042c25fb57c268"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "631478f1cbc840a80beb7ec556ede49caa5f9e8a5d0b0a776480ec2b11d2663d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "6b4e508534290589591b8e6d724c4d2bcebd51842e41df750bedb4aa6105e4fd"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "9726aa9aadb7277c6b889a429f8f2f02d0b3d2263067bfb9d5cfa8da3dd190b3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "cfb4b5875b1f01b982a7dba21a1019f0edc8fb39f7e91f3cae3d96705333d2a6"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "2b0e02e08153156dd60618f8f4f6bff575c8ad96eb22f768881d7c2c85ff4afa"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "cef9857f48f97d0d8c9a1aa715d84291dbbce6c3320370f7281dbc05fd84be76"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "bd12fc20fe81d675b99c2b2eb69a9cd9b8b76cbb010cc8f9cf5ef29fcd207e06"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "4fca26387b6ee9b9d9d0b276017b0dc68ec1337c28caa67c5ca44a7062e1f9b2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "e7853a46bd4e490c7a40150b53a4a340cf48fb3b0db6a91fb22f216f52017274"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "8564a49de862553a3a1b8963d3a0318f33c4a82fc4f8a18359576002f5f91f5f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "207936d4d7a4db86ff74d3f70d4dea2c947ed6eefc3b469edb571d031e171e66"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/summary.json",
+      "before": null,
+      "after": "71d09466538953b33b221e20a42374aa1b713edd18441ef7ebe9b88546eca5bb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/run.log",
+      "before": null,
+      "after": "b416898e1307a0f15a62a7a7c6e299a6831978360dd31fb05f70cc44244a5b86"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "fd4fce329150800c1c0dcbfc4709d1dcc62ad6a472d7e1976b5601b26b3e1ab0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "ea33fe343fa3901a2db00dfbbbddb5f94fa283a39a8da60766c215dbe3ff7a20"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "899ef8979319f4eacc5426a1590ce6fa28dc4c255c95f3c8d5f468795d3b35ad"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "8b8df679c41f9593b0ad7f5e74883d13ac73ddf220cf19771de7549e47a41951"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "2b488b6a3001211c1f9c1cfea65ddc596a49780820cad46ac7052f7cb83d2e3d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "dc67471f15fd5325322e017f0d838fc206ca2975bc6ef117b4c4ae4abc785f04"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "f7e8bad41fbd12a8c8c6ea76c507a79d1c230177c72fdbc44f6f8dfa5a146510"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "12d346de9413ac7c4ed517497515636b5a7b8559a7991092d5409f9b7ec0c586"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "ddb508acbf12cf250c4d0fcd83b2394c99e4b22506dd82307845e129f88e2aa2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "059d21be39f4e0b38edb8787da1676e1290d9d89ff91d74d90b4c6cab87b9915"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "538bc56fb763fbe36e0d4b0daa3ff9d73e0df7ec17600c18638c5cf9b8ede588"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "6f250b002cf232e67f8a3f5f3171b993db5765062b8d1dad1173b1b244bbaa65"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "dad4b996519467e0f6543de28880f5bbdfba2f9a91c674545e5589fa65115ca0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "cfccbe5862e818eb855ad7a371c1adb5dd6b6bc845954adb8a69973aed57c784"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "ec0fe9230110bb0db28b9ea4d1b1d1a645d9ad4308cb7557632260f8212334d9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "96989e1ac910c47646e27f3250647472f81d84633dea56ab8226224c23298228"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "c7d6b9aa5777a169013f24f366df773d591a01a76f8e0b5718a87386439c469a"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "5bb53800b448fb168e47f9ff5487393b654e53c74898f1c2873edde3757336f4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "8c1a9166381072905501797de273ef7a198004935bd3e92f240a5a31a88e45c7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "74e937e94f92610edb2dd34e856932adeb460802622a990e17c43996b98520e9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "8b5e5c2363f58070be4df1537937963c482e5a70ec02caa8506e50573d0e56a2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "93288262ad9e170f969f09a3c883d45f2e871b7a81f0295c87453be1732a4304"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "3cc963b528ee1eb00410df9d35900b12fd96adb8cc42d26b99a89afe8102eafb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/summary.json",
+      "before": null,
+      "after": "f4980af06cec93bd8739e297ed0d9092a0fc3f0d3be8cda2ea825cd2ac8c9870"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/host-build/suite.log",
+      "before": null,
+      "after": "5efe975365064a3d1d10dbc6d4a4722f1bcaa6b9ed4b8020c530c1512f4a5968"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/run.log",
+      "before": null,
+      "after": "7f7bdc1ef391f4ee6cf9a2d33ac186f2cc26832b7c4c381c79c0a2b68771ac18"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "4b41fc662cb1e1c1440103f085138fb1195faf288852d622adf41fd68650dc56"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "afe52e91bfd1dfe89a596abd2b012e35b3bb1e8c39cedb0cea57ceed8f4fd7b5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "2778243469ea1baf78629b9f9e3c20f4b20b480b3d50d6b10ba48ecb1b8689a3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/cases.json",
+      "before": null,
+      "after": "3fc0b014c573b42989445b98f9953573a43b0fd97fa15e91994a1aa72c4717e8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/fixtures/script-intellisense-s06-result.json",
+      "before": null,
+      "after": "31aeff4ac4944c60f597fd9fa732aeabfc224209fc212b18875c08c359281cb1"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/cases.json",
+      "before": null,
+      "after": "68ebc6430b78f9c48e8f6c8cedcf8759ebd1731bb9a032d7e3eba2fbb8375229"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/fixtures/vscode-extension-result.json",
+      "before": null,
+      "after": "ead7b69d69d1d044b882ae3dcb15ddd3d103451fecf23df68b65cf56380dec1a"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "adcfa7b9989cca68736d5d0ae5cf7ca35d70bbf89629ae03ee44ea27921379a4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "d84c4b1b26c1cb8eb1c94786f4bc0c681f8b6b2afb49d95983b726f7ece69fbe"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "c5ab0abac1f563cd29cc07eac465229985c5c7ff20e7682756aedd4396253094"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "fda8dddaf343616284750b4f69aed387a852ff09094bd1c5d9a8e90605c8c8d2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "837549fc38e1291b2b73db93011d4d933b6d8d02c734ce33f984f7698ec8391a"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "29b78de2f257d7f251b5b1642f2d94d8d3e4055ce5b738350456d9efa096fd99"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/6-test-vscode-project-workspace-s01-g001/cases.json",
+      "before": null,
+      "after": "7e590214f3ed43d95a629245040054dc8effecfb1ce0992a48862457ec2ea04c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "07c89829f7a4007a16b02d3aa7bf983f24cec02225d163b04d2c8dc2b4c4899f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "dc9dc1f5fb1cc30e9c18754df0253d8b4ff454a74164045c3db53a9ed67b3655"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "a61f2588ff300bbd337f1db0611534aa2be6dbe0a947d1caa53687e96203a535"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "4c091851d7ce1c04db650d3d6132b51a68f6ce30877f90a95b4ee72ced4531dc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/2-test-generic-gameplay-character-jolt/cases.json",
+      "before": null,
+      "after": "9b0fc7402e36e0ac8cf6c0a1378ac97852e99860810fe19793c2d8558a87c351"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "e1d2a4bbedf249de0b27a6ecec287594784079a24b0c3c622eea0bfee5c06597"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "4f1afe258234327127cddfcf11537339e4549188491e381dcaaa3773d9255b3d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "18b1c5f614f5812e6f3b9cc16937d7f4c09a1ae6220be5243ead64d70600b9e1"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "4ed9ba46ea50b373030af01869369635694b32f1dafa83351ea46bc87e416a0d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "ff560f420d5b3ee67e179d814566191d7b7f6c77712f16b380ab96878ff72912"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "aef5180678551b1208e0bc63fcf41881ae1c4b432e233c7cc02b0d865b43c141"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "1d0434b3d46561aa1d2d39ff9a9f59ddf3dc1169ad40fcbf948958cb98aaab22"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "94753162f342f212a8753bb87150897a394cbdcb5fff37a22d6a8ce1f3994014"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "d78eac1a7965ef6224152bc90f6e987cbe0140e8e33dc8708d45b4afc580cb6f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "b6d64b3ce645dd41f36c1f3df4fca18edc969fc95b55b132a8ad3e2828760b95"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "b409b75f77dc1933e9cfae77c77c10e0dc8d59ccadbe9ce58ebc36b752e53795"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-41-14-352Z-d5520d72/summary.json",
+      "before": null,
+      "after": "62a6ae63a73894cecb822c2e26fd56a0d522dbabe2d78692d631e733c72f1569"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/run.log",
+      "before": null,
+      "after": "c4c0968fdf002fa8f1965bdd33b764b5bddf210ae6b14f5198cee7b8a1277ee7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "af70aa130de50fbfdc97b109ccd9f1f2860bccb91f0a6f08c77880dd8f8c4061"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "7bd4269e6bc8fb5bcd9804572d35d95866aa84bc3e53acdc6e446c7fcf82b320"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "8aeba8f8d09678f7f3a7bdbe43e485d1cdba556ce43aba665eff2c5f9437c1f8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "5e30d757da468c3465a5fd238a367617ed145720ffa2f24646cdfdafb5e68308"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/10-test-resource-inspector-g003/cases.json",
+      "before": null,
+      "after": "71ea3f5a00b7c9941011f4d1cae3173771be266e781ae5db35962082de2fbd3a"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "afbde4a8425260e92f79577eee03d8dd557b2fb19aa12bc134057a719eb6b718"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "9807a82afbc3d26ba26be4f475de7e704b9d4cf48251cc047c896288e212de97"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "812d05b97affa8c056553e0d65e81289fa2a0e46452df6ea5d271dceaa76ed1b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "172c02befff8b7e3c2b069751aa39b1dbc51defb69fcd88fb27209923f6682f7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "07e0c312eb0a885a84fdd715b084af4b010308ef736fe5d5105a54c36c40bd40"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "5ac39337e9abf317a6871cb8702a2b42f481d8b60e82a1b44fcb91377712f6fd"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/9-test-architecture-realignment-world-settings/cases.json",
+      "before": null,
+      "after": "a8e1ed1ea7936903576f00b3c2bcffa01c42963b2b31a1c0d4df3fcbc808c604"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "eec0cd6c44510abe66edccaf2706e24dd9d2646fe99e0126de1061af798b3cae"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "5c21b410ae7118be4cab91b67f0d416789e3247bb45e721ef3af55fe68baee47"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "68778c7a4c02dceec6172a1f21a70881feb56060f97cb8948decbc6553029c35"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "c72f2ce73a847a3090c7995b03fd35e8315776fca1356f56a0ff17e8ce961134"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "bb9fee04a9570cfd5745b655fcb4b07db7fa48664576b839101b8a68d6d22876"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "4de2f3a693a0b411c8442b957baf53d27eb44bb13fbe86f1035ed02654af79d0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "b2b095066c2993b68171dbed126174b40322ccd077b0276ab7f245a9400f1539"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "df46bf6f2b5a485b0f4636010ed3d503fc494b091b4c2e0fa7256a9ded3fb8f4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "24a1fc54fc110af3a4d16ac1cb81d4f562724a4c63c4da445d76ec8708496665"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "b871e4e680d423ceaa7cfb1fda102e4eebb37994faed463351068dbaa1f764ef"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "dd9c62f5837ad0271e07b2c8da7a117900c88115d06aa66b3facd864edad58fc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "b4fa60ef6f9c1c45f30d52a0966ec40c6f0572963776a7c9e387bc4cf7977170"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "1d8f35ed3b417477149f338ee01f2d0f9eeea380a4c254b340a9ede668a3a979"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-00-34-177Z-9e7a195a/summary.json",
+      "before": null,
+      "after": "f73106902e3c6665deb51388e5bebfe6162e883fa54c14fb8897388c93f65f3f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/run.log",
+      "before": null,
+      "after": "502b431762f8d01609e876fb8bb8506a4b0ce60020acc9cfc578b23e91ef4cc3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "de656a36f3d231b28d89ba4292a976577f4bdb7d07306836954bfcc303768478"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "84bbde8eb4a0c51f97a54b91f2fd6d1d7678d339d70ad0ae1e823726d5c5c5f6"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "7bb7e43c98cd79dbd5b9e8ebaf674aeafea1f32fa9d982b3df9c540afb35da9c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "678b8aa0002b3b14bc0ebbcbf16699d0866af5d6a5a12356d914fcd280ba24e2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/10-test-resource-inspector-g003/cases.json",
+      "before": null,
+      "after": "269d1dfd2c74685ab07bf726aa09acbf9aea7864b9458d94176b8ee98ac6346c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "062bb18b5c510c1e023e94c791c325e2e7dfe76ef7f4e7c83a210f709c84c191"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "9f18ffe6ad3b40dd2ec67976b3a6bd01578d284c432a2c63f295219282740639"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "907ebc5c829348a991ea13941113f1e857b93a2743791b50ec402407064a0b97"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "948903530036c08e1a94c0785753e7f2a7214433567858cad39157d48ae4a674"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "20e2c9cef7f4d5f81acd562e2cee300e7bd44361c764d199772002bee36630e2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "a55ef07e085dcf13bf660529825d502d2b3d944fa14320dbdef38d6981ef7bbe"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/9-test-architecture-realignment-world-settings/cases.json",
+      "before": null,
+      "after": "76f8ec2486ebae7e6890fd00a036b2640e6c6fda3dec70cfb8a5f2b782270b56"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "b698c3748f1b81179f3ab1e5aaf439af745eafd3180afd6f5320e6a07ded9193"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "f5dac35bc6e1df0c852c063bc8faf9cc52777ca3f4af7b5e4e76bb98973495eb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "a12b773ae40b0e894a6f5892beee1d6ead12e9cc3b85a52c2d598559307a07e8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "b9beafeab8d31b54030881d33d845e1ce0c4040ca73cb793b242341441f5ec95"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "9d9f0eaf88e82b750201d6ec8bd00522e62f7e2195b23fef7d01d31618175015"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "19feb2fbb17ce999cf1653bb62e716c72196e02a3c9fbc4f0a9c997868b9dbc0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "09083f8f1ea6cfaada93d8cef864931e8c0d0f8b10bad14583c4bc91f922aed7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "34c0766224eccaad6a6448b3742d1667a0b9f16bab9de49bf1a143d0059d851b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "ec2dbc1420572bd5931f96919b1c84a333757e2c1631a22c423d56003cc0b05c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "e95f84ca3b2608dab10195a76e41156b0960639423e914f1aae05c8ed645a572"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "17fa86bc06a25d24b5c0f6302e27a7bb8a4b67bb1f6d49c2b56fefcd074b4cc8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "694b91c10c5afbf10cca50a4f1c03c6a8b0039e75fb82ba652bf6466b8118a65"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "5514c748638dd6fe62a5ee8546cca98de9db767acffd976b56a17390528b43ee"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-02-33-642Z-7fab8892/summary.json",
+      "before": null,
+      "after": "7460ada5c0f9c9283cf9c3dcc9856363070e1bd77cf8e52a061e4e6a842adcb3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/host-build/suite.log",
+      "before": null,
+      "after": "8cc367c9724a8bcd07bee73615f44c210223a07746da20e91a426f264cd8b839"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/run.log",
+      "before": null,
+      "after": "e2b97333fa9dc8fda8c7d46fb03ad416ce9109c46258240ba3af94fa06ac5c08"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "3e1c905744644f276033411841cc9febc427f41b8fb9d67e5f455c9b6bb68ed4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "0521c81918b9b04668b6a976f839a25cccba4f836a9d51246f59c68a1dc1c761"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "f4a3826ee47690152c5217b55cc00adce150ee6bcf653d06a2a22d33e3db5562"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/cases.json",
+      "before": null,
+      "after": "20dd66c0c2648caa12fbba0d57e34e286252962deccb60d46712ad5dfe85f4c1"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/fixtures/script-intellisense-s06-result.json",
+      "before": null,
+      "after": "6ac214305eddc71b02137125a30e2f8ab275d99b123cbace03116dc773512944"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/cases.json",
+      "before": null,
+      "after": "60f00b7cee35accb72924b5c811018ff2dfe255af87d00b534e6fbba0f2bfdcb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/fixtures/vscode-extension-result.json",
+      "before": null,
+      "after": "ecccab083f69049e876fb1bd75d3b008414ac737e522f40fe466fb0323d2c8c5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "6a9cd04f790dd03c68c5c8a269dffc733982f8e2cd6f87ade4b7f63bc1ad5948"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "cdf60ad3c4a7161b20268620d51a8816b106ed8148635f14075c344a2b64f20e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/10-test-resource-inspector-g003/cases.json",
+      "before": null,
+      "after": "e8dda84368cc086fb88f1e29b3c18a6c72aa523093cc306fbd665144c3856f0b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "c0bd0041a67b12b1c40ccfd95cbfbef8e59b693b01632dde7570ae9bf4f43abd"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "62ce39948908e2c31589d0561361abca4965e5d97a481fdf1afd178c92d1628f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "76099b0d926a1bc40186ac2ad4c90cc96219ce7e7abb4a27168323901fbe1575"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "3bbacdab62b19a171c78e2451e0aed00154ad4377b357e79e22f909effebeecd"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/6-test-vscode-project-workspace-s01-g001/cases.json",
+      "before": null,
+      "after": "adcde3c86b636c5ce290869576957a891051648ab3c46de5b45ff6ba620c3fa6"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "0315373ac8abad0e279073b588b22d798c782f52df6db7adc97cc11d0e1de187"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "83a2b6c0b671ebe4f4e2d308f829cf834fc17954fb672a79bc10b8df2dd5ab2b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/9-test-architecture-realignment-world-settings/cases.json",
+      "before": null,
+      "after": "97993b145ac297917f6176d64d04a1434077b942d8c97b782f8cd1070efbe3a5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "cb7cb8d4c6fd55d6f62aa2ebdca14ab15ff82502f69424b3bdea597195d932b2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "633be5c6b0462d428739894b17628d97f8a72e8ebb30e4d117c57617cb2a8c42"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/2-test-generic-gameplay-character-jolt/cases.json",
+      "before": null,
+      "after": "bd86f6cc1a2ba3d51bbc318ddf2c20f41346b66569ce2f9e3addbec1826b32a5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "8291795abd598c444bb4b92fe7c73df996a4314e3f63badbcc3a62d4a85240e8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "1480f42ba8a0009a83d4f499c25d6a1f22f48c22be1425e32597c71b4f7b8699"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "2aca563c140bc09e86cb0dacce6dfc2994d9c779e0c08074d50a0a0a66de8246"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "15ab107d1ca21d9d0d0fceb6c008b0a74da1ff78cbb9dd1a056546a697471dfc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "fd84265ccc08169412abe08f0afaed1a043092f11217771bc8b3803eb1bd90a5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "784545b3846417408c7d88870348031e4f79c9e0361369a70cd35651e0976a2e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "0f658d498578bceaeb603eb108f5eb4a2fec32c3cf33b92880fb7eb8808d8265"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "b97a6be4ec6fe6d95916f1123ba665dadc29f01b3118925431ffe3fedecaa6e0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "abe71bbcb1151a3cbd69440a0c75e30582224f10f38363838c5a956d39fae66a"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "e3c98e929ca90b0a15f785d284c4ef995678ff71c10070ad2f5100c38fd998d8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "12761a4bbeff5bfb7b3c4530401892b58754504cb4f9e89a95999f2a26a33442"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/summary.json",
+      "before": null,
+      "after": "3823ae1bf795be8f1a5fcb8e5e80214ccba2b8bda5e8b57fdaa261ea45d5406b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/run.log",
+      "before": null,
+      "after": "ce882b00b3499530a15a592ef2e58e74b7099bfaeeaefc1423c367ac066d288e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "11093422b8debc335ab58af6cde70175e3a5338da64e494327d7d339c788c5bf"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/10-test-resource-inspector-g003/cases.json",
+      "before": null,
+      "after": "1085d45673c4be96b2d654256eda00e2ce3e67daef26983cfd5a9238b0de0bc0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "ad42d22328f8aa800fd4d79f6c14b0a795c993e582b04dd170759ae8a18fb0a7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "ea179f11da02b5b397adc5e29212afa4cc1fdeceb5eaa25d36dcf8f04a5054ac"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "fe774b28f1055b785605dee8feb4fea37dcbdd1e73c8b70e7452cedbf60415f7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "658a5a7c3d570d7d5e25d79c4b200d5c188b360e4d10134e81ae3c88319df96e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/6-test-vscode-project-workspace-s01-g001/cases.json",
+      "before": null,
+      "after": "197c0e17e79dbc69654f4ef23fb5358a9657ab64e107621fa8742bb00dd6f6c0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "17d17dca8d7e2dac6f7dd7fac40f09b5d3d51c19628d9c385e1a47be6589a0d2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "7788ca905b50a4ed8a8b98ee59aef1958c4630dca63aee08fefb077fca3dbe8c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/9-test-architecture-realignment-world-settings/cases.json",
+      "before": null,
+      "after": "233741555461555d01388e392d469614ce8a32dad76708714ab1cb0192f57a2f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "88ef3bd5b41d4c691fcdbabc9eb9547113f42b4ba2aeeb64b33b5435d380a042"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "f5ec4b39bc2612069a13f60a2ca66f333a6ea3fef2d4fe6415ddb1dd6086426d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "3dca3c916f1d38643bbb03eabec7426897b1a8cfb2c45b1414cbc42df9a9f37e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "9f4b81f63289251d082dbe7b128700107247139fe65eb6138b928e674911f5e2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/summary.json",
+      "before": null,
+      "after": "e00b49c31ca007a25c00a88fcf55a56d15d7fd3e747ae5d7f9f04da1ac46211c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/host-build/suite.log",
+      "before": null,
+      "after": "2adaa79c5175b6a426b1821b8eb43a0bfc8da1bd26daef398b6ce4f01f31fb3d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/run.log",
+      "before": null,
+      "after": "f62ae62591989f17efabef68ab014fa736de6015a3a703362f62f9b495b374dc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "590aff40f84667bc5514a379248258b9967aa38f5aecf9fa1f4bf6cb29d080ff"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "9d9b3a37dff07ed7996eac6068f4e62ef09da126331c653b5de1dd49421439c0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "796db6f38ac7399b485d682af90011c1b59aa419aec8b3dcd4dba4d4751176c0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/cases.json",
+      "before": null,
+      "after": "c5be8e229a5b57ef9abad08aa393af286f6d10428b424e9e341622476f1b7b11"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/fixtures/script-intellisense-s06-result.json",
+      "before": null,
+      "after": "8e2353e677b30bef9be04e8a2fd78af4c19cfa655f09a361ea6da97dfe1fae1d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/cases.json",
+      "before": null,
+      "after": "5d86d7e21bc2c2095b34532853507f94e9379e7d8ba6a989b22c8ae444bdddf4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/fixtures/vscode-extension-result.json",
+      "before": null,
+      "after": "2d1ffcd3e9d13b1313a2dee95e7b796148e672771b9ebc6fe0438263ad00c078"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/3-test-documentation-api-s01-g001-electron/cases.json",
+      "before": null,
+      "after": "70fdda73193ebe4daa2ff0728aa0462518d1dc16c351f2764203f9a38a996efb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/3-test-documentation-api-s01-g001-electron/fixtures/documentation-api-result.json",
+      "before": null,
+      "after": "cb0a3df7b8bc18c560537a2d3fc04db7199e6bf1268b3cc2ddf2fa2e1b424fe5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/4-test-node-multiscript-electron-s01-g002/cases.json",
+      "before": null,
+      "after": "8f865e6cabc309bf614da35579085272848a90279122a495f15e3b566a666382"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/4-test-node-multiscript-electron-s01-g002/fixtures/node-multiscript-s01-g002-result.json",
+      "before": null,
+      "after": "c38f5cb72ea48089f4ec07317ae37c230e2dae8549e23f811e1dad97ed2e21f7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "f592b2206721dfe80ce7ede8ec69665a69c4fb7cbb6a5ca43939c41de8cda6d9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "2d42d0872eecec1a0a9e3b334542c9a2f17f482fab6c41112a467f5cc470b35f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/10-test-resource-inspector-g003/cases.json",
+      "before": null,
+      "after": "ee8730b3f5f739078f7ab89d416fb6c68d23d4922bdc25f583d92bc4ea4e4700"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "c788e499947c940df0412921966d5a1da3840e4107457deb39a1194509f99b62"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "37e14f2f875826321e7dfddfaf653d88b5e54df5a9d042ca27c91a7cf9d17a2b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "1b1fda73fcdca9f5c1f6754c7b49ff8e8a912ddfa3ba3467e8870cd91fd821be"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "33e91e72aff2418e1a58c1ae62455f43aac5953667755c4f70f1e8d1553a48cc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/6-test-vscode-project-workspace-s01-g001/cases.json",
+      "before": null,
+      "after": "093f367a4399570ca7e1c4cc0b6bd7661da69f8667ef772e932ec45fdc76ea42"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "986ceb81c43519ef3e59fd0b41bd17aaf31b538547bc7b9943cdb519f0d5e7dc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "0ceefb2bdc8bd1fce7bfe1f3310282e251316ca3b086302443acaa13a0ed8bb4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/9-test-architecture-realignment-world-settings/cases.json",
+      "before": null,
+      "after": "5cf4de20b02b9735e560e47c68bb22f8a3db573eded324220a32a215adf97d49"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "087a224a09ac2d69486df9fea1e324251bf73dc826394f62f2e4a0b33384e97c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "d54ae3e6ce8d86e0f56c9e0ba683d2f1717289e105c56b451b92d5967d7208e4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/2-test-generic-gameplay-character-jolt/cases.json",
+      "before": null,
+      "after": "b6fb80436b01a45aba643e3ade774d7b31cc2565b19bff07fa3fce70a9a828f8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "1982bc7181faa26c58fb468ba02011529a94a1a6a59761e7f37ab591591b857d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "01b279730ee98f7d5d5ed0ea97321d2b85c32915da02918b9e52a23123b8d6c4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "ffbc9b6afb0ce86220703483e4e0d3f64e01a496e749ee521c330f27bd3ddeeb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "94b98c50ac3169a17695fe58bba265af8e29fb846abd8d0c1ec8c9249c817a9b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "34aa145234183ee0fdb52901c6b9fa554019de4902f516cffffcc213d9099174"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "44428b8a6fbe30ec6e7466d4d67ccbe50192526d083ed0099ca7325e02e53d3c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "11e0d4dc627992a48be9140b1c76fc2b4ba0e7582970c6d746957c6f1abed0e5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "8ff551deb0d6aaed18e5f00de9e2b35fe87e7c2469237bf5011b4f0e5755f0ba"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "797733b762ba01b04358b4dbe95a4c55a05ee41f4d7c1c2b65c6ea11228688d0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "e0375a64ab862294a193d88d353f51ff19cd92d536a570653dc58f5b88702e18"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "64b6f7c21062709d738b9e55693ba5f3c118b9b905a7ee498c4d3251b7e17f82"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/summary.json",
+      "before": null,
+      "after": "e2b6e9c57dce0e4783c2d08da42d8cd745296a325f845ee703c36301991713fa"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/editor-build-source-manifest.json",
+      "before": null,
+      "after": "233b63a5ebe63099e43ce3796e97f0baf3caed4a1971ffd1e78ed1f3d54717a2"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/evidence-index.json",
+      "before": null,
+      "after": "502ed745a25ffe044e42bc70010a6651cfd535cf101fab22c4b56ea6cf2bed5b"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/multiscript-swiftshader-initial/node-multiscript-s01-g002-result.json",
+      "before": null,
+      "after": "cb548a58164ac2ebcee133732280ff69ad49217329e5576e2433bfac09ec1a2c"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/multiscript-swiftshader-initial/run.log",
+      "before": null,
+      "after": "5a6c009d2492b2568a13b551d8e40ab4c58c8ac54972a7fa8437e342e1e8a8db"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/multiscript-swiftshader-reconciled/node-multiscript-s01-g002-result.json",
+      "before": null,
+      "after": "68318e7fa20435604eda12d978b80003733a08ced5e037871ddc68e27e80b27b"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/multiscript-swiftshader-reconciled/run.log",
+      "before": null,
+      "after": "cd75e08d06dfca07db4aba3990c459bfe8826ecffb9c385741d56742f0642dd6"
+    },
+    {
+      "path": "vendor/vscode-extension/levelforge-0.1.14.vsix",
+      "before": null,
+      "after": "9d2efc93c87ad3a26caa7d685a39bd52894869102b9777bdc30f9b9fc6dc163d"
+    },
+    {
+      "path": "vendor/vscode-extension/manifest.json",
+      "before": "18e44c093c26450fcda391f8589b147c6586d8125085f3f0ad82c1d56c3e7f09",
+      "after": "d4f51a61940134dbb598391c86f3fc677c71175764b7c19f17e27afcb4946490"
+    },
+    {
+      "path": "vscode-extension/lib/node-owner-types/index.js",
+      "before": "0587c7c82b00852276dca747da761e22066d2b7ca2af448e2e911c64416aa662",
+      "after": "b4b90b544e5a397cf480f166ac2f699ec2f3177169758bb1f0289e65780d8442"
+    },
+    {
+      "path": "vscode-extension/media/game-api.d.ts",
+      "before": "e05e8f98f307dfb1e6bfed31cecfa053588ec9b455f0958cfd22c5756e089e46",
+      "after": "05be458f0a1cc99feb99504f38d771dc05345a1373a2adc9970594cfa6a52850"
+    },
+    {
+      "path": "vscode-extension/package.json",
+      "before": "12560d48e66f7faed33b31808f0dec3fe1253fba8a7436d7c8a115deb220536e",
+      "after": "b5f4d9fa995d648ac253a87f9d59262d6af34564a59d84ff26e29d8e1d9a3893"
+    }
+  ],
+  "deltaIncrementalExcludingThisManifest": [
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_CORR001_RECOVERY.xlsx",
+      "before": null,
+      "after": "c17c6987fb7c81f1051af4ee747d1b8635f3e773d0f8a2d9467269d730519183"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CORR001_RECOVERED_ENVIRONMENT.md",
+      "before": null,
+      "after": "7fb7227b15440dc1d3be2d7a94f12d29061afb88db2b73aa706cf3a2e58089ad"
+    },
+    {
+      "path": "docs/referencia/api.md",
+      "before": "d96ae9133dc523c42c20f7ad9fddb248197d8d41fdaa9f93b294afcd8c56d798",
+      "after": "cd093e54a310e6996b8d3b346ab677ba4ff7dd992debe8710a83b97f52a25495"
+    },
+    {
+      "path": "public/docs/content.js",
+      "before": "74ddec9209753218f8634030b66f40d4adce374c213a608b747df6ad160107d8",
+      "after": "e96f5d636d9be8835b2eed117d528cf9e23cb609f69155821ec71322040783e4"
+    },
+    {
+      "path": "scripts/fixtures/editor/documentation-api-s01-g001.html",
+      "before": "e38e4f3ae352bcc19321c65a631aa28e492745a3d94839f065bff7075124d352",
+      "after": "eb33919b29a680bc8f147640c130bbc55b98280b2b1d9ffcc19babcf4e0804d2"
+    },
+    {
+      "path": "scripts/fixtures/editor/node-multiscript-s01-g002.html",
+      "before": "0536a8c0fc245444e2a7640c2ea3a0f676d255a8e3b21586c0ff54ad208964c9",
+      "after": "224440fd1a65f2579c47dfc3afe0cb487fa2b9408fa1535749f6b54b5462d3e5"
+    },
+    {
+      "path": "scripts/qa-suites.json",
+      "before": "b10a9ceeb4578e0d1390091dc1284ff24d92a644bc67f6043adf11d14e05985b",
+      "after": "d40dba1c854740de3f3835d8737eb272f8dcadf63e0ca0e46c7a85ee89107253"
+    },
+    {
+      "path": "scripts/test-documentation-api-s01-g001-electron.mjs",
+      "before": "e336a9e96cecf148b63fcbaf52e097de9aa8a35981f8d7c9df0a3065f2533caa",
+      "after": "57ca3c198e2f2c8d1d7b5689706674ece5555ee13704fdc9bb6810dda5b3c119"
+    },
+    {
+      "path": "scripts/test-node-multiscript-electron-s01-g002.mjs",
+      "before": "e22ceba516700b7f26c91e801a0bb2705857ce404aeb9496414c0cb1683b5b2f",
+      "after": "a4357838a23dd0d525b4467bfd3d07799f1da999333446fbc6099ecd44da8677"
+    },
+    {
+      "path": "scripts/test-typed-node-api-runtime.mjs",
+      "before": "892211b812413e153cd39646ec24756488d8ae967310a124f2bca41d223f7b60",
+      "after": "7e45df4bd6181a5c730b61a84767ec2e67c4c8c2baaf5d20173e5ee87b1b28eb"
+    },
+    {
+      "path": "scripts/test-vscode-project-workspace-s01-g001.mjs",
+      "before": "ed20597e6472edea34c89541201156c410c28e68de5cb521c26cc35143b78e36",
+      "after": "887a56a6b328e792bc1ffbfc7b68790a920d6c47c073e8b55219f9f8782579aa"
+    },
+    {
+      "path": "src/core/events/game-api.d.ts",
+      "before": "0bd30fd106aa7d0462f3c67789edce19d704f16a3696ca23f9bb29c554b16d1f",
+      "after": "05be458f0a1cc99feb99504f38d771dc05345a1373a2adc9970594cfa6a52850"
+    },
+    {
+      "path": "src/engine/runtime/events/play-nodes.js",
+      "before": "ed63298a48fc33c2429ecacbaa0e705cc2c73303bcb94ed3f8a4a3c9f1dd1de9",
+      "after": "072b27b0557d07f1ac2c231b690ea446588245026ee371a6af10d3f227d41b34"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/host-build/suite.log",
+      "before": null,
+      "after": "8cc367c9724a8bcd07bee73615f44c210223a07746da20e91a426f264cd8b839"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/run.log",
+      "before": null,
+      "after": "e2b97333fa9dc8fda8c7d46fb03ad416ce9109c46258240ba3af94fa06ac5c08"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "3e1c905744644f276033411841cc9febc427f41b8fb9d67e5f455c9b6bb68ed4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "0521c81918b9b04668b6a976f839a25cccba4f836a9d51246f59c68a1dc1c761"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "f4a3826ee47690152c5217b55cc00adce150ee6bcf653d06a2a22d33e3db5562"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/cases.json",
+      "before": null,
+      "after": "20dd66c0c2648caa12fbba0d57e34e286252962deccb60d46712ad5dfe85f4c1"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/fixtures/script-intellisense-s06-result.json",
+      "before": null,
+      "after": "6ac214305eddc71b02137125a30e2f8ab275d99b123cbace03116dc773512944"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/cases.json",
+      "before": null,
+      "after": "60f00b7cee35accb72924b5c811018ff2dfe255af87d00b534e6fbba0f2bfdcb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/fixtures/vscode-extension-result.json",
+      "before": null,
+      "after": "ecccab083f69049e876fb1bd75d3b008414ac737e522f40fe466fb0323d2c8c5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "6a9cd04f790dd03c68c5c8a269dffc733982f8e2cd6f87ade4b7f63bc1ad5948"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "cdf60ad3c4a7161b20268620d51a8816b106ed8148635f14075c344a2b64f20e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/10-test-resource-inspector-g003/cases.json",
+      "before": null,
+      "after": "e8dda84368cc086fb88f1e29b3c18a6c72aa523093cc306fbd665144c3856f0b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "c0bd0041a67b12b1c40ccfd95cbfbef8e59b693b01632dde7570ae9bf4f43abd"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "62ce39948908e2c31589d0561361abca4965e5d97a481fdf1afd178c92d1628f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "76099b0d926a1bc40186ac2ad4c90cc96219ce7e7abb4a27168323901fbe1575"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "3bbacdab62b19a171c78e2451e0aed00154ad4377b357e79e22f909effebeecd"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/6-test-vscode-project-workspace-s01-g001/cases.json",
+      "before": null,
+      "after": "adcde3c86b636c5ce290869576957a891051648ab3c46de5b45ff6ba620c3fa6"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "0315373ac8abad0e279073b588b22d798c782f52df6db7adc97cc11d0e1de187"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "83a2b6c0b671ebe4f4e2d308f829cf834fc17954fb672a79bc10b8df2dd5ab2b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/9-test-architecture-realignment-world-settings/cases.json",
+      "before": null,
+      "after": "97993b145ac297917f6176d64d04a1434077b942d8c97b782f8cd1070efbe3a5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "cb7cb8d4c6fd55d6f62aa2ebdca14ab15ff82502f69424b3bdea597195d932b2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "633be5c6b0462d428739894b17628d97f8a72e8ebb30e4d117c57617cb2a8c42"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/2-test-generic-gameplay-character-jolt/cases.json",
+      "before": null,
+      "after": "bd86f6cc1a2ba3d51bbc318ddf2c20f41346b66569ce2f9e3addbec1826b32a5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "8291795abd598c444bb4b92fe7c73df996a4314e3f63badbcc3a62d4a85240e8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "1480f42ba8a0009a83d4f499c25d6a1f22f48c22be1425e32597c71b4f7b8699"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "2aca563c140bc09e86cb0dacce6dfc2994d9c779e0c08074d50a0a0a66de8246"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "15ab107d1ca21d9d0d0fceb6c008b0a74da1ff78cbb9dd1a056546a697471dfc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "fd84265ccc08169412abe08f0afaed1a043092f11217771bc8b3803eb1bd90a5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "784545b3846417408c7d88870348031e4f79c9e0361369a70cd35651e0976a2e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "0f658d498578bceaeb603eb108f5eb4a2fec32c3cf33b92880fb7eb8808d8265"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "b97a6be4ec6fe6d95916f1123ba665dadc29f01b3118925431ffe3fedecaa6e0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "abe71bbcb1151a3cbd69440a0c75e30582224f10f38363838c5a956d39fae66a"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "e3c98e929ca90b0a15f785d284c4ef995678ff71c10070ad2f5100c38fd998d8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "12761a4bbeff5bfb7b3c4530401892b58754504cb4f9e89a95999f2a26a33442"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-07-27-475Z-b3aabf0c/summary.json",
+      "before": null,
+      "after": "3823ae1bf795be8f1a5fcb8e5e80214ccba2b8bda5e8b57fdaa261ea45d5406b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/run.log",
+      "before": null,
+      "after": "ce882b00b3499530a15a592ef2e58e74b7099bfaeeaefc1423c367ac066d288e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "11093422b8debc335ab58af6cde70175e3a5338da64e494327d7d339c788c5bf"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/10-test-resource-inspector-g003/cases.json",
+      "before": null,
+      "after": "1085d45673c4be96b2d654256eda00e2ce3e67daef26983cfd5a9238b0de0bc0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "ad42d22328f8aa800fd4d79f6c14b0a795c993e582b04dd170759ae8a18fb0a7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "ea179f11da02b5b397adc5e29212afa4cc1fdeceb5eaa25d36dcf8f04a5054ac"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "fe774b28f1055b785605dee8feb4fea37dcbdd1e73c8b70e7452cedbf60415f7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "658a5a7c3d570d7d5e25d79c4b200d5c188b360e4d10134e81ae3c88319df96e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/6-test-vscode-project-workspace-s01-g001/cases.json",
+      "before": null,
+      "after": "197c0e17e79dbc69654f4ef23fb5358a9657ab64e107621fa8742bb00dd6f6c0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "17d17dca8d7e2dac6f7dd7fac40f09b5d3d51c19628d9c385e1a47be6589a0d2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "7788ca905b50a4ed8a8b98ee59aef1958c4630dca63aee08fefb077fca3dbe8c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/9-test-architecture-realignment-world-settings/cases.json",
+      "before": null,
+      "after": "233741555461555d01388e392d469614ce8a32dad76708714ab1cb0192f57a2f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "88ef3bd5b41d4c691fcdbabc9eb9547113f42b4ba2aeeb64b33b5435d380a042"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "f5ec4b39bc2612069a13f60a2ca66f333a6ea3fef2d4fe6415ddb1dd6086426d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "3dca3c916f1d38643bbb03eabec7426897b1a8cfb2c45b1414cbc42df9a9f37e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "9f4b81f63289251d082dbe7b128700107247139fe65eb6138b928e674911f5e2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-40-13-109Z-a3b56cd5/summary.json",
+      "before": null,
+      "after": "e00b49c31ca007a25c00a88fcf55a56d15d7fd3e747ae5d7f9f04da1ac46211c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/host-build/suite.log",
+      "before": null,
+      "after": "2adaa79c5175b6a426b1821b8eb43a0bfc8da1bd26daef398b6ce4f01f31fb3d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/run.log",
+      "before": null,
+      "after": "f62ae62591989f17efabef68ab014fa736de6015a3a703362f62f9b495b374dc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "590aff40f84667bc5514a379248258b9967aa38f5aecf9fa1f4bf6cb29d080ff"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "9d9b3a37dff07ed7996eac6068f4e62ef09da126331c653b5de1dd49421439c0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "796db6f38ac7399b485d682af90011c1b59aa419aec8b3dcd4dba4d4751176c0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/cases.json",
+      "before": null,
+      "after": "c5be8e229a5b57ef9abad08aa393af286f6d10428b424e9e341622476f1b7b11"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/1-test-script-intellisense-jsdoc-s06-g001-integral-electron/fixtures/script-intellisense-s06-result.json",
+      "before": null,
+      "after": "8e2353e677b30bef9be04e8a2fd78af4c19cfa655f09a361ea6da97dfe1fae1d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/cases.json",
+      "before": null,
+      "after": "5d86d7e21bc2c2095b34532853507f94e9379e7d8ba6a989b22c8ae444bdddf4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/2-test-vscode-extension-integration-s03-g001-electron/fixtures/vscode-extension-result.json",
+      "before": null,
+      "after": "2d1ffcd3e9d13b1313a2dee95e7b796148e672771b9ebc6fe0438263ad00c078"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/3-test-documentation-api-s01-g001-electron/cases.json",
+      "before": null,
+      "after": "70fdda73193ebe4daa2ff0728aa0462518d1dc16c351f2764203f9a38a996efb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/3-test-documentation-api-s01-g001-electron/fixtures/documentation-api-result.json",
+      "before": null,
+      "after": "cb0a3df7b8bc18c560537a2d3fc04db7199e6bf1268b3cc2ddf2fa2e1b424fe5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/4-test-node-multiscript-electron-s01-g002/cases.json",
+      "before": null,
+      "after": "8f865e6cabc309bf614da35579085272848a90279122a495f15e3b566a666382"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/4-test-node-multiscript-electron-s01-g002/fixtures/node-multiscript-s01-g002-result.json",
+      "before": null,
+      "after": "c38f5cb72ea48089f4ec07317ae37c230e2dae8549e23f811e1dad97ed2e21f7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "f592b2206721dfe80ce7ede8ec69665a69c4fb7cbb6a5ca43939c41de8cda6d9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "2d42d0872eecec1a0a9e3b334542c9a2f17f482fab6c41112a467f5cc470b35f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/10-test-resource-inspector-g003/cases.json",
+      "before": null,
+      "after": "ee8730b3f5f739078f7ab89d416fb6c68d23d4922bdc25f583d92bc4ea4e4700"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "c788e499947c940df0412921966d5a1da3840e4107457deb39a1194509f99b62"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "37e14f2f875826321e7dfddfaf653d88b5e54df5a9d042ca27c91a7cf9d17a2b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "1b1fda73fcdca9f5c1f6754c7b49ff8e8a912ddfa3ba3467e8870cd91fd821be"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "33e91e72aff2418e1a58c1ae62455f43aac5953667755c4f70f1e8d1553a48cc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/6-test-vscode-project-workspace-s01-g001/cases.json",
+      "before": null,
+      "after": "093f367a4399570ca7e1c4cc0b6bd7661da69f8667ef772e932ec45fdc76ea42"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "986ceb81c43519ef3e59fd0b41bd17aaf31b538547bc7b9943cdb519f0d5e7dc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "0ceefb2bdc8bd1fce7bfe1f3310282e251316ca3b086302443acaa13a0ed8bb4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/9-test-architecture-realignment-world-settings/cases.json",
+      "before": null,
+      "after": "5cf4de20b02b9735e560e47c68bb22f8a3db573eded324220a32a215adf97d49"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "087a224a09ac2d69486df9fea1e324251bf73dc826394f62f2e4a0b33384e97c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "d54ae3e6ce8d86e0f56c9e0ba683d2f1717289e105c56b451b92d5967d7208e4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/2-test-generic-gameplay-character-jolt/cases.json",
+      "before": null,
+      "after": "b6fb80436b01a45aba643e3ade774d7b31cc2565b19bff07fa3fce70a9a828f8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "1982bc7181faa26c58fb468ba02011529a94a1a6a59761e7f37ab591591b857d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "01b279730ee98f7d5d5ed0ea97321d2b85c32915da02918b9e52a23123b8d6c4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "ffbc9b6afb0ce86220703483e4e0d3f64e01a496e749ee521c330f27bd3ddeeb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "94b98c50ac3169a17695fe58bba265af8e29fb846abd8d0c1ec8c9249c817a9b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "34aa145234183ee0fdb52901c6b9fa554019de4902f516cffffcc213d9099174"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "44428b8a6fbe30ec6e7466d4d67ccbe50192526d083ed0099ca7325e02e53d3c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "11e0d4dc627992a48be9140b1c76fc2b4ba0e7582970c6d746957c6f1abed0e5"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "8ff551deb0d6aaed18e5f00de9e2b35fe87e7c2469237bf5011b4f0e5755f0ba"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "797733b762ba01b04358b4dbe95a4c55a05ee41f4d7c1c2b65c6ea11228688d0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "e0375a64ab862294a193d88d353f51ff19cd92d536a570653dc58f5b88702e18"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "64b6f7c21062709d738b9e55693ba5f3c118b9b905a7ee498c4d3251b7e17f82"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T02-45-38-882Z-58d0ea4d/summary.json",
+      "before": null,
+      "after": "e2b6e9c57dce0e4783c2d08da42d8cd745296a325f845ee703c36301991713fa"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/editor-build-source-manifest.json",
+      "before": null,
+      "after": "233b63a5ebe63099e43ce3796e97f0baf3caed4a1971ffd1e78ed1f3d54717a2"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/evidence-index.json",
+      "before": null,
+      "after": "502ed745a25ffe044e42bc70010a6651cfd535cf101fab22c4b56ea6cf2bed5b"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/multiscript-swiftshader-initial/node-multiscript-s01-g002-result.json",
+      "before": null,
+      "after": "cb548a58164ac2ebcee133732280ff69ad49217329e5576e2433bfac09ec1a2c"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/multiscript-swiftshader-initial/run.log",
+      "before": null,
+      "after": "5a6c009d2492b2568a13b551d8e40ab4c58c8ac54972a7fa8437e342e1e8a8db"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/multiscript-swiftshader-reconciled/node-multiscript-s01-g002-result.json",
+      "before": null,
+      "after": "68318e7fa20435604eda12d978b80003733a08ced5e037871ddc68e27e80b27b"
+    },
+    {
+      "path": "test-results/scripting-corr001-recovery/multiscript-swiftshader-reconciled/run.log",
+      "before": null,
+      "after": "cd75e08d06dfca07db4aba3990c459bfe8826ecffb9c385741d56742f0642dd6"
+    },
+    {
+      "path": "vendor/vscode-extension/levelforge-0.1.14.vsix",
+      "before": null,
+      "after": "9d2efc93c87ad3a26caa7d685a39bd52894869102b9777bdc30f9b9fc6dc163d"
+    },
+    {
+      "path": "vendor/vscode-extension/manifest.json",
+      "before": "18e44c093c26450fcda391f8589b147c6586d8125085f3f0ad82c1d56c3e7f09",
+      "after": "d4f51a61940134dbb598391c86f3fc677c71175764b7c19f17e27afcb4946490"
+    },
+    {
+      "path": "vscode-extension/media/game-api.d.ts",
+      "before": "0bd30fd106aa7d0462f3c67789edce19d704f16a3696ca23f9bb29c554b16d1f",
+      "after": "05be458f0a1cc99feb99504f38d771dc05345a1373a2adc9970594cfa6a52850"
+    }
+  ]
+}

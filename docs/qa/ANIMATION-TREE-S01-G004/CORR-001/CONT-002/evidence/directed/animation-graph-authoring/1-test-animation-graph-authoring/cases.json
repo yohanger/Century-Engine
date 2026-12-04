@@ -1,0 +1,236 @@
+{
+  "counts": {
+    "tests": 22,
+    "failed": 0,
+    "passed": 22,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 22,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 52.931818,
+  "cases": [
+    {
+      "name": "rectángulo independiente del sentido del gesto y selección por intersección",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.356496,
+      "error": null
+    },
+    {
+      "name": "selección reemplaza, añade y alterna sin mutar el conjunto inicial",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.309634,
+      "error": null
+    },
+    {
+      "name": "grupos anidados y miembros seleccionados se desplazan una vez",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.739204,
+      "error": null
+    },
+    {
+      "name": "movimiento colectivo limitado conserva la distancia entre nodos",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.133634,
+      "error": null
+    },
+    {
+      "name": "alineación y distribución usan los límites reales",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.518261,
+      "error": null
+    },
+    {
+      "name": "reconectar un destino conserva todas las propiedades de transición",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 38,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.170697,
+      "error": null
+    },
+    {
+      "name": "extremo inválido, circular o duplicado no pierde la transición original",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.98275,
+      "error": null
+    },
+    {
+      "name": "reconexión de origen mueve el estilo y conserva puertos ajenos",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.593288,
+      "error": null
+    },
+    {
+      "name": "puerto ocupado no reemplaza una conexión existente",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.717071,
+      "error": null
+    },
+    {
+      "name": "trayectorias y estilos sobreviven al normalizador productivo",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 50,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.332189,
+      "error": null
+    },
+    {
+      "name": "segmento ortogonal se mueve sin perder sus extremos",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 53,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.755387,
+      "error": null
+    },
+    {
+      "name": "punto personalizado se inserta en el tramo cercano y mantiene el límite",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 56,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.346419,
+      "error": null
+    },
+    {
+      "name": "copiar nodos seleccionados remapea las conexiones internas, no externas",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 59,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.137495,
+      "error": null
+    },
+    {
+      "name": "portapapeles conserva la copia después de eliminar el original",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 62,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.44417,
+      "error": null
+    },
+    {
+      "name": "duplicar estados preserva ramas, transiciones internas y condiciones",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 65,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 11.696724,
+      "error": null
+    },
+    {
+      "name": "borrar un grupo no borra contenido y salida obligatoria queda protegida",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 68,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.394475,
+      "error": null
+    },
+    {
+      "name": "borrar todos los estados conserva un estado válido y elimina transiciones dependientes",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 71,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.521269,
+      "error": null
+    },
+    {
+      "name": "anotaciones en ramas válidas persisten y las huérfanas se descartan",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 74,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.333951,
+      "error": null
+    },
+    {
+      "name": "desplazar dos extremos mueve su recorrido manual sin cambiar evaluación",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 77,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.608881,
+      "error": null
+    },
+    {
+      "name": "el identificador semántico ignora anotaciones y estilo pero conserva condiciones",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 80,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.346397,
+      "error": null
+    },
+    {
+      "name": "atajos respetan el foco de texto y cancelan propagación solo si se gestionan",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 83,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.356811,
+      "error": null
+    },
+    {
+      "name": "encuadre conserva la pizarra visible al abrir el panel y redimensionar",
+      "file": "/tmp/cecont2/scripts/test-animation-graph-authoring.mjs",
+      "line": 87,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.416258,
+      "error": null
+    }
+  ]
+}

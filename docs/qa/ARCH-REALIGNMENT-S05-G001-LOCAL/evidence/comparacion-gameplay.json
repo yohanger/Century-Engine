@@ -1,0 +1,750 @@
+[
+  {
+    "source": "gameplay-38bKVU",
+    "backend": {
+      "unmaskedRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 749,
+      "height": 334,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "focus": true,
+      "graphicsProcessRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11-31.0.101.2140)",
+      "browserVersion": "158.0.8127.92",
+      "headless": false
+    },
+    "coverage": [
+      {
+        "phase": "rest",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "camera",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "door",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-on",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-shadows-off",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-environment-off",
+        "expected": 90,
+        "received": 90
+      }
+    ],
+    "comparisons": [
+      {
+        "phase": "rest",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.700000000004366,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 49.900000000001455,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 10.36035,
+            "reference": 3.934818
+          },
+          "p95": {
+            "measured": 12.542991,
+            "reference": 4.333722
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0,
+            "reference": 0
+          },
+          "p95": {
+            "measured": 0.19999998807907104,
+            "reference": 0.10000002384185791
+          }
+        }
+      },
+      {
+        "phase": "camera",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.80000000000291,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 49.900000000001455,
+            "reference": 17.099999999976717
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 10.663003,
+            "reference": 3.680705
+          },
+          "p95": {
+            "measured": 12.429972,
+            "reference": 4.074244
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0,
+            "reference": 0
+          },
+          "p95": {
+            "measured": 0.10000002384185791,
+            "reference": 0.10000002384185791
+          }
+        }
+      },
+      {
+        "phase": "door",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.69999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 33.299999999995634,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 11.432166,
+            "reference": 6.169439
+          },
+          "p95": {
+            "measured": 16.784527,
+            "reference": 6.781154
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.3999999761581421,
+            "reference": 0.20000001788139343
+          },
+          "p95": {
+            "measured": 0.800000011920929,
+            "reference": 0.4000000059604645
+          }
+        }
+      },
+      {
+        "phase": "multi-on",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 33.19999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 65.29999999999563,
+            "reference": 17.099999999976717
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 16.748434,
+            "reference": 6.237928
+          },
+          "p95": {
+            "measured": 51.963572,
+            "reference": 6.974486
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.3999999761581421,
+            "reference": 0.30000001192092896
+          },
+          "p95": {
+            "measured": 0.6000000238418579,
+            "reference": 0.7000000178813934
+          }
+        }
+      },
+      {
+        "phase": "multi-shadows-off",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.69999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 16.80000000000291,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 3.868464,
+            "reference": 2.294672
+          },
+          "p95": {
+            "measured": 6.523551,
+            "reference": 2.710399
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.30000001192092896,
+            "reference": 0.30000001192092896
+          },
+          "p95": {
+            "measured": 0.699999988079071,
+            "reference": 0.6000000238418579
+          }
+        }
+      },
+      {
+        "phase": "multi-environment-off",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.69999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 16.79999999998836,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 11.433728,
+            "reference": 5.593453
+          },
+          "p95": {
+            "measured": 14.741155,
+            "reference": 6.606103
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.19999998807907104,
+            "reference": 0.19999998807907104
+          },
+          "p95": {
+            "measured": 0.30000001192092896,
+            "reference": 0.30000001192092896
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "gameplay-9uzAj5",
+    "backend": {
+      "unmaskedRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 749,
+      "height": 334,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "focus": true
+    },
+    "coverage": [
+      {
+        "phase": "rest",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "camera",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "door",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-on",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-shadows-off",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-environment-off",
+        "expected": 90,
+        "received": 90
+      }
+    ],
+    "comparisons": [
+      {
+        "phase": "rest",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 33.099999999998545,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 50,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 12.47096,
+            "reference": 3.934818
+          },
+          "p95": {
+            "measured": 16.296301,
+            "reference": 4.333722
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0,
+            "reference": 0
+          },
+          "p95": {
+            "measured": 0.10000002384185791,
+            "reference": 0.10000002384185791
+          }
+        }
+      },
+      {
+        "phase": "camera",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 33.19999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 50,
+            "reference": 17.099999999976717
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 9.93004,
+            "reference": 3.680705
+          },
+          "p95": {
+            "measured": 16.031719,
+            "reference": 4.074244
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0,
+            "reference": 0
+          },
+          "p95": {
+            "measured": 0.10000002384185791,
+            "reference": 0.10000002384185791
+          }
+        }
+      },
+      {
+        "phase": "door",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 17,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 53.19999999999709,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 16.804474,
+            "reference": 6.169439
+          },
+          "p95": {
+            "measured": 36.374245,
+            "reference": 6.781154
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.5,
+            "reference": 0.20000001788139343
+          },
+          "p95": {
+            "measured": 1,
+            "reference": 0.4000000059604645
+          }
+        }
+      },
+      {
+        "phase": "multi-on",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 32.900000000001455,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 50.10000000000582,
+            "reference": 17.099999999976717
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 16.799839,
+            "reference": 6.237928
+          },
+          "p95": {
+            "measured": 21.172832,
+            "reference": 6.974486
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.5,
+            "reference": 0.30000001192092896
+          },
+          "p95": {
+            "measured": 1,
+            "reference": 0.7000000178813934
+          }
+        }
+      },
+      {
+        "phase": "multi-shadows-off",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 33.19999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 50,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 9.543115,
+            "reference": 2.294672
+          },
+          "p95": {
+            "measured": 12.212629,
+            "reference": 2.710399
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.3999999761581421,
+            "reference": 0.30000001192092896
+          },
+          "p95": {
+            "measured": 0.800000011920929,
+            "reference": 0.6000000238418579
+          }
+        }
+      },
+      {
+        "phase": "multi-environment-off",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 32.80000000000291,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 50.5,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 11.214198,
+            "reference": 5.593453
+          },
+          "p95": {
+            "measured": 37.894965,
+            "reference": 6.606103
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.19999998807907104,
+            "reference": 0.19999998807907104
+          },
+          "p95": {
+            "measured": 0.699999988079071,
+            "reference": 0.30000001192092896
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "gameplay-Gl4NV1",
+    "backend": {
+      "unmaskedRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 749,
+      "height": 334,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "focus": true,
+      "headless": false
+    },
+    "coverage": [
+      {
+        "phase": "rest",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "camera",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "door",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-on",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-shadows-off",
+        "expected": 90,
+        "received": 90
+      },
+      {
+        "phase": "multi-environment-off",
+        "expected": 90,
+        "received": 90
+      }
+    ],
+    "comparisons": [
+      {
+        "phase": "rest",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.700000000000728,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 33.79999999999927,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 12.321586,
+            "reference": 3.934818
+          },
+          "p95": {
+            "measured": 12.563981,
+            "reference": 4.333722
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0,
+            "reference": 0
+          },
+          "p95": {
+            "measured": 0.10000002384185791,
+            "reference": 0.10000002384185791
+          }
+        }
+      },
+      {
+        "phase": "camera",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.69999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 16.80000000000291,
+            "reference": 17.099999999976717
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 7.764377,
+            "reference": 3.680705
+          },
+          "p95": {
+            "measured": 10.177695,
+            "reference": 4.074244
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0,
+            "reference": 0
+          },
+          "p95": {
+            "measured": 0.10000002384185791,
+            "reference": 0.10000002384185791
+          }
+        }
+      },
+      {
+        "phase": "door",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.700000000004366,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 49.900000000001455,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 13.417986,
+            "reference": 6.169439
+          },
+          "p95": {
+            "measured": 18.150091,
+            "reference": 6.781154
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.30000001192092896,
+            "reference": 0.20000001788139343
+          },
+          "p95": {
+            "measured": 0.5999999642372131,
+            "reference": 0.4000000059604645
+          }
+        }
+      },
+      {
+        "phase": "multi-on",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.80000000000291,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 49.900000000001455,
+            "reference": 17.099999999976717
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 16.216041,
+            "reference": 6.237928
+          },
+          "p95": {
+            "measured": 20.569711,
+            "reference": 6.974486
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.3999999761581421,
+            "reference": 0.30000001192092896
+          },
+          "p95": {
+            "measured": 1,
+            "reference": 0.7000000178813934
+          }
+        }
+      },
+      {
+        "phase": "multi-shadows-off",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.69999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 16.799999999995634,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 7.712711,
+            "reference": 2.294672
+          },
+          "p95": {
+            "measured": 9.643844,
+            "reference": 2.710399
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.3999999761581421,
+            "reference": 0.30000001192092896
+          },
+          "p95": {
+            "measured": 0.800000011920929,
+            "reference": 0.6000000238418579
+          }
+        }
+      },
+      {
+        "phase": "multi-environment-off",
+        "fullUpdates": 0,
+        "raf": {
+          "p50": {
+            "measured": 16.69999999999709,
+            "reference": 16.699999999953434
+          },
+          "p95": {
+            "measured": 33.39999999999418,
+            "reference": 17
+          }
+        },
+        "gpuRender": {
+          "p50": {
+            "measured": 11.308937,
+            "reference": 5.593453
+          },
+          "p95": {
+            "measured": 18.243112,
+            "reference": 6.606103
+          }
+        },
+        "compositionCpu": {
+          "p50": {
+            "measured": 0.20000004768371582,
+            "reference": 0.19999998807907104
+          },
+          "p95": {
+            "measured": 0.5,
+            "reference": 0.30000001192092896
+          }
+        }
+      }
+    ]
+  }
+]

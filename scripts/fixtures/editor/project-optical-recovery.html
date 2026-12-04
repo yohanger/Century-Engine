@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Comprueba apertura y restauración óptica sin alterar la autoría. -->
+<html lang="es"><head><meta charset="utf-8"><title>QA apertura de proyectos</title></head><body><div id="viewport" style="width:480px;height:320px"></div><pre id="project-optical-recovery-result">Preparando</pre><script type="module">
+import {Editor} from '/apps/authoring/editor.js'
+import {store,setEditor,openLfproj,openProject,cancelPendingAutosave,createProjectData} from '/apps/authoring/store.js'
+import {parseLfproj,buildLfproj} from '/apps/authoring/lfproj.js'
+import {Terrain} from '/engine/runtime/geometry/terrain.js'
+const out=document.querySelector('#project-optical-recovery-result'),checks=[]
+let editor,terrain
+const check=(name,pass,detail='')=>{checks.push({name,pass:!!pass,detail:String(detail)});out.dataset.stage=name;if(!pass)throw Error(name+': '+detail)}
+try {
+ const bytes=await (await fetch('/docs/qa/NODE-CATALOG-S01-G001-CORR-001/the-room.lfproj')).arrayBuffer()
+ const source=await parseLfproj(bytes),scene=source.scenes.get(source.meta.activeSceneId)
+ check('Archivo original legible',source.meta.name==='The Room'&&!!scene.environment.radianceLightmaps)
+ store.ui.mode='desktop';editor=new Editor(document.querySelector('#viewport'));setEditor(editor)
+ await openLfproj(new File([bytes],'project.lfproj'),{quiet:true})
+ check('The Room abierto sin bloqueo',store.project?.id===source.meta.id&&!store.locked)
+ check('Atlas obsoleto diagnosticado',!!editor.radiance.diagnostics().lightmapError)
+ check('Atlas obsoleto no vinculado',!editor.radiance.diagnostics().lightmaps)
+ check('Archivo derivado preservado',store.project.environment.radianceLightmaps===scene.environment.radianceLightmaps)
+ check('Transformaciones y movilidad conservadas',scene.objects.every(o=>{const p=store.project.objects.find(n=>n.id===o.id);return p&&JSON.stringify([p.position,p.rotation,p.scale,p.mobility])===JSON.stringify([o.position,o.rotation,o.scale,o.mobility])}))
+ check('Reapertura desde base real',await openProject(source.meta.id)&&!store.locked)
+ check('Reapertura conserva atlas original',store.project.environment.radianceLightmaps===scene.environment.radianceLightmaps)
+ const empty=createProjectData('QA escena sin luces','empty-project');empty.objects=[];empty.terrain.enabled=false
+ terrain=new Terrain(32,8,empty.terrain.layers);terrain.enabled=false
+ const record={objects:[],environment:empty.environment,terrain:terrain.serialize(),signalConnections:[]};terrain.dispose();terrain=null
+ const {blob}=await buildLfproj({meta:empty,scenes:new Map([[empty.activeSceneId,record]]),files:new Map()})
+ await openLfproj(new File([blob],'empty.lfproj'),{quiet:true})
+ check('Escena vacía sin luces abre',store.project?.id===empty.id&&!store.locked)
+ const diag=editor.radiance.diagnostics()
+ check('No exige luces ni resultados ópticos',store.project.objects.length===0&&!store.project.terrain.enabled&&diag.directEmitters===0&&!diag.lightmaps&&!diag.indirect&&!diag.environment,JSON.stringify({state:diag.state,directEmitters:diag.directEmitters,objects:store.project.objects.length,terrain:store.project.terrain.enabled}))
+ let result
+ await editor.radiance.buildLighting({publish:(maps,volume)=>{result=[maps,volume]}})
+ check('Build Lighting vacío no genera datos ficticios',JSON.stringify(result)==='[null,null]')
+ await editor.radiance.buildAll({publish:(...args)=>{result=args}})
+ check('Build All vacío no genera datos ficticios',JSON.stringify(result)==='[null,null,null]')
+ check('Escena vacía reabre',await openProject(empty.id)&&!store.locked)
+ out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,checks,gl:'Editor real, apertura LFPROJ e IndexedDB'})
+}catch(e){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(e.stack||e)})}finally{cancelPendingAutosave();editor?.dispose();setEditor(null);terrain?.dispose()}
+</script></body></html>

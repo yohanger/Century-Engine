@@ -1,0 +1,124 @@
+
+> @century/radiance@0.0.1-s00 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> @century/radiance@0.0.1-s00 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> @century/radiance@0.0.1-s00 clean
+> node tools/Clean.mjs
+
+TAP version 13
+# Subtest: inventory excludes generated outputs and detects additions, changes, deletions and duplicates
+ok 1 - inventory excludes generated outputs and detects additions, changes, deletions and duplicates
+  ---
+  duration_ms: 10.533627
+  type: 'test'
+  ...
+# Subtest: boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports
+ok 2 - boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports
+  ---
+  duration_ms: 13.532021
+  type: 'test'
+  ...
+# Subtest: browser discovery respects an explicit executable and rejects missing paths
+ok 3 - browser discovery respects an explicit executable and rejects missing paths
+  ---
+  duration_ms: 6.504182
+  type: 'test'
+  ...
+# Subtest: lifecycle is idempotent, resettable, and disposable
+ok 4 - lifecycle is idempotent, resettable, and disposable
+  ---
+  duration_ms: 1.512194
+  type: 'test'
+  ...
+# Subtest: context loss is observable and restoration reinitializes resources
+ok 5 - context loss is observable and restoration reinitializes resources
+  ---
+  duration_ms: 4.296534
+  type: 'test'
+  ...
+# Subtest: worker channel recovery is explicit and never replays transferred requests
+ok 6 - worker channel recovery is explicit and never replays transferred requests
+  ---
+  duration_ms: 18.949966
+  type: 'test'
+  ...
+# Subtest: reset while context is lost prevents unsolicited restoration
+ok 7 - reset while context is lost prevents unsolicited restoration
+  ---
+  duration_ms: 0.291315
+  type: 'test'
+  ...
+# Subtest: WebGL2 backend allocates, reports, resets, and releases owned resources
+ok 8 - WebGL2 backend allocates, reports, resets, and releases owned resources
+  ---
+  duration_ms: 1.531804
+  type: 'test'
+  ...
+# Subtest: consumer bindings survive successful initialization
+ok 9 - consumer bindings survive successful initialization
+  ---
+  duration_ms: 0.306549
+  type: 'test'
+  ...
+# Subtest: consumer bindings survive failed initialization
+ok 10 - consumer bindings survive failed initialization
+  ---
+  duration_ms: 0.531593
+  type: 'test'
+  ...
+# Subtest: exception during target allocation releases owned objects
+ok 11 - exception during target allocation releases owned objects
+  ---
+  duration_ms: 0.331698
+  type: 'test'
+  ...
+# Subtest: worker transfers ownership and returns deterministic result
+ok 12 - worker transfers ownership and returns deterministic result
+  ---
+  duration_ms: 39.93194
+  type: 'test'
+  ...
+# Subtest: worker cancellation rejects and releases the request
+ok 13 - worker cancellation rejects and releases the request
+  ---
+  duration_ms: 65.032718
+  type: 'test'
+  ...
+# Subtest: channel error rejects all in-flight jobs and terminates once
+ok 14 - channel error rejects all in-flight jobs and terminates once
+  ---
+  duration_ms: 1.693712
+  type: 'test'
+  ...
+# Subtest: silent endpoint times out and invalid limits are rejected before transfer
+ok 15 - silent endpoint times out and invalid limits are rejected before transfer
+  ---
+  duration_ms: 15.226499
+  type: 'test'
+  ...
+# Subtest: dispose settles pending requests and failed post marks the channel terminal
+ok 16 - dispose settles pending requests and failed post marks the channel terminal
+  ---
+  duration_ms: 0.835128
+  type: 'test'
+  ...
+# Subtest: malformed response fails the channel without orphaning a promise
+ok 17 - malformed response fails the channel without orphaning a promise
+  ---
+  duration_ms: 20.774918
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 455.937842

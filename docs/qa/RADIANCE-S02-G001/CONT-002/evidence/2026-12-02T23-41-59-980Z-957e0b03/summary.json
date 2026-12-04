@@ -1,0 +1,147 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+  "sourceFiles": 1825,
+  "profile": "radiance-parity",
+  "startedAt": "2026-12-02T23:42:00.041Z",
+  "selection": [
+    "radiance-parity-electron",
+    "radiance-library-environment-electron"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "reason": null,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-build",
+      "objective": "Compilación de la biblioteca",
+      "backend": null,
+      "durationMs": 1894
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-parity-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 2,
+            "topLevel": 2,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 37,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "radiance-parity-electron/1-test-radiance-parity-electron/fixtures/radiance-box-parity-result.json",
+            "radiance-parity-electron/1-test-radiance-parity-electron/fixtures/radiance-parity-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 37,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-parity-electron",
+      "objective": "Contribución y persistencia óptica",
+      "backend": "swiftshader",
+      "durationMs": 15072
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-library-environment-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 32,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "radiance-library-environment-electron/1-test-radiance-library-environment-electron/fixtures/radiance-library-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 32,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-library-environment-electron",
+      "objective": "Contribución óptica de la biblioteca",
+      "backend": "swiftshader",
+      "durationMs": 10610
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-02T23:42:27.618Z",
+  "status": "PASS",
+  "sourceDifferences": []
+}

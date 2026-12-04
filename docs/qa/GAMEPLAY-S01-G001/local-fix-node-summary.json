@@ -1,0 +1,172 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "b692c0f70c3cc2cff16920ed10ba3fbc25bcdc1d8b09294bda8dfddfd815a373",
+  "sourceFiles": 1748,
+  "profile": "generic-gameplay-framework",
+  "startedAt": "2026-12-01T18:51:32.152Z",
+  "selection": [
+    "generic-gameplay-input-node",
+    "generic-gameplay-database-node"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 39,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-generic-gameplay-input-lifecycle.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-camera-shake-s01-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 21,
+            "topLevel": 21,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-generic-gameplay-fps-node.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "generic-gameplay-input-node",
+      "objective": "Independencia temporal y entrada",
+      "backend": null,
+      "durationMs": 228
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-generic-gameplay-database.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 5,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-generic-gameplay-instance-save.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 7,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "generic-gameplay-database-node",
+      "objective": "Datos y guardado lógico independiente",
+      "backend": null,
+      "durationMs": 151
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-01T18:51:32.533Z",
+  "status": "PASS",
+  "sourceDifferences": []
+}

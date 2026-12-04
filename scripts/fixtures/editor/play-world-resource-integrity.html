@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- @author: ArielByx
+     Fecha: 29/11/2026
+     Descripcion del archivo: Comprueba el montaje temporal y la propiedad de recursos con Three.js y Editor reales. -->
+<html lang="es"><head><meta charset="utf-8"><title>PlayWorld QA</title></head><body><div id="viewport" style="width:320px;height:240px"></div><pre id="play-world-resource-result">Cargando…</pre>
+<script>
+const result=document.getElementById('play-world-resource-result'),checks=[]
+let device=null
+function finish(pass,error){result.dataset.pass=String(pass);result.textContent=JSON.stringify({pass,checks,renderer:device,...(error?{error:String(error.stack||error)}:{})})}
+window.addEventListener('error',e=>finish(false,e.error||e.message));window.addEventListener('unhandledrejection',e=>finish(false,e.reason))
+</script>
+<script type="module">
+import * as THREE from 'three'
+import {Editor} from '/apps/authoring/editor.js'
+import {createProjectData} from '/apps/authoring/project.js'
+import {store,setEditor,resetHistory} from '/apps/authoring/store.js'
+import {makeObject} from '/engine/runtime/nodes/index.js'
+import {Terrain} from '/engine/runtime/geometry/terrain.js'
+import {normalizeRender} from '/engine/runtime/render/config.js'
+import {CaptureDepthPass} from '/engine/runtime/render/look-passes.js'
+import {ClusterMeshes} from '/engine/runtime/clusters/cluster-mesh.js'
+import {SceneResources} from '/engine/runtime/scene/resources.js'
+const check=(name,pass)=>{checks.push({name,pass:!!pass});result.dataset.stage=name;console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:{name,pass:!!pass}}));if(!pass)throw Error(name)}
+let editor,terrain,session,failure
+try {
+ const p=createProjectData('PlayWorld QA','empty-project');p.terrain.enabled=false;p.objects=[makeObject('primitive','box',{id:'box',name:'Box'}),makeObject('primitive','sphere',{id:'sphere',position:[2,0,0]}),makeObject('light','omni',{id:'point',mobility:'Movable',position:[2,3,2]}),makeObject('light','directional',{id:'sun',mobility:'Stationary'}),makeObject('camera','camera',{id:'camera'})]
+ p.objects.find(o=>o.id==='point').light.flareOn=true
+ p.objects.find(o=>o.id==='sun').light.flareOn=true
+ store.project=p;store.locked=false;store.play.on=false;editor=new Editor(document.getElementById('viewport'));setEditor(editor)
+ terrain=new Terrain(64,8,p.terrain.layers);terrain.enabled=false;await editor.loadScene({terrain:terrain.serialize(),settings:p.settings});terrain.dispose();terrain=null
+ editor.syncAll();editor.syncEnvironment();resetHistory()
+ const original=store.project,before=JSON.stringify(original.objects),graph=editor.vp.scene,pipeline=editor.vp.pipeline,cache=editor.resources
+ const gl=pipeline.renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');device=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)
+ const editorWater=editor.waterUniforms,editorWet=editor.wetUniforms,editorWind=editor.vp.windUniforms
+ const mesh=root=>{let m;root.traverse(n=>{if(!m&&n.isMesh)m=n});if(!m)throw Error('Mesh no disponible');return m}
+ await editor.prepareSceneFrame()
+ const originalNodes=new Map(editor.nodes),originalRadiance=editor.radiance,originalModule=await originalRadiance.prepare()
+ const geo=mesh(editor.nodes.get('box')).geometry,attribute=geo.attributes.position.array[0]
+ const originalFlares=['point','sun'].map(id=>editor.nodes.get(id).userData.flare)
+ check('Destellos editoriales con geometrías propias',originalFlares.every(f=>f?.geometry)&&originalFlares[0].geometry!==originalFlares[1].geometry)
+ session=editor.player.session;await session.begin();await editor.prepareSceneFrame()
+ const playFlares=['point','sun'].map(id=>editor.nodes.get(id).userData.flare)
+ check('Geometrías de destello aisladas entre mundos',new Set([...originalFlares,...playFlares].map(f=>f.geometry)).size===4&&new Set([...originalFlares,...playFlares].map(f=>f.geometry.attributes.position.data.array)).size===4)
+ let flareReleases=0,editorFlareReleases=0;playFlares.forEach(f=>f.geometry.addEventListener('dispose',()=>flareReleases++));originalFlares.forEach(f=>f.geometry.addEventListener('dispose',()=>editorFlareReleases++))
+ check('Nodos de producción aislados',[...originalNodes].every(([id,node])=>editor.nodes.has(id)&&editor.nodes.get(id)!==node))
+ check('Sesión óptica de ejecución independiente',editor.radiance!==originalRadiance)
+ check('Sesión óptica editorial no reiniciada',originalModule.getDiagnostics().state!=='disposed')
+ check('Identidad del proyecto temporal',store.project!==original);check('Escena gráfica temporal',editor.vp.scene!==graph);check('Renderer único',editor.vp.pipeline===pipeline);check('Caché temporal',editor.resources!==cache)
+ check('Uniformes de agua independientes',editor.waterUniforms!==editorWater);check('Uniformes de humedad independientes',editor.wetUniforms!==editorWet);check('Uniformes de viento independientes',editor.vp.windUniforms!==editorWind)
+ const live=mesh(editor.nodes.get('box'));check('Geometría aislada',live.geometry!==geo);live.geometry.attributes.position.array[0]+=100;live.geometry.attributes.position.needsUpdate=true;check('Geometría de autoría intacta',geo.attributes.position.array[0]===attribute)
+ store.project.objects[0].name='Temporal'
+ const owned=editor.resources,mat=new THREE.MeshBasicMaterial(),g=new THREE.BoxGeometry();let disposed=0;g.addEventListener('dispose',()=>disposed++)
+ const root=owned.exposeScriptTree(editor.nodes.get('box')),child=new THREE.Mesh(g,mat)
+ root.add(child);root.remove(child);owned.captureScriptResources()
+ check('Registro de subárbol separado',owned.scriptOwned.has(g)&&!owned.scriptListeners.has(child))
+ const standalone=owned.ownScriptResource(new THREE.Texture());let freed=0;standalone.addEventListener('dispose',()=>freed++);owned.releaseScriptResource(standalone,[editor.vp.scene]);check('Liberación de recurso explícito',freed===1)
+ let rejected=false;try{owned.ownScriptResource(geo)}catch(error){rejected=/otro contexto/.test(error.message)}check('Recurso editorial rechazado',rejected)
+ check('Renderer recibe contrato y no Viewport',pipeline.view!==editor.vp&&Object.isFrozen(pipeline.view)&&pipeline.view.scene===editor.vp.scene)
+ await session.restoreWorld();session.end()
+ check('Destellos editoriales conservados y temporales liberados',flareReleases===2&&editorFlareReleases===0&&['point','sun'].every((id,i)=>editor.nodes.get(id).userData.flare===originalFlares[i]))
+ check('Identidad de todos los nodos editoriales restaurada',[...originalNodes].every(([id,node])=>editor.nodes.get(id)===node))
+ check('Sesión y módulo óptico editorial restaurados',editor.radiance===originalRadiance&&await editor.radiance.prepare()===originalModule)
+ check('Proyecto de autoría restaurado',store.project===original&&JSON.stringify(original.objects)===before);check('Escena y caché restauradas',editor.vp.scene===graph&&editor.resources===cache);check('Caché temporal cerrada y geometría liberada',owned.closed&&disposed===1);check('Geometría restaurada',mesh(editor.nodes.get('box')).geometry.attributes.position.array[0]===attribute)
+ await session.begin();const repeatedScope=editor.resources;await editor.prepareSceneFrame()
+ check('Segundo PlayWorld utiliza un contexto lógico nuevo',repeatedScope!==owned&&repeatedScope!==cache&&editor.vp.pipeline===pipeline)
+ await session.restoreWorld();session.end()
+ check('Segundo ciclo conserva las instancias de autoría',store.project===original&&editor.resources===cache&&editor.vp.scene===graph&&[...originalNodes].every(([id,node])=>editor.nodes.get(id)===node))
+ check('Segundo contexto temporal liberado',repeatedScope.closed&&editorFlareReleases===0)
+ const originalSync=editor.syncAll,expectedFailure=new Error('QA: fallo de sincronización después del montaje');let failedScope,rejectedError
+ editor.syncAll=function(...args){const value=originalSync.apply(this,args);if(this.resources!==cache){failedScope=this.resources;throw expectedFailure}return value}
+ try{await session.begin()}catch(error){rejectedError=error}finally{editor.syncAll=originalSync}
+ check('Rollback conserva la causa original',rejectedError===expectedFailure)
+ check('Rollback posterior al montaje restaura autoría y libera ejecución',!!failedScope&&failedScope.closed&&store.project===original&&editor.resources===cache&&editor.vp.scene===graph&&!session.world&&!store.playPreparing&&[...originalNodes].every(([id,node])=>editor.nodes.get(id)===node))
+ const vp=editor.vp,oldView={...vp.viewOptions},oldGameplay=vp.gameplayView,oldConfig=pipeline.requestedConfig
+ const config=normalizeRender({...original.render,look:'realista',profile:'medio',bloom:.5,ao:0,psx:false,resScale:1})
+ try {
+   vp.setViewOptions({...oldView,fx:true,showBloom:false},false);pipeline.configure(config);pipeline.draw()
+   check('Compositor editorial real sin Bloom',pipeline.config.bloom===0&&pipeline.look.composer?.passes.some(p=>p instanceof CaptureDepthPass)&&!pipeline.look.visualPass)
+   vp.setViewOptions({...oldView,fx:true,showBloom:false},true);pipeline.draw()
+   check('Compositor de juego ignora Show Flag editorial',pipeline.config.bloom===.5&&!!pipeline.look.visualPass)
+   check('WebGL2 sin error después de construir y dibujar compositor',pipeline.renderer.getContext().getError()===pipeline.renderer.getContext().NO_ERROR)
+ } finally {vp.setViewOptions(oldView,oldGameplay);if(oldConfig)pipeline.configure(oldConfig)}
+ const clusterScope=new SceneResources(),clusterScene=new THREE.Scene(),source=new THREE.PlaneGeometry(20,20,40,40),sourceIndex=source.index,material=new THREE.MeshBasicMaterial(),a=new THREE.Mesh(source,material),b=new THREE.Mesh(source,material)
+ clusterScene.add(a,b);b.visible=false;clusterScope.captureNode(a);clusterScope.captureNode(b)
+ const service={scene:clusterScene,supportsMultiDraw:false,scenePixelHeight:240,metrics:{},retainGeometry:g=>clusterScope.retainCached(g),releaseGeometry:g=>clusterScope.forgetCached(g),requestRender(){},invalidateShadows(){}}
+ const clusters=new ClusterMeshes(service,1)
+ try {
+   clusters.refreshGeometryUsers();check('Clúster directo registrado',clusters.add(a));check('Clúster reconoce geometría compartida invisible',clusters.geometryUsers.get(source)===2)
+   const camera=new THREE.PerspectiveCamera(55,1,.1,100);camera.position.set(0,0,5);camera.updateMatrixWorld(true);clusters.update(camera,performance.now())
+   check('Clúster no sustituye índice compartido',source.index===sourceIndex)
+   clusters.sync(a,null,true);check('LOD es propietario y clúster observador',clusters.byMesh.get(a).legacyManaged)
+ } finally {clusters.dispose();clusterScope.close()}
+} catch(error){failure=error}finally{
+ const errors=failure?[failure]:[]
+ try{if(session?.world){try{await session.restoreWorld()}finally{session.end()}}}catch(error){errors.push(error)}
+ try{terrain?.dispose()}catch(error){errors.push(error)}
+ try{editor?.dispose()}catch(error){errors.push(error)}
+ setEditor(null)
+ finish(errors.length===0,errors.length?new AggregateError(errors,errors.map(e=>String(e.stack||e)).join('\n')):null)
+}
+</script></body></html>

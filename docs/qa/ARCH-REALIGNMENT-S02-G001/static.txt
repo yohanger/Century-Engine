@@ -1,0 +1,3 @@
+Syntax: 28 checks, failures []
+Vendor identical: True
+Lockfile unchanged; extension synchronized.

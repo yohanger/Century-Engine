@@ -1,0 +1,5 @@
+tests/browser/StaticDiffuse.browser.ts syntax/transpile PASS []
+tests/browser/Environment.browser.ts syntax/transpile PASS []
+tests/browser/WebGL2.browser.ts syntax/transpile PASS []
+tests/browser/ReflectionBindingTrace.ts syntax/transpile PASS []
+Node syntax checks: PASS

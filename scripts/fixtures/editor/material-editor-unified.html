@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 30/11/2026
+Descripcion del archivo: Verifica la edición contextual y el cambio de shader de un mismo recurso material. -->
+<html lang="en"><head><meta charset="utf-8"><title>Material Inspector</title></head><body><pre id="material-unified-result">Loading…</pre><div id="app" style="width:300px"></div>
+<script type="module">
+import '/apps/shared/ui/styles.css'
+import {createApp,nextTick,markRaw} from 'vue'
+import MaterialResourceEditor from '/apps/editor/ui/components/MaterialResourceEditor.vue'
+import ColorInput from '/apps/editor/ui/components/ColorInput.vue'
+import {store,configureHistory,resetHistory,undo,redo,cancelPendingAutosave} from '/apps/authoring/store.js'
+import {normalizeMaterial,STANDARD_SHADER_ID,SKYBOX_SHADER_ID} from '/engine/runtime/render/material-resource.js'
+import * as THREE from 'three'
+import {syncPbrMaterial} from '/engine/runtime/render/pbr.js'
+import {releaseNativeMapViews} from '/engine/runtime/render/native-maps.js'
+import {putAsset} from '/apps/authoring/db.js'
+import {writeAssetDrag} from '/apps/authoring/editor/asset-drop.js'
+const out=document.getElementById('material-unified-result'),checks=[]
+const check=(name,pass)=>{checks.push({name,pass:!!pass});console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:{name,pass:!!pass}}));if(!pass)throw Error(name)}
+const tick=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
+let app
+try {
+ store.locked=false;store.play.on=false;store.edit.on=false
+ store.project={id:'unified-test',activeSceneId:'scene',scenes:[{id:'scene',name:'Scene'}],objects:[],environment:{},terrain:{},render:{look:'clasico'},shaders:[],materials:[normalizeMaterial({id:'mt',name:'Surface.material',roughness:.31,mat:{shader:STANDARD_SHADER_ID}})],assets:[{id:'hdr',name:'sky.hdr',kind:'file'},{id:'tex',name:'brick.png',kind:'texture'},{id:'bad',name:'notes.txt',kind:'file'}]}
+ store.editor=markRaw({snapshotTerrain:()=>({layers:[],foliage:[]}),syncObject(){},syncAll(){},syncEnvironment(){},setSelection(){}})
+ const sample=document.createElement('canvas');sample.width=sample.height=4;const sampleCtx=sample.getContext('2d');sampleCtx.fillStyle='#a85e3b';sampleCtx.fillRect(0,0,4,4)
+ const png=await new Promise(resolve=>sample.toBlob(resolve,'image/png'));await putAsset(store.project.id,'tex','brick.png',await png.arrayBuffer())
+ store.selectedIds=[];store.selectedId=null;configureHistory({save(){},hasDisk:()=>false,markPending(){}});resetHistory()
+ app=createApp({components:{MaterialResourceEditor},template:'<MaterialResourceEditor material-id="mt"/>'});app.component('ColorInput',ColorInput);app.mount('#app');await tick()
+ const query=s=>document.querySelector(s),material=()=>store.project.materials[0]
+ const shader=()=>query('select[aria-label="Shader"]')
+ const readyPreview=async()=>{const deadline=performance.now()+20000;do{const preview=query('.sp[data-preview-state="ready"] canvas');if(preview)return preview;await tick()}while(performance.now()<deadline);throw Error('Rendered material preview unavailable')}
+ const change=async id=>{shader().value=id;shader().dispatchEvent(new Event('change',{bubbles:true}));await tick()}
+ const drop=async (selector,entry)=>{const transfer=new DataTransfer();writeAssetDrag(transfer,[entry]);query(selector).closest('.resource-drop-slot').dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer}));await tick()}
+ check('Standard selector',shader().value===STANDARD_SHADER_ID)
+ check('Single compact header',document.querySelectorAll('.mat-heading').length===1&&!query('.mr-node-heading')&&!query('.mr-slot-heading'))
+ check('Main maps with six texture slots',query('.mr-properties').open&&document.querySelectorAll('.mr-map-thumbnail').length===6)
+ check('Preview below properties',!!query('.mr-preview-group')&&!!(query('.mr-properties').compareDocumentPosition(query('.mr-preview-group'))&Node.DOCUMENT_POSITION_FOLLOWING))
+ const preview=await readyPreview();check('Standard preview renders automatically',preview.width>0&&preview.height>0)
+ await drop('select[aria-label="Albedo texture"]',{kind:'texture',id:'tex'});check('Surface texture assignment',material().mat.maps.albedo==='tex')
+ check('Standard preview returns ready after map assignment',await readyPreview()===preview)
+ await change(SKYBOX_SHADER_ID);check('Same material switches to Skybox',material().id==='mt'&&shader().value===SKYBOX_SHADER_ID&&!query('.mr-properties'))
+ await drop('select[aria-label="Environment texture"]',{kind:'file',id:'bad'});check('Reject incompatible environment texture',!material().mat.environment.assetId)
+ await drop('select[aria-label="Environment texture"]',{kind:'texture',id:'tex'});check('Accept ordinary 2D image without changing import shape',material().mat.environment.assetId==='tex'&&!store.project.assets.find(a=>a.id==='tex').environmentMapping)
+ await drop('select[aria-label="Environment texture"]',{kind:'file',id:'hdr'});check('Assign HDR resource',material().mat.environment.assetId==='hdr')
+ await change(STANDARD_SHADER_ID);check('Surface values preserved',material().id==='mt'&&material().roughness===.31&&material().mat.maps.albedo==='tex'&&!!query('.mr-properties'))
+ undo();await tick();check('Undo shader change',material().mat.shader===SKYBOX_SHADER_ID&&shader().value===SKYBOX_SHADER_ID)
+ redo();await tick();check('Redo shader change',material().mat.shader===STANDARD_SHADER_ID&&shader().value===STANDARD_SHADER_ID)
+ check('No horizontal overflow',query('.mat-editor').scrollWidth<=query('.mat-editor').clientWidth+1)
+ const selectMode=async mode=>{const el=query('select[aria-label="Rendering Mode"]');el.value=mode;el.dispatchEvent(new Event('change',{bubbles:true}));await tick()}
+ const native=new THREE.MeshPhysicalMaterial();const env={look:'clasico',shaders:[],getMap:()=>null};const sync=()=>syncPbrMaterial(native,material(),env)
+ try {
+  await selectMode('cutout');sync();check('Cutout configures real native alpha test',material().mat.renderingMode==='cutout'&&native.alphaTest===.5&&!native.transparent&&native.depthWrite)
+  await selectMode('fade');sync();check('Fade uses transparency without depth writes',native.transparent&&!native.depthWrite&&native.alphaTest===0&&!native.premultipliedAlpha)
+  await selectMode('transparent');sync();check('Transparent selects premultiplied alpha',native.transparent&&!native.depthWrite&&native.premultipliedAlpha)
+  await selectMode('opaque');sync();check('Opaque restores depth and resets alpha state',native.opacity===1&&native.depthWrite&&!native.transparent&&!native.premultipliedAlpha)
+  undo();await tick();check('Rendering Mode survives Undo',material().mat.renderingMode==='transparent')
+  redo();await tick();check('Rendering Mode survives Redo',material().mat.renderingMode==='opaque')
+  const factorInput=async(label,value)=>{const el=query(`[aria-label="${label}"] input`);el.focus();el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}));el.blur();await tick()}
+  await drop('select[aria-label="Emission texture"]',{kind:'texture',id:'tex'})
+  await factorInput('Emission Intensity',2.5);sync()
+  check('Emission intensity control reaches native material',material().mat.mapFactors.emissionIntensity===2.5&&native.emissiveIntensity===2.5)
+  undo();await tick();sync();check('Map factor survives Undo',native.emissiveIntensity===1)
+  redo();await tick();sync();check('Map factor survives Redo',native.emissiveIntensity===2.5)
+  const inputUV=async(key,axis,value)=>{const el=query(`[aria-label="${key} ${axis}"] input`);el.focus();el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}));el.blur();await tick()}
+  const texture=new THREE.Texture(sample), other=new THREE.MeshPhysicalMaterial();texture.needsUpdate=true
+  env.getMap=()=>texture;env.releaseMapView=view=>view.dispose()
+  try {
+   await inputUV('tiling','X',3);await inputUV('offset','Y',.25);sync()
+   const view=native.map;syncPbrMaterial(other,{...material(),mat:{...material().mat,uv:undefined}},env)
+   check('UV controls apply a real isolated Three texture matrix',material().mat.uv.tiling[0]===3&&material().mat.uv.offset[1]===.25&&view!==texture&&view.source===texture.source&&other.map===texture&&texture.repeat.x===1&&texture.offset.y===0&&Math.abs(view.matrix.elements[0]-3)<1e-6&&Math.abs(view.matrix.elements[7]-.25)<1e-6)
+   const programVersion=native.version;await inputUV('tiling','X',2);sync()
+   check('UV edits reuse the texture view without a material program change',native.map===view&&native.version===programVersion&&view.matrix.elements[0]===2)
+   undo();await tick();sync();check('UV edit survives Undo',material().mat.uv.tiling[0]===3&&native.map===view&&view.matrix.elements[0]===3)
+   redo();await tick();sync();check('UV edit survives Redo',material().mat.uv.tiling[0]===2&&native.map===view&&view.matrix.elements[0]===2)
+   let releases=0;view.addEventListener('dispose',()=>releases++)
+   await inputUV('tiling','X',1);await inputUV('offset','Y',0);sync()
+   check('Identity UV releases only the material view',native.map===texture&&other.map===texture&&releases===1)
+   const renderer=new THREE.WebGLRenderer({antialias:false}), target=new THREE.WebGLRenderTarget(4,4), geometry=new THREE.PlaneGeometry(2,2), lit=new THREE.MeshPhysicalMaterial()
+   const pixels=new THREE.DataTexture(new Uint8Array([255,0,0,255,0,255,0,255]),2,1,THREE.RGBAFormat)
+   pixels.minFilter=pixels.magFilter=THREE.NearestFilter;pixels.wrapS=THREE.RepeatWrapping;pixels.needsUpdate=true
+   const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-1,1,1,-1,.1,10)
+   camera.position.z=2;scene.add(new THREE.Mesh(geometry,lit))
+   const draw=offset=>{syncPbrMaterial(lit,{color:'#000000',roughness:.8,metallic:0,opacity:1,mat:{shader:STANDARD_SHADER_ID,maps:{emission:'pixels'},uv:{tiling:[1,1],offset:[offset,0]}}},{look:'clasico',getMap:()=>pixels,releaseMapView:view=>view.dispose()});renderer.setRenderTarget(target);renderer.render(scene,camera);const value=new Uint8Array(4);renderer.readRenderTargetPixels(target,0,1,1,1,value);return [...value]}
+   try {
+    const before=draw(0),after=draw(.5)
+    check('UV offset changes the sampled pixel in real WebGL2',before[0]>180&&before[1]<30&&after[1]>180&&after[0]<30)
+   } finally {renderer.setRenderTarget(null);releaseNativeMapViews(lit);lit.dispose();geometry.dispose();pixels.dispose();target.dispose();renderer.dispose();renderer.forceContextLoss()}
+
+  } finally {releaseNativeMapViews(native);other.dispose();texture.dispose()}
+
+ } finally {native.dispose()}
+
+ out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,checks},null,2)
+}catch(error){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(error.stack||error)},null,2)}
+finally{cancelPendingAutosave();app?.unmount()}
+</script></body></html>

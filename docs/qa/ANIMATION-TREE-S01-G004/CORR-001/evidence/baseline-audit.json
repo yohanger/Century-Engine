@@ -1,0 +1,207 @@
+{
+  "baseline": "CENTURY_ANIMATION_TREE_S01_G004_CANDIDATE_SOURCE_BASELINE_PARTIAL.zip",
+  "sha256": "098925cc06b603a44db221820c9d88f530c716ce07deb419299732ead99d80e0",
+  "CRC": "PASS",
+  "inventory": "PASS",
+  "files": 8366,
+  "localEquivalence": "NO VERIFICADO",
+  "references": [
+    {
+      "file": "RGDLG_Editor-20261203T002312Z-1-001.zip",
+      "sha256": "0875415cbe08af933b698ac0fd6b9660891224ea784570a772742879a29a401b",
+      "CRC": true,
+      "files": [
+        {
+          "path": "RGDLG_Editor/index.html",
+          "sha256": "32234ebf81b675e75e25092f88fb62a9beddc85dd72d6fa8797836e66995c9bd"
+        },
+        {
+          "path": "RGDLG_Editor/css/editor.css",
+          "sha256": "835336f6e07dae25aff5baa9b5548b6c9443eb8e1241b81d8b90ae657012b6d0"
+        },
+        {
+          "path": "RGDLG_Editor/js/dialogs.js",
+          "sha256": "461c2d8230778f71c3ee1d9618316e723bfb6fcf8452c0fd0936bea1e49d381c"
+        },
+        {
+          "path": "RGDLG_Editor/js/edges.js",
+          "sha256": "e1025cb00a77aa79d2f42829cded86aca5caa20112f8e76867f2966b6ced7fb6"
+        },
+        {
+          "path": "RGDLG_Editor/js/actors_vars.js",
+          "sha256": "26dd7fd7e5febacf9c5d6387946711f1c1ee0208a1693a8408fe852922af77c9"
+        },
+        {
+          "path": "RGDLG_Editor/js/i18n.js",
+          "sha256": "fe6db79863879c95d07c5862b3dfedbf984600c62699bb7e2247132884112038"
+        },
+        {
+          "path": "RGDLG_Editor/js/export.js",
+          "sha256": "99a28821f80b3763720fa7e7e5da171d48c5504dfbd1073fb6d8bf18777ef9f8"
+        },
+        {
+          "path": "RGDLG_Editor/js/canvas.js",
+          "sha256": "00b6aeac2d364665c7f516b8dbead6352b16a81bb276a0d17430bfd323bf5fd0"
+        },
+        {
+          "path": "RGDLG_Editor/js/preview.js",
+          "sha256": "2c43fbaf08dcda63158b578abd2c670a7ec362240b2f18ed832486d4c262e566"
+        },
+        {
+          "path": "RGDLG_Editor/js/code_editor.js",
+          "sha256": "7d0ff61770a0db1cf30ce966a6c0d3c2ff221ceb99f63bdec2eed03889eef50f"
+        },
+        {
+          "path": "RGDLG_Editor/js/state.js",
+          "sha256": "757f7e95d5519081de710e6d949ca558e5783719809b31c212717b802f9f91bf"
+        },
+        {
+          "path": "RGDLG_Editor/js/nodes.js",
+          "sha256": "a5a266464aef9a6d18f06245775762647142f03b45950c724b4a7acecf4b7535"
+        },
+        {
+          "path": "RGDLG_Editor/js/music_player.js",
+          "sha256": "a62b9fabb6fdf9c99c79353ff4609673f1a31ddbec9b8bf357ea0674e602a663"
+        }
+      ]
+    },
+    {
+      "file": "FSMRG_Editor-20261203T002239Z-1-001.zip",
+      "sha256": "e24e26d0b1d8b3e7f5937291da20445c40c17f922bcec2d34092c223d0ab5d34",
+      "CRC": true,
+      "files": [
+        {
+          "path": "FSMRG_Editor/server.py",
+          "sha256": "576b41a80c1ac0d4edb0b860203796f16f546c21271777346edaa84cc06f65b4"
+        },
+        {
+          "path": "FSMRG_Editor/.vscode/settings.json",
+          "sha256": "1c0cc00c42356d28f790ee8a6868f4295ff1698fbe092a2f7457b330e94221e2"
+        },
+        {
+          "path": "FSMRG_Editor/css/editor.css",
+          "sha256": "c098feb59181b0fae7c350e20bbbee7cde4685d01c934b8e9674dfb28103a5ff"
+        },
+        {
+          "path": "FSMRG_Editor/custom_action_catalog.json",
+          "sha256": "7b71f01180716890a81cebaa869e1297c734a57794c69c7c2cab2edb094b0c40"
+        },
+        {
+          "path": "FSMRG_Editor/index.html",
+          "sha256": "5dcac6855bd4a3135ea61a097ceb8e849566b8ffb94c8874506babbb96cd3ed4"
+        },
+        {
+          "path": "FSMRG_Editor/js/multiselect.js",
+          "sha256": "0d9b28b63ac98ad9818004c150451604e49d70b707148b74875827357e46b2d8"
+        },
+        {
+          "path": "FSMRG_Editor/js/action_tooltips.js",
+          "sha256": "274f6e58c47cac81a2f9f127ebc7f56aa8b9e94b6860f29193f23268d387eb66"
+        },
+        {
+          "path": "FSMRG_Editor/js/code_editor.js",
+          "sha256": "7d0ff61770a0db1cf30ce966a6c0d3c2ff221ceb99f63bdec2eed03889eef50f"
+        },
+        {
+          "path": "FSMRG_Editor/js/canvas.js",
+          "sha256": "ca899618cf399e78530250fd669ad5345b3466ea37d7f1c7c8694ad661c97eda"
+        },
+        {
+          "path": "FSMRG_Editor/js/fsm_canvas_render.js",
+          "sha256": "01d954bef1cd20817a365814532f8ba33563c83ab1fa886ab69373d04511ace5"
+        },
+        {
+          "path": "FSMRG_Editor/js/export.js",
+          "sha256": "1ae3ff4d7d6d5fb43a41618a96502bf8b200917f0031736b2824eafd7ce4dd4d"
+        },
+        {
+          "path": "FSMRG_Editor/js/action_editor.js",
+          "sha256": "7d58c479dd76028dcf1acbf11db21ea2cfff81fb81f105feb0cd3a18f1560203"
+        },
+        {
+          "path": "FSMRG_Editor/js/fsm_canvas.js",
+          "sha256": "33b507b5a93ecf51cb4d99d03606ab76951e72ef4312e3da1a87d2ce068b3fac"
+        },
+        {
+          "path": "FSMRG_Editor/js/variables.js",
+          "sha256": "657d35c8d1c6b7ee2e76497f17547e571d03de9f39c385220d0b9c89741612bd"
+        },
+        {
+          "path": "FSMRG_Editor/js/notes.js",
+          "sha256": "2500db8d59b8b603d84ea8312718f18378ecaf8ebbcb981910505ba79050411e"
+        },
+        {
+          "path": "FSMRG_Editor/js/transitions.js",
+          "sha256": "3c0d216ff14b3d1faf8d6ad941fdc39a871b11e548615dce1fef1786f7f750c1"
+        },
+        {
+          "path": "FSMRG_Editor/js/story_graph.js",
+          "sha256": "31a6a1e453929476cf3f3f1cf3189ee567e8dcec3da07b72e1d5dfa45de00601"
+        },
+        {
+          "path": "FSMRG_Editor/js/states.js",
+          "sha256": "8063ccff94e347a2e54655ca8d53b00630859756be8b9bef3b031bb791394ec5"
+        },
+        {
+          "path": "FSMRG_Editor/js/state.js",
+          "sha256": "cab2fca65017545947ddc7e56a73bad1b92a866bdd899e4970f81be8d63b7a65"
+        }
+      ]
+    },
+    {
+      "file": "Scriptorium-20261203T002332Z-1-001.zip",
+      "sha256": "d9f54f129babc77b64204bc5e807fec85c3aeab8ead4b6c63479ab4c7cbbb546",
+      "CRC": true,
+      "files": [
+        {
+          "path": "Scriptorium/css/scriptorium.css",
+          "sha256": "b3e2d56d419bbae97943d44e56d17cf22a6993ae902eefaa81286581cbd320ad"
+        },
+        {
+          "path": "Scriptorium/.vscode/settings.json",
+          "sha256": "1c0cc00c42356d28f790ee8a6868f4295ff1698fbe092a2f7457b330e94221e2"
+        },
+        {
+          "path": "Scriptorium/index.html",
+          "sha256": "fab632cd724d51ddc2d956546c67b08e2b09a576e7936569624dd49cb0ce04b0"
+        },
+        {
+          "path": "Scriptorium/html/index.html",
+          "sha256": "c2a98b580ede113e54153ee2bc41bf05fd3e13a314f63d882b63d32dc0fff912"
+        },
+        {
+          "path": "Scriptorium/css/styles.css",
+          "sha256": "2bb2a216721a4ca6749c04663046aa816b14129a26eccca31dbc7c41e7918697"
+        },
+        {
+          "path": "Scriptorium/css/stylesd.css",
+          "sha256": "6e769f8c080a79f008d0e3379cff4da91d34f1c8cfc6f532fd95471fdf1beaf7"
+        },
+        {
+          "path": "Scriptorium/js/scriptorium_table.js",
+          "sha256": "c16996d01957e644278fad6386911ed0c7fac9a8434874271d5d2aa8391d5e14"
+        },
+        {
+          "path": "Scriptorium/js/scriptorium_code_runner.js",
+          "sha256": "a14aa08eed6b3568bf09781b75eafedc0f4a0e0b243bae95f0018914fca9be9a"
+        },
+        {
+          "path": "Scriptorium/js/mockup_elements.js",
+          "sha256": "21651639994b82843b0c5348588dacf3324dcb37495f5ef1b665e8591bb77170"
+        },
+        {
+          "path": "Scriptorium/js/appd.js",
+          "sha256": "f7a66f15ccd036e139f0904a449a66ba4b6c2d45696861b4a08622f8604137c8"
+        },
+        {
+          "path": "Scriptorium/js/scriptorium.js",
+          "sha256": "fed4b4ef3ae9809b0c1af02d3439e2b26a9b69e1aaffd785953072a23d83d15d"
+        },
+        {
+          "path": "Scriptorium/js/app.js",
+          "sha256": "857a1648f9e9bac5f67170d646dc75a4191861f4a18470739ffa4c30736cdf70"
+        }
+      ]
+    }
+  ]
+}

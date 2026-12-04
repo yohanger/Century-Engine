@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "tests": 6,
+    "failed": 0,
+    "passed": 6,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 6,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 13.465849,
+  "cases": [
+    {
+      "name": "una captura ajena o un gesto activo no llega a los addons",
+      "file": "/tmp/ce_integral_runner/scripts/test-editor-pointer-capture-authority.mjs",
+      "line": 14,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.798373,
+      "error": null
+    },
+    {
+      "name": "un vuelo inmediato durante la liberación propia evita la segunda captura",
+      "file": "/tmp/ce_integral_runner/scripts/test-editor-pointer-capture-authority.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.644701,
+      "error": null
+    },
+    {
+      "name": "una solicitud pendiente también impide una segunda captura; normal y Player no cambian",
+      "file": "/tmp/ce_integral_runner/scripts/test-editor-pointer-capture-authority.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.163997,
+      "error": null
+    },
+    {
+      "name": "la navegación aceptada consume pointerdown antes de los listeners posteriores",
+      "file": "/tmp/ce_integral_runner/scripts/test-editor-pointer-capture-authority.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.343989,
+      "error": null
+    },
+    {
+      "name": "el guard se instala en la fase de captura antes de construir OrbitControls",
+      "file": "/tmp/ce_integral_runner/scripts/test-editor-pointer-capture-authority.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.385821,
+      "error": null
+    },
+    {
+      "name": "La vista de observación reutiliza la protección del viewport antes de los controles",
+      "file": "/tmp/ce_integral_runner/scripts/test-editor-pointer-capture-authority.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.002771,
+      "error": null
+    }
+  ]
+}

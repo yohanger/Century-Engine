@@ -1,0 +1,286 @@
+{
+  "counts": {
+    "tests": 27,
+    "failed": 0,
+    "passed": 27,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 27,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 215.1112,
+  "cases": [
+    {
+      "name": "effective light inspection maps host mobility, linear color, world pose and target without touching native owners",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.286818,
+      "error": null
+    },
+    {
+      "name": "native attenuation and unbounded range are preserved; invalid lights and old masks remain blockers; area remains complementary",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 54,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.223721,
+      "error": null
+    },
+    {
+      "name": "spatial snapshot shares geometry and material, excludes nested authored roots and records unsupported surfaces",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 61,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.905832,
+      "error": null
+    },
+    {
+      "name": "shared session uses actual Radiance registries and real Node worker; stable light edit and reset do not mutate host",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 67,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 65.102359,
+      "error": null
+    },
+    {
+      "name": "late module import cannot publish after scene reset or disposal",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 77,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.717515,
+      "error": null
+    },
+    {
+      "name": "unsupported API and non-WebGL2 renderer do not initialize a second backend",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 81,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.286994,
+      "error": null
+    },
+    {
+      "name": "editor build fingerprint includes Radiance functional sources but not documents or build outputs",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 85,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.139871,
+      "error": null
+    },
+    {
+      "name": "pending initialization is cancelled when the graphical world changes on the same renderer",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 92,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.610874,
+      "error": null
+    },
+    {
+      "name": "a mounted world owns an independent session even when sharing the same WebGL2 context",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 101,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.684525,
+      "error": null
+    },
+    {
+      "name": "reconciling the same scene retains BLAS, refits movable transforms and retires only unused resources",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 108,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 50.779118,
+      "error": null
+    },
+    {
+      "name": "in-place position edits rebuild the affected geometry even when identity and triangle count are unchanged",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 120,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 54.358836,
+      "error": null
+    },
+    {
+      "name": "mobility is authored independently of GI and inherited through nonspatial parents",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 129,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.142898,
+      "error": null
+    },
+    {
+      "name": "environment nodes supply native world bounds, reflection descriptors and an explicit SkyMap source",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 141,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.109459,
+      "error": null
+    },
+    {
+      "name": "SkyMap uses shared decoded HDR without emitting until a native Sky Light references it",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 150,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.159856,
+      "error": null
+    },
+    {
+      "name": "visual adapter is owned by the world even without an initialized lighting module",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 163,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.424632,
+      "error": null
+    },
+    {
+      "name": "native shadow descriptors consume authored requests and timeline, never raster camera state",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 175,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.611024,
+      "error": null
+    },
+    {
+      "name": "unbounded light retains bounded shadow request independent of native camera, defaults match Radiance",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 188,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.206432,
+      "error": null
+    },
+    {
+      "name": "host releases visual resources at loss, preserves CPU light registry and reuses recovered Radiance generation",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 208,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.848195,
+      "error": null
+    },
+    {
+      "name": "loss during preparation cancels stale import; restored world initializes once",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 247,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.631825,
+      "error": null
+    },
+    {
+      "name": "parked world and active world both discard their visual generation on shared canvas loss",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 264,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.608661,
+      "error": null
+    },
+    {
+      "name": "explicit recovery reuses an idle module after failed automatic restoration",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 287,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.60843,
+      "error": null
+    },
+    {
+      "name": "Build All excludes concurrent build and loss cancels pending publication",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 303,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.951218,
+      "error": null
+    },
+    {
+      "name": "ordinary emitter updates do not replace the module or generation",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 322,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.271372,
+      "error": null
+    },
+    {
+      "name": "GPU profiler discards queries of the lost context and reacquires the extension after restoration",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 350,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.671736,
+      "error": null
+    },
+    {
+      "name": "stale environmental archive keeps live SkyMap configured; movable light edits do not trigger another restore",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 382,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 10.219555,
+      "error": null
+    },
+    {
+      "name": "scene preparation awaits required module; an empty scene does not load it",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 451,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.690254,
+      "error": null
+    },
+    {
+      "name": "scene preparation waits for real environment loading and observer receives the configured background",
+      "file": "/tmp/ce_rad/scripts/test-radiance-integration.mjs",
+      "line": 470,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.341008,
+      "error": null
+    }
+  ]
+}

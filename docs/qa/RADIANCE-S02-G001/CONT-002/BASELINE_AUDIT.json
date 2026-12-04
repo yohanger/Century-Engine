@@ -1,0 +1,10 @@
+{
+  "sourceBaseline": "CENTURY_RADIANCE_S02_G001_CONT001_CORR001_SOURCE_BASELINE.zip",
+  "sha256": "d825fe6d3c48f25be623451a8a0b000cf7648a447f146011dfddc3bf48978809",
+  "files": 7857,
+  "inventoryDifferences": [],
+  "crc": "PASS",
+  "previousManifest": "6/6 PASS",
+  "localSourceDifferences": [],
+  "externalLocalWorkspace": "NO VERIFICADO"
+}

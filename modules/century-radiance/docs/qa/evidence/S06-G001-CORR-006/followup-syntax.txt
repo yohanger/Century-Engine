@@ -1,0 +1,4 @@
+TypeScript 5.8.3
+adapters/three/ThreeEnvironmentAdapter.ts PASS 0
+tests/browser/Environment.browser.ts PASS 0
+tests/browser/StaticDiffuse.browser.ts PASS 0

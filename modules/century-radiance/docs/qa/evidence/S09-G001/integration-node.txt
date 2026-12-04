@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: effective light inspection maps host mobility, linear color, world pose and target without touching native owners
+ok 1 - effective light inspection maps host mobility, linear color, world pose and target without touching native owners
+  ---
+  duration_ms: 2.756921
+  type: 'test'
+  ...
+# Subtest: legacy attenuation, unbounded range and old baked masks are explicit blockers; area remains complementary
+ok 2 - legacy attenuation, unbounded range and old baked masks are explicit blockers; area remains complementary
+  ---
+  duration_ms: 0.290689
+  type: 'test'
+  ...
+# Subtest: spatial snapshot shares geometry and material, excludes nested authored roots and records unsupported surfaces
+ok 3 - spatial snapshot shares geometry and material, excludes nested authored roots and records unsupported surfaces
+  ---
+  duration_ms: 0.780708
+  type: 'test'
+  ...
+# Subtest: shared session uses actual Radiance registries and real Node worker; stable light edit and reset do not mutate host
+ok 4 - shared session uses actual Radiance registries and real Node worker; stable light edit and reset do not mutate host
+  ---
+  duration_ms: 63.468437
+  type: 'test'
+  ...
+# Subtest: late module import cannot publish after scene reset or disposal
+ok 5 - late module import cannot publish after scene reset or disposal
+  ---
+  duration_ms: 0.842872
+  type: 'test'
+  ...
+# Subtest: unsupported API and active WebGPU do not initialize a second backend
+ok 6 - unsupported API and active WebGPU do not initialize a second backend
+  ---
+  duration_ms: 0.362227
+  type: 'test'
+  ...
+# Subtest: editor build fingerprint includes Radiance functional sources but not documents or build outputs
+ok 7 - editor build fingerprint includes Radiance functional sources but not documents or build outputs
+  ---
+  duration_ms: 3.696208
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.779921

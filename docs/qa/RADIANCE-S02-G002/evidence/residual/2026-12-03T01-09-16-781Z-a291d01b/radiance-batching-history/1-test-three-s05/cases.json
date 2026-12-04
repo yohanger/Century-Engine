@@ -1,0 +1,166 @@
+{
+  "counts": {
+    "tests": 15,
+    "failed": 0,
+    "passed": 15,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 15,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 62.670884,
+  "cases": [
+    {
+      "name": "S05: opción global opt-in: proyectos antiguos y presets desactivados",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.421226,
+      "error": null
+    },
+    {
+      "name": "S05: control global y bandera por objeto sin segundo gestor de autoría",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.253152,
+      "error": null
+    },
+    {
+      "name": "S05: se integra al LodManager, y funciona con LOD desactivado",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 30,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.192882,
+      "error": null
+    },
+    {
+      "name": "S05: GPU no compatible conserva render original; no fallback costoso",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 40,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.114624,
+      "error": null
+    },
+    {
+      "name": "S05: evita efectos y geometría incompatibles sin reemplazar shaders ni lightmaps",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.27138,
+      "error": null
+    },
+    {
+      "name": "S05: mantendrá selección, referencias, colisiones y ciclo de Play",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 52,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.431512,
+      "error": null
+    },
+    {
+      "name": "S05: tres objetos compatibles pasan a un batch único con identidad intacta",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 92,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 7.909636,
+      "error": null
+    },
+    {
+      "name": "S05: geometría compartida se carga una vez, sin duplicar vértices",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 108,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.458322,
+      "error": null
+    },
+    {
+      "name": "S05: extensión ausente retorna sin cambiar ni una malla",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 115,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.462499,
+      "error": null
+    },
+    {
+      "name": "S05: con menos de tres candidatos no crea batches",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 122,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.619936,
+      "error": null
+    },
+    {
+      "name": "S05: descarta shaders, escala invertida, colisiones no cambian",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 128,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.299292,
+      "error": null
+    },
+    {
+      "name": "Movable queda fuera incluso con marca de batching y antigua marca estática",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 139,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.196847,
+      "error": null
+    },
+    {
+      "name": "S05: varias agrupaciones y desmontaje no destruyen materiales originales",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 146,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.866589,
+      "error": null
+    },
+    {
+      "name": "S05: flags solo de decoración; no se agrupan objetos no autorizados",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 158,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.155555,
+      "error": null
+    },
+    {
+      "name": "S05: Three.js r170 BatchedMesh acepta distintas geometrías y libera recursos",
+      "file": "/tmp/ce_rad/scripts/test-three-s05.mjs",
+      "line": 169,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.745887,
+      "error": null
+    }
+  ]
+}

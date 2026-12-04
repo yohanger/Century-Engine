@@ -1,0 +1,9 @@
+{
+  "source": "CENTURY_ENGINE_GAMEPLAY_S01_G001_CONSUMERS_PARTIAL_SOURCE_BASELINE(2).zip",
+  "sha256": "f73824a3d78ae20e237380de7276b1b4a78e99bef8a4788a5be0fc452afd300b",
+  "files": 7699,
+  "directories": 1836,
+  "crc": "PASS",
+  "extractedHashesMatched": 7699,
+  "baselineQA": "2026-12-02T21-46-10-195Z-be03ffe7"
+}

@@ -1,0 +1,9 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Mide el dibujo anterior a la ampliación del consumidor TriangHor. -->
+<html><head><meta charset="utf-8"></head><body><div id="viewport" style="width:640px;height:400px"></div><pre id="trianghor-baseline-result">Preparando</pre><script type="module">
+import {setup,measure,cleanup} from './trianghor-consumer-setup.js'
+const out=document.querySelector('#trianghor-baseline-result');let editor;const checks=[]
+try{editor=await setup();const benchmark=measure(editor);checks.push({name:'Tres modelos importados, 2048 triángulos cada uno',pass:benchmark.sourceTriangles.every(n=>n===2048)});checks.push({name:'Dibujo WebGL real',pass:benchmark.drawTriangles>=6144});const pass=checks.every(c=>c.pass);out.dataset.pass=String(pass);out.textContent=JSON.stringify({pass,checks,benchmark,gl:'WebGL2 Editor, SwiftShader'})}catch(e){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(e.stack||e)})}finally{await cleanup(editor)}
+</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Century Radiance library QA</title><body><pre id="radiance-library-result">Running</pre>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Ejecuta el QA ambiental original de la biblioteca en Electron. -->
+<script type="module">
+import {environmentQA} from '/modules/century-radiance/tests/browser/Environment.browser.ts'
+const checks=[],out=document.getElementById('radiance-library-result');let failure=null
+try{await environmentQA((name,pass,detail)=>{const check={name,pass:!!pass,detail};checks.push(check);out.dataset.stage=name;console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check}));out.textContent=JSON.stringify({checks})})}catch(error){failure=String(error.stack||error)}
+const pass=!failure&&checks.every(check=>check.pass);out.textContent=JSON.stringify({checks,pass,error:failure});out.dataset.pass=String(pass)
+</script></body></html>

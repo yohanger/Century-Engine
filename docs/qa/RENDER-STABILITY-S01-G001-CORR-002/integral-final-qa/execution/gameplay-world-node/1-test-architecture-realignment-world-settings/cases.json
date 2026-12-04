@@ -1,0 +1,116 @@
+{
+  "counts": {
+    "tests": 10,
+    "failed": 0,
+    "passed": 10,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 10,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 25.604077,
+  "cases": [
+    {
+      "name": "Only explicit map assignment resolves, even when old project values exist",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 21,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.271653,
+      "error": null
+    },
+    {
+      "name": "Missing references stay visible without creating a resource or using the wrong manager",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.656059,
+      "error": null
+    },
+    {
+      "name": "Legacy map reference is transferred once to World Settings, without a parallel field",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.148023,
+      "error": null
+    },
+    {
+      "name": "Legacy default rules need no new resource and map presentation is independent",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.604531,
+      "error": null
+    },
+    {
+      "name": "Distinct authored gameplay values preserve the shared resource, and equivalent maps reuse the same new resource",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.521847,
+      "error": null
+    },
+    {
+      "name": "Map switch resets rules to the selected resource without writing runtime state into authored data",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 39,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.302216,
+      "error": null
+    },
+    {
+      "name": "Round trip of Runtime logical package keeps selection, rules, node references and presentation",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.704281,
+      "error": null
+    },
+    {
+      "name": "World Settings opens through the actual docking registry, not an extra workspace",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.123353,
+      "error": null
+    },
+    {
+      "name": "Actual state commands assign, edit and delete references without affecting other resources",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 48,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.116899,
+      "error": null
+    },
+    {
+      "name": "Undo and redo restore explicit assignment and resource rules together",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-world-settings.mjs",
+      "line": 56,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 10.372928,
+      "error": null
+    }
+  ]
+}

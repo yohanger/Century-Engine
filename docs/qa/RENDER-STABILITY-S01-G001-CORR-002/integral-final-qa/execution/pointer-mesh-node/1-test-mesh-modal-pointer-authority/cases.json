@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "tests": 9,
+    "failed": 0,
+    "passed": 9,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 9,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 3015.556874,
+  "cases": [
+    {
+      "name": "modal own: button 0 goes only to its owner",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.114432,
+      "error": null
+    },
+    {
+      "name": "modal own: button 2 goes only to its owner",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.545972,
+      "error": null
+    },
+    {
+      "name": "modal pending: button 0 goes only to its owner",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.032846,
+      "error": null
+    },
+    {
+      "name": "modal pending: button 2 goes only to its owner",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.156646,
+      "error": null
+    },
+    {
+      "name": "modal none: button 0 goes only to its owner",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.379121,
+      "error": null
+    },
+    {
+      "name": "modal none: button 2 goes only to its owner",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.146661,
+      "error": null
+    },
+    {
+      "name": "foreign lock does not confirm mesh or release another owner",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.279307,
+      "error": null
+    },
+    {
+      "name": "guard retains foreign-lock protection when the mesh modal does not exist",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.401465,
+      "error": null
+    },
+    {
+      "name": "production editor connects the owner delegate before dispatch",
+      "file": "/tmp/ce_integral_runner/scripts/test-mesh-modal-pointer-authority.mjs",
+      "line": 30,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.438471,
+      "error": null
+    }
+  ]
+}

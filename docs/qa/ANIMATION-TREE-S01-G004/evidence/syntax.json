@@ -1,0 +1,158 @@
+[
+  {
+    "file": "src/App.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/AnimationValueField.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/AnimationParameters.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/EventEditor.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/AnimationTreeEditor.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/ProjectPanel.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/ParamForm.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/Inspector.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/AnimationTreeInspector.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/AnimationStateEditor.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/components/AnimationMotionInput.vue",
+    "script": 0,
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/core/levelpackage.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/core/anim/blend-tree-preview.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/core/state/blend-trees.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/core/state/filesystem.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/anim/blend-tree.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/anim/blend-tree-player.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/nodes/animation-tree.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/events/play-anim.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/events/cmd-shared.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/events/play-nodes.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/events/cmd-player.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/events/graphic-motion.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/events/exec-commands.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "src/engine/runtime/events/cmd-world.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "scripts/test-animation-blend-tree.mjs",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "scripts/benchmark-event-locomotion.mjs",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "scripts/test-animation-tree-authority.mjs",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "scripts/test-event-graphic-locomotion.mjs",
+    "exit": 0,
+    "stderr": ""
+  }
+]

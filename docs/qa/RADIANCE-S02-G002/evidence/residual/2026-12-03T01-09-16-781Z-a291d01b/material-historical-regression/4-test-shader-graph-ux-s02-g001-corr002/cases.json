@@ -1,0 +1,156 @@
+{
+  "counts": {
+    "tests": 14,
+    "failed": 0,
+    "passed": 14,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 14,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 19.832612,
+  "cases": [
+    {
+      "name": "UXCORR2-01 · un único componente de grafo con ventana original y con marco reutilizable",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.438192,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-02 · nodos textura usan miniatura y sockets compartiendo el cuerpo, sin solaparse con parámetros",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.250679,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-03 · miniaturas representan únicamente assets del proyecto",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 30,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.26464,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-04 · barra muestra las acciones originales",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.35748,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-05 · inspector inicial muestra un nodo real del grafo",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.269096,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-06 · inspector del nodo usa los mismos setters con historial",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 46,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.194594,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-07 · preview usa shader real y no texturas inventadas",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 52,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.295547,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-08 · cámara y luces de estudio utilizan Three.js existente",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 58,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.150868,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-09 · preview de Material y Post conserva formato y compilación",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 64,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.64178,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-10 · nodos reales y tipos se preservan sin alterar catálogo",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 72,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.319884,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-11 · fixture de QA monta el Vue real y nunca lo sustituye por HTML",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 80,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.208505,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-12 · runner de Chromium exige Vue real y registra capturas a ambas resoluciones",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 87,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.088905,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-13 · Salida y GLSL siguen bajo lienzo sin alterar conexiones",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 94,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.082725,
+      "error": null
+    },
+    {
+      "name": "UXCORR2-14 · no aparecen assets demo falsos ni modificadores del compilador",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+      "line": 100,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.126401,
+      "error": null
+    }
+  ]
+}

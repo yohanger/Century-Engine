@@ -1,0 +1,1835 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "79ea03c539f8b2ef2fcf283fa44fb5ec5745bbb832e7c93835f5a5388771b980",
+  "sourceFiles": 1746,
+  "profile": "render-stability-closure",
+  "startedAt": "2026-12-01T00:33:27.277Z",
+  "selection": [],
+  "results": [
+    {
+      "status": "ENVIRONMENT",
+      "reason": "Falta vite; instalar dependencias fijadas por lockfile",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "host-build",
+      "objective": "08 — Compilación Editor y Runtime",
+      "backend": null,
+      "durationMs": 0
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 63,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-architecture-realignment-viewport-world.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 12,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 12,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-architecture-realignment-resource-isolation.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 28,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 28,
+            "topLevel": 28,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-architecture-realignment-geometry-detail.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 7,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-editor-ux-s01-g004.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 16,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 16,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "world-node",
+      "objective": "02 — EditorWorld y PlayWorld",
+      "backend": null,
+      "durationMs": 274
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-architecture-realignment-viewport-world-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "world-intel/1-test-architecture-realignment-viewport-world-electron/fixtures/play-world-resource-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "world-intel",
+      "objective": "02 — EditorWorld y PlayWorld",
+      "backend": "intel",
+      "durationMs": 52
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-architecture-realignment-viewport-world-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "world-swiftshader/1-test-architecture-realignment-viewport-world-electron/fixtures/play-world-resource-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "world-swiftshader",
+      "objective": "02 — EditorWorld y PlayWorld",
+      "backend": "swiftshader",
+      "durationMs": 53
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 73,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-integral-pointer-recovery.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 18,
+            "topLevel": 18,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-editor-continuous-grab-corr-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 14,
+            "topLevel": 14,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-editor-camera-continuous-grab-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 16,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 16,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-editor-pointer-capture-authority.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 6,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-selection-independent-fly-navigation.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 8,
+            "topLevel": 8,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-editor-numeric-pointer-integrity.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 11,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 11,
+            "topLevel": 11,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "pointer-node",
+      "objective": "03 — Entrada",
+      "backend": null,
+      "durationMs": 398
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 4,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-integral-pointer-recovery-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "pointer-electron/1-test-integral-pointer-recovery-electron/fixtures/result.json"
+          ]
+        },
+        {
+          "file": "scripts/test-selection-independent-fly-navigation-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "pointer-electron/2-test-selection-independent-fly-navigation-electron/fixtures/fly-result.json"
+          ]
+        },
+        {
+          "file": "scripts/test-editor-continuous-grab-electron-corr-g001.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "pointer-electron/3-test-editor-continuous-grab-electron-corr-g001/fixtures/continuous-grab-corr-g001-result.json"
+          ]
+        },
+        {
+          "file": "scripts/test-editor-camera-continuous-grab-electron-g001.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "pointer-electron/4-test-editor-camera-continuous-grab-electron-g001/fixtures/camera-continuous-grab-g001-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "pointer-electron",
+      "objective": "03 — Entrada",
+      "backend": null,
+      "durationMs": 247
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-mesh-modal-pointer-authority.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "pointer-mesh-node",
+      "objective": "03 — Entrada",
+      "backend": null,
+      "durationMs": 3069
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-mesh-modal-pointer-authority-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "pointer-mesh-electron/1-test-mesh-modal-pointer-authority-electron/fixtures/mesh-modal-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "pointer-mesh-electron",
+      "objective": "03 — Entrada",
+      "backend": null,
+      "durationMs": 56
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-editor-numeric-pointer-integrity-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "pointer-numeric-electron/1-test-editor-numeric-pointer-integrity-electron/fixtures/editor-numeric-pointer-integrity-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "pointer-numeric-electron",
+      "objective": "03 — Entrada",
+      "backend": null,
+      "durationMs": 52
+    },
+    {
+      "status": "ENVIRONMENT",
+      "reason": "Falta typescript; instalar dependencias fijadas por lockfile",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-build",
+      "objective": "04 — Preparación vendor existente",
+      "backend": null,
+      "durationMs": 0
+    },
+    {
+      "status": "BLOCKED",
+      "reason": "Prerrequisitos: radiance-build",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-node",
+      "objective": "04 — Radiance",
+      "backend": null,
+      "durationMs": 0
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-integration-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "radiance-intel/1-test-radiance-integration-electron/fixtures/radiance-integration-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-intel",
+      "objective": "04 — Radiance",
+      "backend": "intel",
+      "durationMs": 56
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-radiance-integration-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "radiance-swiftshader/1-test-radiance-integration-electron/fixtures/radiance-integration-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "radiance-swiftshader",
+      "objective": "04 — Radiance",
+      "backend": "swiftshader",
+      "durationMs": 53
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-editor-startup-config.mjs",
+          "status": "ENVIRONMENT",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "startup-node",
+      "objective": "05 — Disponibilidad",
+      "backend": null,
+      "durationMs": 49
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-architecture-realignment-world-settings.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 10,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 10,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-architecture-realignment-responsibility-integrity.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 7,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-architecture-realignment-explicit-gamemode.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 12,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 12,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "gameplay-world-node",
+      "objective": "06 — GameManager y World Settings",
+      "backend": null,
+      "durationMs": 258
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-architecture-realignment-gamemode.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 10,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 10,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "gamemode-node",
+      "objective": "06 — GameMode",
+      "backend": null,
+      "durationMs": 75
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-game-manager-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 30,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 30,
+            "topLevel": 30,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "gamemanager-regression",
+      "objective": "06 — GameManager",
+      "backend": null,
+      "durationMs": 93
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-architecture-realignment-responsibility-integrity-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "gameplay-electron/1-test-architecture-realignment-responsibility-integrity-electron/fixtures/world-settings-responsibility-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "gameplay-electron",
+      "objective": "06 — GameManager y persistencia",
+      "backend": null,
+      "durationMs": 72
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-player-scene-visual-parity.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 11,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 11,
+            "topLevel": 11,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "visual-player-node",
+      "objective": "07 — Presentación de jugador",
+      "backend": null,
+      "durationMs": 62
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-play-render-corrections-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "play-render-electron/1-test-play-render-corrections-electron/fixtures/play-render-corrections-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "play-render-electron",
+      "objective": "07 — Render y efectos",
+      "backend": null,
+      "durationMs": 62
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 48,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-scene-fixture-diagnostics.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 18,
+            "topLevel": 18,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-qa-http-transport.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 30,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 30,
+            "topLevel": 30,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "qa-transport",
+      "objective": "08 — QA asíncrono",
+      "backend": null,
+      "durationMs": 5353
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-qa-consolidated-profile.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 7,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "qa-orchestration",
+      "objective": "08 — QA consolidado",
+      "backend": null,
+      "durationMs": 136
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 49,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-native-docking-restoration.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 27,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 27,
+            "topLevel": 27,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-dock-detach-points.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 5,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-native-dock-universal.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 13,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 13,
+            "topLevel": 13,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-docking-dom-lifecycle-integrity.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 4,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "docking-node",
+      "objective": "08 — Regresión editorial",
+      "backend": null,
+      "durationMs": 286
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-native-docking-restoration-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "docking-electron/1-test-native-docking-restoration-electron/fixtures/qa-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "docking-electron",
+      "objective": "08 — Regresión editorial",
+      "backend": null,
+      "durationMs": 54
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-material-editor-refinement.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 6,
+            "topLevel": 6,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "material-editor-refinement",
+      "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+      "backend": null,
+      "durationMs": 57
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-material-editor-unified-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "material-editor-unified-electron/1-test-material-editor-unified-electron/fixtures/material-unified-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "material-editor-unified-electron",
+      "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+      "backend": null,
+      "durationMs": 53
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-asset-inspector-integrity.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 7,
+            "topLevel": 7,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-texture-import-settings.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 5,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 5,
+            "topLevel": 5,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "asset-inspector-integrity",
+      "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+      "backend": null,
+      "durationMs": 97
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-asset-inspector-integrity-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "asset-inspector-integrity-electron/1-test-asset-inspector-integrity-electron/fixtures/asset-inspector-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "asset-inspector-integrity-electron",
+      "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+      "backend": null,
+      "durationMs": 54
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-model-material-inspector-ux.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 12,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 12,
+            "topLevel": 12,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "model-material-inspector-ux",
+      "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+      "backend": null,
+      "durationMs": 58
+    },
+    {
+      "status": "ENVIRONMENT",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-model-material-inspector-ux-electron.mjs",
+          "status": "ENVIRONMENT",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "model-material-inspector-ux-electron/1-test-model-material-inspector-ux-electron/fixtures/material-inspector-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "model-material-inspector-ux-electron",
+      "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+      "backend": null,
+      "durationMs": 50
+    },
+    {
+      "status": "FAIL",
+      "counts": {
+        "passed": 97,
+        "failed": 4,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-shader-graph-s02-g001.mjs",
+          "status": "FAIL",
+          "reason": "Sin resultado terminal de node:test; consultar salida original",
+          "counts": {
+            "passed": 0,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0
+          },
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-shader-graph-ux-s02-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 16,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 16,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 16,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 16,
+            "topLevel": 16,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 14,
+            "topLevel": 14,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-material-ux-s01-g001.mjs",
+          "status": "FAIL",
+          "counts": {
+            "passed": 34,
+            "failed": 4,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 38,
+            "topLevel": 38,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-imported-model-materials.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 17,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 17,
+            "topLevel": 17,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "material-historical-regression",
+      "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+      "backend": null,
+      "durationMs": 408
+    }
+  ],
+  "coverageGaps": [
+    "02 — Escena original y familias adicionales de recursos; rollback y ciclos repetidos añadidos al fixture sin QA local; pérdida de contexto con mundo suspendido.",
+    "03 — Consumidor exacto de excepción minificada y solicitudes tardías reales; interacción editorial manual.",
+    "04 — Cancelación integral Build Lighting/Environment/All y cobertura de todas las operaciones ópticas.",
+    "05 — Cancelación de tareas subyacentes, cambios de proyecto/escena, LUT/follaje y presentación efectiva.",
+    "06 — Fixture de exportación ZIP y Runtime sin GameManager añadido, pendiente de QA real; ejecutable distribuido no acreditado.",
+    "07 — Paridad óptica integral de observador: atlas, ILC, reflexión, AO y HDR; comparación de vistas.",
+    "08 — Origen X4122, CSP distribución, coste comparativo CPU/GPU/RAM/VRAM; obligaciones históricas de QA.",
+    "09 — Reconciliación contractual y aprobación de Render Stability S01 G001/CORR-001/CORR-002.",
+    "10 — Materiales: contratos y cobertura restantes, incluido Physics Material; autorización individual necesaria."
+  ],
+  "finishedAt": "2026-12-01T00:33:38.879Z",
+  "status": "FAIL",
+  "sourceDifferences": []
+}

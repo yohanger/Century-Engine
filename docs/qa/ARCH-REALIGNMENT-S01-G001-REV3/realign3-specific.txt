@@ -1,0 +1,86 @@
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs architecture-realignment-environment-removal
+
+TAP version 13
+# Subtest: Weather normalization drops retired audio properties and retains the independent level of remaining weather
+ok 1 - Weather normalization drops retired audio properties and retains the independent level of remaining weather
+  ---
+  duration_ms: 2.092717
+  type: 'test'
+  ...
+# Subtest: Material resource removes rain audio without changing maps, roughness or independent physical data
+ok 2 - Material resource removes rain audio without changing maps, roughness or independent physical data
+  ---
+  duration_ms: 0.777172
+  type: 'test'
+  ...
+# Subtest: World API keeps its active world and environment readers, without exposing retired audio methods
+ok 3 - World API keeps its active world and environment readers, without exposing retired audio methods
+  ---
+  duration_ms: 2.679582
+  type: 'test'
+  ...
+# Subtest: Retired command is absent from authoring and execution; regular audio and visual lightning remain
+ok 4 - Retired command is absent from authoring and execution; regular audio and visual lightning remain
+  ---
+  duration_ms: 0.405151
+  type: 'test'
+  ...
+# Subtest: Precipitation provider and audio modules are removed from construction, updates, capture and teardown
+ok 5 - Precipitation provider and audio modules are removed from construction, updates, capture and teardown
+  ---
+  duration_ms: 3.46048
+  type: 'test'
+  ...
+# Subtest: Legacy tornado input is ignored without mutating authored data or constructing a vortex
+ok 6 - Legacy tornado input is ignored without mutating authored data or constructing a vortex
+  ---
+  duration_ms: 97.658101
+  type: 'test'
+  ...
+# Subtest: Removed meteorological simulation has no public execution or shader path
+ok 7 - Removed meteorological simulation has no public execution or shader path
+  ---
+  duration_ms: 1.243425
+  type: 'test'
+  ...
+# Subtest: Level defaults preserve essential gameplay permissions
+ok 8 - Level defaults preserve essential gameplay permissions
+  ---
+  duration_ms: 1.891934
+  type: 'test'
+  ...
+# Subtest: Level normalization retains numeric limits and fallbacks
+ok 9 - Level normalization retains numeric limits and fallbacks
+  ---
+  duration_ms: 0.313122
+  type: 'test'
+  ...
+# Subtest: Level data survives serialization without weather fields or input mutation
+ok 10 - Level data survives serialization without weather fields or input mutation
+  ---
+  duration_ms: 2.033397
+  type: 'test'
+  ...
+# Subtest: Level name and title alpha preserve presentation rules
+ok 11 - Level name and title alpha preserve presentation rules
+  ---
+  duration_ms: 0.247644
+  type: 'test'
+  ...
+# Subtest: Level settings have no imports and gameplay consumers use their independent authority
+ok 12 - Level settings have no imports and gameplay consumers use their independent authority
+  ---
+  duration_ms: 0.814548
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.23724

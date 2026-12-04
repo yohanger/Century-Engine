@@ -1,0 +1,116 @@
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs architecture-realignment-world-settings
+
+TAP version 13
+# Subtest: World Settings only assigns map override and navigates to the manager
+ok 1 - World Settings only assigns map override and navigates to the manager
+  ---
+  duration_ms: 1.272961
+  type: 'test'
+  ...
+# Subtest: GameManager shows all persisted player rules directly and keeps inherited values until edit
+ok 2 - GameManager shows all persisted player rules directly and keeps inherited values until edit
+  ---
+  duration_ms: 1.342326
+  type: 'test'
+  ...
+# Subtest: New GameManager stores explicit rules; editing an inherited resource affects that resource only
+ok 3 - New GameManager stores explicit rules; editing an inherited resource affects that resource only
+  ---
+  duration_ms: 1.349357
+  type: 'test'
+  ...
+# Subtest: Scene presentation, player permissions and water defaults have disjoint data contracts
+ok 4 - Scene presentation, player permissions and water defaults have disjoint data contracts
+  ---
+  duration_ms: 0.647207
+  type: 'test'
+  ...
+# Subtest: Changing GameManager does not alter water and scene decoding preserves existing water data
+ok 5 - Changing GameManager does not alter water and scene decoding preserves existing water data
+  ---
+  duration_ms: 0.661909
+  type: 'test'
+  ...
+# Subtest: Native runtime water forces consume independent current; shared water controls keep map scope
+ok 6 - Native runtime water forces consume independent current; shared water controls keep map scope
+  ---
+  duration_ms: 0.666435
+  type: 'test'
+  ...
+# Subtest: Script rules update effective player state, not the resource or water; reset on scene entry
+ok 7 - Script rules update effective player state, not the resource or water; reset on scene entry
+  ---
+  duration_ms: 5.284475
+  type: 'test'
+  ...
+# Subtest: Resolution precedence: explicit map override, project default, base; never first resource
+ok 8 - Resolution precedence: explicit map override, project default, base; never first resource
+  ---
+  duration_ms: 3.442775
+  type: 'test'
+  ...
+# Subtest: Missing references stay visible without creating a resource or using the wrong manager
+ok 9 - Missing references stay visible without creating a resource or using the wrong manager
+  ---
+  duration_ms: 1.471801
+  type: 'test'
+  ...
+# Subtest: Legacy map reference is transferred once to World Settings, without a parallel field
+ok 10 - Legacy map reference is transferred once to World Settings, without a parallel field
+  ---
+  duration_ms: 0.230068
+  type: 'test'
+  ...
+# Subtest: Legacy default rules need no new resource and map presentation is independent
+ok 11 - Legacy default rules need no new resource and map presentation is independent
+  ---
+  duration_ms: 0.553645
+  type: 'test'
+  ...
+# Subtest: Distinct authored gameplay values preserve the shared resource, and equivalent maps reuse the same new resource
+ok 12 - Distinct authored gameplay values preserve the shared resource, and equivalent maps reuse the same new resource
+  ---
+  duration_ms: 0.613827
+  type: 'test'
+  ...
+# Subtest: Map switch resets rules to the selected resource without writing runtime state into authored data
+ok 13 - Map switch resets rules to the selected resource without writing runtime state into authored data
+  ---
+  duration_ms: 0.41689
+  type: 'test'
+  ...
+# Subtest: Round trip of Runtime logical package keeps selection, rules, node references and presentation
+ok 14 - Round trip of Runtime logical package keeps selection, rules, node references and presentation
+  ---
+  duration_ms: 1.230376
+  type: 'test'
+  ...
+# Subtest: World Settings opens through the actual docking registry, not an extra workspace
+ok 15 - World Settings opens through the actual docking registry, not an extra workspace
+  ---
+  duration_ms: 2.025787
+  type: 'test'
+  ...
+# Subtest: Actual state commands assign, edit and delete references without affecting other resources
+ok 16 - Actual state commands assign, edit and delete references without affecting other resources
+  ---
+  duration_ms: 2.143465
+  type: 'test'
+  ...
+# Subtest: Undo and redo restore the actual default, override and player rules together
+ok 17 - Undo and redo restore the actual default, override and player rules together
+  ---
+  duration_ms: 17.968423
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.067668

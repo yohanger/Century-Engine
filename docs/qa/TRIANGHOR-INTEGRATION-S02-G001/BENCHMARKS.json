@@ -1,0 +1,95 @@
+{
+  "environment": "Linux, Electron WebGL2, SwiftShader, 640x400 fixture; 3 imported OBJ instances; 3 warmups and 5 measurements per phase; CPU submission, not GPU timing",
+  "preIntegration": {
+    "cpuDrawMedianMs": 1.1000000005587935,
+    "samples": [
+      1,
+      1.099999999627471,
+      1.1000000005587935,
+      1.199999999254942,
+      1.2000000001862645
+    ],
+    "drawTriangles": 12299,
+    "drawCalls": 19,
+    "geometryCount": 4,
+    "heapUsed": 54495351,
+    "sourceTriangles": [
+      2048,
+      2048,
+      2048
+    ]
+  },
+  "finalComparison": {
+    "before": {
+      "cpuDrawMedianMs": 1.2000000001862645,
+      "samples": [
+        0.8999999994412065,
+        1,
+        1.2000000001862645,
+        1.2000000001862645,
+        1.2999999998137355
+      ],
+      "drawTriangles": 12299,
+      "drawCalls": 19,
+      "geometryCount": 4,
+      "heapUsed": 64556987,
+      "sourceTriangles": [
+        2048,
+        2048,
+        2048
+      ]
+    },
+    "bakeMs": 105.29999999981374,
+    "results": [
+      {
+        "id": "th-static",
+        "name": "th-static",
+        "sourceTriangles": 2048,
+        "triangles": 206
+      },
+      {
+        "id": "th-movable",
+        "name": "th-movable",
+        "sourceTriangles": 2048,
+        "triangles": 206
+      },
+      {
+        "id": "th-stationary",
+        "name": "th-stationary",
+        "sourceTriangles": 2048,
+        "triangles": 206
+      }
+    ],
+    "after": {
+      "cpuDrawMedianMs": 0.8999999994412065,
+      "samples": [
+        0.6000000005587935,
+        0.8999999994412065,
+        0.8999999994412065,
+        0.900000000372529,
+        1
+      ],
+      "drawTriangles": 1247,
+      "drawCalls": 19,
+      "geometryCount": 5,
+      "heapUsed": 66397569,
+      "sourceTriangles": [
+        2048,
+        2048,
+        2048
+      ]
+    }
+  },
+  "sourceTriangles": 6144,
+  "optimizedTriangles": 618,
+  "reductionPercent": 89.94140625,
+  "drawTriangleReductionPercent": 89.86096430604114,
+  "limitations": [
+    "Una Static y dos Movable; el identificador th-stationary conserva nombre del fixture, la movilidad se normaliza a Movable por contrato.",
+    "Mismo frame, varias pasadas: el contador de renderer incluye repeticiones y compositor.",
+    "Heap de Chromium muestreado; no equivale a RAM total, VRAM ni conteo de asignaciones.",
+    "La simplificación no compacta atributos. Una copia visual compartida por las instancias conserva sus buffers separados de autoría.",
+    "CPU de envío de comandos, cinco muestras; no acredita mejora de FPS.",
+    "No se midió GPU física ni PC objetivo."
+  ]
+}

@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: effective light inspection maps host mobility, linear color, world pose and target without touching native owners
+ok 1 - effective light inspection maps host mobility, linear color, world pose and target without touching native owners
+  ---
+  duration_ms: 2.365473
+  type: 'test'
+  ...
+# Subtest: native attenuation and unbounded range are preserved; invalid lights and old masks remain blockers; area remains complementary
+ok 2 - native attenuation and unbounded range are preserved; invalid lights and old masks remain blockers; area remains complementary
+  ---
+  duration_ms: 1.049806
+  type: 'test'
+  ...
+# Subtest: spatial snapshot shares geometry and material, excludes nested authored roots and records unsupported surfaces
+ok 3 - spatial snapshot shares geometry and material, excludes nested authored roots and records unsupported surfaces
+  ---
+  duration_ms: 1.393211
+  type: 'test'
+  ...
+# Subtest: shared session uses actual Radiance registries and real Node worker; stable light edit and reset do not mutate host
+ok 4 - shared session uses actual Radiance registries and real Node worker; stable light edit and reset do not mutate host
+  ---
+  duration_ms: 63.031981
+  type: 'test'
+  ...
+# Subtest: late module import cannot publish after scene reset or disposal
+ok 5 - late module import cannot publish after scene reset or disposal
+  ---
+  duration_ms: 0.941646
+  type: 'test'
+  ...
+# Subtest: unsupported API and non-WebGL2 renderer do not initialize a second backend
+ok 6 - unsupported API and non-WebGL2 renderer do not initialize a second backend
+  ---
+  duration_ms: 0.280593
+  type: 'test'
+  ...
+# Subtest: editor build fingerprint includes Radiance functional sources but not documents or build outputs
+ok 7 - editor build fingerprint includes Radiance functional sources but not documents or build outputs
+  ---
+  duration_ms: 6.550767
+  type: 'test'
+  ...
+# Subtest: pending initialization is cancelled when the graphical world changes on the same renderer
+ok 8 - pending initialization is cancelled when the graphical world changes on the same renderer
+  ---
+  duration_ms: 0.682395
+  type: 'test'
+  ...
+# Subtest: a mounted world owns an independent session even when sharing the same WebGL2 context
+ok 9 - a mounted world owns an independent session even when sharing the same WebGL2 context
+  ---
+  duration_ms: 0.44835
+  type: 'test'
+  ...
+# Subtest: reconciling the same scene retains BLAS, refits movable transforms and retires only unused resources
+ok 10 - reconciling the same scene retains BLAS, refits movable transforms and retires only unused resources
+  ---
+  duration_ms: 49.93209
+  type: 'test'
+  ...
+# Subtest: in-place position edits rebuild the affected geometry even when identity and triangle count are unchanged
+ok 11 - in-place position edits rebuild the affected geometry even when identity and triangle count are unchanged
+  ---
+  duration_ms: 116.408624
+  type: 'test'
+  ...
+# Subtest: mobility is authored independently of GI and inherited through nonspatial parents
+ok 12 - mobility is authored independently of GI and inherited through nonspatial parents
+  ---
+  duration_ms: 0.863862
+  type: 'test'
+  ...
+# Subtest: environment nodes supply native world bounds, reflection descriptors and an explicit SkyMap source
+ok 13 - environment nodes supply native world bounds, reflection descriptors and an explicit SkyMap source
+  ---
+  duration_ms: 1.681276
+  type: 'test'
+  ...
+# Subtest: SkyMap uses shared decoded HDR without emitting until a native Sky Light references it
+ok 14 - SkyMap uses shared decoded HDR without emitting until a native Sky Light references it
+  ---
+  duration_ms: 1.851696
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 325.098881

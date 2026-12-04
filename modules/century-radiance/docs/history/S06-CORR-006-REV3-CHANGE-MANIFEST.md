@@ -1,0 +1,3 @@
+# CHANGE — CORR-006 revisión 3
+
+Entrada corr.6.1; salida corr.6.2. Delta contra revisión 2, sin eliminaciones. Corrección localizada de ciclo de vida en ThreeLightmapAdapter, LightmapPreview y main.ts (evento, no UI), StaticDiffuse.browser.ts (regresión). Sin cambios de Reflection Environment, HDR, Roadmap, transporte, dependencias fijadas ni pruebas Node. Historial de fuentes/fixture/manifiesto/Ledger y evidencia local rev2 preservados. QA local de entrada 99/100 Intel; salida 131/131 Node alternativo, fronteras y sintaxis PASS; WebGL/Vite/consumidor bloqueados; benchmark GPU pendiente. Ver QA rev3. S06 abierto S07 bloqueado.

@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Verifica animaciones esqueléticas, gráficos de Events y paquete de juego en Electron. -->
+<html><head><meta charset="utf-8"></head><body><div id="viewport" style="width:640px;height:400px"></div><div id="runtime" style="width:640px;height:400px"></div><div id="inspector"></div><pre id="animation-tree-result">Preparando</pre><script type="module">
+import {Editor} from '/apps/authoring/editor.js'
+import {createProjectData} from '/apps/authoring/project.js'
+import {store,updateObject,setEditor,resetHistory,importModels,cancelPendingAutosave,buildGamePackage,persistNow,openProject,undo,redo,openEventEditor} from '/apps/authoring/store.js'
+import {Terrain} from '/engine/runtime/geometry/terrain.js'
+import {makeObject} from '/engine/runtime/nodes/index.js'
+import {newBlendTree,newBlendNode} from '/engine/runtime/anim/blend-tree.js'
+import {newPage} from '/engine/runtime/events/model.js'
+import {newCommand} from '/engine/runtime/events/commandDefs.js'
+import {openGame} from '/engine/runtime/index.js'
+import {createStorage} from '/apps/runtime-app/storage.js'
+import {createApp,nextTick,h} from 'vue'
+import ColorInput from '/apps/editor/ui/components/ColorInput.vue'
+import EventEditor from '/apps/editor/ui/components/EventEditor.vue'
+import { blendTreeEditor, createBlendTree, editBlendTree, assignSelectedBlendTree, openBlendTree } from '/apps/authoring/state/blend-trees.js'
+import { writeAssetDrag } from '/apps/authoring/editor/asset-drop.js'
+import AnimationTreeEditor from '/apps/editor/ui/components/AnimationTreeEditor.vue'
+import AnimationTreeInspector from '/apps/editor/ui/components/AnimationTreeInspector.vue'
+const out=document.querySelector('#animation-tree-result'),checks=[];let editor,runtime,app;
+const check=(name,pass,detail)=>{checks.push({name,pass:!!pass,detail});if(!pass)throw Error(name+': '+JSON.stringify(detail))};
+const close=(a,b)=>Math.abs(a-b)<1e-5;
+const object=(type,id,extra={})=>makeObject(type,type,{id,name:id,...extra});
+function graph(kind){const g=newBlendTree();const a={...newBlendNode('animation',g.nodes),id:'a',clip:'Idle',name:'Idle'};g.nodes.push(a);const b={...newBlendNode('animation',g.nodes),id:'b',clip:'Walk',name:'Walk'};g.nodes.push(b);const m={...newBlendNode(kind,g.nodes),id:'mix',name:'Locomotion',inputs:['a','b']};if(kind==='oneShot')Object.assign(m,{fadeIn:0,fadeOut:0});if(kind==='transition')m.fade=0;g.nodes.push(m);g.nodes[0].inputs[0]='mix';return g}
+function tree(id,parent,kind='blendSpace1D',path='..'){const t=object('animationtree',id,{parentId:parent});delete t.props.blendTreeId;delete t.props.blendTreeIds;Object.assign(t.props,{treeRoot:graph(kind),modelPath:path,parameters:{mix:0}});return t}
+const rigFile=async()=>{const res=await fetch('./animation-tree-rig.glb');if(!res.ok)throw Error('GLB no disponible');return res.arrayBuffer()}
+const evt=(id,prefabId,x)=>{const e=object('event',id,{position:[x,0,0]});Object.assign(e.props.pages[0].graphic,{kind:'prefab',prefabId});e.props.pages[0].solid=false;return e};
+const waitFor=async fn=>{const start=performance.now();while(!fn()){if(performance.now()-start>10000)throw Error('Elemento editorial no disponible');await new Promise(requestAnimationFrame)}};
+function pose(play,id,treeId='tree'){const e=play.events.find(e=>e.id===id);let b;e.gfx?.traverse(n=>{if(n.name==='Hips'&&(!b||treeId==='tree'))b=n});return b?.position.x}
+async function cmd(play,eventId,code,p){await play.game.run([newCommand(code,{node:'this',tree:'',...p})],{eventId,name:code}).done}
+async function setupMotionUI(){
+ openEventEditor('locA');app=createApp({render:()=>h(EventEditor)});app.component('ColorInput',ColorInput);app.mount('#inspector');
+ await waitFor(()=>document.querySelector('.edwin.ev button.primary'));
+ check('Gráficos mantiene la locomoción fuera del editor de Events',!document.querySelector('.event-graphic-motion'));
+ [...document.querySelectorAll('.edwin.ev button.primary')].find(b=>b.textContent==='Aceptar').click();
+ await nextTick();app.unmount();app=null;
+ check('Events no guarda vínculos al editar la página',!store.project.objects.find(o=>o.id==='locA').props.pages[0].graphic.animationMotion)
+}
+async function verifyMotion(play,tag){
+ const handle=id=>play.game.api.node(id).getAnimationTree();const a=handle('locA'),b=handle('locB'),blocked=handle('blocked');const run=(id,list)=>play.routeRun({target:'this',eventId:id,route:{list,skip:true}});const step=async(n=1)=>{for(let i=0;i<n;i++){play._simStep(1/60,1,1/60);await Promise.resolve()}};
+ await step();check(tag+' locomoción parte de reposo',a.getMotion().speed===0&&close(pose(play,'locA'),0));const r=run('locA',[['speed',1],['forward',4]]),q=run('locB',[['speed',4],['back',4]]);await step(4);check(tag+' rutas reales miden velocidad',close(a.getMotion().speed,.7)&&b.getMotion().speed>.7,[a.getMotion(),b.getMotion()]);check(tag+' poses automáticas independientes',close(pose(play,'locA'),2.8)&&close(pose(play,'locB'),4*b.getMotion().speed*.1),[pose(play,'locA'),pose(play,'locB')]);check(tag+' retroceso local',b.getMotion().localDirection[1]<-.99);check(tag+' protección de parámetro vinculado',!a.setParameter('moveSpeed',.1));await cmd(play,'locA','script',{code:'const tree = game.node("locA").getAnimationTree(); if(!tree.setParameter("moveSpeed",0.2,true)) throw Error("override");'});await step();check(tag+' script productivo sustituye vínculo',close(pose(play,'locA'),.8));check(tag+' reactivar vínculo',a.setMotionBindingActive('moveSpeed',true));await step();check(tag+' recupera locomoción',close(pose(play,'locA'),2.8));play.routeStop('this',null,'locA');play.routeStop('this',null,'locB');await step();await Promise.all([r,q]);await step();check(tag+' reposo tras detener ruta',close(pose(play,'locA'),0)&&close(pose(play,'locB'),0));const wall=run('blocked',[['forward',2]]);await step(2);await wall;check(tag+' Jolt bloquea ruta y conserva reposo',!!play.phys&&blocked.getMotion().speed===0&&close(pose(play,'blocked'),0)&&close(play.events.find(e=>e.id==='blocked').node.position.z,0));const t=run('locA',[['forward',4]]);await step(2);play._teleport({target:'locA',mode:'pos',pos:[20,0,20],yaw:0});await t;await step();check(tag+' teletransporte activo no simula locomoción',a.getMotion().speed===0&&close(pose(play,'locA'),0));
+}
+async function verify(play,tag){if(!play.paused)play.pause();play._reconcilePages();play._animTick(.1);const h1=play.game.api.node('e1').getAnimationTree(),h2=play.game.api.node('e2').getAnimationTree();check(tag+' descubre árboles de dos gráficos',h1?.is_valid()&&h2?.is_valid());check(tag+' prefab normal sin árbol',play.game.api.node('plain').getAnimationTree()===undefined);const multiple=play.game.api.node('multi');check(tag+' múltiples árboles requieren selección',multiple.getAnimationTree()===undefined&&multiple.getAnimationTree('shot')?.is_valid()&&multiple.getAnimationTree('states')?.is_valid());check(tag+' parámetro real',h1.listParameters().some(p=>p.path==='Locomotion/blend_position'));await cmd(play,'e1','setAnimationParameter',{parameter:'mix',value:.25});h2.setParameter('Locomotion/blend_position',.75);play._animTick(.1);check(tag+' poses independientes',close(pose(play,'e1'),1)&&close(pose(play,'e2'),3),[pose(play,'e1'),pose(play,'e2')]);await cmd(play,'e1','getAnimationParameter',{parameter:'mix',variable:1});check(tag+' Get mediante Events',play.game.getVar(1)===.25);play.game.setVar(2,.5);await cmd(play,'e1','bindAnimationParameter',{parameter:'mix',variable:2});play._animTick(.1);check(tag+' vínculo variable',close(pose(play,'e1'),2));play.game.setVar(2,1);play._animTick(.1);check(tag+' vínculo actualizado',close(pose(play,'e1'),4)&&close(pose(play,'e2'),3));await cmd(play,'e1','setAnimationTreeActive',{active:false});check(tag+' desactivar restaura pose',!h1.treeActive&&close(pose(play,'e1'),0));await cmd(play,'e1','setAnimationTreeActive',{active:true});play._animTick(.1);check(tag+' reactivar conserva parámetros',close(pose(play,'e1'),4));const shot=multiple.getAnimationTree('shot'),states=multiple.getAnimationTree('states');await cmd(play,'multi','fireAnimationOneShot',{tree:'shot',internal:'mix'});play._animTick(.1);check(tag+' Fire OneShot',shot.is_valid()&&play._animationTreeEntry('multi','shot').player.shots.has('mix'));await cmd(play,'multi','abortAnimationOneShot',{tree:'shot',internal:'mix'});check(tag+' Abort OneShot',!play._animationTreeEntry('multi','shot').player.shots.has('mix'));await cmd(play,'multi','travelAnimationState',{tree:'states',internal:'mix',state:'State2'});play._animTick(.1);check(tag+' Travel',states.getState('mix')==='State2');await cmd(play,'multi','playAnimationState',{tree:'states',state:'State1',fade:.2});check(tag+' comando reproduce estado con fundido',states.getState()==='State1');const direct=play.game.api.node('direct-tree');check(tag+' nodo nativo API',direct.setParameter('mix',.5));play._animTick(.1);check(tag+' pose directa',close(play.ed.nodes.get('direct-tree').userData.modelRoot.getObjectByName('Hips').position.x,2));const inst=play.events.find(e=>e.id==='e1');play.game.setSw(99,true);play._reconcilePages();check(tag+' página convencional libera referencias',!h1.is_valid()&&play.game.api.node('e1').getAnimationTree()===undefined);play.game.setSw(98,true);play._reconcilePages();check(tag+' página sin gráfico',!inst.gfx);play.game.setSw(99,false);play.game.setSw(98,false);play._reconcilePages();play._animTick(.1);const fresh=play.game.api.node('e1').getAnimationTree();check(tag+' instancia nueva sin valores anteriores',fresh?.is_valid()&&close(pose(play,'e1'),0));return h2}
+try{
+ store.project=createProjectData('QA AnimationTree','empty');store.project.objects=[];store.project.terrain.enabled=false;store.project.render.lod=false;store.project.render.staticOcclusion=false;store.locked=false;store.ui.mode='desktop';editor=new Editor(document.querySelector('#viewport'));setEditor(editor);const terrain=new Terrain(32,8,store.project.terrain.layers);terrain.enabled=false;try{await editor.loadScene({terrain:terrain.serialize(),settings:store.project.settings})}finally{terrain.dispose()};editor.syncAll();editor.syncEnvironment();resetHistory();
+ const bytes=await rigFile();check('Importación GLB esquelético real',await importModels([new File([bytes],'rig.glb')])===1);const mid=store.project.models[0].id;check('Dos clips importados',editor.modelClips.get(mid)?.length===2);
+ const pf={id:'anim-pf',name:'Rig',folder:'Assets/Prefabs',rev:1,objects:[object('model','model',{modelId:mid}),tree('tree','model')],signalConnections:[]},plain={id:'plain-pf',name:'Plain',folder:'Assets/Prefabs',rev:1,objects:[object('group','empty')],signalConnections:[]},multi={id:'multi-pf',name:'Multi',folder:'Assets/Prefabs',rev:1,objects:[object('group','root'),object('model','shot-model',{parentId:'root',modelId:mid}),tree('shot','shot-model','oneShot'),object('model','states-model',{parentId:'root',modelId:mid,position:[2,0,0]}),tree('states','states-model','transition')],signalConnections:[]};store.project.prefabs.push(pf,plain,multi);const autoTree=tree('tree','model');
+ autoTree.props.treeRoot.parameters=[{id:'moveSpeed',name:'Velocidad',motionSource:'speed',default:0}];
+ autoTree.props.treeRoot.nodes.find(n=>n.id==='mix').parameterId='moveSpeed';
+ const autoPrefab={...pf,id:'auto-locomotion',objects:[object('model','model',{modelId:mid}),autoTree]};
+ store.project.prefabs.push(autoPrefab);
+ const e1=evt('e1',pf.id,-3);const page2=newPage(2);Object.assign(page2.graphic,{kind:'prefab',prefabId:plain.id});page2.solid=false;const page3=newPage(3);page3.graphic.kind='none';page2.cond.sw1=99;page3.cond.sw1=98;e1.props.pages.push(page2,page3);store.project.objects.push(object('model','direct',{modelId:mid}),tree('direct-tree','direct'),e1,evt('e2',pf.id,3),evt('plain',plain.id,6),evt('multi',multi.id,9),evt('locA',autoPrefab.id,20),evt('locB',pf.id,25),evt('blocked',pf.id,30),object('staticbody3d','wall',{position:[30,0,-1.5]}),object('collisionshape3d','wall-shape',{parentId:'wall',props:{shape:{type:'BoxShape3D',size:[1,2,1]},disabled:false}}));const scaledTree=tree('tree','model');scaledTree.props.treeRoot.nodes.find(n=>n.id==='mix').motionBinding={source:'speed',scale:.1};const scaledPrefab={...pf,id:'scaled-locomotion',objects:[object('model','model',{modelId:mid}),scaledTree]};store.project.prefabs.push(scaledPrefab);for(const id of ['locB','blocked'])store.project.objects.find(o=>o.id===id).props.pages[0].graphic.prefabId=scaledPrefab.id;editor.syncAll();editor.syncEnvironment();resetHistory();cancelPendingAutosave();
+ const treeObj=()=>store.project.objects.find(o=>o.id==='direct-tree')
+ const resource=createBlendTree('Assets','Locomotion.blendtree',graph('blendSpace1D'))
+ check('Crear recurso selecciona sin abrir grafo',store.projSel.id===resource.id&&!blendTreeEditor.value)
+ const storedGraph=()=>store.project.blendTrees.find(item=>item.id===resource.id).graph
+ const originalPose=()=>{let hip;editor.nodes.get('direct-tree')?.userData.modelRoot?.traverse(n=>{if(n.name==='Hips')hip=n});return hip?.position.x}
+ app=createApp({render:()=>{
+   const session=blendTreeEditor.value
+   return [h(AnimationTreeInspector,{obj:treeObj()}),session&&h(AnimationTreeEditor,{
+     resourceRecord:store.project.blendTrees.find(item=>item.id===session.id),
+     obj:treeObj(),model:treeObj(),writable:true,instanceWritable:true,
+     onChange:({patch,label})=>patch.treeRoot ? editBlendTree(session,patch.treeRoot,label) : updateObject(treeObj().id,{props:patch},{label}),
+     onClose:()=>{blendTreeEditor.value=null},
+   })]
+ }})
+ app.mount('#inspector')
+ await nextTick()
+ const transfer=new DataTransfer()
+ writeAssetDrag(transfer,[{kind:'model',id:mid}])
+ document.querySelector('#inspector .mesh-filter').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:transfer}))
+ await nextTick()
+ check('Mesh Filter asigna modelo de Project',treeObj().modelId===mid && treeObj().props.meshFilter==='resource')
+ store.selectedId=treeObj().id
+ const blendTransfer = new DataTransfer()
+ writeAssetDrag(blendTransfer, [{ kind:'blendtree', id:resource.id }])
+ document.querySelector('#inspector .resource-drop-slot').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:blendTransfer}))
+ await nextTick()
+ check('Inspector añade el recurso Blend Tree al nodo',treeObj().props.blendTreeIds.includes(resource.id))
+ document.querySelector('#inspector button[aria-label="Establecer principal '+resource.id+'"]').click(); await nextTick()
+ check('Inspector asigna el recurso principal',treeObj().props.blendTreeId===resource.id)
+ openBlendTree(resource.id,treeObj().id)
+ await waitFor(()=>document.querySelector('.blend-workbench'))
+ check('Editor visual abre grafo real',document.querySelectorAll('.blend-node').length===4)
+ ;[...document.querySelectorAll('.blend-node .node-label')].find(button=>button.textContent==='Locomotion').click()
+ await nextTick()
+ const num=document.querySelector('.blend-properties input[type=number]')
+ num.value='.4';num.dispatchEvent(new Event('change',{bubbles:true}))
+ await nextTick()
+ check('Grafo edita parámetro por instancia',treeObj().props.parameters.mix===.4)
+ undo();await nextTick()
+ check('Undo restaura parámetro',!Object.hasOwn(treeObj().props.parameters,'mix'))
+ redo();await nextTick()
+ check('Redo restaura edición',treeObj().props.parameters.mix===.4)
+ const before=originalPose()
+ const preview=[...document.querySelectorAll('.blend-toolbar button')].find(b=>b.textContent.includes('Previsualizar'))
+ preview.click()
+ await waitFor(()=>document.querySelector('.animation-preview canvas') && document.querySelector('.animation-preview progress'))
+ check('Preview independiente muestra el modelo y pesos en Edit Mode', !editor.player.on && close(originalPose(),before))
+ preview.click();await nextTick()
+ check('Cerrar preview mantiene la pose de escena',close(originalPose(),before) && !document.querySelector('.animation-preview'))
+ const button = (scope, label) => [...document.querySelectorAll(scope+' button')].find(btn=>btn.textContent.trim()===label)
+ const grid = document.querySelector('.blend-content .animation-graph-viewport')
+ grid.dispatchEvent(new KeyboardEvent('keydown',{key:'A',shiftKey:true,bubbles:true}))
+ await nextTick()
+ check('Shift+A abre búsqueda de nodos',!!document.querySelector('.blend-add-menu input'))
+ document.querySelector('.blend-add-menu input').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ await nextTick()
+ grid.dispatchEvent(new KeyboardEvent('keydown',{key:'A',shiftKey:true,bubbles:true}))
+ await nextTick()
+ button('.blend-add-menu','TimeScale').click()
+ await nextTick()
+ check('Crear nodo visual persiste en Project',storedGraph().nodes.some(n=>n.kind==='timeScale'))
+ undo();await nextTick()
+ check('Undo del grafo',!storedGraph().nodes.some(n=>n.kind==='timeScale'))
+ const key = (target, name) => target.dispatchEvent(new KeyboardEvent('keydown',{key:name,bubbles:true}))
+ const countBeforeDelete = storedGraph().nodes.length
+ document.querySelector('.blend-links .wire-hit').dispatchEvent(new MouseEvent('click',{bubbles:true}))
+ key(grid,'Delete')
+ await nextTick()
+ check('Delete desconecta cable sin quitar nodos',storedGraph().nodes.length===countBeforeDelete &&
+   storedGraph().nodes.flatMap(n=>n.inputs).filter(Boolean).length===2)
+ undo(); await nextTick()
+ check('Undo restaura cable',storedGraph().nodes.flatMap(n=>n.inputs).filter(Boolean).length===3)
+ document.querySelector('.blend-links .wire-hit').dispatchEvent(new MouseEvent('click',{bubbles:true}))
+ await nextTick()
+ const cableType=document.querySelector('.blend-properties[aria-label="Propiedades del cable"] select')
+ cableType.value='elbow';cableType.dispatchEvent(new Event('change',{bubbles:true}))
+ await nextTick()
+ const cableColor=document.querySelector('.blend-properties[aria-label="Propiedades del cable"] input[type=color]')
+ cableColor.value='#ef885e';cableColor.dispatchEvent(new Event('change',{bubbles:true}))
+ await nextTick()
+ check('Color y trazado del cable quedan en el recurso',Object.values(storedGraph().editor.cables).some(c=>c.color==='#ef885e'&&c.type==='elbow'))
+ undo();await nextTick();undo();await nextTick()
+ button('.blend-toolbar','Configurar estados').click(); await nextTick()
+ button('.states-empty','Crear máquina de estados').click(); await nextTick()
+ button('.blend-toolbar','Parámetros').click(); await nextTick()
+ button('.animation-parameters','Crear variable').click(); await nextTick()
+ const name=document.querySelector('.variable-modal input')
+ name.value='Velocidad';name.dispatchEvent(new Event('input',{bubbles:true}))
+ document.querySelector('.variable-modal form').requestSubmit(); await nextTick()
+ button('.blend-toolbar','Clips').click(); await nextTick()
+ button('.blend-clip-picker','Idle').click(); await nextTick()
+ button('.blend-toolbar','Clips').click(); await nextTick()
+ button('.blend-clip-picker','Walk').click(); await nextTick()
+ const machine = () => storedGraph().nodes.find(n=>n.kind==='stateMachine')
+ check('Estados editan el mismo recurso',machine().states.length===3 && storedGraph().parameters[0].name==='Velocidad')
+ const cards = [...document.querySelectorAll('.state-card')]
+ cards[1].querySelector('.state-connect').click()
+ cards[2].querySelector('.state-card-title').click()
+ await nextTick()
+ check('Conexión de estados crea transición',machine().transitions[0].condition===storedGraph().parameters[0].id)
+ undo(); await nextTick()
+ check('Undo restaura transiciones',machine().transitions.length===0)
+ button('.blend-toolbar','Crear').click();await nextTick()
+ button('.blend-add-menu','Comentario').click();await nextTick()
+ const note=document.querySelector('.states-workspace textarea[aria-label=Comentario]')
+ note.value='Notas de locomoción';note.dispatchEvent(new Event('change',{bubbles:true}))
+ await nextTick()
+ button('.blend-toolbar','Crear').click();await nextTick()
+ button('.blend-add-menu','Grupo').click();await nextTick()
+ check('Comentarios y grupos pertenecen a la máquina de estados',storedGraph().editor.annotations.length===2&&storedGraph().editor.annotations.every(a=>a.scope===machine().id)&&storedGraph().editor.annotations[0].text==='Notas de locomoción')
+ for(let i=0;i<7;i++){undo(); await nextTick()}
+ check('Undo restaura el grafo previo a autoría de estados',storedGraph().nodes.length===4)
+
+ app.unmount();app=null;blendTreeEditor.value=null;
+ await setupMotionUI();
+ const snapshot=JSON.stringify(store.project.prefabs);await editor.player.start();check('Play iniciado',editor.player.on);const h2=await verify(editor.player,'Editor Play');await verifyMotion(editor.player,'Editor Play');await editor.player.stop();check('Stop invalida handle',!h2.is_valid());check('Prefabs de autoría intactos',JSON.stringify(store.project.prefabs)===snapshot);const pid=store.project.id;await persistNow();cancelPendingAutosave();check('Reapertura proyecto',await openProject(pid));check('Contrato del árbol persistente tras reapertura',store.project.prefabs.find(p=>p.id==='auto-locomotion').objects.find(o=>o.id==='tree').props.treeRoot.parameters[0].motionSource==='speed');check('Grafo persistente',store.project.objects.find(o=>o.id==='direct-tree').props.blendTreeId===resource.id&&storedGraph().nodes.length===4);const pack=await buildGamePackage();runtime=await openGame({container:document.querySelector('#runtime'),bytes:pack.bytes,storage:createStorage()});await runtime.start();check('Runtime paquete real',runtime.player.on);await verify(runtime.player,'Runtime');await verifyMotion(runtime.player,'Runtime');await runtime.dispose();runtime=null;out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,checks,gl:'WebGL2 Editor y Runtime'});
+}catch(e){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(e.stack||e)})}finally{await runtime?.dispose();app?.unmount();cancelPendingAutosave();if(editor){await editor.player.stop();editor.dispose();setEditor(null)}}
+</script></body></html>

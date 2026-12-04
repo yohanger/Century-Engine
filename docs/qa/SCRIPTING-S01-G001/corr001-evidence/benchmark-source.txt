@@ -1,0 +1,12 @@
+import { performance } from 'node:perf_hooks'
+import { projectDts as before } from '/tmp/century_scripting/src/core/vscode/files.js'
+import { projectDts as after } from '/tmp/ce_corr/src/core/vscode/files.js'
+const results=[]
+for(const count of [101,501,1001]){
+ const objects=[{id:'root',name:'Root',type:'group'}, ...Array.from({length:count-1},(_,i)=>({id:`n${i}`,name:`Node${i}`,type:i%2?'camera':'light',parentId:'root'}))]
+ const meta={scenes:[{id:'s',name:'Scene'}],scripts:[]},scenes=new Map([['s',{objects}]])
+ const row={nodes:count}
+ for(const [key,fn] of [['before',before],['after',after]]){for(let i=0;i<3;i++)fn(meta,scenes);let bytes=0;const ms=[];for(let i=0;i<7;i++){const start=performance.now();const dts=fn(meta,scenes);ms.push(performance.now()-start);bytes=Buffer.byteLength(dts)} row[key]={bytes,medianMs:ms.sort((a,b)=>a-b)[3],samplesMs:ms}}
+ results.push(row)
+}
+console.log(JSON.stringify({node:process.version,platform:process.platform,fixture:'Root group, alternating light/camera leaf siblings; 3 warmups, 7 samples',results},null,2))

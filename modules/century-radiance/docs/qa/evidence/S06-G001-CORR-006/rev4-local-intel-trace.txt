@@ -1,0 +1,576 @@
+
+C:\Users\Ariel GameDev\Desktop\Century Engine\source_baseline29\vendor\century-radiance>set RADIANCE_QA_TRACE=1
+
+C:\Users\Ariel GameDev\Desktop\Century Engine\source_baseline29\vendor\century-radiance>set RADIANCE_QA_GPU=1
+
+C:\Users\Ariel GameDev\Desktop\Century Engine\source_baseline29\vendor\century-radiance>npm run qa:webgl
+
+> @century/radiance@0.0.7-s06-corr.6.3 qa:webgl
+> npm run build:playground && node tools/RunWebGL2QA.mjs
+
+
+> @century/radiance@0.0.7-s06-corr.6.3 build:playground
+> vite build
+
+vite v6.4.6 building for production...
+✓ 66 modules transformed.
+build/playground/index.html                                 0.37 kB │ gzip:   0.24 kB
+build/playground/tests/browser/index.html                   0.40 kB │ gzip:   0.29 kB
+build/playground/examples/playground/index.html            15.73 kB │ gzip:   4.23 kB
+build/playground/assets/RadianceWorker-DqY36FwV.js         35.36 kB
+build/playground/assets/playground-CuKGO-OR.css             5.62 kB │ gzip:   1.91 kB
+build/playground/assets/webglQa-D7f4E0Q6.js                40.67 kB │ gzip:  13.33 kB
+build/playground/assets/playground-Bwft4t32.js             82.44 kB │ gzip:  23.76 kB
+build/playground/assets/ThreeLightingAdapter-B7TMl5Qj.js  713.51 kB │ gzip: 190.86 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 13.57s
+{
+  "pass": true,
+  "traceEnabled": true,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "graphics": {
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "unmaskedRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "checks": [
+    {
+      "name": "consumer-state-isolation",
+      "pass": true,
+      "detail": "READ/DRAW, unpack buffer and texture units"
+    },
+    {
+      "name": "glsl-compile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "webgl2-context",
+      "pass": true,
+      "detail": "Google Inc. (Intel) · ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "glsl-es-300",
+      "pass": true,
+      "detail": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)"
+    },
+    {
+      "name": "diagnostic-framebuffer",
+      "pass": true,
+      "detail": "{\"name\":\"webgl2\",\"initialized\":true,\"disposed\":false,\"contextLost\":false,\"allocations\":4,\"releases\":0,\"liveResources\":4,\"framebufferChecks\":2,\"framebufferFailures\":0}"
+    },
+    {
+      "name": "transfer-detaches-input",
+      "pass": true,
+      "detail": "input.byteLength=0"
+    },
+    {
+      "name": "worker-roundtrip",
+      "pass": true,
+      "detail": "bytes=4"
+    },
+    {
+      "name": "worker-cancellation",
+      "pass": true,
+      "detail": "cancelled=true"
+    },
+    {
+      "name": "spatial-worker-build",
+      "pass": true,
+      "detail": "Worker published BLAS"
+    },
+    {
+      "name": "spatial-shared-geometry",
+      "pass": true,
+      "detail": "one BLAS, two instances"
+    },
+    {
+      "name": "spatial-refit-and-ray",
+      "pass": true,
+      "detail": "refit and actual hit"
+    },
+    {
+      "name": "spatial-region",
+      "pass": true,
+      "detail": "occupied microchunks only"
+    },
+    {
+      "name": "lightmass-worker-publish",
+      "pass": true,
+      "detail": "Worker result published"
+    },
+    {
+      "name": "lightmass-dark-plane",
+      "pass": true,
+      "detail": "parallel directional source, no artificial energy"
+    },
+    {
+      "name": "lightmass-movable-stability",
+      "pass": true,
+      "detail": "movable transform did not invalidate bake"
+    },
+    {
+      "name": "lightmass-cancel-preserves-result",
+      "pass": true,
+      "detail": "cancelled request not published"
+    },
+    {
+      "name": "lightmass-stale-no-auto-build",
+      "pass": true,
+      "detail": "static revision invalidated without auto bake"
+    },
+    {
+      "name": "context-loss-observed",
+      "pass": true,
+      "detail": "losses=1"
+    },
+    {
+      "name": "context-restored",
+      "pass": true,
+      "detail": "generation=2"
+    },
+    {
+      "name": "lighting-context-invalidation",
+      "pass": true,
+      "detail": "CPU light retained; shadow invalidated"
+    },
+    {
+      "name": "spatial-survives-context-loss",
+      "pass": true,
+      "detail": "CPU registry remains resident"
+    },
+    {
+      "name": "lightmass-reset-clears",
+      "pass": true,
+      "detail": "CPU bake state reset"
+    },
+    {
+      "name": "lighting-reset-clears",
+      "pass": true,
+      "detail": "CPU lights and plan reset"
+    },
+    {
+      "name": "spatial-reset-clears",
+      "pass": true,
+      "detail": "CPU scene reset"
+    },
+    {
+      "name": "reset-releases-resources",
+      "pass": true,
+      "detail": "{\"name\":\"webgl2\",\"initialized\":false,\"disposed\":false,\"contextLost\":false,\"allocations\":8,\"releases\":4,\"liveResources\":0,\"framebufferChecks\":4,\"framebufferFailures\":0}"
+    },
+    {
+      "name": "dispose-releases-resources",
+      "pass": true,
+      "detail": "{\"name\":\"webgl2\",\"initialized\":false,\"disposed\":true,\"contextLost\":false,\"allocations\":12,\"releases\":8,\"liveResources\":0,\"framebufferChecks\":6,\"framebufferFailures\":0}"
+    },
+    {
+      "name": "lighting-pixel-shadow",
+      "pass": true,
+      "detail": "RGB sum off=1398462, on=1398408"
+    },
+    {
+      "name": "lighting-native-submission",
+      "pass": true,
+      "detail": "Native target and observed submission"
+    },
+    {
+      "name": "lighting-cached-shadow",
+      "pass": true,
+      "detail": "Stable shadow reused"
+    },
+    {
+      "name": "lighting-optical-no-rebuild",
+      "pass": true,
+      "detail": "Color and intensity do not rebuild"
+    },
+    {
+      "name": "lighting-moved-occluder",
+      "pass": true,
+      "detail": "Moved geometry updates native shadow"
+    },
+    {
+      "name": "lighting-native-types",
+      "pass": true,
+      "detail": "Three native lights and mapped parameters"
+    },
+    {
+      "name": "lighting-budget-native-targets",
+      "pass": true,
+      "detail": "3 maps, 8 shadow views"
+    },
+    {
+      "name": "lighting-direct-off",
+      "pass": true,
+      "detail": "Direct disabled and shadow targets released"
+    },
+    {
+      "name": "lighting-remove-provider",
+      "pass": true,
+      "detail": "Removed native light and target"
+    },
+    {
+      "name": "lighting-dispose",
+      "pass": true,
+      "detail": "No owned direct lights or maps remain"
+    },
+    {
+      "name": "lightmap-worker-atlas",
+      "pass": true,
+      "detail": "actual Worker texel bake"
+    },
+    {
+      "name": "lightmap-dark-no-energy",
+      "pass": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "lightmap-pbr-pixel",
+      "pass": true,
+      "detail": "pixel red=63"
+    },
+    {
+      "name": "lightmap-native-energy",
+      "pass": true,
+      "detail": "linear target expected ~64; got 63"
+    },
+    {
+      "name": "lightmap-original-uv-preserved",
+      "pass": true,
+      "detail": "original geometry unchanged"
+    },
+    {
+      "name": "lightmap-off-restores",
+      "pass": true,
+      "detail": "original bindings restored"
+    },
+    {
+      "name": "lightmap-generation-rebind",
+      "pass": true,
+      "detail": "generation change recreated texture"
+    },
+    {
+      "name": "lightmap-stale-unbind",
+      "pass": true,
+      "detail": "stale atlas not consumed"
+    },
+    {
+      "name": "static-diffuse-directional-mask",
+      "pass": true,
+      "detail": "{\"original\":{\"left\":[83,83,124],\"right\":[83,83,124]},\"removed\":{\"left\":[83,83,7],\"right\":[83,83,124]},\"adapter\":{\"boundMeshes\":1,\"textureResident\":true,\"allocatedBytes\":2048,\"staticDirectTextureResident\":true,\"composition\":\"static-diffuse-baked; indirect-baked; native specular and dynamic direct retained\",\"lastError\":null}}"
+    },
+    {
+      "name": "static-diffuse-movable-native",
+      "pass": true,
+      "detail": "{\"original\":{\"left\":[83,83,124],\"right\":[83,83,124]},\"removed\":{\"left\":[83,83,7],\"right\":[83,83,124]}}"
+    },
+    {
+      "name": "static-diffuse-real-atlas",
+      "pass": true,
+      "detail": "{\"original\":{\"left\":[83,83,124],\"right\":[83,83,124]},\"removed\":{\"left\":[83,83,7],\"right\":[83,83,124]},\"baked\":{\"left\":[83,83,125],\"right\":[83,83,124]}}"
+    },
+    {
+      "name": "static-diffuse-shadow-order-change",
+      "pass": true,
+      "detail": "same composition after native light order changes"
+    },
+    {
+      "name": "static-diffuse-metal-specular",
+      "pass": true,
+      "detail": "{\"metalNative\":{\"left\":[149,149,37],\"right\":[149,149,37]},\"metalHybrid\":{\"left\":[149,149,37],\"right\":[149,149,37]}}"
+    },
+    {
+      "name": "static-diffuse-point-mask",
+      "pass": true,
+      "detail": "{\"a\":{\"left\":[83,83,90],\"right\":[83,83,49]},\"b\":{\"left\":[83,83,5],\"right\":[83,83,49]}}"
+    },
+    {
+      "name": "static-diffuse-spot-mask",
+      "pass": true,
+      "detail": "{\"a\":{\"left\":[83,83,90],\"right\":[83,83,38]},\"b\":{\"left\":[83,83,5],\"right\":[83,83,38]}}"
+    },
+    {
+      "name": "static-diffuse-loss-releases-owned-bindings",
+      "pass": true,
+      "detail": "owned bindings released during loss; host and CPU atlas preserved"
+    },
+    {
+      "name": "static-diffuse-generation-rebind",
+      "pass": true,
+      "detail": "actual context restoration and both textures recreated"
+    },
+    {
+      "name": "static-diffuse-global-off",
+      "pass": true,
+      "detail": "direct switch does not leave baked direct"
+    },
+    {
+      "name": "static-diffuse-layer-fallback",
+      "pass": true,
+      "detail": "excluded Static light cannot consume full baked direct"
+    },
+    {
+      "name": "static-diffuse-stale-fallback",
+      "pass": true,
+      "detail": "stale revisions restore native bindings"
+    },
+    {
+      "name": "static-diffuse-no-gl-error",
+      "pass": true,
+      "detail": "{\"mode\":\"trace\",\"records\":[{\"stage\":\"renderer-and-adapters-created\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"radiance-initialized\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-1:off:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-1:off:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-1:off:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-1:off:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-1:off:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-1:off:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-1:off:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-1:off:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-2:hybrid:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-2:hybrid:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-2:hybrid:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-2:hybrid:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-2:hybrid:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-2:hybrid:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-2:hybrid:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-2:hybrid:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-3:hybrid:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-3:hybrid:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-3:hybrid:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-3:hybrid:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-3:hybrid:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-3:hybrid:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-3:hybrid:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-3:hybrid:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-4:hybrid:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-4:hybrid:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-4:hybrid:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-4:hybrid:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-4:hybrid:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-4:hybrid:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-4:hybrid:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-4:hybrid:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-5:off:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-5:off:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-5:off:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-5:off:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-5:off:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-5:off:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-5:off:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-5:off:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-6:off:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-6:off:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-6:off:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-6:off:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-6:off:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-6:off:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-6:off:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-6:off:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-7:hybrid:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-7:hybrid:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-7:hybrid:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-7:hybrid:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-7:hybrid:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-7:hybrid:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-7:hybrid:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-7:hybrid:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-8:off:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-8:off:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-8:off:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-8:off:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-8:off:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-8:off:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-8:off:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-8:off:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-9:off:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-9:off:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-9:off:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-9:off:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-9:off:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-9:off:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-9:off:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-9:off:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-10:hybrid:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-10:hybrid:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-10:hybrid:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-10:hybrid:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-10:hybrid:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-10:hybrid:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-10:hybrid:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-10:hybrid:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-11:off:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-11:off:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-11:off:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-11:off:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-11:off:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-11:off:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-11:off:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-11:off:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-12:hybrid:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-12:hybrid:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-12:hybrid:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-12:hybrid:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-12:hybrid:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-12:hybrid:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-12:hybrid:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-12:hybrid:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-13:hybrid:g1:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-13:hybrid:g1:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-13:hybrid:g1:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-13:hybrid:g1:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-13:hybrid:g1:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-13:hybrid:g1:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-13:hybrid:g1:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-13:hybrid:g1:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"before-context-loss\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"context-lost\",\"contextLost\":true,\"lossExpected\":true,\"complete\":true,\"errors\":[{\"code\":37442,\"hex\":\"0x9242\",\"expected\":true}]},{\"stage\":\"context-restored-before-draw\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-14:hybrid:g2:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-14:hybrid:g2:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-14:hybrid:g2:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-14:hybrid:g2:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-14:hybrid:g2:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-14:hybrid:g2:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-14:hybrid:g2:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-14:hybrid:g2:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-15:hybrid:g2:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-15:hybrid:g2:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-15:hybrid:g2:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-15:hybrid:g2:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-15:hybrid:g2:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-15:hybrid:g2:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-15:hybrid:g2:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-15:hybrid:g2:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-16:hybrid:g2:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-16:hybrid:g2:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-16:hybrid:g2:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-16:hybrid:g2:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-16:hybrid:g2:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-16:hybrid:g2:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-16:hybrid:g2:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-16:hybrid:g2:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-17:hybrid:g2:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-17:hybrid:g2:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-17:hybrid:g2:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-17:hybrid:g2:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-17:hybrid:g2:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-17:hybrid:g2:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-17:hybrid:g2:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-17:hybrid:g2:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-18:off:g2:before-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-18:off:g2:native-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-18:off:g2:lightmap-sync\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-18:off:g2:set-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-18:off:g2:render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-18:off:g2:after-render\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-18:off:g2:readback\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"draw-18:off:g2:restore-target\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]},{\"stage\":\"final\",\"contextLost\":false,\"lossExpected\":false,\"complete\":true,\"errors\":[]}]}"
+    },
+    {
+      "name": "ilc-browser-worker",
+      "pass": true,
+      "detail": "real SH bake"
+    },
+    {
+      "name": "ilc-pixel-transfer",
+      "pass": true,
+      "detail": "{\"off\":[0,39,0],\"on\":[179,39,0]}"
+    },
+    {
+      "name": "ilc-native-direct-retained",
+      "pass": true,
+      "detail": "{\"off\":[0,39,0],\"on\":[179,39,0]}"
+    },
+    {
+      "name": "ilc-material-restored",
+      "pass": true,
+      "detail": "OFF restores exact material"
+    },
+    {
+      "name": "ilc-outside-fallback",
+      "pass": true,
+      "detail": "zero SH, no bake, no extrapolation"
+    },
+    {
+      "name": "ilc-movement-rebind",
+      "pass": true,
+      "detail": "same lighting on return without rebuild"
+    },
+    {
+      "name": "ilc-coverage-crossing-material-identity",
+      "pass": true,
+      "detail": "coverage transitions only update SH uniforms"
+    },
+    {
+      "name": "ilc-runtime-cache",
+      "pass": true,
+      "detail": "no runtime raycasts"
+    },
+    {
+      "name": "ilc-import",
+      "pass": true,
+      "detail": "validated volume import"
+    },
+    {
+      "name": "ilc-stale-fallback",
+      "pass": true,
+      "detail": "static edit restores native"
+    },
+    {
+      "name": "ilc-no-gl-error",
+      "pass": true,
+      "detail": "GL error state clear"
+    },
+    {
+      "name": "ilc-environment-incremental-composition",
+      "pass": true,
+      "detail": "{\"outsideOK\":true,\"returnOK\":true,\"stable\":true,\"outsideCovered\":false,\"initial\":[179,39,0],\"outside\":[0,39,0],\"inside\":[179,39,0],\"environment\":2,\"ilc\":2}"
+    },
+    {
+      "name": "ilc-environment-foreign-material-rejected",
+      "pass": true,
+      "detail": "unowned replacement still requires reconciliation"
+    },
+    {
+      "name": "ilc-environment-incremental-gl-integrity",
+      "pass": true,
+      "detail": "host restored and GL error state clear"
+    },
+    {
+      "name": "environment-sky-pixel",
+      "pass": true,
+      "detail": "{\"off\":[0,0,0],\"on\":[0,0,203]}"
+    },
+    {
+      "name": "environment-diffuse-suppression",
+      "pass": true,
+      "detail": "{\"on\":[0,0,203],\"suppressed\":[0,0,7]}"
+    },
+    {
+      "name": "environment-baked-diffuse-energy-retained",
+      "pass": true,
+      "detail": "{\"bakedOnly\":[39,0,0],\"combined\":[39,0,7]}"
+    },
+    {
+      "name": "environment-pbr-native-sky-parity",
+      "pass": true,
+      "detail": "{\"patched\":[0,0,194],\"native\":[0,0,194]}"
+    },
+    {
+      "name": "environment-metal-specular-retained",
+      "pass": true,
+      "detail": "{\"metal\":[0,0,204],\"metalBaked\":[0,0,204]}"
+    },
+    {
+      "name": "environment-hdr-captures",
+      "pass": true,
+      "detail": "explicit sphere and box cubemap capture"
+    },
+    {
+      "name": "environment-trace-build",
+      "pass": true,
+      "detail": "{\"stage\":\"build\",\"pixel\":[252,0,3],\"coherent\":true,\"material\":\"6105c246-f42f-4021-89a7-d6add6118e86\",\"version\":2,\"programKey\":\"onBeforeCompile(){}|century-environment\",\"program\":17,\"binding\":18,\"uniforms\":[{\"name\":\"centurySkyDiffuse\",\"same\":true,\"bindingRef\":1,\"compiledRef\":1,\"bindingValue\":1,\"compiledValue\":1},{\"name\":\"centurySkyVisibilityPositive\",\"same\":true,\"bindingRef\":2,\"compiledRef\":2,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centurySkyVisibilityNegative\",\"same\":true,\"bindingRef\":3,\"compiledRef\":3,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centuryCaptureActive\",\"same\":true,\"bindingRef\":4,\"compiledRef\":4,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureBlend\",\"same\":true,\"bindingRef\":5,\"compiledRef\":5,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCapturePriority\",\"same\":true,\"bindingRef\":6,\"compiledRef\":6,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureAxesA\",\"same\":true,\"bindingRef\":7,\"compiledRef\":7,\"bindingValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851],\"compiledValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851]},{\"name\":\"centuryCaptureAxesB\",\"same\":true,\"bindingRef\":8,\"compiledRef\":8,\"bindingValue\":[1,0,0,0,1,0,0,0,1],\"compiledValue\":[1,0,0,0,1,0,0,0,1]},{\"name\":\"centuryDepthA\",\"same\":true,\"bindingRef\":9,\"compiledRef\":9,\"bindingValue\":{\"uuid\":\"11425707-ed26-456e-8417-a82e55cb3835\"},\"compiledValue\":{\"uuid\":\"11425707-ed26-456e-8417-a82e55cb3835\"}},{\"name\":\"centuryDepthB\",\"same\":true,\"bindingRef\":10,\"compiledRef\":10,\"bindingValue\":{\"uuid\":\"ad300a40-e487-42b1-a9c4-cbc72880f923\"},\"compiledValue\":{\"uuid\":\"ad300a40-e487-42b1-a9c4-cbc72880f923\"}},{\"name\":\"centuryReflectionA\",\"same\":true,\"bindingRef\":11,\"compiledRef\":11,\"bindingValue\":{\"uuid\":\"6dbf75b0-8882-4be5-99e6-a2fe92f7d7df\"},\"compiledValue\":{\"uuid\":\"6dbf75b0-8882-4be5-99e6-a2fe92f7d7df\"}},{\"name\":\"centuryReflectionB\",\"same\":true,\"bindingRef\":12,\"compiledRef\":12,\"bindingValue\":{\"uuid\":\"1efd988f-64ce-461d-8d80-cbbe2157feea\"},\"compiledValue\":{\"uuid\":\"1efd988f-64ce-461d-8d80-cbbe2157feea\"}},{\"name\":\"centuryCaptureA\",\"same\":true,\"bindingRef\":13,\"compiledRef\":13,\"bindingValue\":[0,0,0,1],\"compiledValue\":[0,0,0,1]},{\"name\":\"centuryCaptureB\",\"same\":true,\"bindingRef\":14,\"compiledRef\":14,\"bindingValue\":[0,0,0,0],\"compiledValue\":[0,0,0,0]},{\"name\":\"centuryExtentA\",\"same\":true,\"bindingRef\":15,\"compiledRef\":15,\"bindingValue\":[3,3,3],\"compiledValue\":[3,3,3]},{\"name\":\"centuryExtentB\",\"same\":true,\"bindingRef\":16,\"compiledRef\":16,\"bindingValue\":[3,3,3],\"compiledValue\":[3,3,3]}],\"residentCaptures\":[{\"id\":\"sphere\",\"reflection\":\"1efd988f-64ce-461d-8d80-cbbe2157feea\",\"depth\":\"ad300a40-e487-42b1-a9c4-cbc72880f923\"},{\"id\":\"box\",\"reflection\":\"6dbf75b0-8882-4be5-99e6-a2fe92f7d7df\",\"depth\":\"11425707-ed26-456e-8417-a82e55cb3835\"}],\"adapter\":{\"incrementalUpdates\":0,\"visibilityBuilds\":2,\"visibilityValid\":true,\"visibilityRays\":6,\"skyResident\":true,\"registeredCaptures\":2,\"publishedCaptures\":2,\"residentCaptures\":2,\"captureRestores\":0,\"captureImports\":0,\"capturesValid\":true,\"captureBuilds\":1,\"captureMs\":889.5999999940395,\"boundMeshes\":2,\"receiverConflicts\":[],\"selectedCaptureSlots\":4,\"reflectionDepthRays\":12288,\"estimatedDepthBytes\":49152,\"estimatedRawBytes\":1179648,\"estimatedColorBytes\":2064384,\"lastError\":null}}"
+    },
+    {
+      "name": "environment-capture-archive",
+      "pass": true,
+      "detail": "no recapture on import"
+    },
+    {
+      "name": "environment-trace-import",
+      "pass": true,
+      "detail": "{\"stage\":\"import\",\"pixel\":[252,0,3],\"coherent\":true,\"material\":\"6105c246-f42f-4021-89a7-d6add6118e86\",\"version\":2,\"programKey\":\"onBeforeCompile(){}|century-environment\",\"program\":17,\"binding\":18,\"uniforms\":[{\"name\":\"centurySkyDiffuse\",\"same\":true,\"bindingRef\":1,\"compiledRef\":1,\"bindingValue\":1,\"compiledValue\":1},{\"name\":\"centurySkyVisibilityPositive\",\"same\":true,\"bindingRef\":2,\"compiledRef\":2,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centurySkyVisibilityNegative\",\"same\":true,\"bindingRef\":3,\"compiledRef\":3,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centuryCaptureActive\",\"same\":true,\"bindingRef\":4,\"compiledRef\":4,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureBlend\",\"same\":true,\"bindingRef\":5,\"compiledRef\":5,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCapturePriority\",\"same\":true,\"bindingRef\":6,\"compiledRef\":6,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureAxesA\",\"same\":true,\"bindingRef\":7,\"compiledRef\":7,\"bindingValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851],\"compiledValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851]},{\"name\":\"centuryCaptureAxesB\",\"same\":true,\"bindingRef\":8,\"compiledRef\":8,\"bindingValue\":[1,0,0,0,1,0,0,0,1],\"compiledValue\":[1,0,0,0,1,0,0,0,1]},{\"name\":\"centuryDepthA\",\"same\":true,\"bindingRef\":9,\"compiledRef\":9,\"bindingValue\":{\"uuid\":\"bd0cd31a-cc0a-405b-a35e-cd9b60362ce2\"},\"compiledValue\":{\"uuid\":\"bd0cd31a-cc0a-405b-a35e-cd9b60362ce2\"}},{\"name\":\"centuryDepthB\",\"same\":true,\"bindingRef\":10,\"compiledRef\":10,\"bindingValue\":{\"uuid\":\"e32f320f-7be7-40b5-9d21-fe98908b5425\"},\"compiledValue\":{\"uuid\":\"e32f320f-7be7-40b5-9d21-fe98908b5425\"}},{\"name\":\"centuryReflectionA\",\"same\":true,\"bindingRef\":11,\"compiledRef\":11,\"bindingValue\":{\"uuid\":\"23914d71-f4e9-4258-9a2d-7a597b46e5fa\"},\"compiledValue\":{\"uuid\":\"23914d71-f4e9-4258-9a2d-7a597b46e5fa\"}},{\"name\":\"centuryReflectionB\",\"same\":true,\"bindingRef\":12,\"compiledRef\":12,\"bindingValue\":{\"uuid\":\"1def0069-6ff0-42f1-90f3-f6175aa6affd\"},\"compiledValue\":{\"uuid\":\"1def0069-6ff0-42f1-90f3-f6175aa6affd\"}},{\"name\":\"centuryCaptureA\",\"same\":true,\"bindingRef\":13,\"compiledRef\":13,\"bindingValue\":[0,0,0,1],\"compiledValue\":[0,0,0,1]},{\"name\":\"centuryCaptureB\",\"same\":true,\"bindingRef\":14,\"compiledRef\":14,\"bindingValue\":[0,0,0,0],\"compiledValue\":[0,0,0,0]},{\"name\":\"centuryExtentA\",\"same\":true,\"bindingRef\":15,\"compiledRef\":15,\"bindingValue\":[3,3,3],\"compiledValue\":[3,3,3]},{\"name\":\"centuryExtentB\",\"same\":true,\"bindingRef\":16,\"compiledRef\":16,\"bindingValue\":[3,3,3],\"compiledValue\":[3,3,3]}],\"residentCaptures\":[{\"id\":\"sphere\",\"reflection\":\"1def0069-6ff0-42f1-90f3-f6175aa6affd\",\"depth\":\"e32f320f-7be7-40b5-9d21-fe98908b5425\"},{\"id\":\"box\",\"reflection\":\"23914d71-f4e9-4258-9a2d-7a597b46e5fa\",\"depth\":\"bd0cd31a-cc0a-405b-a35e-cd9b60362ce2\"}],\"adapter\":{\"incrementalUpdates\":0,\"visibilityBuilds\":2,\"visibilityValid\":true,\"visibilityRays\":6,\"skyResident\":true,\"registeredCaptures\":2,\"publishedCaptures\":2,\"residentCaptures\":2,\"captureRestores\":0,\"captureImports\":1,\"capturesValid\":true,\"captureBuilds\":1,\"captureMs\":889.5999999940395,\"boundMeshes\":2,\"receiverConflicts\":[],\"selectedCaptureSlots\":4,\"reflectionDepthRays\":12288,\"estimatedDepthBytes\":49152,\"estimatedRawBytes\":1179648,\"estimatedColorBytes\":2064384,\"lastError\":null}}"
+    },
+    {
+      "name": "environment-invalid-archive-atomic",
+      "pass": true,
+      "detail": "failed archive preserves resident captures"
+    },
+    {
+      "name": "environment-capture-resource-rehydration",
+      "pass": true,
+      "detail": "resource release and rehydration, not an actual lost context"
+    },
+    {
+      "name": "environment-trace-rehydration",
+      "pass": true,
+      "detail": "{\"stage\":\"rehydration\",\"pixel\":[252,0,3],\"coherent\":true,\"material\":\"11f34117-6f44-4653-92ed-0cd5f5a4edb9\",\"version\":2,\"programKey\":\"onBeforeCompile(){}|century-environment\",\"program\":35,\"binding\":36,\"uniforms\":[{\"name\":\"centurySkyDiffuse\",\"same\":true,\"bindingRef\":19,\"compiledRef\":19,\"bindingValue\":1,\"compiledValue\":1},{\"name\":\"centurySkyVisibilityPositive\",\"same\":true,\"bindingRef\":20,\"compiledRef\":20,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centurySkyVisibilityNegative\",\"same\":true,\"bindingRef\":21,\"compiledRef\":21,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centuryCaptureActive\",\"same\":true,\"bindingRef\":22,\"compiledRef\":22,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureBlend\",\"same\":true,\"bindingRef\":23,\"compiledRef\":23,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCapturePriority\",\"same\":true,\"bindingRef\":24,\"compiledRef\":24,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureAxesA\",\"same\":true,\"bindingRef\":25,\"compiledRef\":25,\"bindingValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851],\"compiledValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851]},{\"name\":\"centuryCaptureAxesB\",\"same\":true,\"bindingRef\":26,\"compiledRef\":26,\"bindingValue\":[1,0,0,0,1,0,0,0,1],\"compiledValue\":[1,0,0,0,1,0,0,0,1]},{\"name\":\"centuryDepthA\",\"same\":true,\"bindingRef\":27,\"compiledRef\":27,\"bindingValue\":{\"uuid\":\"81ad4b18-fce0-4a5a-afa5-6f82d55761ae\"},\"compiledValue\":{\"uuid\":\"81ad4b18-fce0-4a5a-afa5-6f82d55761ae\"}},{\"name\":\"centuryDepthB\",\"same\":true,\"bindingRef\":28,\"compiledRef\":28,\"bindingValue\":{\"uuid\":\"cf098a16-199d-447b-bdd7-de4c96987f66\"},\"compiledValue\":{\"uuid\":\"cf098a16-199d-447b-bdd7-de4c96987f66\"}},{\"name\":\"centuryReflectionA\",\"same\":true,\"bindingRef\":29,\"compiledRef\":29,\"bindingValue\":{\"uuid\":\"e450e5a8-71c4-4150-a5bb-bc541a0d273d\"},\"compiledValue\":{\"uuid\":\"e450e5a8-71c4-4150-a5bb-bc541a0d273d\"}},{\"name\":\"centuryReflectionB\",\"same\":true,\"bindingRef\":30,\"compiledRef\":30,\"bindingValue\":{\"uuid\":\"d2462e6a-232c-443b-8605-c4780cbb0e0e\"},\"compiledValue\":{\"uuid\":\"d2462e6a-232c-443b-8605-c4780cbb0e0e\"}},{\"name\":\"centuryCaptureA\",\"same\":true,\"bindingRef\":31,\"compiledRef\":31,\"bindingValue\":[0,0,0,1],\"compiledValue\":[0,0,0,1]},{\"name\":\"centuryCaptureB\",\"same\":true,\"bindingRef\":32,\"compiledRef\":32,\"bindingValue\":[0,0,0,0],\"compiledValue\":[0,0,0,0]},{\"name\":\"centuryExtentA\",\"same\":true,\"bindingRef\":33,\"compiledRef\":33,\"bindingValue\":[3,3,3],\"compiledValue\":[3,3,3]},{\"name\":\"centuryExtentB\",\"same\":true,\"bindingRef\":34,\"compiledRef\":34,\"bindingValue\":[3,3,3],\"compiledValue\":[3,3,3]}],\"residentCaptures\":[{\"id\":\"sphere\",\"reflection\":\"d2462e6a-232c-443b-8605-c4780cbb0e0e\",\"depth\":\"cf098a16-199d-447b-bdd7-de4c96987f66\"},{\"id\":\"box\",\"reflection\":\"e450e5a8-71c4-4150-a5bb-bc541a0d273d\",\"depth\":\"81ad4b18-fce0-4a5a-afa5-6f82d55761ae\"}],\"adapter\":{\"incrementalUpdates\":0,\"visibilityBuilds\":2,\"visibilityValid\":true,\"visibilityRays\":6,\"skyResident\":true,\"registeredCaptures\":2,\"publishedCaptures\":2,\"residentCaptures\":2,\"captureRestores\":1,\"captureImports\":1,\"capturesValid\":true,\"captureBuilds\":1,\"captureMs\":889.5999999940395,\"boundMeshes\":2,\"receiverConflicts\":[],\"selectedCaptureSlots\":4,\"reflectionDepthRays\":12288,\"estimatedDepthBytes\":49152,\"estimatedRawBytes\":1179648,\"estimatedColorBytes\":2064384,\"lastError\":null}}"
+    },
+    {
+      "name": "environment-local-reflection-pixel",
+      "pass": true,
+      "detail": "{\"metal\":[0,0,204],\"reflected\":[252,0,3]}"
+    },
+    {
+      "name": "environment-trace-real-restore",
+      "pass": true,
+      "detail": "{\"stage\":\"real-restore\",\"pixel\":[252,0,3],\"coherent\":true,\"material\":\"669633ff-f5a7-44ae-8afc-99db35689e38\",\"version\":2,\"programKey\":\"onBeforeCompile(){}|century-environment\",\"program\":53,\"binding\":54,\"uniforms\":[{\"name\":\"centurySkyDiffuse\",\"same\":true,\"bindingRef\":37,\"compiledRef\":37,\"bindingValue\":1,\"compiledValue\":1},{\"name\":\"centurySkyVisibilityPositive\",\"same\":true,\"bindingRef\":38,\"compiledRef\":38,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centurySkyVisibilityNegative\",\"same\":true,\"bindingRef\":39,\"compiledRef\":39,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centuryCaptureActive\",\"same\":true,\"bindingRef\":40,\"compiledRef\":40,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureBlend\",\"same\":true,\"bindingRef\":41,\"compiledRef\":41,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCapturePriority\",\"same\":true,\"bindingRef\":42,\"compiledRef\":42,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureAxesA\",\"same\":true,\"bindingRef\":43,\"compiledRef\":43,\"bindingValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851],\"compiledValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851]},{\"name\":\"centuryCaptureAxesB\",\"same\":true,\"bindingRef\":44,\"compiledRef\":44,\"bindingValue\":[1,0,0,0,1,0,0,0,1],\"compiledValue\":[1,0,0,0,1,0,0,0,1]},{\"name\":\"centuryDepthA\",\"same\":true,\"bindingRef\":45,\"compiledRef\":45,\"bindingValue\":{\"uuid\":\"2292de69-ed7f-4049-a295-c23ccb6756ee\"},\"compiledValue\":{\"uuid\":\"2292de69-ed7f-4049-a295-c23ccb6756ee\"}},{\"name\":\"centuryDepthB\",\"same\":true,\"bindingRef\":46,\"compiledRef\":46,\"bindingValue\":{\"uuid\":\"92a3cd3b-bb13-4ee3-9ffd-dcf066a6cb4f\"},\"compiledValue\":{\"uuid\":\"92a3cd3b-bb13-4ee3-9ffd-dcf066a6cb4f\"}},{\"name\":\"centuryReflectionA\",\"same\":true,\"bindingRef\":47,\"compiledRef\":47,\"bindingValue\":{\"uuid\":\"ab996d3c-f8ce-4832-ba8e-42bf374fd410\"},\"compiledValue\":{\"uuid\":\"ab996d3c-f8ce-4832-ba8e-42bf374fd410\"}},{\"name\":\"centuryReflectionB\",\"same\":true,\"bindingRef\":48,\"compiledRef\":48,\"bindingValue\":{\"uuid\":\"30a573d4-92f3-4f01-b06d-199346e8a1c8\"},\"compiledValue\":{\"uuid\":\"30a573d4-92f3-4f01-b06d-199346e8a1c8\"}},{\"name\":\"centuryCaptureA\",\"same\":true,\"bindingRef\":49,\"compiledRef\":49,\"bindingValue\":[0,0,0,1],\"compiledValue\":[0,0,0,1]},{\"name\":\"centuryCaptureB\",\"same\":true,\"bindingRef\":50,\"compiledRef\":50,\"bindingValue\":[0,0,0,0],\"compiledValue\":[0,0,0,0]},{\"name\":\"centuryExtentA\",\"same\":true,\"bindingRef\":51,\"compiledRef\":51,\"bindingValue\":[3,3,3],\"compiledValue\":[3,3,3]},{\"name\":\"centuryExtentB\",\"same\":true,\"bindingRef\":52,\"compiledRef\":52,\"bindingValue\":[3,3,3],\"compiledValue\":[3,3,3]}],\"residentCaptures\":[{\"id\":\"sphere\",\"reflection\":\"30a573d4-92f3-4f01-b06d-199346e8a1c8\",\"depth\":\"92a3cd3b-bb13-4ee3-9ffd-dcf066a6cb4f\"},{\"id\":\"box\",\"reflection\":\"ab996d3c-f8ce-4832-ba8e-42bf374fd410\",\"depth\":\"2292de69-ed7f-4049-a295-c23ccb6756ee\"}],\"adapter\":{\"incrementalUpdates\":0,\"visibilityBuilds\":2,\"visibilityValid\":true,\"visibilityRays\":6,\"skyResident\":true,\"registeredCaptures\":2,\"publishedCaptures\":2,\"residentCaptures\":2,\"captureRestores\":2,\"captureImports\":1,\"capturesValid\":true,\"captureBuilds\":1,\"captureMs\":889.5999999940395,\"boundMeshes\":2,\"receiverConflicts\":[],\"selectedCaptureSlots\":4,\"reflectionDepthRays\":12288,\"estimatedDepthBytes\":49152,\"estimatedRawBytes\":1179648,\"estimatedColorBytes\":2064384,\"lastError\":null}}"
+    },
+    {
+      "name": "environment-real-context-restore",
+      "pass": true,
+      "detail": "{\"reflected\":[252,0,3],\"restored\":[252,0,3]}"
+    },
+    {
+      "name": "environment-incremental-transform",
+      "pass": true,
+      "detail": "only receiver uniforms; no material/hook replacement or capture"
+    },
+    {
+      "name": "environment-camera-no-recapture",
+      "pass": true,
+      "detail": "no capture triggered by camera"
+    },
+    {
+      "name": "environment-stale-fallback",
+      "pass": true,
+      "detail": "[0,0,0]"
+    },
+    {
+      "name": "environment-native-material-restored",
+      "pass": true,
+      "detail": "exact original hooks restored"
+    },
+    {
+      "name": "environment-captured-scene",
+      "pass": true,
+      "detail": "background capture excludes near geometry"
+    },
+    {
+      "name": "environment-sky-cached-shadow-regression",
+      "pass": true,
+      "detail": "fresh auxiliary capture and renderer shadow state restored"
+    },
+    {
+      "name": "environment-capture-history-independent",
+      "pass": true,
+      "detail": "independent capture records including resource rehydration"
+    },
+    {
+      "name": "environment-hdr-import",
+      "pass": true,
+      "detail": "{\"north\":[1.003921627998352,0,0],\"south\":[0,0,2.007843255996704]}"
+    },
+    {
+      "name": "environment-exr-import",
+      "pass": true,
+      "detail": "{\"north\":[1,0,0],\"south\":[0,0,2]}"
+    },
+    {
+      "name": "environment-hdr-over-one",
+      "pass": true,
+      "detail": "{\"background\":[4,0.5,0.125],\"events\":31}"
+    },
+    {
+      "name": "environment-hdr-face-orientation",
+      "pass": true,
+      "detail": "{\"quadrant\":[0.125,4,0.5],\"opposite\":[4,0.5,0.125]}"
+    },
+    {
+      "name": "environment-texture-identity",
+      "pass": true,
+      "detail": "missing content hash rejected; changed source version invalidates"
+    },
+    {
+      "name": "environment-shared-material-isolated",
+      "pass": true,
+      "detail": "independent per-object uniforms, exact host material restored"
+    },
+    {
+      "name": "environment-external-map-fallback",
+      "pass": true,
+      "detail": "external authority preserved; compatible wall still attached"
+    },
+    {
+      "name": "environment-occluded-priority-fallback-pixel",
+      "pass": true,
+      "detail": "{\"unblocked\":[250,0,0],\"scope\":\"black sky, blocked high priority, red visible low priority\",\"binding\":{\"stage\":\"occluded-priority\",\"pixel\":[250,0,0],\"coherent\":true,\"material\":\"5e6365dc-1cc2-4145-8fc2-ba3996149801\",\"version\":2,\"programKey\":\"onBeforeCompile(){}|century-environment\",\"program\":71,\"binding\":72,\"uniforms\":[{\"name\":\"centurySkyDiffuse\",\"same\":true,\"bindingRef\":55,\"compiledRef\":55,\"bindingValue\":1,\"compiledValue\":1},{\"name\":\"centurySkyVisibilityPositive\",\"same\":true,\"bindingRef\":56,\"compiledRef\":56,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centurySkyVisibilityNegative\",\"same\":true,\"bindingRef\":57,\"compiledRef\":57,\"bindingValue\":[0,0,0],\"compiledValue\":[0,0,0]},{\"name\":\"centuryCaptureActive\",\"same\":true,\"bindingRef\":58,\"compiledRef\":58,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCaptureBlend\",\"same\":true,\"bindingRef\":59,\"compiledRef\":59,\"bindingValue\":[1,1],\"compiledValue\":[1,1]},{\"name\":\"centuryCapturePriority\",\"same\":true,\"bindingRef\":60,\"compiledRef\":60,\"bindingValue\":[2,1],\"compiledValue\":[2,1]},{\"name\":\"centuryCaptureAxesA\",\"same\":true,\"bindingRef\":61,\"compiledRef\":61,\"bindingValue\":[1,0,0,0,1,0,0,0,1],\"compiledValue\":[1,0,0,0,1,0,0,0,1]},{\"name\":\"centuryCaptureAxesB\",\"same\":true,\"bindingRef\":62,\"compiledRef\":62,\"bindingValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851],\"compiledValue\":[0.9210609940028851,0,-0.3894183423086505,0,1,0,0.3894183423086505,0,0.9210609940028851]},{\"name\":\"centuryDepthA\",\"same\":true,\"bindingRef\":63,\"compiledRef\":63,\"bindingValue\":{\"uuid\":\"9ada4b83-a08c-4a39-8413-d300b9779776\"},\"compiledValue\":{\"uuid\":\"9ada4b83-a08c-4a39-8413-d300b9779776\"}},{\"name\":\"centuryDepthB\",\"same\":true,\"bindingRef\":64,\"compiledRef\":64,\"bindingValue\":{\"uuid\":\"d28f3dc9-f265-4c44-b29c-239dba757259\"},\"compiledValue\":{\"uuid\":\"d28f3dc9-f265-4c44-b29c-239dba757259\"}},{\"name\":\"centuryReflectionA\",\"same\":true,\"bindingRef\":65,\"compiledRef\":65,\"bindingValue\":{\"uuid\":\"1460319a-4578-4044-9f86-04a1a5064c7b\"},\"compiledValue\":{\"uuid\":\"1460319a-4578-4044-9f86-04a1a5064c7b\"}},{\"name\":\"centuryReflectionB\",\"same\":true,\"bindingRef\":66,\"compiledRef\":66,\"bindingValue\":{\"uuid\":\"8cc0b457-eb6e-484f-a8cd-7332df86904e\"},\"compiledValue\":{\"uuid\":\"8cc0b457-eb6e-484f-a8cd-7332df86904e\"}},{\"name\":\"centuryCaptureA\",\"same\":true,\"bindingRef\":67,\"compiledRef\":67,\"bindingValue\":[-2,0,0,0],\"compiledValue\":[-2,0,0,0]},{\"name\":\"centuryCaptureB\",\"same\":true,\"bindingRef\":68,\"compiledRef\":68,\"bindingValue\":[1.5,0,0,1],\"compiledValue\":[1.5,0,0,1]},{\"name\":\"centuryExtentA\",\"same\":true,\"bindingRef\":69,\"compiledRef\":69,\"bindingValue\":[6,6,6],\"compiledValue\":[6,6,6]},{\"name\":\"centuryExtentB\",\"same\":true,\"bindingRef\":70,\"compiledRef\":70,\"bindingValue\":[6,4,4],\"compiledValue\":[6,4,4]}],\"residentCaptures\":[{\"id\":\"blocked-high\",\"reflection\":\"1460319a-4578-4044-9f86-04a1a5064c7b\",\"depth\":\"9ada4b83-a08c-4a39-8413-d300b9779776\"},{\"id\":\"visible-low\",\"reflection\":\"8cc0b457-eb6e-484f-a8cd-7332df86904e\",\"depth\":\"d28f3dc9-f265-4c44-b29c-239dba757259\"}],\"adapter\":{\"incrementalUpdates\":1,\"visibilityBuilds\":3,\"visibilityValid\":true,\"visibilityRays\":12,\"skyResident\":true,\"registeredCaptures\":2,\"publishedCaptures\":2,\"residentCaptures\":2,\"captureRestores\":2,\"captureImports\":1,\"capturesValid\":true,\"captureBuilds\":2,\"captureMs\":853.9000000059605,\"boundMeshes\":3,\"receiverConflicts\":[],\"selectedCaptureSlots\":6,\"reflectionDepthRays\":12288,\"estimatedDepthBytes\":49152,\"estimatedRawBytes\":1179648,\"estimatedColorBytes\":2064384,\"lastError\":null}}}"
+    },
+    {
+      "name": "environment-no-gl-error",
+      "pass": true,
+      "detail": "GL error state clear"
+    },
+    {
+      "name": "environment-native-overlay-cache-isolation",
+      "pass": true,
+      "detail": "{\"hostRestored\":true,\"stable\":true,\"unblocked\":[250,0,0],\"resumed\":[250,0,0]}"
+    },
+    {
+      "name": "environment-native-overlay-no-gl-error",
+      "pass": true,
+      "detail": "GL error state clear after native/overlay transition"
+    }
+  ],
+  "qaRequestedBackend": "browser-default (hardware not guaranteed)"
+}
+
+C:\Users\Ariel GameDev\Desktop\Century Engine\source_baseline29\vendor\century-radiance>set RADIANCE_QA_TRACE=
+
+C:\Users\Ariel GameDev\Desktop\Century Engine\source_baseline29\vendor\century-radiance>npm run dev
+
+> @century/radiance@0.0.7-s06-corr.6.3 dev
+> vite --host 127.0.0.1
+
+
+  VITE v6.4.6  ready in 2258 ms
+
+  ➜  Local:   http://127.0.0.1:4178/
+  ➜  press h + enter to show help

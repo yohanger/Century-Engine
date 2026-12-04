@@ -1,0 +1,316 @@
+{
+  "counts": {
+    "tests": 30,
+    "failed": 0,
+    "passed": 30,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 30,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 5231.72671,
+  "cases": [
+    {
+      "name": "Respuesta HTTP de 1.2 segundos no se aborta ni se reintenta",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1225.442303,
+      "error": null
+    },
+    {
+      "name": "Readiness HTTP no transforma ni consume la página de fixture",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 30,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 9.400585,
+      "error": null
+    },
+    {
+      "name": "Servidor ajeno con HTTP 200 no acredita disponibilidad",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.291519,
+      "error": null
+    },
+    {
+      "name": "Cabecera válida con cuerpo incorrecto no acredita identidad",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 39,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.102364,
+      "error": null
+    },
+    {
+      "name": "HTTP 503 y redirección se registran sin reintentos",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.724027,
+      "error": null
+    },
+    {
+      "name": "Conexión rechazada se conserva hasta que el listener inicia",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 48,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 422.367457,
+      "error": null
+    },
+    {
+      "name": "Presupuesto agotado durante respuesta conserva timeout y evidencia HTTP",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 56,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 253.506285,
+      "error": null
+    },
+    {
+      "name": "Cancelación interrumpe petición activa sin esperar el presupuesto",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 60,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.056705,
+      "error": null
+    },
+    {
+      "name": "Cierre inesperado de proceso interrumpe espera HTTP y conserva código",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 65,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 287.861288,
+      "error": null
+    },
+    {
+      "name": "Cierre de conexión HTTP durante respuesta conserva excepción real",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 71,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.205173,
+      "error": null
+    },
+    {
+      "name": "Proceso real acredita etapas completas y un resultado íntegro",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 80,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 47.570692,
+      "error": null
+    },
+    {
+      "name": "Un resultado PASS no acredita etapas omitidas",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 83,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 41.837816,
+      "error": null
+    },
+    {
+      "name": "Transición de etapa inválida no acredita resultado",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 86,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 23.556492,
+      "error": null
+    },
+    {
+      "name": "Timeout de preparación termina proceso, conserva stdout y etapa",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 89,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 282.993423,
+      "error": null
+    },
+    {
+      "name": "Timeout de ejecución no se confunde con fallo de aserción",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 92,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 276.23947,
+      "error": null
+    },
+    {
+      "name": "Cancelación termina proceso y conserva clasificación",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 95,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 302.542611,
+      "error": null
+    },
+    {
+      "name": "Proceso terminado sin marcador conserva código y stderr",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 99,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 26.712265,
+      "error": null
+    },
+    {
+      "name": "Resultado funcional fallido conserva aserción, no reintenta",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 102,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 27.558851,
+      "error": null
+    },
+    {
+      "name": "Presupuestos independientes validan entradas inválidas",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 106,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.509508,
+      "error": null
+    },
+    {
+      "name": "Informe JSON existe incluso antes de iniciar Vite",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 109,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.074809,
+      "error": null
+    },
+    {
+      "name": "Timeout conserva el último progreso parcial sin acreditarlo como PASS",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 115,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 292.634432,
+      "error": null
+    },
+    {
+      "name": "La integridad de fuentes distingue notificación de contenido idéntico, edición, alta y baja",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 120,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 15.381184,
+      "error": null
+    },
+    {
+      "name": "QA local no impone presupuestos funcionales y conserva limpieza acotada",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 137,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.246131,
+      "error": null
+    },
+    {
+      "name": "HTTP sin plazo espera respuesta real y no reintenta",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 147,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 404.362305,
+      "error": null
+    },
+    {
+      "name": "Proceso sin plazo termina correctamente tras una espera superior al límite explícito",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 152,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 658.716282,
+      "error": null
+    },
+    {
+      "name": "Cancelación termina un proceso sin plazo y conserva su último progreso",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 158,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 504.20094,
+      "error": null
+    },
+    {
+      "name": "Una comprobación sin estado explícito no acredita PASS",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 163,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 26.023452,
+      "error": null
+    },
+    {
+      "name": "Un prerrequisito incumplido conserva BLOCKED aun con salida no cero",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 167,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 24.195714,
+      "error": null
+    },
+    {
+      "name": "Progreso de una comprobación llega antes de finalizar y permite cancelar sin plazo",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 172,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 22.705163,
+      "error": null
+    },
+    {
+      "name": "Cancelación cooperativa de Electron espera confirmación de limpieza del hijo",
+      "file": "/tmp/ce_integral_runner/scripts/test-qa-http-transport.mjs",
+      "line": 187,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 24.198999,
+      "error": null
+    }
+  ]
+}

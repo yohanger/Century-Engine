@@ -1,0 +1,47 @@
+import { ReflectionRegistry } from '../environment/Environment.js';
+import { IndirectLightingCache } from '../indirect/IndirectLightingCache.js';
+import { LightmapRegistry } from '../lightmaps/LightmapRegistry.js';
+import { LightmassController } from '../lightmass/LightmassController.js';
+import { LightRegistry } from '../lighting/LightRegistry.js';
+import { ShadowManager } from '../lighting/ShadowManager.js';
+import { SceneRegistry } from '../scene/SceneRegistry.js';
+import type { WebGL2Capabilities } from '../core/RadianceCapabilities.js';
+import type { RadianceBackend } from '../graphics/RadianceBackend.js';
+import type { CenturyRadianceOptions, TransferDiagnosticOptions, TransferDiagnosticResult } from './RadianceOptions.js';
+import type { RadianceDiagnostics } from './RadianceDiagnostics.js';
+export declare class CenturyRadiance {
+    private readonly backend;
+    private readonly options;
+    readonly scene: SceneRegistry;
+    readonly reflections: ReflectionRegistry;
+    readonly lights: LightRegistry;
+    readonly shadows: ShadowManager;
+    readonly lightmass: LightmassController;
+    readonly lightmaps: LightmapRegistry;
+    readonly indirect: IndirectLightingCache;
+    private state;
+    private capabilities;
+    private generation;
+    private initializeCalls;
+    private resets;
+    private contextLosses;
+    private contextRestores;
+    private lastError;
+    private worker;
+    private listenersAttached;
+    private restoreWhenAvailable;
+    private readonly recoverContext;
+    constructor(backend: RadianceBackend, options?: CenturyRadianceOptions);
+    initialize(): Promise<WebGL2Capabilities>;
+    reset(): Promise<void>;
+    runWorkerDiagnostic(buffer: ArrayBuffer, options?: TransferDiagnosticOptions): Promise<TransferDiagnosticResult>;
+    getDiagnostics(): RadianceDiagnostics;
+    dispose(): void;
+    private getWorker;
+    private readonly handleContextLost;
+    private readonly handleContextRestored;
+    private attachContextListeners;
+    private detachContextListeners;
+    private assertUsable;
+}
+//# sourceMappingURL=CenturyRadiance.d.ts.map

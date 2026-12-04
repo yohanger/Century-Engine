@@ -1,0 +1,296 @@
+{
+  "counts": {
+    "tests": 28,
+    "failed": 0,
+    "passed": 28,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 28,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 41.296331,
+  "cases": [
+    {
+      "name": "Los recursos de modelos y cachés se liberan una vez por identidad",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.58863,
+      "error": null
+    },
+    {
+      "name": "Texturas auxiliares independientes y perezosas por contexto",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.680986,
+      "error": null
+    },
+    {
+      "name": "Un error de dispose no impide liberar los demás recursos",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.231889,
+      "error": null
+    },
+    {
+      "name": "Play no adquiere autoridad mientras existen operaciones editoriales iniciadas",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 30,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.243113,
+      "error": null
+    },
+    {
+      "name": "Road y Sprite no publican una carga después de cerrar su contexto",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.653752,
+      "error": null
+    },
+    {
+      "name": "Una carga del editor suspendido queda en su propia caché sin actualizar Play",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 48,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.288391,
+      "error": null
+    },
+    {
+      "name": "Fallo de preparación no expone autoría ni desmonta el mundo editorial",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 52,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.105526,
+      "error": null
+    },
+    {
+      "name": "Los contextos gráficos restauran identidad y comparten únicamente el pipeline",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 59,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.057753,
+      "error": null
+    },
+    {
+      "name": "Recursos compartidos entre nodos se liberan al retirar la última referencia",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 70,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.43117,
+      "error": null
+    },
+    {
+      "name": "La frontera lógica excluye hijos independientes, no gráficos de prefab",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 76,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.437129,
+      "error": null
+    },
+    {
+      "name": "Cambiar un material retira el anterior sin afectar el nuevo",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 81,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.236927,
+      "error": null
+    },
+    {
+      "name": "Estados mutables y destructores pertenecen a cada contexto",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 85,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.209856,
+      "error": null
+    },
+    {
+      "name": "Viewport no vuelve a publicar alias de los servicios de Renderer",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 89,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.320503,
+      "error": null
+    },
+    {
+      "name": "Un recurso temporal separado en el mismo turno conserva propietario y se libera",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 98,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.47795,
+      "error": null
+    },
+    {
+      "name": "Recursos externos al árbol requieren registro y no se pueden liberar mientras están montados",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 104,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.240653,
+      "error": null
+    },
+    {
+      "name": "Un recurso mutable de autoría no se adopta ni se libera desde Play",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 108,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.187002,
+      "error": null
+    },
+    {
+      "name": "Uniforms anidados de un shader quedan registrados",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 112,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.249426,
+      "error": null
+    },
+    {
+      "name": "Renderer recibe datos de vista y servicios, no una instancia Viewport",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 115,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.244338,
+      "error": null
+    },
+    {
+      "name": "Readiness awaits texture promises and optical preparation before submitting the first frame",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 129,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.177695,
+      "error": null
+    },
+    {
+      "name": "Readiness rejects a retired scene or GPU generation and never publishes a first frame",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 137,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.062411,
+      "error": null
+    },
+    {
+      "name": "Readiness propagates material loading failure even when the request finished before the barrier",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 142,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.374054,
+      "error": null
+    },
+    {
+      "name": "El diagnóstico identifica propietario y recurso sin adoptar ni liberar recursos ajenos",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 147,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.33833,
+      "error": null
+    },
+    {
+      "name": "La carga transaccional no reinicia Radiance ni desmonta autoría al entrar; al salir solo descarga Play",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 156,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.224906,
+      "error": null
+    },
+    {
+      "name": "La reconstrucción rechazada conserva el nodo anterior y no publica el candidato",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 171,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.822199,
+      "error": null
+    },
+    {
+      "name": "La actualización de materiales reactiva el entorno PBR del SceneGraph consumidor",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 181,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.499492,
+      "error": null
+    },
+    {
+      "name": "Cerrar el contexto cancela la barrera sin esperar una textura que no responde",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 189,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.391874,
+      "error": null
+    },
+    {
+      "name": "Stop cancela la espera óptica sin publicar un fotograma tardío",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 195,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.294681,
+      "error": null
+    },
+    {
+      "name": "Una preparación cancelada antes de comenzar no solicita dependencias",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-resource-isolation.mjs",
+      "line": 201,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.46443,
+      "error": null
+    }
+  ]
+}

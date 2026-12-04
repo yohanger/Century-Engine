@@ -1,0 +1,166 @@
+{
+  "counts": {
+    "tests": 15,
+    "failed": 0,
+    "passed": 15,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 15,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 87.37372,
+  "cases": [
+    {
+      "name": "SIG-AUD-01: catálogo audio finished sin argumentos en UI y 3D",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.108883,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-02: fin natural entrega finished exactamente una vez a un receptor multiscript",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 49,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 7.098622,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-03: stop inmediato no emite finished y done sigue resolviendo",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 54,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.841363,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-04: pausa y reanudación no notifican hasta el final real",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 58,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.481393,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-05: en loop no se dispara finished durante repeticiones",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 63,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.945983,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-06: reemplazo cancela el clip antiguo",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 69,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.198062,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-07: detener AudioScene suprime finales diferidos",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 74,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.939317,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-08: pérdida de identidad de nodo no envía a otro con el mismo id",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 78,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.85631,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-09: desconexión persistente elimina suscriptor",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 82,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.298544,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-10: nodo emisor no requiere scripts propios",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 87,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.265666,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-11: el arranque prepara conexiones antes de playOnStart",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 91,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.400243,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-12: otra fuente no vinculada al nodo no crea finished",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 96,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.650804,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-13: STOP y cambio de escena invalidan tokens",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 100,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.741748,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-14: no añade listeners globales de audio ni encuestas por frame",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 104,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.48938,
+      "error": null
+    },
+    {
+      "name": "SIG-AUD-15: el registro de señales no suplanta a AudioScene ni al mezclador",
+      "file": "/tmp/ce5/scripts/test-node-signals-audio-s02-g001.mjs",
+      "line": 109,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.537107,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Inspector de nodos</title><style>#app{width:340px;height:650px}pre{white-space:pre-wrap}</style></head><body><div id="app"></div><pre id="node-inspector-professional-result">Cargando…</pre>
+<script>
+(() => {
+  const out = document.getElementById('node-inspector-professional-result')
+  const checks = []
+  window.__lfNativeKeyReady = new Promise(resolve => { window.__lfNativeKeyResolve = resolve })
+  let stage = 'bootstrap', finished = false
+  const progress = next => {
+    if (finished) return
+    stage = next
+    out.dataset.stage = stage
+    out.dataset.checks = String(checks.length)
+    out.textContent = JSON.stringify({stage, checks}, null, 2)
+  }
+  const finish = (pass, error) => {
+    if (finished && (!error || out.dataset.pass === 'false')) return
+    finished = true
+    window.__lfNativeKeyResolve()
+    out.dataset.pass = String(pass)
+    out.textContent = JSON.stringify({pass, stage, checks, ...(error ? {error:String(error.stack || error)} : {gl:'Inspector Vue / DOM'})}, null, 2)
+  }
+  const fail = error => finish(false, error || 'Error sin detalle')
+  window.addEventListener('error', event => {
+    if (event.error || event.message) fail(event.error || `${event.message} (${event.filename}:${event.lineno}:${event.colno})`)
+    else if (event.target?.tagName === 'SCRIPT') fail(`No se pudo cargar el script: ${event.target.src || '(inline)'}`)
+  }, true)
+  window.addEventListener('unhandledrejection', event => fail(event.reason))
+  window.__nodeInspectorQA = {checks, progress, finish, fail}
+  progress('bootstrap')
+})()
+</script>
+<script type="module">
+const {checks, progress, finish, fail} = window.__nodeInspectorQA
+const check = (name, pass, detail) => { checks.push({name,pass:!!pass,...(detail?{detail}:{})}); progress(`check:${checks.length}:${name}`); if (!pass) throw Error(name) }
+let nextTick, app, cancelPendingAutosave
+const tick=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
+const q=s=>document.querySelector('#app '+s), all=s=>[...document.querySelectorAll('#app '+s)]
+try {
+ progress('import:styles'); await import('/apps/shared/ui/styles.css')
+ progress('import:vue'); const vue=await import('vue'); const {createApp,markRaw}=vue; nextTick=vue.nextTick
+ progress('import:InspectorDock'); const {default:InspectorDock}=await import('/apps/editor/ui/components/InspectorDock.vue')
+ progress('import:ColorInput'); const {default:ColorInput}=await import('/apps/editor/ui/components/ColorInput.vue')
+ progress('import:ContextMenu'); const {default:ContextMenu}=await import('/apps/editor/ui/components/ContextMenu.vue')
+ progress('import:store'); const api=await import('/apps/authoring/store.js'); const {store, resetHistory, configureHistory, undo, redo}=api; cancelPendingAutosave=api.cancelPendingAutosave
+ progress('import:project'); const {createProjectData}=await import('/apps/authoring/project.js')
+ progress('import:nodes'); const {makeObject}=await import('/engine/runtime/nodes/index.js')
+ progress('project'); store.project=createProjectData('QA Inspector');
+ store.project.objects=[makeObject('primitive','box',{id:'cube',name:'Cubo'}),makeObject('primitive','box',{id:'cube2',name:'Cubo 2'}),makeObject('node3d','node3d',{id:'parent',name:'Padre'})];
+ store.project.scripts=[{id:'qa-script',name:'qa.js',folder:'Assets/Scripts',execution:'node',code:''}];
+ store.selectedId='cube';store.selectedIds=['cube'];store.sceneSel=false;store.projSel=null;store.edit.on=false;store.paint.on=false;store.prefs.inspFold={};store.prefs.rightTab='object';store.locked=false;store.play.on=false;
+ store.editor=markRaw({snapshotTerrain:()=>({layers:[],foliage:[]}),syncObject(){},syncAll(){},syncEnvironment(){},setSelection(){}})
+ configureHistory({save(){},hasDisk:()=>false,markPending(){}});resetHistory()
+ progress('mount'); app=createApp({components:{InspectorDock,ContextMenu},setup:()=>({store}),template:'<InspectorDock pane="object"/><ContextMenu v-if="store.menu"/>'});app.config.errorHandler=error=>{fail(error);throw error};app.component('ColorInput',ColorInput);app.mount('#app');await tick()
+ const node=id=>store.project.objects.find(o=>o.id===id)
+ const palette=['rgb(239, 141, 141)','rgb(145, 203, 150)','rgb(145, 182, 241)'];const colored=(labels)=>labels.length===9&&labels.every((el,i)=>getComputedStyle(el).color===palette[i%3]);
+ check('Identidad editable sin icono genérico',!!q('[data-testid=inspector-node-head] .name')&&!q('.actor-icon'))
+ check('Estado, grupos y capas accesibles sin bloqueo ni propiedades retiradas',!!q('.act')&&!q('.node-lock')&&!q('.node-properties')&&!!q('[data-testid=node-mobility]')&&!!q('[data-testid=insp-groups]')&&!!q('[data-testid=insp-layer]'))
+ check('Posición, rotación y tamaño XYZ coloreados',colored(all('[data-fold-id=transform] .v3 .lbl')))
+ const field=()=>q('[data-fold-id=transform] .v3 input'), x=field(), events=[]
+ x.scrollIntoView({block:'center'})
+ const record=e=>{if(e.target===field())events.push({type:e.type,trusted:e.isTrusted,key:e.key,value:e.target.value})}
+ for(const type of ['focus','input','blur','keydown']) document.addEventListener(type,record,true)
+ const state=()=>({expected:2.5,position:node('cube')?.position?.slice(),value:field()?.value,active:document.activeElement===field(),documentFocused:document.hasFocus(),events:events.slice(-24),undo:store.canUndo})
+ const key=(key,code,keyCode,extra={})=>({key,code,keyCode,...extra})
+ const select=()=>key('a','KeyA',65,{focus:'#app [data-fold-id=transform] .v3 input',modifiers:2})
+ const decimal=key('.','Period',190,{text:'.'})
+ const digit=n=>key(String(n),'Digit'+n,48+n,{text:String(n)})
+ window.__lfNativeKeySteps=[select(),digit(2),decimal,digit(5),key('Tab','Tab',9),select(),digit(3),decimal,digit(5),key('Enter','Enter',13)]
+ let nativeFailure=null
+ window.__lfNativeKeyAfter=async index=>{
+   try {
+     await tick()
+     if(index===0)check('Foco efectivo y selección nativa',document.hasFocus()&&document.activeElement===field()&&field().selectionStart===0&&field().selectionEnd===field().value.length,state())
+     if(index===4){
+       check('Transformación X usa valor y commit existentes',node('cube').position[0]===2.5&&node('cube').position[1]===0&&node('cube').position[2]===0&&events.some(e=>e.type==='blur'&&e.trusted)&&events.filter(e=>e.type==='input'&&e.trusted).length>=3,state())
+       undo();await tick();check('Undo transformación',node('cube').position[0]===0,state())
+       redo();await tick();check('Redo transformación',node('cube').position[0]===2.5,state())
+     }
+     if(index===9){
+       check('Enter confirma una segunda edición sin alterar YZ',node('cube').position.join(',')==='3.5,0,0'&&events.some(e=>e.type==='keydown'&&e.key==='Enter'&&e.trusted),{...state(),expected:3.5})
+       undo();await tick();check('Enter registra una sola operación de historial',node('cube').position.join(',')==='2.5,0,0',state())
+     }
+     return {ok:true}
+   }catch(error){nativeFailure=error;fail(error);return {ok:false,error:String(error.stack||error),state:state(),checks}}
+ }
+ progress('native-key');window.__lfNativeKeyResolve()
+ const nativeDeadline=performance.now()+25000
+ while(!window.__lfNativeKeyDone&&!nativeFailure&&performance.now()<nativeDeadline)await new Promise(r=>setTimeout(r,25))
+ for(const type of ['focus','input','blur','keydown']) document.removeEventListener(type,record,true)
+ if(nativeFailure)throw nativeFailure
+ check('Secuencia nativa completada',window.__lfNativeKeyDone===true,state())
+ check('Material local esférico sin tarjeta redundante',!!q('[data-testid=node-material-heading] .mr-sphere')&&!q('.mr-resource')&&!q('.mr-actions'))
+ q('[data-testid=node-material-menu]').click();await tick();check('Menú nativo conserva acciones',store.menu?.items.some(i=>i.label==='Guardar como recurso…')&&store.menu.items.some(i=>i.label==='Hacer local')&&!store.menu.items.some(i=>i.label==='Restaurar original'))
+ store.menu=null;await tick();
+ const script=q('.node-script-add select');check('Un selector de script sin botón duplicado',!!script&&!q('[data-fold-id=scripts] button.wide'))
+ script.value='qa-script';script.dispatchEvent(new Event('change',{bubbles:true}));await tick();check('Asociación de script real',node('cube').scriptIds.includes('qa-script'))
+ const section=q('[data-fold-id=transform]');section.querySelector('header').click();await tick();check('Plegado nativo persistente',section.classList.contains('closed')&&store.prefs.inspFold['fold:node:primitive:transform']===true)
+ section.querySelector('header').click();await tick();
+ store.selectedId='parent';store.selectedIds=['parent'];await tick();check('Node3D comparte paleta',colored(all('[data-fold-id=transform] .v3 .lbl')))
+ store.selectedId='cube';store.selectedIds=['cube','cube2'];await tick();check('Multiselección comparte paleta y Mobility sin propiedades retiradas',colored(all('[data-fold-id=multi-transform] .multi-axis span'))&&!!q('[data-testid=multi-mobility]')&&!q('[data-fold-id=multi-common]'))
+ const narrowLayout = (axisSelector, actionsSelector) => {
+   const inspector=q('.insp'), bounds=inspector.getBoundingClientRect()
+   const measure=el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,className:el.getAttribute('class'),fold:el.closest('[data-fold-id]')?.dataset.foldId ?? null,text:el.textContent.trim().slice(0,80),left:r.left,right:r.right,width:r.width,clientWidth:el.clientWidth,scrollWidth:el.scrollWidth}}
+   const actions=all(actionsSelector).map(measure)
+   const axes=all(axisSelector).map(measure)
+   const overflowing=[...inspector.querySelectorAll('*')].filter(el=>el.getClientRects().length && (el.getBoundingClientRect().right>bounds.right+1 || el.getBoundingClientRect().left<bounds.left-1)).map(measure)
+   return {dockWidth:document.getElementById('app').clientWidth,clientWidth:inspector.clientWidth,scrollWidth:inspector.scrollWidth,bounds:{left:bounds.left,right:bounds.right},actions,axes,overflowing}
+ }
+ const fits=layout=>layout.dockWidth===240&&layout.scrollWidth<=layout.clientWidth+1&&layout.overflowing.length===0&&layout.actions.length===3&&layout.actions.every(el=>el.width>0&&el.scrollWidth<=el.clientWidth+1&&el.left>=layout.bounds.left-1&&el.right<=layout.bounds.right+1)
+ const usableAxes=layout=>layout.axes.length===9&&layout.axes.every(el=>el.width>15&&el.left>=layout.bounds.left-1&&el.right<=layout.bounds.right+1)
+ await document.fonts.ready
+ document.getElementById('app').style.width='240px';await tick()
+ const multiNarrow=narrowLayout('[data-fold-id=multi-transform] .multi-axis input','.multi-inspector > .actions > button')
+ store.selectedId='cube';store.selectedIds=['cube'];await tick()
+ const singleNarrow=narrowLayout('[data-fold-id=transform] .v3 input','.node-inspector > .actions > button')
+ check('Inspector estrecho sin desbordar',fits(singleNarrow)&&fits(multiNarrow),{single:singleNarrow,multi:multiNarrow})
+ check('Campos XYZ estrechos conservados',usableAxes(singleNarrow)&&usableAxes(multiNarrow),{single:singleNarrow.axes,multi:multiNarrow.axes})
+ const pass=checks.length === 19 && checks.every(c=>c.pass);finish(pass,pass?undefined:Error('Comprobaciones incompletas'))
+} catch(error){fail(error)}
+finally{try{cancelPendingAutosave?.();app?.unmount()}catch(error){fail(error)}}
+</script></body></html>

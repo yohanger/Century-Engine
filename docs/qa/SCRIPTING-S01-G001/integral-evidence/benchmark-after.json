@@ -1,0 +1,30 @@
+{
+  "root": "/tmp/ce_final",
+  "node": "v22.16.0",
+  "warmups": 3,
+  "samples": 7,
+  "queriesPerSample": 20,
+  "results": [
+    {
+      "n": 100,
+      "bytes": 108002,
+      "createMs": 3.986405000000005,
+      "memberMs": 0.039909699999999756,
+      "retainedHeapBytes": 13112
+    },
+    {
+      "n": 500,
+      "bytes": 112002,
+      "createMs": 4.187488999999999,
+      "memberMs": 0.043900250000000085,
+      "retainedHeapBytes": 12288
+    },
+    {
+      "n": 1000,
+      "bytes": 117002,
+      "createMs": 4.468703000000005,
+      "memberMs": 0.055185799999998154,
+      "retainedHeapBytes": 12288
+    }
+  ]
+}

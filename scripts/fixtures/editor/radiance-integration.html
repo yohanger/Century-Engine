@@ -1,0 +1,428 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Radiance consumer QA</title><style>#viewport,#runtime{width:480px;height:300px}</style></head><body><div id="viewport"></div><div id="runtime"></div><pre id="radiance-integration-result">Running</pre>
+<script type="module">
+import * as THREE from 'three'
+import { Editor } from '/apps/authoring/editor.js'
+import { createProjectData, splitProject } from '/apps/authoring/project.js'
+import { store, setEditor, createGameManager, assignSceneGameManager } from '/apps/authoring/store.js'
+import { buildSceneLighting, setLightingQuality } from '/apps/authoring/state/lighting-build.js'
+import { SceneGraph } from '/engine/runtime/scene-graph.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import { normalizeRender } from '/engine/runtime/render/config.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { createPackageHost } from '/engine/runtime/package/host.js'
+import { readPackage, writePackage } from '/engine/runtime/package/format.js'
+const out=document.getElementById('radiance-integration-result'),checks=[],pixelTrace=[],staleGpuOperations=[]
+const check=(name,pass,detail)=>{const item={name,pass:!!pass,...(detail?{detail}:{})};checks.push(item);out.dataset.stage=name;out.textContent=JSON.stringify({checks});console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:item}));if(!pass)throw Error(name)}
+const compare=(stage,a,b)=>{
+  let changedBytes=0,changedPixels=0,maxDelta=0,first=null
+  for(let i=0;i<a.length;i+=4){
+    let changed=false
+    for(let c=0;c<4;c++){
+      const delta=Math.abs(a[i+c]-b[i+c]);if(!delta)continue
+      changed=true;changedBytes++;maxDelta=Math.max(maxDelta,delta)
+    }
+    if(changed){changedPixels++;if(!first)first={x:(i/4)%64,y:Math.floor(i/4/64),before:[...a.slice(i,i+4)],after:[...b.slice(i,i+4)]}}
+  }
+  const result={stage,changedBytes,changedPixels,maxDelta,first};pixelTrace.push(result);return changedBytes===0
+}
+let editor,runtime,packageHost,target,terrain,gl,device=null,glVersion=null,failure=null
+const cleanupErrors=[]
+let gpuGeneration=1
+try {
+  const project=createProjectData('Radiance consumer QA','empty');project.terrain.enabled=false
+  const point=makeObject('light','omni',{id:'point',position:[2,3,2]});point.light.decay=2;point.mobility='Movable';point.light.energy=20
+  const area=makeObject('light','area',{id:'area'}),old=makeObject('light','omni',{id:'legacy',position:[-2,2,3]});old.light.decay=1;old.mobility='Static';old.light.energy=8
+  project.objects=[point,area,old,makeObject('primitive','box',{id:'cube',position:[0,0,0],mobility:'Static'}),
+    makeObject('primitive','box',{id:'probe',position:[3,0,0],scale:[0.4,0.4,0.4],mobility:'Movable'})]
+  store.project=project;store.locked=false;editor=new Editor(document.getElementById('viewport'));setEditor(editor)
+  terrain=new Terrain(64,8,project.terrain.layers);terrain.enabled=false;await editor.loadScene({terrain:terrain.serialize(),settings:project.settings});terrain.dispose();terrain=null
+  editor.syncAll();editor.syncEnvironment()
+  check('lazy session initially idle',editor.radiance.diagnostics().state==='idle')
+  const renderer=editor.vp.pipeline.renderer,scene=editor.vp.scene,light=editor.nodes.get('point').userData.light
+  gl=renderer.getContext()
+  const rendererInfo=gl.getExtension('WEBGL_debug_renderer_info')
+  glVersion=gl.getParameter(gl.VERSION);device=rendererInfo?gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL):null
+  const nativeForceContextLoss=renderer.forceContextLoss.bind(renderer)
+  renderer.forceContextLoss=()=>{
+    if(!gl.isContextLost()){const code=gl.getError();pixelTrace.push({stage:'before-final-context-loss',glError:code});if(code!==gl.NO_ERROR)cleanupErrors.push({name:'before-final-context-loss',glError:code})}
+    return nativeForceContextLoss()
+  }
+  // Registra las referencias observadas sin alterar ni impedir las llamadas WebGL.
+  const owners=new WeakMap()
+  renderer.domElement.addEventListener('webglcontextrestored',()=>{gpuGeneration++},{capture:true})
+  for(const type of ['Buffer','Texture','Framebuffer','Renderbuffer','VertexArray','Program','Shader','Query','Sampler','TransformFeedback']){
+    const create='create'+type,remove='delete'+type
+    if(typeof gl[create]!=='function'||typeof gl[remove]!=='function')continue
+    const allocate=gl[create].bind(gl),release=gl[remove].bind(gl)
+    gl[create]=(...args)=>{const handle=allocate(...args);if(handle)owners.set(handle,gpuGeneration);return handle}
+    gl[remove]=(handle)=>{const owner=handle&&owners.get(handle);if(owner&&owner!==gpuGeneration)staleGpuOperations.push({method:remove,owner,generation:gpuGeneration,stage:out.dataset.stage,stack:new Error().stack});return release(handle)}
+  }
+  target=new THREE.WebGLRenderTarget(64,64);editor.vp.camera.position.set(4,4,8);editor.vp.camera.lookAt(0,0,0)
+  // Let the native viewport synchronize the camera-dependent scene, then hold the frame during the asynchronous inspection.
+  editor.vp.requestRender()
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+  cancelAnimationFrame(editor.vp._raf)
+  editor.vp.requestRender();editor.vp.step(performance.now())
+  const pixels=()=>{const previous=renderer.getRenderTarget();renderer.setRenderTarget(target);try{renderer.render(scene,editor.vp.camera);const p=new Uint8Array(64*64*4);renderer.readRenderTargetPixels(target,0,0,64,64,p);return p}finally{renderer.setRenderTarget(previous)}}
+  pixels()
+  const before=pixels(),nativeCount=()=>{let n=0;scene.traverse(o=>{if(o.isLight)n++});return n},count=nativeCount()
+  await new Promise(resolve=>setTimeout(resolve,0))
+  check('native baseline stable without Radiance',compare('control',before,pixels()))
+  const baselineError=gl.getError();pixelTrace.push({stage:'before-initialization-gl',code:baselineError})
+  check('native baseline GL clean',baselineError===gl.NO_ERROR)
+  const [module,again]=await Promise.all([editor.radiance.prepare(),editor.radiance.prepare()]);check('same session and context',module===again&&module.getDiagnostics().state==='ready'&&renderer.getContext()===gl)
+  const initUnchanged=compare('prepare',before,pixels())
+  let d=await editor.radiance.inspectLights();check('point registered from native node',module.lights.get('point')?.intensity===light.intensity)
+  check('native attenuation preserved and area classified',module.lights.get('legacy')?.decay===1&&!d.inspection.blockers.some(b=>b.id==='legacy')&&d.inspection.exclusions.some(b=>b.id==='area'&&b.code==='complementary-area'))
+  const lightsUnchanged=compare('inspect-lights',before,pixels())
+  d=await editor.radiance.inspectSpatial();check('real browser worker published spatial geometry',d.spatial.registry.workerBuilds>0&&d.spatial.registry.primitives>0)
+  check('same native objects and no additional light',editor.nodes.get('point').userData.light===light&&nativeCount()===count)
+  const spatialUnchanged=compare('inspect-spatial',before,pixels());check('native image unchanged',initUnchanged&&lightsUnchanged&&spatialUnchanged)
+  check('GL clean',gl.getError()===gl.NO_ERROR)
+  const nativeArea=editor.nodes.get('area').userData.light,areaPosition=nativeArea.position.clone(),areaRotation=nativeArea.rotation.clone(),areaEnergy=nativeArea.intensity
+  try {
+    nativeArea.position.set(0,0,3);nativeArea.intensity=0;const areaOff=pixels()
+    nativeArea.intensity=12;const areaOn=pixels()
+    check('Rect Area Light native forward axis illuminates actual framebuffer without duplicate emitter',!compare('rect-native-forward',areaOff,areaOn)&&!module.lights.get('area')&&nativeArea.isRectAreaLight&&!nativeArea.castShadow)
+    nativeArea.rotation.y+=Math.PI;const areaBack=pixels();nativeArea.intensity=0;const backOff=pixels();check('Rect Area Light back face does not illuminate the receiver',compare('rect-native-back',backOff,areaBack))
+  }finally{nativeArea.position.copy(areaPosition);nativeArea.rotation.copy(areaRotation);nativeArea.intensity=areaEnergy}
+  const areaFrame=editor.nodes.get('area').userData.areaFrame, frameMaterials=new Map()
+  areaFrame.traverse(object=>{if(object.material)frameMaterials.set(object,object.material)})
+  const frameUpdate=areaFrame.updateMatrixWorld, frameVisible=areaFrame.visible
+  const frameIntact=()=>[...frameMaterials].every(([object,material])=>object.material===material)
+  let hiddenUpdates=0, materialsIntact=true, frameRestored=false
+  areaFrame.updateMatrixWorld=function(...args){
+    if(!this.visible)hiddenUpdates++
+    materialsIntact=materialsIntact&&frameIntact()
+    return frameUpdate.apply(this,args)
+  }
+  try{
+    areaFrame.visible=true
+    editor.vp.pipeline.draw()
+    frameRestored=areaFrame.visible&&frameIntact()
+  }finally{areaFrame.updateMatrixWorld=frameUpdate;areaFrame.visible=frameVisible}
+  check('production AO excludes real rectangular helper without replacing its materials',editor.vp.pipeline.look.aoActive&&hiddenUpdates>0&&materialsIntact&&frameRestored&&gl.getError()===gl.NO_ERROR)
+  const drawProduction=()=>{
+    editor.vp.pipeline.draw()
+    const canvas=renderer.domElement, data=new Uint8Array(64*64*4)
+    gl.readPixels(Math.floor(canvas.width/2)-32,Math.floor(canvas.height/2)-32,64,64,gl.RGBA,gl.UNSIGNED_BYTE,data)
+    return data
+  }
+  editor.vp.setViewOptions({...editor.vp.viewOptions,lights:true},false)
+  drawProduction()
+  const lit=drawProduction()
+  check('production renderer uses Radiance for mounted emitters',editor.radiance.directActive&&editor.radiance.diagnostics().directEmitters===2&&nativeCount()===count)
+  editor.vp.setViewOptions({...editor.vp.viewOptions,lights:false},false)
+  const dark=drawProduction()
+  check('Radiance view policy changes drawn pixels with native state preserved',lit.some((v,i)=>i%4!==3&&v>dark[i]+4)&&light.visible&&gl.getError()===gl.NO_ERROR)
+  editor.vp.setViewOptions({...editor.vp.viewOptions,lights:true},false)
+  check('restoring direct light restores the production image',compare('production-restored',lit,drawProduction()))
+  const mesh=editor.nodes.get('cube').userData.mesh ?? editor.nodes.get('cube').getObjectByProperty('isMesh',true)
+  const originalMaterial=mesh.material, originalGeometry=mesh.geometry
+  setLightingQuality('Medium')
+  await buildSceneLighting()
+  const atlas=store.project.environment.radianceLightmaps
+  const volume=store.project.environment.radianceIndirect
+  check('editor Build publishes a real Lightmaps asset',typeof atlas==='string'&&JSON.parse(atlas).direct.some((v,i)=>i%4!==3&&v>0))
+  check('Lightmass consumes the quality selected in World Settings',JSON.parse(atlas).transport.rays===64&&JSON.parse(atlas).transport.bounces===2)
+  const baked=drawProduction(), bakedDiagnostics=editor.radiance.diagnostics().lightmaps
+  compare('production-baked',lit,baked)
+  pixelTrace.at(-1).atlas=bakedDiagnostics
+  check('production PBR binds the published atlas with static diffuse replacement',bakedDiagnostics?.boundMeshes===1&&bakedDiagnostics.staticDirectTextureResident===true&&bakedDiagnostics.lastError===null)
+  check('the same Build publishes indirect probes for the movable receiver',typeof volume==='string'&&JSON.parse(volume).coefficients.some(n=>n!==0)&&editor.radiance.diagnostics().indirect?.boundMeshes===1)
+  const priorMode=editor.vp.viewMode
+  editor.vp.viewMode='indirect';editor.vp._draw();const indirectPixels=new Uint8Array(64*64*4);gl.readPixels(Math.floor(renderer.domElement.width/2)-32,Math.floor(renderer.domElement.height/2)-32,64,64,gl.RGBA,gl.UNSIGNED_BYTE,indirectPixels)
+  check('Indirect Lighting uses active Radiance atlas and probes without modifying authoring',editor.vp.viewDiagnostics.last.mode==='indirect'&&editor.radiance.diagnostics().lightmaps?.boundMeshes===1&&editor.radiance.diagnostics().indirect?.boundMeshes===1&&mesh.material===originalMaterial&&mesh.geometry===originalGeometry&&gl.getError()===gl.NO_ERROR)
+  editor.vp.viewMode='lighting';editor.vp._draw();check('Lighting Only restores Radiance materials and geometry',editor.vp.viewDiagnostics.last.mode==='lighting'&&mesh.material===originalMaterial&&mesh.geometry===originalGeometry&&gl.getError()===gl.NO_ERROR)
+  editor.vp.viewMode=priorMode;check('Leaving diagnostics restores baked image',compare('after-viewmodes',baked,drawProduction()))
+  const probe=editor.nodes.get('probe'), probeX=probe.position.x
+  probe.position.x=99;drawProduction()
+  check('a movable receiver outside the volume loses SH without rebuilding',editor.radiance.diagnostics().indirect?.boundMeshes===0&&module.indirect.diagnostics().builds===1)
+  probe.position.x=probeX;drawProduction()
+  check('returning to coverage restores SH without rebuilding',editor.radiance.diagnostics().indirect?.boundMeshes===1&&module.indirect.diagnostics().builds===1)
+  const changeAtlas=async payload=>{
+    store.project.environment.radianceLightmaps=payload
+    let frame=drawProduction()
+    while(editor.radiance.diagnostics().lightmapPending) {
+      await new Promise(resolve=>requestAnimationFrame(resolve))
+      frame=drawProduction()
+    }
+    return frame
+  }
+  const noStaticEnergy=JSON.parse(atlas)
+  noStaticEnergy.direct=noStaticEnergy.direct.map((energy,index)=>index%4===3?energy:0)
+  const stripped=await changeAtlas(JSON.stringify(noStaticEnergy))
+  compare('production-zero-static-energy',baked,stripped)
+  check('baked static energy changes real PBR pixels',pixelTrace.at(-1).maxDelta>4&&editor.radiance.diagnostics().lightmaps?.staticDirectTextureResident===true)
+  check('restoring the published atlas restores the baked image',compare('production-baked-restored',baked,await changeAtlas(atlas)))
+  check('baked draw keeps the editable geometry and material',mesh.material===originalMaterial&&mesh.geometry===originalGeometry&&gl.getError()===gl.NO_ERROR)
+  const cancelled=new AbortController()
+  let rejected=false, workerProgress=false
+  try {
+    await editor.radiance.buildLighting({
+      signal:cancelled.signal,
+      onProgress:fraction=>{if(fraction>0){workerProgress=true;cancelled.abort()}},
+      publish:()=>{throw Error('cancelled build published')},
+    })
+  }
+  catch { rejected=true }
+  check('cancelling the worker preserves the last published assets',workerProgress&&rejected&&store.project.environment.radianceLightmaps===atlas&&store.project.environment.radianceIndirect===volume&&compare('cancelled-bake',baked,drawProduction()))
+  const {meta,scene:record}=splitProject(project,editor.serializeTerrain()),pkg=await readPackage(await writePackage({data:meta,scenes:[{id:meta.activeSceneId,name:'QA',data:record}],files:new Map()}))
+  packageHost=createPackageHost({pkg,storage:localStorage});runtime=new SceneGraph(document.getElementById('runtime'),packageHost);await packageHost.attach(runtime)
+  const other=await runtime.radiance.prepare();check('packaged host owns independent session',other!==module&&runtime.vp.pipeline.renderer.getContext()!==gl)
+  const runtimeLights=await runtime.radiance.inspectLights();check('packaged light identity and mobility',other.lights.get('point')?.mobility==='Movable'&&runtimeLights.lights.lights>=1)
+  runtime.vp.pipeline.draw()
+  check('packaged runtime renderer activates direct Radiance',runtime.radiance.directActive&&runtime.radiance.diagnostics().directEmitters===2)
+  while(runtime.radiance.diagnostics().lightmapPending) {
+    await new Promise(resolve=>requestAnimationFrame(resolve))
+    runtime.vp.pipeline.draw()
+  }
+  check('runtime reopens the published atlas without rebuilding',runtime.radiance.diagnostics().lightmaps?.boundMeshes===1&&other.lightmaps.diagnostics().lastError===null&&other.lightmaps.diagnostics().builds===0)
+  check('runtime reopens the indirect volume without rebuilding',runtime.radiance.diagnostics().indirect?.boundMeshes===1&&other.indirect.diagnostics().builds===0)
+  const authorSession=editor.radiance
+  editor.radiance.reset();check('reset releases module and keeps host',module.getDiagnostics().state==='disposed'&&editor.nodes.get('point').userData.light===light)
+  const manager=createGameManager()
+  manager.player='none'
+  assignSceneGameManager(manager.id)
+  await editor.player.start()
+  check('Play mounts its own Radiance session',editor.player.on&&editor.radiance!==authorSession)
+  const playSession=editor.radiance, playRadiance=await playSession.prepare()
+  editor.vp.pipeline.draw()
+  while(playSession.diagnostics().lightmapPending) {
+    await new Promise(resolve=>requestAnimationFrame(resolve))
+    editor.vp.pipeline.draw()
+  }
+  check('Play consumes published Lightmaps and SH without rebuilding',playSession.directActive&&playSession.diagnostics().lightmaps?.boundMeshes===1&&playSession.diagnostics().indirect?.boundMeshes===1&&playRadiance.lightmaps.diagnostics().builds===0&&playRadiance.indirect.diagnostics().builds===0)
+  await editor.player.stop()
+  check('stopping Play restores authoring and releases the Play session',editor.radiance===authorSession&&store.project.environment.radianceLightmaps===atlas&&playRadiance.getDiagnostics().state==='disposed')
+  runtime.dispose();runtime=null;check('runtime disposal releases its module',other.getDiagnostics().state==='disposed')
+  const cubeAsset={size:1,rgb:Array.from({length:18},(_,i)=>i%3===0?2:.1)}
+  const previousAssetData=editor.host.assetData.bind(editor.host)
+  editor.host.assetData=async(id,...args)=>id==='qa-hdr'?{name:'qa-sky.json',bytes:new TextEncoder().encode(JSON.stringify(cubeAsset))}:previousAssetData(id,...args)
+  project.materials.push({id:'qa-sky-material',name:'Sky.material',mat:{shader:'builtin:skybox',environment:{assetId:'qa-hdr',mapping:'auto'}}})
+  const skyMap=makeObject('skyMap',undefined,{id:'qa-sky',materialId:'qa-sky-material'})
+  project.objects.push(skyMap);editor.syncAll()
+  await editor.radiance.prepare()
+  const settleEnvironment=async()=>{let frame=drawProduction();while(editor.radiance.diagnostics().lightmapPending){await new Promise(resolve=>requestAnimationFrame(resolve));frame=drawProduction()}return frame}
+  const skyImage=await settleEnvironment(),skyModule=await editor.radiance.prepare()
+  check('native SkyMap changes actual pixels without registering Sky Light',!skyModule.lights.hasSky()&&skyImage.some((v,i)=>i%4!==3&&Math.abs(v-baked[i])>4))
+  const visualCanvas=document.createElement('canvas');visualCanvas.width=512;visualCanvas.height=384
+  const visualCtx=visualCanvas.getContext('2d');visualCtx.fillStyle='#e88a33';visualCtx.fillRect(0,0,512,384)
+  const visualBlob=await new Promise(resolve=>visualCanvas.toBlob(resolve,'image/png'))
+  const visualBytes=await visualBlob.arrayBuffer(), previousSkyData=editor.host.assetData
+  editor.host.assetData=async(id,...args)=>id==='qa-visual-sky'?{name:'qa-visual-sky.png',bytes:visualBytes}:previousSkyData(id,...args)
+  project.assets.push({id:'qa-visual-sky',name:'qa-visual-sky.png',kind:'texture'})
+  const skyMaterial=project.materials.find(m=>m.id==='qa-sky-material')
+  skyMaterial.mat.environment={assetId:'qa-visual-sky',mapping:'cross-horizontal'};editor.radiance.markSpatialDirty()
+  const visualImage=await settleEnvironment(),visualSize=editor.radiance.diagnostics().environment?.backgroundSize
+  check('visual LDR sky keeps 128px faces independent of 64px optical budget',visualSize?.[0]===128&&visualSize?.[1]===128)
+  check('full resolution LDR background contributes actual pixels',!compare('visual-sky',skyImage,visualImage)&&gl.getError()===gl.NO_ERROR)
+  skyMaterial.mat.environment={assetId:'qa-hdr',mapping:'auto'};editor.radiance.markSpatialDirty();await settleEnvironment()
+  const movedCube=editor.nodes.get('cube'),priorX=movedCube.position.x
+  movedCube.position.x+=.2;editor.radiance.markSpatialDirty()
+  let visibleDuringUpdate=false
+  editor.radiance.drawDirect(true,()=>{visibleDuringUpdate=!!scene.background})
+  movedCube.position.x=priorX;editor.radiance.markSpatialDirty()
+  check('spatial revision keeps configured background during draw',visibleDuringUpdate)
+  project.objects.push(makeObject('skyLight',undefined,{id:'qa-sky-light',mobility:'Static',props:{source:'SpecifiedCubemap',skyMapId:'qa-sky',intensity:1,lowerHemisphereBlack:false}}))
+  project.objects.push(makeObject('lightmassImportanceVolume',undefined,{id:'qa-importance',scale:[10,6,6],props:{weight:4}}))
+  project.objects.push(makeObject('sphereReflectionCapture',undefined,{id:'qa-sphere',position:[0,2,0],scale:[6,6,6],props:{priority:1,blend:1}}))
+  project.objects.push(makeObject('boxReflectionCapture',undefined,{id:'qa-box',position:[2,2,0],scale:[6,4,6],props:{priority:0,blend:1}}))
+  editor.syncAll();await settleEnvironment()
+  check('native Sky Light and two reflection nodes register actual descriptors',skyModule.lights.hasSky()&&skyModule.reflections.list().length===2)
+  await buildSceneLighting('all')
+  const optical=JSON.parse(project.environment.radianceEnvironment||'null')
+  check('Build All publishes environment visibility, captures, atlas and ILC',!!optical?.visibility&&!!optical?.captures&&!!project.environment.radianceLightmaps&&!!project.environment.radianceIndirect)
+  check('Lightmass consumes native importance bounds',JSON.parse(project.environment.radianceLightmaps).transport.importanceWeight===4&&JSON.parse(project.environment.radianceLightmaps).transport.importance?.length===6)
+  await settleEnvironment()
+  const envDiag=editor.radiance.diagnostics().environment
+  check('native environment has real resident HDR and valid captures',envDiag?.skyResident&&envDiag?.capturesValid&&envDiag?.residentCaptures===2&&gl.getError()===gl.NO_ERROR)
+  const pipeline=editor.vp.pipeline, originalConfig=pipeline.requestedConfig
+  const savedMaps=project.environment.radianceLightmaps, savedVolume=project.environment.radianceIndirect, savedOptical=project.environment.radianceEnvironment
+  const lostGeneration=skyModule.getDiagnostics().generation, rendererGeneration=pipeline.contextDiagnostics().generation
+  const authoredMesh=editor.nodes.get('cube').userData.mesh ?? editor.nodes.get('cube').getObjectByProperty('isMesh',true)
+  const authoredMaterial=authoredMesh.material, authoredGeometry=authoredMesh.geometry
+  const beforeLoss=drawProduction()
+  const loss=gl.getExtension('WEBGL_lose_context')
+  check('WebGL exposes real context loss testing',!!loss)
+  const waitContextEvent=name=>new Promise(resolve=>renderer.domElement.addEventListener(name,resolve,{once:true}))
+  console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:'waiting webglcontextlost'}))
+  const lostEvent=waitContextEvent('webglcontextlost');loss.loseContext();await lostEvent
+  const lostState=editor.radiance.diagnostics(), lostCode=gl.getError()
+  check('real WebGL loss pauses host drawing and releases optical adapters',gl.isContextLost()&&!pipeline.available&&lostState.context.lost&&lostState.state==='context-lost'&&!lostState.shadowAdapter&&!lostState.environment&&!lostState.lightmaps&&!lostState.indirect&&!lostState.visual&&(lostCode===gl.CONTEXT_LOST_WEBGL||lostCode===gl.NO_ERROR))
+  check('loss preserves authored resources and built archives',authoredMesh.material===authoredMaterial&&authoredMesh.geometry===authoredGeometry&&project.environment.radianceLightmaps===savedMaps&&project.environment.radianceIndirect===savedVolume&&project.environment.radianceEnvironment===savedOptical)
+  console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:'waiting webglcontextrestored'}))
+  const restoredEvent=waitContextEvent('webglcontextrestored');
+  // La solicitud debe ejecutarse después de terminar el despacho del evento de pérdida.
+  await new Promise(resolve=>setTimeout(resolve,0));loss.restoreContext();await restoredEvent
+  check('real context restoration reuses Renderer and Radiance module',renderer.getContext()===gl&&pipeline.available&&await editor.radiance.prepare()===skyModule&&skyModule.getDiagnostics().generation===lostGeneration+1&&pipeline.contextDiagnostics().generation===rendererGeneration+1)
+  await settleEnvironment()
+  const recovered=editor.radiance.diagnostics()
+  check('restored generation reconstructs built environment, atlas and probes',!recovered.lightmapPending&&!recovered.environmentError&&!recovered.lightmapError&&recovered.environment?.skyResident&&recovered.environment?.capturesValid&&recovered.environment?.residentCaptures===2&&recovered.lightmaps?.boundMeshes===1&&recovered.indirect?.boundMeshes===1)
+  check('recovered draw preserves authored resources, archives and pixels',authoredMesh.material===authoredMaterial&&authoredMesh.geometry===authoredGeometry&&project.environment.radianceLightmaps===savedMaps&&project.environment.radianceIndirect===savedVolume&&project.environment.radianceEnvironment===savedOptical&&compare('restored-context',beforeLoss,drawProduction())&&gl.getError()===gl.NO_ERROR)
+  const visualConfig=normalizeRender({look:'realista',profile:'medio',bloom:0,autoExposure:0,ao:0,exposure:1,saturation:1,contrast:1,vignette:0,grain:0,tintStrength:0})
+  pipeline.configure(visualConfig);const hdrOff=drawProduction()
+  pipeline.configure({...visualConfig,autoExposure:1,aeKey:.08});const adapted=drawProduction(),adaptedState=editor.radiance.diagnostics().visual
+  check('production HDR uses Radiance auto exposure and borrowed buffers',adaptedState?.autoExposureResident===true&&adaptedState.targets===2&&adaptedState.passes===2&&!compare('visual-adapted',hdrOff,adapted)&&gl.getError()===gl.NO_ERROR)
+  pipeline.configure({...visualConfig,bloom:1,bloomThreshold:.01});drawProduction();const bloom=editor.radiance.diagnostics().visual
+  check('production HDR bloom owns only quarter resolution targets',bloom?.targets===2&&bloom.passes===4&&bloom.estimatedBytes===Math.ceil(pipeline.look.composer.readBuffer.width/4)*Math.ceil(pipeline.look.composer.readBuffer.height/4)*16&&gl.getError()===gl.NO_ERROR)
+  pipeline.configure(visualConfig);drawProduction()
+  check('disabling optical effects releases Radiance HDR targets',editor.radiance.diagnostics().visual===null&&gl.getError()===gl.NO_ERROR)
+  // Ejercita la planificación de producción con un receptor y un caster móviles sobre suelo fijo.
+  const shadowLight=makeObject('light','omni',{id:'qa-shadow-light',position:[-2,4,2],mobility:'Movable'})
+  Object.assign(shadowLight.light,{energy:35,range:15,shadow:true,shadowRes:512,shadowPriority:5})
+  const shadowFloor=makeObject('primitive','box',{id:'qa-shadow-floor',position:[0,-.1,0],scale:[8,.2,8],mobility:'Static'})
+  const shadowBlock=makeObject('primitive','box',{id:'qa-shadow-block',position:[0,.8,0],scale:[1.3,1.6,1.3],mobility:'Movable'})
+  project.objects=[shadowLight,shadowFloor,shadowBlock]
+  delete project.environment.radianceLightmaps;delete project.environment.radianceIndirect;delete project.environment.radianceEnvironment
+  const lifecycleErrors=[]
+  const traceLifecycle=stage=>{const glError=gl.getError();pixelTrace.push({stage,glError,staleGpuOperations:staleGpuOperations.length});if(glError!==gl.NO_ERROR)lifecycleErrors.push({stage,glError})}
+  const lifecycleStep=(stage,fn)=>{out.dataset.stage=stage;fn();traceLifecycle(stage)}
+  lifecycleStep('before-shadow-reset',()=>{})
+  lifecycleStep('shadow-reset-session',()=>editor.radiance.reset())
+  lifecycleStep('shadow-release-scene-nodes',()=>editor.syncAll())
+  lifecycleStep('shadow-sync-environment',()=>editor.syncEnvironment())
+  lifecycleStep('shadow-configure-pipeline',()=>pipeline.configure(visualConfig))
+  editor.vp.camera.position.set(4,5,8);editor.vp.camera.lookAt(0,.25,0);editor.vp.camera.updateMatrixWorld(true)
+  out.dataset.stage='shadow-prepare-session';const shadowModule=await editor.radiance.prepare();traceLifecycle('shadow-prepare-session')
+  shadowModule.shadows.setEnabled(false);drawProduction();const noShadow=drawProduction()
+  shadowModule.shadows.setEnabled(true);const withShadow=drawProduction(),shadowState=editor.radiance.diagnostics()
+  const shadowGL=gl.getError();pixelTrace.push({stage:'shadow-allocation',glError:shadowGL,lifecycleErrors,shadows:shadowState.shadows,adapter:shadowState.shadowAdapter})
+  check('production Shadow Manager assigns one map',shadowState.shadows.assigned===1)
+  check('production Shadow Manager assigns requested point light',shadowState.shadows.entries[0]?.id==='qa-shadow-light')
+  check('production Shadow Manager respects point resolution',shadowState.shadows.entries[0]?.resolution===512)
+  check('production Shadow Manager submits map',shadowState.shadows.submitted>0)
+  check('production Shadow Manager owns one shadow target',shadowState.shadowAdapter.shadowTargets===1)
+  check('production Shadow Manager GL clean',shadowGL===gl.NO_ERROR&&lifecycleErrors.length===0)
+  check('production shadow changes actual receiver pixels without changing authored light',withShadow.some((v,i)=>i%4!==3&&v+4<noShadow[i])&&editor.nodes.get('qa-shadow-light').userData.light.castShadow&&!renderer.shadowMap.enabled)
+  drawProduction();const stableShadow=editor.radiance.diagnostics().shadows
+  check('stable production shadow reuses submitted map',stableShadow.submitted===shadowState.shadows.submitted&&stableShadow.entries[0].token===shadowState.shadows.entries[0].token)
+  editor.nodes.get('qa-shadow-block').position.x+=1;drawProduction();const movedShadow=editor.radiance.diagnostics().shadows
+  check('moving native caster invalidates and resubmits its map',movedShadow.submitted>stableShadow.submitted&&movedShadow.entries[0].token!==stableShadow.entries[0].token&&gl.getError()===gl.NO_ERROR)
+  editor.nodes.get('qa-shadow-block').position.x-=1
+  shadowModule.shadows.setEnabled(false);drawProduction();check('disabling Shadow Manager releases native map with no equivalent provider',editor.radiance.diagnostics().shadowAdapter.shadowTargets===0&&!renderer.shadowMap.enabled&&editor.nodes.get('qa-shadow-light').userData.light.castShadow)
+  pipeline.configure({...visualConfig,profile:'alto',ao:1,aoRadius:.85});drawProduction();const productionAO=editor.radiance.diagnostics().visual?.ao
+  check('production ambient occlusion uses Radiance depth and PBR receivers',pipeline.look.aoActive&&productionAO?.targets===1&&productionAO?.receivers>0&&productionAO?.occluders>0&&gl.getError()===gl.NO_ERROR)
+  const aoWithoutShadow=drawProduction()
+  shadowModule.shadows.setEnabled(true)
+  const aoWithShadow=drawProduction()
+  const shadowWithAOState=editor.radiance.diagnostics()
+  const shadowWithAOGL=gl.getError()
+  let aoShadowMax=0
+  for(let i=0;i<aoWithShadow.length;i++)if(i%4!==3)aoShadowMax=Math.max(aoShadowMax,aoWithoutShadow[i]-aoWithShadow[i])
+  check('production HDR retains point shadows with AO active on the first submitted frame',shadowWithAOState.shadows.assigned===1&&shadowWithAOState.visual.ao.targets===1&&aoShadowMax>4&&shadowWithAOGL===gl.NO_ERROR,
+    {assigned:shadowWithAOState.shadows.assigned,ao:shadowWithAOState.visual.ao.targets,aoShadowMax,gl:shadowWithAOGL})
+  shadowModule.shadows.setEnabled(false)
+  pipeline.configure(visualConfig);drawProduction();check('disabling production ambient occlusion releases its depth target',!pipeline.look.aoActive&&!(editor.radiance.diagnostics().visual?.ao.targets)&&gl.getError()===gl.NO_ERROR)
+  const sunNode=makeObject('light','directional',{id:'qa-shadow-sun',position:[3,6,4],rotation:[-50,30,0],mobility:'Stationary'})
+  Object.assign(sunNode.light,{shadow:true,shadowRes:512,shadowDistance:9,shadowBias:.00015,shadowNormalBias:.02,shadowPriority:5})
+  project.objects=[sunNode,shadowFloor,shadowBlock];editor.radiance.reset();editor.syncAll();editor.syncEnvironment();pipeline.configure(visualConfig)
+  const directionalModule=await editor.radiance.prepare(),sun=editor.nodes.get('qa-shadow-sun').userData.light
+  const authored=JSON.stringify(sunNode.light);sun.shadow.bias=-.005;sun.shadow.camera.right=60;sun.shadow.camera.far=250;sun.shadow.camera.updateProjectionMatrix()
+  // Encuadra el receptor al que llega la luz desde la parte superior del caster, no su silueta.
+  scene.updateMatrixWorld(true)
+  const caster=editor.nodes.get('qa-shadow-block'), floor=editor.nodes.get('qa-shadow-floor')
+  const direction=sun.target.getWorldPosition(new THREE.Vector3()).sub(sun.getWorldPosition(new THREE.Vector3())).normalize()
+  const top=new THREE.Box3().setFromObject(caster).getCenter(new THREE.Vector3())
+  top.y=new THREE.Box3().setFromObject(caster).max.y
+  const receiverY=new THREE.Box3().setFromObject(floor).max.y
+  if(direction.y>=0||top.y<=receiverY)throw Error('Geometría de prueba direccional inválida')
+  const receiver=top.clone().addScaledVector(direction,(receiverY-top.y)/direction.y)
+  const side=new THREE.Vector3(direction.x,0,direction.z).normalize()
+  editor.vp.camera.position.copy(receiver).addScaledVector(side,6).add(new THREE.Vector3(0,5,0))
+  editor.vp.camera.lookAt(receiver);editor.vp.camera.updateMatrixWorld(true)
+  directionalModule.shadows.setEnabled(false);drawProduction();const directionalOff=drawProduction()
+  directionalModule.shadows.setEnabled(true);const directionalOn=drawProduction(),directionalState=editor.radiance.diagnostics().shadows
+  check('production directional descriptor overrides inherited raster settings',sun.shadow.bias===-.00015&&sun.shadow.normalBias===.02&&sun.shadow.radius>1&&sun.shadow.camera.right===9&&sun.shadow.camera.left===-9&&sun.shadow.camera.far===36&&JSON.stringify(sunNode.light)===authored&&renderer.shadowMap.type===THREE.PCFShadowMap)
+  let darkerChannels=0,maxDarkening=0
+  for(let i=0;i<directionalOn.length;i++)if(i%4!==3){const delta=directionalOff[i]-directionalOn[i];maxDarkening=Math.max(maxDarkening,delta);if(delta>4)darkerChannels++}
+  const directionalGL=gl.getError(),directionalDetail={stage:'directional-receiver',renderer:device,direction:direction.toArray(),receiver:receiver.toArray(),camera:editor.vp.camera.position.toArray(),entries:directionalState.entries,submitted:directionalState.submitted,darkerChannels,maxDarkening,glError:directionalGL,adapter:editor.radiance.diagnostics().shadowAdapter}
+  pixelTrace.push(directionalDetail)
+  check('production directional map changes actual pixels within budget',directionalState.entries.length===1&&directionalState.entries[0].resolution===512&&directionalState.submitted>0&&darkerChannels>0&&directionalGL===gl.NO_ERROR,directionalDetail)
+  const savedY=caster.position.y,savedX=caster.position.x
+  caster.position.y=0;const intersection=drawProduction(),intersectionState=editor.radiance.diagnostics().shadows
+  check('intersecting caster invalidates directional map and changes pixels',intersectionState.submitted>directionalState.submitted&&!compare('directional-intersection',directionalOn,intersection)&&gl.getError()===gl.NO_ERROR)
+  check('intersecting directional shadow is stable across identical frames',compare('directional-intersection-stable',intersection,drawProduction())&&editor.radiance.diagnostics().shadows.submitted===intersectionState.submitted)
+  caster.position.y=savedY;caster.position.x=savedX;const returned=drawProduction()
+  check('returning geometry from intersection restores directional image',compare('directional-returned',directionalOn,returned)&&gl.getError()===gl.NO_ERROR)
+  const originalCasterMaterial = shadowBlock.mat
+  const shadowDifference = (lit, shadowed) => lit.reduce((sum, value, i) => sum + (i % 4 === 3 ? 0 : Math.max(0, value - shadowed[i])), 0)
+  function drawCasterShadow(transmission) {
+    shadowBlock.mat = { shader: 'builtin:standard', physical: { transmission } }
+    shadowBlock.castShadow = false
+    editor.syncObject(shadowBlock.id)
+    const lit = drawProduction()
+    shadowBlock.castShadow = true
+    editor.syncObject(shadowBlock.id)
+    const shadowed = drawProduction()
+    return shadowDifference(lit, shadowed)
+  }
+  const opaqueShadow = drawCasterShadow(0), partialShadow = drawCasterShadow(.55), glassShadow = drawCasterShadow(1)
+  check('physical transmission reduces the raster shadow of a primitive',opaqueShadow>0&&glassShadow<opaqueShadow*.1&&gl.getError()===gl.NO_ERROR,{opaqueShadow,glassShadow})
+  check('partial transmission produces intermediate shadow coverage',partialShadow>glassShadow&&partialShadow<opaqueShadow,{opaqueShadow,partialShadow,glassShadow})
+  shadowBlock.mat = originalCasterMaterial
+  editor.syncObject(shadowBlock.id)
+  const cycleMap = makeObject('skyMap', undefined, { id: 'qa-cycle-sky', materialId: 'qa-sky-material', props: {
+    syncCelestial: true, skyPhases: [
+      { angle: 0, materialId: 'qa-sky-material', sun: 1, moon: 0 },
+      { angle: 180, materialId: 'qa-night-material', sun: 0, moon: 1 },
+    ],
+  } })
+  const moonNode = makeObject('light', 'moon', { id: 'qa-cycle-moon' })
+  const cycleAmbient = makeObject('skyLight', undefined, { id: 'qa-cycle-ambient', mobility: 'Static', props: {
+    source: 'SpecifiedCubemap', intensity: 1, lowerHemisphereBlack: false,
+  } })
+  project.materials.push({ id: 'qa-night-material', name: 'Night.material', mat: { shader: 'builtin:skybox', environment: { assetId: 'qa-night-hdr' } } })
+  project.assets.push({ id: 'qa-hdr', name: 'day.json' }, { id: 'qa-night-hdr', name: 'night.json' })
+  const skyAssetData = editor.host.assetData
+  let nightLoads = 0
+  editor.host.assetData = async (id, ...args) => {
+    if (id !== 'qa-night-hdr') return skyAssetData(id, ...args)
+    nightLoads++
+    return { name: 'night.json', bytes: new TextEncoder().encode(JSON.stringify({ size: 1, rgb: Array.from({length: 18}, (_, i) => i % 3 === 2 ? .45 : .025) })) }
+  }
+  project.objects = [sunNode, moonNode, cycleMap, cycleAmbient, shadowFloor, shadowBlock]
+  editor.syncAll()
+  const dayFrame = await settleEnvironment()
+  const sunAtDay = directionalModule.lights.get(sunNode.id), moonAtDay = directionalModule.lights.get(moonNode.id)
+  check('SkyMap day phase publishes sun and dynamic Sky Light through Radiance', sunAtDay?.enabled && sunAtDay.mobility === 'Movable' && !moonAtDay?.enabled && directionalModule.lights.getSky()?.mobility === 'Movable')
+  const cycleRoot = editor.nodes.get(cycleMap.id)
+  cycleRoot.rotation.y = Math.PI / 2
+  let liveRotation = null
+  editor.radiance.drawDirect(true, () => { liveRotation = scene.backgroundRotation.y })
+  const sunAtDusk = directionalModule.lights.get(sunNode.id), moonAtDusk = directionalModule.lights.get(moonNode.id)
+  const expectedDirection = new THREE.Vector3(...sunAtDay.direction).applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2)
+  check('runtime SkyMap rotation updates background and interpolates both directional emitters', Math.abs(liveRotation - Math.PI / 2) < 1e-6 && expectedDirection.distanceTo(new THREE.Vector3(...sunAtDusk.direction)) < 1e-6 && Math.abs(sunAtDusk.intensity - sunAtDay.intensity / 2) < 1e-6 && moonAtDusk.enabled)
+  cycleRoot.rotation.y = Math.PI
+  let nightFrame = drawProduction()
+  for (let i = 0; i < 60 && Math.abs((directionalModule.lights.getSky()?.cube.rgb[2] ?? 0) - .45) > 1e-6; i++) {
+    await new Promise(resolve => requestAnimationFrame(resolve))
+    nightFrame = drawProduction()
+  }
+  const nightSky = directionalModule.lights.getSky()
+  check('night phase switches HDR pixels, ambient source and moon without rewriting authored transforms', nightLoads > 0 && Math.abs((nightSky?.cube.rgb[2] ?? 0) - .45) < 1e-6 && !directionalModule.lights.get(sunNode.id)?.enabled && directionalModule.lights.get(moonNode.id)?.enabled && !compare('celestial-day-night', dayFrame, nightFrame) && cycleMap.rotation[1] === 0 && JSON.stringify(sunNode.light) === authored)
+  cycleMap.props.syncCelestial = false
+  drawProduction()
+  check('turning synchronization off restores directional ownership while keeping SkyMap active', directionalModule.lights.get(sunNode.id)?.enabled && directionalModule.lights.get(sunNode.id)?.mobility === 'Stationary' && directionalModule.lights.get(moonNode.id)?.enabled && gl.getError() === gl.NO_ERROR)
+  if(originalConfig)pipeline.configure(originalConfig)
+  const info=gl.getExtension('WEBGL_debug_renderer_info')
+  glVersion=gl.getParameter(gl.VERSION);device=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):null
+  check('observed GPU deletions belong to current generation',staleGpuOperations.length===0)
+} catch(error){failure=String(error.stack||error)}
+finally{
+  out.dataset.stage='cleanup'
+  console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:'cleanup'}))
+  const cleanup=(name,resource)=>{
+    try{resource?.dispose()}catch(error){cleanupErrors.push({name,error:String(error.stack||error)})}
+    if(gl&&!gl.isContextLost()){
+      const code=gl.getError();pixelTrace.push({stage:`cleanup:${name}`,glError:code})
+      if(code!==gl.NO_ERROR)cleanupErrors.push({name,glError:code})
+    }
+  }
+  cleanup('target',target);cleanup('terrain',terrain);cleanup('runtime',runtime);cleanup('packageHost',packageHost);cleanup('editor',editor)
+  const cleanupChecks=[{name:'cleanup completes without GL errors',pass:cleanupErrors.length===0},{name:'all GPU deletions including cleanup belong to current generation',pass:staleGpuOperations.length===0}]
+  for(const item of cleanupChecks){checks.push(item);console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:'cleanup',check:item}))}
+  const pass=!failure&&checks.length===83&&checks.every(item=>item.pass)
+  out.textContent=JSON.stringify({pass,checks,pixelTrace,staleGpuOperations,gl:glVersion,renderer:device,error:failure,cleanupErrors});out.dataset.pass=String(pass)
+}
+</script></body></html>

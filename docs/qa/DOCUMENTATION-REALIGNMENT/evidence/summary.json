@@ -1,0 +1,121 @@
+{
+  "gate": "CENTURY-DOCUMENTATION-API-S01-G001-CONT-INTEGRAL-DOCUMENTATION-AND-ENGINEERING-BIBLE-REALIGNMENT",
+  "date": "2026-12-03",
+  "status": "CANDIDATO PARCIAL / ABIERTO",
+  "sourceBefore": {
+    "sha256": "3ab72d47d51f78b45ac66ed2df0973df591581a5d295dfcf2c44e74f8d8fad82",
+    "files": 3524
+  },
+  "sourceAfter": {
+    "sha256": "3ab72d47d51f78b45ac66ed2df0973df591581a5d295dfcf2c44e74f8d8fad82",
+    "files": 3524
+  },
+  "sourcesUnchangedDuringQA": true,
+  "runs": [
+    {
+      "name": "reference-check",
+      "command": [
+        "node",
+        "scripts/gen-docs.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.147,
+      "status": "PASS"
+    },
+    {
+      "name": "portal-provisional-check",
+      "command": [
+        "node",
+        "scripts/gen-docs-web.mjs",
+        "--check",
+        "--provisional"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 4.415,
+      "status": "PASS"
+    },
+    {
+      "name": "docs-build",
+      "command": [
+        "npm",
+        "run",
+        "docs:build"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 4.008,
+      "status": "ENVIRONMENT"
+    },
+    {
+      "name": "docs-check",
+      "command": [
+        "npm",
+        "run",
+        "docs:check"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 4.325,
+      "status": "ENVIRONMENT"
+    },
+    {
+      "name": "documentation-api",
+      "command": [
+        "npm",
+        "run",
+        "test:suite",
+        "--",
+        "documentation-api"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 0.926,
+      "status": "ENVIRONMENT",
+      "tests": 26,
+      "pass": 25,
+      "fail": 1,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "name": "documentation-api-electron",
+      "command": [
+        "npm",
+        "run",
+        "test:suite",
+        "--",
+        "documentation-api-electron"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 0.252,
+      "status": "ENVIRONMENT",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  ],
+  "pdf": {
+    "full": "TIMEOUT",
+    "chapters": "PASS de generación; revisión visual dirigida",
+    "pages": 29,
+    "bookmarks": 80,
+    "links": 62
+  },
+  "portal": {
+    "pages": 496,
+    "interfaces": 147,
+    "commands": 84,
+    "declaredNodeTypes": 42,
+    "biblePages": 179,
+    "exactLockfile": false
+  },
+  "limitations": [
+    "@vue/reactivity ausente",
+    "Vite ausente",
+    "marked y TypeScript distintos de lockfile; npm EAI_AGAIN",
+    "PDF integral TIMEOUT",
+    "licencias transitivas y consumidores dinámicos no exhaustivos",
+    "filmmaker-mobile ausente",
+    "equivalencia local no acreditada"
+  ]
+}

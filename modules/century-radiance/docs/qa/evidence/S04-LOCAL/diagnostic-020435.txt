@@ -1,0 +1,937 @@
+{
+  "schema": "century-radiance-playground-diagnostics/v1",
+  "timestamp": "2026-11-28T02:04:35.666Z",
+  "radiance": {
+    "state": "ready",
+    "generation": 1,
+    "initializeCalls": 1,
+    "resets": 0,
+    "contextLosses": 0,
+    "contextRestores": 0,
+    "lastError": null,
+    "capabilities": {
+      "webgl2": true,
+      "renderer": "Brave",
+      "vendor": "Brave",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "maxTextureSize": 16384,
+      "maxCubeMapTextureSize": 16384,
+      "maxDrawBuffers": 8,
+      "maxColorAttachments": 8,
+      "maxCombinedTextureImageUnits": 32,
+      "colorBufferFloat": true,
+      "timerQuery": true,
+      "offscreenCanvas": true,
+      "diagnosticColorFormat": "RGBA8",
+      "diagnosticHdrFormat": "RGBA16F"
+    },
+    "backend": {
+      "name": "webgl2",
+      "initialized": true,
+      "disposed": false,
+      "contextLost": false,
+      "allocations": 4,
+      "releases": 0,
+      "liveResources": 4,
+      "framebufferChecks": 2,
+      "framebufferFailures": 0
+    },
+    "worker": {
+      "state": "ready",
+      "started": 8,
+      "completed": 8,
+      "cancelled": 0,
+      "failed": 0,
+      "inFlight": 0,
+      "transferredBytes": 8396616,
+      "progressEvents": 8531
+    }
+  },
+  "spatial": {
+    "ready": true,
+    "mode": "none",
+    "registry": {
+      "revision": 251,
+      "spatialRevision": 243,
+      "staticRevision": 6,
+      "geometries": 1,
+      "materials": 7,
+      "primitives": 7,
+      "uniqueTriangles": 12,
+      "instanceTriangles": 84,
+      "blasNodes": 7,
+      "tlasNodes": 13,
+      "blasBuilds": 1,
+      "tlasBuilds": 1,
+      "refits": 236,
+      "refitNodes": 944,
+      "regions": 1,
+      "microchunks": 8,
+      "rays": 4,
+      "volumeQueries": 250,
+      "buildMs": 98.2999999821186,
+      "blasBuildMs": 98,
+      "tlasBuildMs": 0.29999998211860657,
+      "workerBuilds": 1,
+      "refitMs": 4.900000125169754,
+      "queryMs": 7.39999994635582,
+      "pendingBuilds": 0,
+      "discardedBuilds": 0
+    },
+    "lastRay": {
+      "origin": [
+        6.242771763937773,
+        6.911696125506362,
+        3.2105236153929395
+      ],
+      "end": [
+        -1.8539047714840695,
+        0.6656796215324725,
+        -0.09999999999999964
+      ],
+      "hit": {
+        "primitiveId": "playground/primitive/3",
+        "geometryId": "playground/geometry/0",
+        "materialId": "playground/material/3",
+        "triangle": 9,
+        "distance": 10.748416613401215,
+        "point": [
+          -1.8539047714840695,
+          0.6656796215324725,
+          -0.09999999999999964
+        ]
+      },
+      "revision": 251
+    },
+    "regionPoint": [
+      -2.085606984916872,
+      0.48693765959572,
+      -0.1947370993459304
+    ]
+  },
+  "lighting": {
+    "directEnabled": true,
+    "profile": "Quality",
+    "lights": [
+      {
+        "mobility": "Stationary",
+        "enabled": true,
+        "castShadow": true,
+        "shadowExtent": 9,
+        "shadowBias": -0.00015,
+        "shadowNormalBias": 0.02,
+        "range": 9,
+        "innerAngle": 0.3490658503988659,
+        "outerAngle": 0.6283185307179586,
+        "direction": [
+          -0.45267873021259264,
+          -0.8148217143826667,
+          -0.3621429841700741
+        ],
+        "priority": 3,
+        "id": "sun",
+        "kind": "Directional",
+        "color": [
+          1,
+          0.775822218312646,
+          0.508881320845802
+        ],
+        "intensity": 3.2,
+        "position": [
+          5,
+          9,
+          4
+        ]
+      },
+      {
+        "mobility": "Stationary",
+        "enabled": true,
+        "castShadow": true,
+        "shadowExtent": 9,
+        "shadowBias": -0.00015,
+        "shadowNormalBias": 0.02,
+        "range": 9,
+        "innerAngle": 0.3490658503988659,
+        "outerAngle": 0.6283185307179586,
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "priority": 2,
+        "id": "point",
+        "kind": "Point",
+        "color": [
+          0.21586050010324417,
+          0.623960391667596,
+          1
+        ],
+        "intensity": 28,
+        "position": [
+          2,
+          3.2,
+          1.5
+        ]
+      },
+      {
+        "mobility": "Movable",
+        "enabled": false,
+        "castShadow": true,
+        "shadowExtent": 9,
+        "shadowBias": -0.00015,
+        "shadowNormalBias": 0.02,
+        "range": 9,
+        "innerAngle": 0.3490658503988659,
+        "outerAngle": 0.6283185307179586,
+        "direction": [
+          0.5773502691896258,
+          -0.5773502691896258,
+          -0.5773502691896258
+        ],
+        "priority": 1,
+        "id": "spot",
+        "kind": "Spot",
+        "color": [
+          1,
+          0.623960391667596,
+          0.3231432091022285
+        ],
+        "intensity": 40,
+        "position": [
+          -3,
+          3,
+          2
+        ]
+      }
+    ],
+    "registry": {
+      "revision": 3,
+      "bakeRevision": 2,
+      "lights": 3,
+      "enabled": true,
+      "active": 2
+    },
+    "shadows": {
+      "enabled": true,
+      "budget": {
+        "resolution": 2048,
+        "maxLights": 4,
+        "maxFaces": 10,
+        "maxTexels": 50331648
+      },
+      "maxTextureSize": 16384,
+      "assigned": 2,
+      "faces": 7,
+      "reservedTexels": 37748736,
+      "denied": [],
+      "invalidations": 482,
+      "submitted": 478,
+      "planBuilds": 242,
+      "planningMs": 118.69999969005585,
+      "entries": [
+        {
+          "id": "sun",
+          "resolution": 2048,
+          "faces": 1,
+          "reservedTexels": 4194304,
+          "token": 481,
+          "needsUpdate": false,
+          "affectedPrimitives": 7
+        },
+        {
+          "id": "point",
+          "resolution": 2048,
+          "faces": 6,
+          "reservedTexels": 33554432,
+          "token": 482,
+          "needsUpdate": false,
+          "affectedPrimitives": 7
+        }
+      ]
+    },
+    "adapter": {
+      "nativeLights": 3,
+      "shadowTargets": 2,
+      "releases": 4,
+      "skippedSubmissions": 0
+    },
+    "benchmark": {
+      "status": "INCOMPLETE",
+      "kind": "shadows",
+      "reason": "Benchmark interrumpido: cambió escena, cámara o resolución",
+      "records": [
+        {
+          "mode": "off",
+          "rafMs": [],
+          "cpuMs": [],
+          "shadowSubmissions": 0
+        },
+        {
+          "mode": "on",
+          "rafMs": [],
+          "cpuMs": [],
+          "shadowSubmissions": 0
+        },
+        {
+          "mode": "on-rebuild",
+          "rafMs": [],
+          "cpuMs": [],
+          "shadowSubmissions": 0
+        }
+      ]
+    },
+    "lastCompleteBenchmark": null,
+    "lastCompleteLightmapBenchmark": {
+      "status": "COMPLETE",
+      "kind": "lightmaps",
+      "scope": "Same fixed scene/camera; RAF and CPU frame submission, not GPU time",
+      "resolution": [
+        749,
+        334
+      ],
+      "records": [
+        {
+          "mode": "lightmaps-off",
+          "rafMs": [
+            16.69999999999709,
+            16.700000000004366,
+            17,
+            16.5,
+            16.599999999998545,
+            16.69999999999709,
+            16.700000000004366,
+            16.69999999999709,
+            16.599999999998545,
+            16.700000000004366,
+            16.599999999998545,
+            33.299999999995634,
+            16.80000000000291,
+            16.30000000000291,
+            17.5,
+            16,
+            16.599999999998545,
+            17.400000000001455,
+            16.099999999998545,
+            16.799999999995634,
+            16.700000000004366,
+            16.599999999998545,
+            16.69999999999709,
+            16.400000000001455,
+            16.599999999998545,
+            16.80000000000291,
+            16.80000000000291,
+            16.599999999998545,
+            16.799999999995634,
+            16.60000000000582,
+            16.69999999999709,
+            16.80000000000291,
+            16.5,
+            16.69999999999709,
+            16.5,
+            16.80000000000291,
+            16.69999999999709,
+            16.599999999998545,
+            16.599999999998545,
+            16.700000000004366,
+            16.400000000001455,
+            16.69999999999709,
+            16.80000000000291,
+            16.799999999995634,
+            16.700000000004366,
+            16.799999999995634,
+            16.400000000001455,
+            16.80000000000291,
+            16.599999999998545,
+            16.799999999995634,
+            16.5,
+            16.80000000000291,
+            16.5,
+            16.80000000000291,
+            16.599999999998545,
+            16.69999999999709,
+            17.400000000001455,
+            15.900000000001455,
+            16.69999999999709,
+            17.200000000004366,
+            16.099999999998545,
+            16.599999999998545,
+            16.69999999999709,
+            16.700000000004366,
+            16.599999999998545,
+            16.80000000000291,
+            16.5,
+            16.799999999995634,
+            16.700000000004366,
+            16.799999999995634,
+            16.200000000004366,
+            16.69999999999709,
+            16.900000000001455,
+            16.799999999995634,
+            16.200000000004366,
+            17,
+            16.69999999999709,
+            16.599999999998545,
+            16.80000000000291,
+            16.5,
+            16.80000000000291,
+            16.599999999998545,
+            17.299999999995634,
+            16,
+            16.60000000000582,
+            16.799999999995634,
+            16.599999999998545,
+            16.80000000000291,
+            17.30000000000291,
+            15.799999999995634
+          ],
+          "cpuMs": [
+            1.7000000178813934,
+            2.0999999940395355,
+            1.9000000059604645,
+            1.9000000059604645,
+            1.5999999940395355,
+            1.300000011920929,
+            1.5999999940395355,
+            1.9000000059604645,
+            2.300000011920929,
+            2.199999988079071,
+            1.9000000059604645,
+            0.4000000059604645,
+            0.9000000059604645,
+            0.5,
+            1.0999999940395355,
+            1,
+            0.9000000059604645,
+            0.9000000059604645,
+            0.8999999761581421,
+            0.7999999821186066,
+            1.199999988079071,
+            1.699999988079071,
+            1.800000011920929,
+            1.5,
+            1.300000011920929,
+            1.5999999940395355,
+            1.399999976158142,
+            1.199999988079071,
+            1.5999999940395355,
+            1.600000023841858,
+            1.699999988079071,
+            1.7000000178813934,
+            1.9000000059604645,
+            1.5999999940395355,
+            1.4000000059604645,
+            1.600000023841858,
+            1.699999988079071,
+            1.800000011920929,
+            1.0999999940395355,
+            1.699999988079071,
+            0.5,
+            0.800000011920929,
+            0.7000000178813934,
+            1.199999988079071,
+            0.9000000059604645,
+            1.5,
+            1.5999999940395355,
+            1.4000000059604645,
+            1.399999976158142,
+            1.4000000059604645,
+            1.5999999940395355,
+            1.699999988079071,
+            1.5,
+            1.899999976158142,
+            1.199999988079071,
+            1.300000011920929,
+            1.2999999821186066,
+            1.5999999940395355,
+            1.7000000178813934,
+            1.5999999940395355,
+            1.5999999940395355,
+            1.5999999940395355,
+            1.4000000059604645,
+            1.2999999821186066,
+            2.199999988079071,
+            1.699999988079071,
+            1.699999988079071,
+            1.5999999940395355,
+            1.600000023841858,
+            1.5999999940395355,
+            0.4000000059604645,
+            1,
+            0.9000000059604645,
+            0.9000000059604645,
+            0.800000011920929,
+            0.7000000178813934,
+            0.800000011920929,
+            0.5999999940395355,
+            1.5,
+            1.699999988079071,
+            1.7000000178813934,
+            1.699999988079071,
+            1.5,
+            1.199999988079071,
+            1.2999999821186066,
+            1.5,
+            1.5,
+            1.7999999821186066,
+            2.5,
+            1.5999999940395355
+          ],
+          "shadowSubmissions": 0,
+          "raf": {
+            "samples": 90,
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 17.30000000000291
+          },
+          "cpu": {
+            "samples": 90,
+            "p50Ms": 1.5,
+            "p95Ms": 2.0999999940395355
+          }
+        },
+        {
+          "mode": "lightmaps-on",
+          "rafMs": [
+            16.69999999999709,
+            16.599999999998545,
+            16.60000000000582,
+            16.799999999995634,
+            16.599999999998545,
+            16.5,
+            16.400000000001455,
+            16.700000000004366,
+            16.799999999995634,
+            16.900000000001455,
+            16.599999999998545,
+            16.80000000000291,
+            16.69999999999709,
+            16.599999999998545,
+            16.60000000000582,
+            16.69999999999709,
+            16.80000000000291,
+            16.5,
+            16.69999999999709,
+            16.30000000000291,
+            17.099999999998545,
+            16.599999999998545,
+            16.400000000001455,
+            16.799999999995634,
+            16.400000000001455,
+            17.099999999998545,
+            16.700000000004366,
+            16.599999999998545,
+            16.69999999999709,
+            16.700000000004366,
+            16.69999999999709,
+            16.5,
+            16.80000000000291,
+            16.69999999999709,
+            16.599999999998545,
+            16.60000000000582,
+            16.69999999999709,
+            16.69999999999709,
+            16.700000000004366,
+            16.599999999998545,
+            16.69999999999709,
+            16.60000000000582,
+            16.69999999999709,
+            16.80000000000291,
+            16.5,
+            16.799999999995634,
+            16.599999999998545,
+            16.60000000000582,
+            16.69999999999709,
+            32.900000000001455,
+            16.799999999995634,
+            16.60000000000582,
+            16.599999999998545,
+            16.69999999999709,
+            17.099999999998545,
+            16.5,
+            16.80000000000291,
+            16.599999999998545,
+            16.700000000004366,
+            16.69999999999709,
+            16.69999999999709,
+            16.5,
+            16.80000000000291,
+            16.69999999999709,
+            16.30000000000291,
+            16.69999999999709,
+            16.5,
+            16.80000000000291,
+            16.69999999999709,
+            16.80000000000291,
+            16.5,
+            17.099999999998545,
+            16.200000000004366,
+            16.599999999998545,
+            16.799999999995634,
+            16.60000000000582,
+            16.69999999999709,
+            16.599999999998545,
+            16.700000000004366,
+            16.599999999998545,
+            16.69999999999709,
+            16.599999999998545,
+            17.10000000000582,
+            16.39999999999418,
+            16.60000000000582,
+            16.599999999998545,
+            16.69999999999709,
+            16.700000000004366,
+            16.69999999999709,
+            16.69999999999709
+          ],
+          "cpuMs": [
+            1.9000000059604645,
+            1.2000000178813934,
+            1.5,
+            1,
+            0.800000011920929,
+            1,
+            1.0999999940395355,
+            0.5999999940395355,
+            1.4000000059604645,
+            1,
+            0.7999999821186066,
+            1.100000023841858,
+            1.2999999821186066,
+            1.300000011920929,
+            0.6000000238418579,
+            0.9000000059604645,
+            0.9000000059604645,
+            0.6000000238418579,
+            0.699999988079071,
+            0.5999999940395355,
+            1,
+            1.0999999940395355,
+            1,
+            0.9000000059604645,
+            0.9000000059604645,
+            0.699999988079071,
+            1,
+            1,
+            0.800000011920929,
+            0.800000011920929,
+            0.7999999821186066,
+            1,
+            1.699999988079071,
+            2.199999988079071,
+            1.7000000178813934,
+            1.699999988079071,
+            1.7999999821186066,
+            1.800000011920929,
+            1.100000023841858,
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            1.7000000178813934,
+            1.9000000059604645,
+            1.800000011920929,
+            1.4000000059604645,
+            2.199999988079071,
+            2.2999999821186066,
+            0.6000000238418579,
+            0.6000000238418579,
+            1.199999988079071,
+            1.0999999940395355,
+            0.9000000059604645,
+            1,
+            1.0999999940395355,
+            1.5,
+            1.7000000178813934,
+            0.9000000059604645,
+            1.0999999940395355,
+            1.800000011920929,
+            0.7999999821186066,
+            0.9000000059604645,
+            0.7000000178813934,
+            0.800000011920929,
+            1.0999999940395355,
+            0.7000000178813934,
+            1,
+            0.8999999761581421,
+            1.0999999940395355,
+            1.4000000059604645,
+            0.7000000178813934,
+            1,
+            1.5999999940395355,
+            0.9000000059604645,
+            0.800000011920929,
+            1.2999999821186066,
+            1.300000011920929,
+            1.300000011920929,
+            7.199999988079071,
+            1.0999999940395355,
+            0.800000011920929,
+            1.9000000059604645,
+            3.4000000059604645,
+            1.0999999940395355,
+            1.699999988079071,
+            1.0999999940395355,
+            1.199999988079071,
+            1.4000000059604645,
+            1.4000000059604645
+          ],
+          "shadowSubmissions": 0,
+          "raf": {
+            "samples": 90,
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 17.099999999998545
+          },
+          "cpu": {
+            "samples": 90,
+            "p50Ms": 1.0999999940395355,
+            "p95Ms": 2.199999988079071
+          }
+        }
+      ]
+    }
+  },
+  "lightmass": {
+    "state": "complete",
+    "progress": 1,
+    "builds": 5,
+    "published": 5,
+    "discarded": 0,
+    "valid": true,
+    "result": {
+      "sceneRevision": 6,
+      "lightRevision": 2,
+      "settings": {
+        "samples": 1080,
+        "rays": 256,
+        "bounces": 4,
+        "seed": 1,
+        "maxRays": 2000000,
+        "maxLightTests": 8000000,
+        "importance": null,
+        "importanceWeight": 4
+      },
+      "samples": 1080,
+      "stats": {
+        "rays": 947646,
+        "hits": 577305,
+        "occluded": 234917,
+        "lightTests": 684776,
+        "trajectories": 276480,
+        "surfaceTriangles": 72,
+        "importanceSamples": 0,
+        "prepareMs": 1.0999999940395355,
+        "transportMs": 33807.40000000596
+      },
+      "encodedBytes": 225934
+    },
+    "snapshotBytes": 1456,
+    "snapshotMs": 4.699999988079071,
+    "workerWallMs": 33820.40000000596,
+    "publicationMs": 15.5,
+    "totalMs": 33840.69999998808,
+    "lastError": null
+  },
+  "lightmaps": {
+    "mode": "indirect",
+    "registry": {
+      "state": "complete",
+      "progress": 1,
+      "builds": 4,
+      "published": 5,
+      "valid": true,
+      "width": 81,
+      "height": 72,
+      "charts": 72,
+      "coveredTexels": 1080,
+      "rgba16fBytes": 93312,
+      "totalMs": 33873.70000001788,
+      "planMs": 8,
+      "fingerprintMs": 1,
+      "transportWallMs": 33852.20000001788,
+      "assemblyMs": 12,
+      "lastError": null
+    },
+    "adapter": {
+      "boundMeshes": 6,
+      "textureResident": true,
+      "allocatedBytes": 46656,
+      "composition": "indirect-only; native direct retained",
+      "lastError": null
+    }
+  },
+  "playground": {
+    "lighting": "Century Radiance direct authority / Three.js PBR + optional indirect lightmap",
+    "doorOpen": false,
+    "selected": null,
+    "viewport": {
+      "width": 749,
+      "height": 334
+    },
+    "performance": {
+      "frames": {
+        "samples": 28,
+        "fps": 56,
+        "rafMs": 17.857142857142858,
+        "renderCpuMs": 0.8857142829469272
+      },
+      "gpuTimeMs": null,
+      "gpuMemoryBytes": null,
+      "drawCalls": 9,
+      "triangles": 84,
+      "geometries": 9,
+      "textures": 5
+    }
+  },
+  "log": [
+    {
+      "timestamp": "2026-11-28T01:59:18.948Z",
+      "level": "Info",
+      "message": "Registro espacial construido mediante Worker"
+    },
+    {
+      "timestamp": "2026-11-28T01:59:18.948Z",
+      "level": "Info",
+      "message": "WebGL 2 inicializado. Directa y sombras bajo autoridad de Radiance."
+    },
+    {
+      "timestamp": "2026-11-28T01:59:18.998Z",
+      "level": "Info",
+      "message": "Estado del módulo: ready"
+    },
+    {
+      "timestamp": "2026-11-28T01:59:22.253Z",
+      "level": "Info",
+      "message": "Lightmaps: construcción explícita iniciada"
+    },
+    {
+      "timestamp": "2026-11-28T01:59:23.760Z",
+      "level": "Info",
+      "message": "Lightmaps: atlas HDR publicado"
+    },
+    {
+      "timestamp": "2026-11-28T01:59:32.989Z",
+      "level": "Info",
+      "message": "Lightmaps: construcción explícita iniciada"
+    },
+    {
+      "timestamp": "2026-11-28T02:00:02.982Z",
+      "level": "Info",
+      "message": "Lightmaps: atlas HDR publicado"
+    },
+    {
+      "timestamp": "2026-11-28T02:00:08.676Z",
+      "level": "Info",
+      "message": "Benchmark: Lightmaps OFF / ON"
+    },
+    {
+      "timestamp": "2026-11-28T02:00:12.427Z",
+      "level": "Info",
+      "message": "Benchmark completado; copia el diagnóstico"
+    },
+    {
+      "timestamp": "2026-11-28T02:00:15.447Z",
+      "level": "Info",
+      "message": "Exportación de atlas solicitada"
+    },
+    {
+      "timestamp": "2026-11-28T02:00:43.102Z",
+      "level": "Info",
+      "message": "Atlas importado y validado"
+    },
+    {
+      "timestamp": "2026-11-28T02:00:56.431Z",
+      "level": "Info",
+      "message": "Lightmass: construcción explícita iniciada."
+    },
+    {
+      "timestamp": "2026-11-28T02:01:04.194Z",
+      "level": "Info",
+      "message": "Lightmass: resultado HDR publicado."
+    },
+    {
+      "timestamp": "2026-11-28T02:01:11.089Z",
+      "level": "Info",
+      "message": "Propiedades de luz actualizadas"
+    },
+    {
+      "timestamp": "2026-11-28T02:01:16.691Z",
+      "level": "Info",
+      "message": "Worker: transferencia de 4 MiB iniciada"
+    },
+    {
+      "timestamp": "2026-11-28T02:01:17.073Z",
+      "level": "Info",
+      "message": "Worker completado: 4194304 bytes, checksum 2828347295"
+    },
+    {
+      "timestamp": "2026-11-28T02:01:19.268Z",
+      "level": "Info",
+      "message": "Puerta abierta"
+    },
+    {
+      "timestamp": "2026-11-28T02:01:34.052Z",
+      "level": "Info",
+      "message": "Benchmark: sombras OFF / ON en caché / ON reconstruidas."
+    },
+    {
+      "timestamp": "2026-11-28T02:01:34.683Z",
+      "level": "Error",
+      "message": "Benchmark interrumpido: cambió escena, cámara o resolución"
+    },
+    {
+      "timestamp": "2026-11-28T02:02:20.082Z",
+      "level": "Info",
+      "message": "Puerta cerrada"
+    },
+    {
+      "timestamp": "2026-11-28T02:02:34.323Z",
+      "level": "Info",
+      "message": "Lightmaps: construcción explícita iniciada"
+    },
+    {
+      "timestamp": "2026-11-28T02:03:03.188Z",
+      "level": "Info",
+      "message": "Lightmaps: atlas HDR publicado"
+    },
+    {
+      "timestamp": "2026-11-28T02:03:30.346Z",
+      "level": "Info",
+      "message": "Lightmaps: construcción explícita iniciada"
+    },
+    {
+      "timestamp": "2026-11-28T02:03:34.492Z",
+      "level": "Info",
+      "message": "Intersección playground/primitive/2 a 0.204 m"
+    },
+    {
+      "timestamp": "2026-11-28T02:03:38.691Z",
+      "level": "Info",
+      "message": "Intersección playground/primitive/3 a 6.214 m"
+    },
+    {
+      "timestamp": "2026-11-28T02:03:39.499Z",
+      "level": "Info",
+      "message": "Intersección playground/primitive/3 a 6.220 m"
+    },
+    {
+      "timestamp": "2026-11-28T02:04:04.227Z",
+      "level": "Info",
+      "message": "Lightmaps: atlas HDR publicado"
+    },
+    {
+      "timestamp": "2026-11-28T02:04:07.723Z",
+      "level": "Info",
+      "message": "Intersección playground/primitive/3 a 10.748 m"
+    },
+    {
+      "timestamp": "2026-11-28T02:04:33.274Z",
+      "level": "Info",
+      "message": "Worker: transferencia de 4 MiB iniciada"
+    },
+    {
+      "timestamp": "2026-11-28T02:04:33.479Z",
+      "level": "Info",
+      "message": "Worker completado: 4194304 bytes, checksum 3540096821"
+    }
+  ]
+}

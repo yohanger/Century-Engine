@@ -1,0 +1,196 @@
+{
+  "counts": {
+    "tests": 18,
+    "failed": 0,
+    "passed": 18,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 18,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 39.800156,
+  "cases": [
+    {
+      "name": "Escape cancela una solicitud pendiente y conserva el cursor local",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 30,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.934291,
+      "error": null
+    },
+    {
+      "name": "Solicitud sin respuesta expira y admite un nuevo gesto",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.600845,
+      "error": null
+    },
+    {
+      "name": "Escape y timeout no cancelan dos veces",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.261103,
+      "error": null
+    },
+    {
+      "name": "Una concesión tardía después del timeout se libera sin reactivar el gesto",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 33,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.224658,
+      "error": null
+    },
+    {
+      "name": "Respuesta tardía de Promise no libera una captura más reciente",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 34,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.419432,
+      "error": null
+    },
+    {
+      "name": "Respuesta tardía de Promise fuera de vigilancia por eventos se libera",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.107839,
+      "error": null
+    },
+    {
+      "name": "Una captura ajena no se libera aunque sea el mismo canvas después de perder autoridad",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.393573,
+      "error": null
+    },
+    {
+      "name": "Fallo transitorio de liberación: cursor restaurado y un reintento acotado",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 37,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.594827,
+      "error": null
+    },
+    {
+      "name": "Liberación nativa persistente no se declara recuperada; Escape permite un nuevo intento",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 38,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.648978,
+      "error": null
+    },
+    {
+      "name": "Pérdida real de lock restaura cursor y callback una vez",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 39,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.426974,
+      "error": null
+    },
+    {
+      "name": "Diagnóstico contiene propietario, operación, excepción y estado real",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 40,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.516068,
+      "error": null
+    },
+    {
+      "name": "Blur, ocultación, cancelación del puntero y dispose cancelan una espera",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.36532,
+      "error": null
+    },
+    {
+      "name": "200 ciclos de captura, liberación y cancelación no dejan listeners residuales",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.63459,
+      "error": null
+    },
+    {
+      "name": "Cambio de documento cancela y vuelve a escuchar en el nuevo documento",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 43,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.246562,
+      "error": null
+    },
+    {
+      "name": "Error de movimiento cancela y deja visible el cursor sin ocultar la excepción",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.629298,
+      "error": null
+    },
+    {
+      "name": "Una excepción de Promise posterior al evento de error se conserva en diagnóstico",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.262015,
+      "error": null
+    },
+    {
+      "name": "Diagnóstico acota URLs de código sin perder nombre, mensaje y localización",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 46,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.269046,
+      "error": null
+    },
+    {
+      "name": "Un lock propio confirmado se libera aunque cambie la elegibilidad de adquisición",
+      "file": "/tmp/ce_integral_runner/scripts/test-integral-pointer-recovery.mjs",
+      "line": 48,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.21887,
+      "error": null
+    }
+  ]
+}

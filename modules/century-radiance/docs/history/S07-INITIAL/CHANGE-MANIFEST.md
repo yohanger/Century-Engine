@@ -1,0 +1,3 @@
+# CHANGE — S07-G001 Visual Composition · entrega inicial parcial
+
+Entrada: cierre S06 0.0.7-s06-corr.6.3, 395 entradas verificadas. Salida 0.0.8-s07. Autorización literal ratificada. Ajustes tipados y volúmenes, adaptador de presentación, exposición manual y auto experimental, Bloom y grading, controles mínimos, fixtures y benchmark optativo. No se modifica transporte, captura HDR, shaders de iluminación ni dependencias. AO no implementado: evaluar integración selectiva de indirecta sin doble oclusión. S07 abierto; S08 bloqueado. QA exacto bloqueado en este entorno. Ver docs/architecture/VisualComposition.md y docs/qa/S07-G001-QA.md. Historial y fuentes previas conservados.

@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Edición de volúmenes ópticos</title><style>#viewport{width:640px;height:360px;position:relative}pre{white-space:pre-wrap}</style></head><body><div id="viewport"></div><pre id="radiance-volume-edit-result">Cargando…</pre><!-- @author: ArielByx
+Fecha: 02/12/2026
+Descripcion del archivo: Verifica la edición restringida de volúmenes ópticos en el editor. -->
+<script type="module">
+const out=document.querySelector('#radiance-volume-edit-result'),checks=[]
+let editor,S,failure=null
+const check=(name,passed,detail)=>{checks.push({name,pass:!!passed,detail});out.dataset.checks=String(checks.length);if(!passed)throw Error(name+': '+JSON.stringify(detail))}
+try {
+ await import('/apps/shared/ui/styles.css');document.documentElement.classList.add('lf-editor')
+ const {nextTick}=await import('vue'),{Editor}=await import('/apps/authoring/editor.js'),{EditSession}=await import('/apps/authoring/mesh/session.js'),{registerTools}=await import('/apps/authoring/tools.js');registerTools({mesh:{EditSession}})
+ S=await import('/apps/authoring/store.js');const {store}=S,{splitProject}=await import('/apps/authoring/project.js'),{makeObject}=await import('/engine/runtime/nodes/index.js'),{Terrain}=await import('/engine/runtime/geometry/terrain.js'),db=await import('/apps/authoring/db.js'),{normalize}=await import('/apps/authoring/mesh/sel.js'),{captureHostEnvironment}=await import('/engine/integrations/radiance/environment-snapshot.js')
+ const frame=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
+ const p=S.createProjectData('QA volúmenes','empty-project',{renderer:'compat'});p.id='qa-radiance-volume-edit';p.objects=[makeObject('boxReflectionCapture',undefined,{id:'box',scale:[8,6,8]}),makeObject('lightmassImportanceVolume',undefined,{id:'importance',position:[20,0,0],scale:[12,6,12]})]
+ const terrain=new Terrain(32,8,p.terrain.layers);terrain.enabled=false;const serialized=terrain.serialize();terrain.dispose();const {meta,scene}=splitProject(p,serialized);await db.saveScene(p.id,p.activeSceneId,scene);await db.saveProject(meta);await db.confirmProject(p.id)
+ editor=new Editor(document.querySelector('#viewport'));S.setEditor(editor);store.ready=true;check('Abre proyecto real',await S.openProject(p.id));await frame();S.cancelPendingAutosave();store.edit.globalShortcuts=false
+ const obj=id=>S.getObject(id),near=(a,b)=>Math.abs(a-b)<1e-6
+ for(const id of ['box','importance']){
+  S.selectObject(id);editor.enterEdit();await frame();const s=editor.edit
+  check(id+': reutiliza EditSession y selección de caras',s?.boxVolume&&s.mode==='face'&&s.poly.f.length===6)
+  editor._refreshNodeGizmos();const visible=o=>{for(let n=o;n;n=n.parent)if(!n.visible)return false;return true};check(id+': representación visible tras sincronizar gizmos',visible(s.body)&&visible(s.lines),{body:visible(s.body),lines:visible(s.lines)})
+  check(id+': no crea malla persistente al entrar',!obj(id).props.mesh&&!obj(id).props.volumeBounds)
+  s.sel.f.add(5);normalize(s.poly,s.sel,s.mode);s.refresh();store.space='local'
+  const before=captureHostEnvironment(editor)
+  s.startModal('grab');check(id+': movimiento restringido a normal',s.modal?.axis==='n');s.modalKey({key:'1',shiftKey:false});check(id+': preview válido',s.modal.previewValid);s.modalConfirm();await frame()
+  const after=captureHostEnvironment(editor),a=id==='box'?before.captures[0]:before.importance,b=id==='box'?after.captures[0]:after.importance
+  check(id+': desplaza únicamente cara positiva 1 m',id==='box'?near(b.center[0]-a.center[0],.5)&&near(b.halfExtent[0]-a.halfExtent[0],.5):near(b.bounds[3]-a.bounds[3],1)&&near(b.bounds[0],a.bounds[0]),{a,b})
+  check(id+': datos persistentes sin conversión de tipo',obj(id).props.volumeBounds?.length===6&&!obj(id).props.mesh)
+  check(id+': rechaza topología incompatible',s.run('Extrude',()=>{throw Error('No debe ejecutarse')})===false)
+  s.startModal('grab');s.modalKey({key:'-',shiftKey:false});s.modalKey({key:'9',shiftKey:false});s.modalKey({key:'9',shiftKey:false});check(id+': impide inversión',s.modal.previewValid===false);s.modalCancel()
+  S.undo();await frame();check(id+': Undo conserva sesión y límites',!!editor.edit&&!obj(id).props.volumeBounds);S.redo();await frame();check(id+': Redo restaura límites',!!editor.edit&&obj(id).props.volumeBounds?.length===6)
+  const saved=JSON.stringify(obj(id).props.volumeBounds);editor.exitEditMode();await frame();check(id+': salida conserva parámetros',!store.edit.on&&JSON.stringify(obj(id).props.volumeBounds)===saved)
+ }
+}catch(e){failure=String(e.stack||e)}finally{try{S?.cancelPendingAutosave();editor?.dispose()}catch(e){failure ||= String(e.stack||e)}}
+out.dataset.pass=String(!failure);out.textContent=JSON.stringify({pass:!failure,checks,error:failure,gl:'Editor productivo y consumo espacial'});
+</script></body></html>

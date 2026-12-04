@@ -1,0 +1,646 @@
+
+> @century/radiance@0.0.7-s06-corr.1 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> @century/radiance@0.0.7-s06-corr.1 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> @century/radiance@0.0.7-s06-corr.1 clean
+> node tools/Clean.mjs
+
+TAP version 13
+# Subtest: HDR cube axes and texel centers agree on all six faces
+ok 1 - HDR cube axes and texel centers agree on all six faces
+  ---
+  duration_ms: 3.511049
+  type: 'test'
+  ...
+# Subtest: HDR source is bounded, linear and does not alias caller data
+ok 2 - HDR source is bounded, linear and does not alias caller data
+  ---
+  duration_ms: 1.870301
+  type: 'test'
+  ...
+# Subtest: sky revision participates in bake fingerprint but identical updates do not invalidate
+ok 3 - sky revision participates in bake fingerprint but identical updates do not invalidate
+  ---
+  duration_ms: 15.384884
+  type: 'test'
+  ...
+# Subtest: unoccluded constant sky integrates to pi L in shared surface transport without direct energy
+ok 4 - unoccluded constant sky integrates to pi L in shared surface transport without direct energy
+  ---
+  duration_ms: 14.438945
+  type: 'test'
+  ...
+# Subtest: constant sky volume recovers analytic diffuse irradiance with antipodal SH samples
+ok 5 - constant sky volume recovers analytic diffuse irradiance with antipodal SH samples
+  ---
+  duration_ms: 17.981822
+  type: 'test'
+  ...
+# Subtest: disabled or zero bounce sky contributes no energy
+ok 6 - disabled or zero bounce sky contributes no energy
+  ---
+  duration_ms: 15.516649
+  type: 'test'
+  ...
+# Subtest: sphere and box priority blend partition preserves unit weight and sky fallback
+ok 7 - sphere and box priority blend partition preserves unit weight and sky fallback
+  ---
+  duration_ms: 1.306807
+  type: 'test'
+  ...
+# Subtest: parallax corrected rays hit analytic sphere and axis aligned box
+ok 8 - parallax corrected rays hit analytic sphere and axis aligned box
+  ---
+  duration_ms: 0.901999
+  type: 'test'
+  ...
+# Subtest: reflection registry validates capture shape, budget, defensive copies and reset
+ok 9 - reflection registry validates capture shape, budget, defensive copies and reset
+  ---
+  duration_ms: 3.860781
+  type: 'test'
+  ...
+# Subtest: real Worker sky reaches Lightmap and ILC, and sky edit invalidates both without a bake
+ok 10 - real Worker sky reaches Lightmap and ILC, and sky edit invalidates both without a bake
+  ---
+  duration_ms: 161.684763
+  type: 'test'
+  ...
+# Subtest: shader patch preserves native multiscattering specular and gates only environment diffuse
+ok 11 - shader patch preserves native multiscattering specular and gates only environment diffuse
+  ---
+  duration_ms: 90.356368
+  type: 'test'
+  ...
+# Subtest: sky mobility separates runtime radiance from baked authority and lower hemisphere
+ok 12 - sky mobility separates runtime radiance from baked authority and lower hemisphere
+  ---
+  duration_ms: 2.536167
+  type: 'test'
+  ...
+# Subtest: rotated box uses local influence, world projection and conservative overlap
+ok 13 - rotated box uses local influence, world projection and conservative overlap
+  ---
+  duration_ms: 0.78125
+  type: 'test'
+  ...
+# Subtest: linear panorama preserves hemisphere and row orientation
+ok 14 - linear panorama preserves hemisphere and row orientation
+  ---
+  duration_ms: 1.698061
+  type: 'test'
+  ...
+# Subtest: capture archive validates checksum, dependencies, descriptor and resolution
+ok 15 - capture archive validates checksum, dependencies, descriptor and resolution
+  ---
+  duration_ms: 16.243751
+  type: 'test'
+  ...
+# Subtest: open visibility field interpolates without runtime rays and invalidates on static geometry
+ok 16 - open visibility field interpolates without runtime rays and invalidates on static geometry
+  ---
+  duration_ms: 8.404751
+  type: 'test'
+  ...
+# Subtest: closed room excludes sky visibility with precalculated rays
+ok 17 - closed room excludes sky visibility with precalculated rays
+  ---
+  duration_ms: 18.023533
+  type: 'test'
+  ...
+# Subtest: benchmark reports exact changed state categories
+ok 18 - benchmark reports exact changed state categories
+  ---
+  duration_ms: 111.546027
+  type: 'test'
+  ...
+# Subtest: SH L0 constant and L1 directional cosine convolution
+ok 19 - SH L0 constant and L1 directional cosine convolution
+  ---
+  duration_ms: 15.155627
+  type: 'test'
+  ...
+# Subtest: bounded volume plan rejects bad extents and budgets
+ok 20 - bounded volume plan rejects bad extents and budgets
+  ---
+  duration_ms: 0.495423
+  type: 'test'
+  ...
+# Subtest: no light injection in dark scene or from direct sources without reflective surfaces
+ok 21 - no light injection in dark scene or from direct sources without reflective surfaces
+  ---
+  duration_ms: 25.68602
+  type: 'test'
+  ...
+# Subtest: real chromatic emissive transport and deterministic coefficients
+ok 22 - real chromatic emissive transport and deterministic coefficients
+  ---
+  duration_ms: 40.337304
+  type: 'test'
+  ...
+# Subtest: Stationary contributes reflected transport, Movable light does not
+ok 23 - Stationary contributes reflected transport, Movable light does not
+  ---
+  duration_ms: 7.967185
+  type: 'test'
+  ...
+# Subtest: trilinear interpolation is bounded and blocked cells have no fallback across walls
+ok 24 - trilinear interpolation is bounded and blocked cells have no fallback across walls
+  ---
+  duration_ms: 9.399737
+  type: 'test'
+  ...
+# Subtest: real Worker, import, cache hits, movable edits, no runtime raycasts
+ok 25 - real Worker, import, cache hits, movable edits, no runtime raycasts
+  ---
+  duration_ms: 146.733893
+  type: 'test'
+  ...
+# Subtest: cancel and stale result preserve previous volume; malformed imports rejected
+ok 26 - cancel and stale result preserve previous volume; malformed imports rejected
+  ---
+  duration_ms: 183.030607
+  type: 'test'
+  ...
+# Subtest: build budgets and reset reject partial publication
+ok 27 - build budgets and reset reject partial publication
+  ---
+  duration_ms: 4.20492
+  type: 'test'
+  ...
+# Subtest: module lifecycle owns ILC and serializes editorial builds
+ok 28 - module lifecycle owns ILC and serializes editorial builds
+  ---
+  duration_ms: 95.94239
+  type: 'test'
+  ...
+# Subtest: shader patch adds only native indirect irradiance and rejects invalid shader structure
+ok 29 - shader patch adds only native indirect irradiance and rejects invalid shader structure
+  ---
+  duration_ms: 69.589272
+  type: 'test'
+  ...
+# Subtest: inventory excludes generated outputs and detects additions, changes, deletions and duplicates
+ok 30 - inventory excludes generated outputs and detects additions, changes, deletions and duplicates
+  ---
+  duration_ms: 28.85812
+  type: 'test'
+  ...
+# Subtest: boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports
+ok 31 - boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports
+  ---
+  duration_ms: 30.215878
+  type: 'test'
+  ...
+# Subtest: browser discovery respects an explicit executable and rejects missing paths
+ok 32 - browser discovery respects an explicit executable and rejects missing paths
+  ---
+  duration_ms: 9.533068
+  type: 'test'
+  ...
+# Subtest: lifecycle is idempotent, resettable, and disposable
+ok 33 - lifecycle is idempotent, resettable, and disposable
+  ---
+  duration_ms: 2.40019
+  type: 'test'
+  ...
+# Subtest: context loss is observable and restoration reinitializes resources
+ok 34 - context loss is observable and restoration reinitializes resources
+  ---
+  duration_ms: 5.163748
+  type: 'test'
+  ...
+# Subtest: worker channel recovery is explicit and never replays transferred requests
+ok 35 - worker channel recovery is explicit and never replays transferred requests
+  ---
+  duration_ms: 24.134472
+  type: 'test'
+  ...
+# Subtest: reset while context is lost prevents unsolicited restoration
+ok 36 - reset while context is lost prevents unsolicited restoration
+  ---
+  duration_ms: 0.79453
+  type: 'test'
+  ...
+# Subtest: light descriptors are validated, defensively copied and unchanged edits are no-ops
+ok 37 - light descriptors are validated, defensively copied and unchanged edits are no-ops
+  ---
+  duration_ms: 3.681274
+  type: 'test'
+  ...
+# Subtest: mobility classifies preview and future bake eligibility, with runtime restrictions
+ok 38 - mobility classifies preview and future bake eligibility, with runtime restrictions
+  ---
+  duration_ms: 1.490401
+  type: 'test'
+  ...
+# Subtest: directional, point and spot direct irradiance obey direction, cutoff and distance
+ok 39 - directional, point and spot direct irradiance obey direction, cutoff and distance
+  ---
+  duration_ms: 1.962302
+  type: 'test'
+  ...
+# Subtest: influence queries reuse TLAS and reject AABB corners beyond local sphere
+ok 40 - influence queries reuse TLAS and reject AABB corners beyond local sphere
+  ---
+  duration_ms: 4.911158
+  type: 'test'
+  ...
+# Subtest: shadow budgets account for point views, atlas reservation and stable priority
+ok 41 - shadow budgets account for point views, atlas reservation and stable priority
+  ---
+  duration_ms: 2.049173
+  type: 'test'
+  ...
+# Subtest: stable scene and optical edits reuse submitted maps, camera is not a planner input
+ok 42 - stable scene and optical edits reuse submitted maps, camera is not a planner input
+  ---
+  duration_ms: 1.393728
+  type: 'test'
+  ...
+# Subtest: old and new bounds invalidate only relevant local lights, directional is conservative
+ok 43 - old and new bounds invalidate only relevant local lights, directional is conservative
+  ---
+  duration_ms: 1.387956
+  type: 'test'
+  ...
+# Subtest: geometry replacement even with unchanged AABB invalidates map; history overflow falls back conservatively
+ok 44 - geometry replacement even with unchanged AABB invalidates map; history overflow falls back conservatively
+  ---
+  duration_ms: 5.11503
+  type: 'test'
+  ...
+# Subtest: stale shadow submission cannot acknowledge newer geometry or removed light
+ok 45 - stale shadow submission cannot acknowledge newer geometry or removed light
+  ---
+  duration_ms: 1.096146
+  type: 'test'
+  ...
+# Subtest: disable, budget reassignment, context invalidation and reset require fresh tokens
+ok 46 - disable, budget reassignment, context invalidation and reset require fresh tokens
+  ---
+  duration_ms: 1.241099
+  type: 'test'
+  ...
+# Subtest: device texture limit constrains point atlas reservation and rejects unsupported resolution
+ok 47 - device texture limit constrains point atlas reservation and rejects unsupported resolution
+  ---
+  duration_ms: 0.71553
+  type: 'test'
+  ...
+# Subtest: deterministic chart packing, nonoverlapping tiles, movable excluded, per-instance texel targets
+ok 48 - deterministic chart packing, nonoverlapping tiles, movable excluded, per-instance texel targets
+  ---
+  duration_ms: 7.389627
+  type: 'test'
+  ...
+# Subtest: valid source UV repacked, malformed and degenerate UV fall back without modifying source
+ok 49 - valid source UV repacked, malformed and degenerate UV fall back without modifying source
+  ---
+  duration_ms: 0.84432
+  type: 'test'
+  ...
+# Subtest: dilation never mixes charts; HDR channels remain independent
+ok 50 - dilation never mixes charts; HDR channels remain independent
+  ---
+  duration_ms: 1.513213
+  type: 'test'
+  ...
+# Subtest: atlas budgets reject excessive allocations and invalid HDR data
+ok 51 - atlas budgets reject excessive allocations and invalid HDR data
+  ---
+  duration_ms: 1.329377
+  type: 'test'
+  ...
+# Subtest: real Worker evaluates exact texel targets and analytic irradiance
+ok 52 - real Worker evaluates exact texel targets and analytic irradiance
+  ---
+  duration_ms: 110.178103
+  type: 'test'
+  ...
+# Subtest: moving object does not invalidate atlas, static edit does
+ok 53 - moving object does not invalidate atlas, static edit does
+  ---
+  duration_ms: 86.853447
+  type: 'test'
+  ...
+# Subtest: cancel and budget failure retain the previous published atlas
+ok 54 - cancel and budget failure retain the previous published atlas
+  ---
+  duration_ms: 96.30806
+  type: 'test'
+  ...
+# Subtest: validated import checks content fingerprint, layout and finite HDR; prior result preserved
+ok 55 - validated import checks content fingerprint, layout and finite HDR; prior result preserved
+  ---
+  duration_ms: 101.038819
+  type: 'test'
+  ...
+# Subtest: stale Worker result rejected, reset clears atlas
+ok 56 - stale Worker result rejected, reset clears atlas
+  ---
+  duration_ms: 108.93223
+  type: 'test'
+  ...
+# Subtest: benchmark history retains complete measurements after cancellation or another benchmark
+ok 57 - benchmark history retains complete measurements after cancellation or another benchmark
+  ---
+  duration_ms: 805.592343
+  type: 'test'
+  ...
+# Subtest: texel transport receives actual chromatic emission and never adds it to direct HDR
+ok 58 - texel transport receives actual chromatic emission and never adds it to direct HDR
+  ---
+  duration_ms: 103.918189
+  type: 'test'
+  ...
+# Subtest: presets and bounds validate explicit finite work budgets
+ok 59 - presets and bounds validate explicit finite work budgets
+  ---
+  duration_ms: 4.290588
+  type: 'test'
+  ...
+# Subtest: dark scene has no artificial direct or indirect energy
+ok 60 - dark scene has no artificial direct or indirect energy
+  ---
+  duration_ms: 23.402989
+  type: 'test'
+  ...
+# Subtest: Static direct irradiance equals analytic directional cosine; Stationary and Movable excluded from baked direct
+ok 61 - Static direct irradiance equals analytic directional cosine; Stationary and Movable excluded from baked direct
+  ---
+  duration_ms: 4.232574
+  type: 'test'
+  ...
+# Subtest: point source matches inverse-square attenuation with cosine and smooth cutoff
+ok 62 - point source matches inverse-square attenuation with cosine and smooth cutoff
+  ---
+  duration_ms: 2.343888
+  type: 'test'
+  ...
+# Subtest: static occluder blocks direct transport, movable occluder is excluded
+ok 63 - static occluder blocks direct transport, movable occluder is excluded
+  ---
+  duration_ms: 13.57694
+  type: 'test'
+  ...
+# Subtest: emitting plane transfers real chromatic irradiance; zero bounce and black scene do not
+ok 64 - emitting plane transfers real chromatic irradiance; zero bounce and black scene do not
+  ---
+  duration_ms: 132.55155
+  type: 'test'
+  ...
+# Subtest: stationary source contributes at diffuse bounces and metallic surface contributes no diffuse reflection
+ok 65 - stationary source contributes at diffuse bounces and metallic surface contributes no diffuse reflection
+  ---
+  duration_ms: 117.888
+  type: 'test'
+  ...
+# Subtest: multi-bounce uses bounded paths, identical sample locations and nonnegative added energy
+ok 66 - multi-bounce uses bounded paths, identical sample locations and nonnegative added energy
+  ---
+  duration_ms: 79.29755
+  type: 'test'
+  ...
+# Subtest: importance prioritizes equal-area triangles without removing outside transport geometry
+ok 67 - importance prioritizes equal-area triangles without removing outside transport geometry
+  ---
+  duration_ms: 5.850897
+  type: 'test'
+  ...
+# Subtest: snapshot reuses existing BLAS packet; mirror normal uses inverse transpose and source remains isolated
+ok 68 - snapshot reuses existing BLAS packet; mirror normal uses inverse transpose and source remains isolated
+  ---
+  duration_ms: 6.499579
+  type: 'test'
+  ...
+# Subtest: real Worker publishes valid HDR result, movable edit leaves it valid, static edit marks stale without auto bake
+ok 69 - real Worker publishes valid HDR result, movable edit leaves it valid, static edit marks stale without auto bake
+  ---
+  duration_ms: 180.145925
+  type: 'test'
+  ...
+# Subtest: real Worker cancellation and stale revision preserve last published result
+ok 70 - real Worker cancellation and stale revision preserve last published result
+  ---
+  duration_ms: 127.879001
+  type: 'test'
+  ...
+# Subtest: ray budget exhaustion and corrupt response never publish partial results
+ok 71 - ray budget exhaustion and corrupt response never publish partial results
+  ---
+  duration_ms: 108.475795
+  type: 'test'
+  ...
+# Subtest: reset cancels pending Worker and prevents old publication; module lifecycle owns Lightmass
+ok 72 - reset cancels pending Worker and prevents old publication; module lifecycle owns Lightmass
+  ---
+  duration_ms: 123.089868
+  type: 'test'
+  ...
+# Subtest: frame metrics use observed intervals and distinguish CPU submission
+ok 73 - frame metrics use observed intervals and distinguish CPU submission
+  ---
+  duration_ms: 1.622088
+  type: 'test'
+  ...
+# Subtest: operation log is bounded, snapshot independent and clearable
+ok 74 - operation log is bounded, snapshot independent and clearable
+  ---
+  duration_ms: 0.261579
+  type: 'test'
+  ...
+# Subtest: diagnostic JSON preserves nested values and unavailable measurements
+ok 75 - diagnostic JSON preserves nested values and unavailable measurements
+  ---
+  duration_ms: 0.251594
+  type: 'test'
+  ...
+# Subtest: copy uses the complete text and propagates fallback failure
+ok 76 - copy uses the complete text and propagates fallback failure
+  ---
+  duration_ms: 0.961476
+  type: 'test'
+  ...
+# Subtest: root entry targets the real playground and build preserves both validation entries
+ok 77 - root entry targets the real playground and build preserves both validation entries
+  ---
+  duration_ms: 5.826046
+  type: 'test'
+  ...
+# Subtest: shared geometry creates one BLAS, immutable consumer copies and separate instances
+ok 78 - shared geometry creates one BLAS, immutable consumer copies and separate instances
+  ---
+  duration_ms: 7.057182
+  type: 'test'
+  ...
+# Subtest: ray query matches independent exhaustive world-space intersections across 400 deterministic rays
+ok 79 - ray query matches independent exhaustive world-space intersections across 400 deterministic rays
+  ---
+  duration_ms: 100.39226
+  type: 'test'
+  ...
+# Subtest: negative and nonuniform scale, rotation around Y, world distance, parallel ray and max distance
+ok 80 - negative and nonuniform scale, rotation around Y, world distance, parallel ray and max distance
+  ---
+  duration_ms: 2.183413
+  type: 'test'
+  ...
+# Subtest: moving a primitive refits ancestors without rebuilding BLAS/TLAS or static revision
+ok 81 - moving a primitive refits ancestors without rebuilding BLAS/TLAS or static revision
+  ---
+  duration_ms: 8.294183
+  type: 'test'
+  ...
+# Subtest: bounds queries match exhaustive AABB tests and observe removal/reinsertion
+ok 82 - bounds queries match exhaustive AABB tests and observe removal/reinsertion
+  ---
+  duration_ms: 8.700031
+  type: 'test'
+  ...
+# Subtest: regions are lazy, subdivision occupied-only, bounded LRU and selective invalidation
+ok 83 - regions are lazy, subdivision occupied-only, bounded LRU and selective invalidation
+  ---
+  duration_ms: 1.68394
+  type: 'test'
+  ...
+# Subtest: geometry edits replace only affected BLAS, material edits do not change spatial tree
+ok 84 - geometry edits replace only affected BLAS, material edits do not change spatial tree
+  ---
+  duration_ms: 0.647055
+  type: 'test'
+  ...
+# Subtest: invalid input is rejected atomically and references must be released before resources
+ok 85 - invalid input is rejected atomically and references must be released before resources
+  ---
+  duration_ms: 1.995505
+  type: 'test'
+  ...
+# Subtest: real Worker builds geometry, returns typed binary and reports monotonic progress
+ok 86 - real Worker builds geometry, returns typed binary and reports monotonic progress
+  ---
+  duration_ms: 97.636265
+  type: 'test'
+  ...
+# Subtest: real Worker cancellation keeps the previous geometry and prevents stale publication
+ok 87 - real Worker cancellation keeps the previous geometry and prevents stale publication
+  ---
+  duration_ms: 79.53846
+  type: 'test'
+  ...
+# Subtest: reset cancels publication, clears owned registry resources, and allows reuse
+ok 88 - reset cancels publication, clears owned registry resources, and allows reuse
+  ---
+  duration_ms: 90.560596
+  type: 'test'
+  ...
+# Subtest: malformed Worker tree packet cannot replace a valid BLAS
+ok 89 - malformed Worker tree packet cannot replace a valid BLAS
+  ---
+  duration_ms: 1.196148
+  type: 'test'
+  ...
+# Subtest: CenturyRadiance owns scene lifetime without making geometry dependent on WebGL
+ok 90 - CenturyRadiance owns scene lifetime without making geometry dependent on WebGL
+  ---
+  duration_ms: 2.059143
+  type: 'test'
+  ...
+# Subtest: binary Worker BLAS with multiple branches matches synchronous construction
+ok 91 - binary Worker BLAS with multiple branches matches synchronous construction
+  ---
+  duration_ms: 117.944831
+  type: 'test'
+  ...
+# Subtest: mask respects native shadow and cookie priority, stable order, and independent kind indices
+ok 92 - mask respects native shadow and cookie priority, stable order, and independent kind indices
+  ---
+  duration_ms: 1.711018
+  type: 'test'
+  ...
+# Subtest: patch wraps only selected native diffuse accumulations and adds baked contribution once
+ok 93 - patch wraps only selected native diffuse accumulations and adds baked contribution once
+  ---
+  duration_ms: 1.055968
+  type: 'test'
+  ...
+# Subtest: unsupported shader layout or invalid masks are rejected before binding
+ok 94 - unsupported shader layout or invalid masks are rejected before binding
+  ---
+  duration_ms: 2.236901
+  type: 'test'
+  ...
+# Subtest: WebGL2 backend allocates, reports, resets, and releases owned resources
+ok 95 - WebGL2 backend allocates, reports, resets, and releases owned resources
+  ---
+  duration_ms: 2.599144
+  type: 'test'
+  ...
+# Subtest: consumer bindings survive successful initialization
+ok 96 - consumer bindings survive successful initialization
+  ---
+  duration_ms: 0.588736
+  type: 'test'
+  ...
+# Subtest: consumer bindings survive failed initialization
+ok 97 - consumer bindings survive failed initialization
+  ---
+  duration_ms: 1.010228
+  type: 'test'
+  ...
+# Subtest: exception during target allocation releases owned objects
+ok 98 - exception during target allocation releases owned objects
+  ---
+  duration_ms: 0.44923
+  type: 'test'
+  ...
+# Subtest: worker transfers ownership and returns deterministic result
+ok 99 - worker transfers ownership and returns deterministic result
+  ---
+  duration_ms: 67.709753
+  type: 'test'
+  ...
+# Subtest: worker cancellation rejects and releases the request
+ok 100 - worker cancellation rejects and releases the request
+  ---
+  duration_ms: 63.846638
+  type: 'test'
+  ...
+# Subtest: channel error rejects all in-flight jobs and terminates once
+ok 101 - channel error rejects all in-flight jobs and terminates once
+  ---
+  duration_ms: 1.907313
+  type: 'test'
+  ...
+# Subtest: silent endpoint times out and invalid limits are rejected before transfer
+ok 102 - silent endpoint times out and invalid limits are rejected before transfer
+  ---
+  duration_ms: 15.981864
+  type: 'test'
+  ...
+# Subtest: dispose settles pending requests and failed post marks the channel terminal
+ok 103 - dispose settles pending requests and failed post marks the channel terminal
+  ---
+  duration_ms: 0.929464
+  type: 'test'
+  ...
+# Subtest: malformed response fails the channel without orphaning a promise
+ok 104 - malformed response fails the channel without orphaning a promise
+  ---
+  duration_ms: 21.475172
+  type: 'test'
+  ...
+1..104
+# tests 104
+# suites 0
+# pass 104
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3289.322052

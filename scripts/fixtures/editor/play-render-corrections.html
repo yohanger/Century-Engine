@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Century · Prueba de render y cámara</title></head>
+<body><div id="toolbar"></div><div id="viewbar"></div><div id="viewport" style="width: 480px; height: 270px; position: relative"></div><div id="observer" style="width:480px;height:270px;position:relative"></div><div id="settings"></div>
+<pre id="play-render-corrections-result">Ejecutando…</pre>
+<script type="module">
+import * as THREE from 'three'
+import { createApp, h, nextTick } from 'vue'
+import { Editor } from '/apps/authoring/editor.js'
+import { createProjectData } from '/apps/authoring/project.js'
+import { setEditor, store } from '/apps/authoring/store.js'
+import { run } from '/apps/authoring/commands.js'
+import GameSettingsModal from '/apps/editor/ui/components/GameSettingsModal.vue'
+import EngineSettingsModal from '/apps/editor/ui/components/EngineSettingsModal.vue'
+import Toolbar from '/apps/editor/ui/components/Toolbar.vue'
+import ViewBar from '/apps/editor/ui/components/ViewBar.vue'
+import SceneRuntimeObserver from '/apps/editor/ui/components/SceneRuntimeObserver.vue'
+import ColorInput from '/apps/editor/ui/components/ColorInput.vue'
+import { cameraMethods } from '/engine/runtime/events/play-camera.js'
+import { setCameraFov } from '/engine/runtime/render/camera-fov.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { rendererPreset } from '/engine/runtime/render/config.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import '/apps/shared/ui/styles.css'
+
+const output = document.querySelector('#play-render-corrections-result')
+const checks = []
+const check = (name, condition, detail, fatal = true) => {
+  checks.push({ name, pass: !!condition, detail })
+  output.dataset.stage = name
+  output.textContent = JSON.stringify({checks})
+  console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:checks.at(-1)}))
+  if (!condition && fatal) throw new Error(name)
+}
+const frame = async () => { await nextTick(); await new Promise(requestAnimationFrame); await nextTick() }
+const button = (text) => [...document.querySelectorAll('button')].find(button => button.textContent.trim() === text)
+const field = (text) => [...document.querySelectorAll('.pf .row > label')].find(label => label.textContent === text)?.parentElement
+let editor, app, toolbar, viewbar, observer, sphere, blank, surface, target, failure, gl, report = {}
+const cleanupErrors = []
+try {
+  const project = createProjectData('Prueba de render')
+  project.objects = []
+  project.render = { ...rendererPreset('mobile'), profile: 'bajo', bloom: 0, ao: 0, exposure: 1.25, temperature: 0.15, tonemap: 'lineal' }
+  project.terrain.enabled = false
+  store.ui.mode = 'desktop'
+  store.ui.viewTab = 'scene'
+  store.play.on = false
+  store.locked = false
+  store.project = project
+  const container = document.querySelector('#viewport')
+  editor = new Editor(container)
+  setEditor(editor)
+  blank = new Terrain(64, 8, project.terrain.layers)
+  blank.enabled = false
+  await editor.loadScene({ terrain: blank.serialize(), settings: project.settings })
+  blank.dispose(); blank = null
+  editor.syncAll()
+  editor.syncEnvironment()
+  const { vp } = editor
+  const { renderer, look } = vp.pipeline
+  gl = renderer.getContext()
+  const info = gl.getExtension('WEBGL_debug_renderer_info')
+  report = {gl:gl.getParameter(gl.VERSION),renderer:info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):null}
+  store.ready = true
+  toolbar = createApp(Toolbar)
+  toolbar.mount('#toolbar')
+  viewbar = createApp(ViewBar)
+  viewbar.mount('#viewbar')
+  observer = createApp({render:()=>store.ui.viewTab==='game'?h(SceneRuntimeObserver,{view:'game'}):null})
+  observer.config.errorHandler = error => { failure = String(error.stack || error); throw error }
+  observer.mount('#observer')
+  const editView = button('Edit Mode'), playView = button('Play Mode')
+  check('Las dos vistas están juntas y Edit Mode es la inicial',
+    editView.getAttribute('aria-pressed') === 'true' && playView.getAttribute('aria-pressed') === 'false' &&
+    editView.parentElement === playView.parentElement && editView.nextElementSibling === playView)
+
+  playView.click()
+  await frame()
+  check('La vista previa indica que no hay cámara y deja el juego detenido',
+    store.ui.viewTab === 'game' && !store.gameView.on && store.gameView.noCamera && !!document.querySelector('#observer [role=status]') && !store.play.on && !editor.player.on && !vp.playing &&
+    !!document.querySelector('#viewbar [aria-label="Relación de aspecto"]'))
+
+  const group = makeObject('group', 'group', { id: 'qa-rig', position: [3, 0, 5], rotation: [0, 27, 0] })
+  const mainCamera = makeObject('camera', 'camera', { id: 'qa-main-camera', parentId: group.id, position: [0, 1, 4], props: { main: true, fov: 62 } })
+  const managerCamera = makeObject('camera', 'camera', { id: 'qa-manager-camera', position: [2, 3, -4], props: { main: false, fov: 46 } })
+  store.project.objects.push(group, mainCamera, managerCamera)
+  editor.syncAll()
+  editView.click()
+  vp.setView('top')
+  const originalCamera = vp.camera
+  const originalPose = originalCamera.position.clone()
+  const originalQuat = originalCamera.quaternion.clone()
+  const originalTarget = vp.controls.target.clone()
+  const mainNode = editor.nodes.get(mainCamera.id)
+  const worldPose = mainNode.getWorldPosition(new THREE.Vector3())
+  const drawObserver = editor.radiance.drawObserver
+  let draw
+  editor.radiance.drawObserver = function (observerRenderer, callback) {
+    const originalRender = observerRenderer.render
+    observerRenderer.render = function (scene, camera) {
+      if (scene === vp.scene) draw = { camera, position: camera.position.clone(), fov: camera.fov,
+        guides: vp.grid.visible || vp.overlay.visible || mainNode.userData.visual.visible }
+      return originalRender.call(this, scene, camera)
+    }
+    try { return drawObserver.call(this, observerRenderer, callback) }
+    finally { observerRenderer.render = originalRender }
+  }
+  const observerFrame = async () => {
+    await nextTick()
+    const started = performance.now()
+    do { await frame() } while (performance.now() - started < 1000 / 30)
+  }
+  look.setEditorOutline([mainNode.userData.visual], true)
+  playView.click()
+  await observerFrame()
+  check('Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales',
+    draw?.camera !== originalCamera && draw?.position.distanceTo(worldPose) < 1e-9 && draw.fov === 62 && !draw.guides &&
+    vp.camera === originalCamera && !store.gameView.noCamera && !editor.player.game)
+
+  store.project.gameManagers.push({ id: 'qa-game-manager', name: 'QA.gamemanager', camera: managerCamera.id })
+  store.project.scenes[0].worldSettings.gameManagerId = 'qa-game-manager'
+  await observerFrame()
+  check('La vista previa actualiza la cámara asignada por el GameManager',
+    draw?.position.distanceTo(new THREE.Vector3(...managerCamera.position)) < 1e-9 && draw.fov === 46)
+  editView.click()
+  await frame()
+  check('Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas',
+    store.ui.viewTab === 'scene' && !store.gameView.on && vp.camera === originalCamera && vp.isOrtho && originalCamera.position.equals(originalPose) &&
+    originalCamera.quaternion.equals(originalQuat) && vp.controls.target.equals(originalTarget) && vp.controls.enabled &&
+    vp.grid.visible && vp.overlay.visible && look.outlineEnabled && mainNode.userData.visual.visible)
+  editor.radiance.drawObserver = drawObserver
+  look.setEditorOutline([], false)
+  store.project.scenes[0].worldSettings.gameManagerId = ''
+  store.project.gameManagers.length = 0
+  store.project.objects.splice(0)
+  editor.syncAll()
+  vp.setView('persp')
+
+  app = createApp({
+    render: () => store.modal === 'game' ? h(GameSettingsModal)
+      : store.modal === 'engine' ? h(EngineSettingsModal) : null,
+  })
+  app.component('ColorInput',ColorInput)
+  app.config.errorHandler = error => { failure = String(error.stack || error); throw error }
+  app.mount('#settings')
+  run('game.settings')
+  await frame()
+  check('Juego abre su propia ventana sin ajustes de render',
+    document.body.textContent.includes('Ajustes del juego') && !!button('Input Map') &&
+    !document.querySelector('.render-nav'))
+  run('engine.settings')
+  await frame()
+  const scale = document.querySelector('input[aria-label="Escala de resolución en porcentaje"]')
+  scale.value = '25'
+  scale.dispatchEvent(new Event('change', { bubbles: true }))
+  await frame()
+  check('Los Ajustes del motor abren con la escala visible y guardan 25 %',
+    document.body.textContent.includes('Ajustes del motor') && !button('Input Map') && scale.min === '25' && store.project.render.resScale === .25 && look.cfg.resScale === .25 &&
+    document.querySelector('.resolution-output')?.textContent.includes('480 × 270'))
+  store.project.render.profile = 'alto'
+  button('Iluminación').click()
+  await frame()
+  check('Iluminación presenta AO y radio de Radiance sin ocultar la escala',
+    field('Oclusión ambiental') && field('Radio de oclusión (m)') && scale.isConnected)
+  store.project.render.profile = 'bajo'
+  button('General').click()
+  await frame()
+  const lowLabel = field('Calidad')?.querySelector('select')?.selectedOptions[0]?.textContent
+  button('Color y tonos').click()
+  await frame()
+
+  const baseRender = JSON.stringify(store.project.render)
+  store.view.renderMethod = 'compat'
+  await frame()
+  check('El visor muestra la previsualización Compatibility', look.cfg.look === 'clasico')
+  check('La previsualización Compatibility no modifica el Render del proyecto', store.view.renderMethod === 'compat' && JSON.stringify(store.project.render) === baseRender)
+  store.view.renderMethod = ''
+  await frame()
+  vp.pipeline.draw()
+  check('Al retirar la previsualización se recupera el Render del proyecto sin mutarlo', look.cfg.look === 'realista' && JSON.stringify(store.project.render) === baseRender)
+  check('El perfil Bajo conserva tone mapping Lineal y exposición base', renderer.toneMapping === THREE.LinearToneMapping && renderer.toneMappingExposure === 1.25)
+  const lowGrade = !!look.grade
+  const lowActive = look.active
+  const gradeControls = () => ({
+    post: document.querySelector('[data-test="post-tone-controls"]'),
+    panel: document.querySelector('.cg'),
+    temp: document.querySelector('[data-test="grade-temperature"]'),
+    reset: document.querySelector('[data-test="grade-reset"]'),
+  })
+  const lowControls = gradeControls()
+  const lowUi = {
+    label: lowLabel,
+    explanation: !!document.querySelector('[data-test="grade-unavailable"]'),
+    postDisabled: lowControls.post?.disabled === true && lowControls.post?.inert === true,
+    panelDisabled: lowControls.panel?.disabled === true && lowControls.panel?.inert === true,
+    inputsDisabled: lowControls.temp?.matches(':disabled') === true && lowControls.reset?.matches(':disabled') === true,
+    lutDisabled: field('LUT de color')?.closest('fieldset') === lowControls.post,
+    toneEnabled: field('Tone mapping')?.querySelector('select')?.matches(':enabled') === true,
+    exposureEnabled: field('Exposición')?.querySelector('input')?.matches(':enabled') === true,
+  }
+  const lowStored = JSON.stringify(store.project.render)
+  if (lowControls.temp) {
+    lowControls.temp.value = '-0.5'
+    lowControls.temp.dispatchEvent(new Event('input', {bubbles:true}))
+  }
+  lowControls.reset?.click()
+  await frame()
+  lowUi.retained = JSON.stringify(store.project.render) === lowStored
+  button('Efectos').click()
+  await frame()
+  const lowEffects = document.querySelector('[data-test="grade-effect-controls"]')
+  lowUi.effectsDisabled = lowEffects?.disabled === true && lowEffects?.inert === true &&
+    ['Viñeta','Grano','Aberración cromática'].every(label => field(label)?.querySelector('input')?.matches(':disabled') === true)
+  button('Color y tonos').click()
+  await frame()
+  store.project.render.profile = 'medio'
+  await frame()
+  vp.pipeline.draw()
+  const base = {temp:look.grade?.uniforms.uTemp.value,exposure:renderer.toneMappingExposure}
+  const mediumControls = gradeControls()
+  const mediumUi = mediumControls.post?.disabled === false && mediumControls.panel?.disabled === false &&
+    mediumControls.temp?.matches(':enabled') === true && !document.querySelector('[data-test="grade-unavailable"]')
+  const retainedOnMedium = JSON.stringify({...store.project.render,profile:'bajo'}) === lowStored
+  check('El perfil Medio conserva gradación y exposición configuradas', !!look.grade && Math.abs(base.temp-.15)<1e-6 && base.exposure===1.25,base)
+  const setGrade = async (key,value) => {
+    const input=document.querySelector(`[data-test="grade-${key}"]`)
+    input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));await frame();vp.pipeline.draw()
+  }
+  await setGrade('temperature',-.25)
+  await setGrade('exposure',.75)
+  const changed={temp:look.grade?.uniforms.uTemp.value,exposure:renderer.toneMappingExposure}
+  check('Color y exposición se actualizan desde el Inspector sin interacción con el viewport',changed.temp<base.temp&&changed.exposure<base.exposure&&store.project.render.temperature===-.25&&store.project.render.exposure===.75,changed)
+  await setGrade('temperature',.15)
+  await setGrade('exposure',1.25)
+  check('Restaurar los valores reproduce la gradación y exposición base',Math.abs(look.grade?.uniforms.uTemp.value-base.temp)<1e-6&&renderer.toneMappingExposure===base.exposure&&store.project.render.exposure===1.25&&store.project.render.temperature===.15)
+  store.project.render.profile = 'alto'
+  await frame()
+  vp.pipeline.draw()
+  const highControls = gradeControls()
+  const highUi = highControls.post?.disabled === false && highControls.panel?.disabled === false &&
+    highControls.temp?.matches(':enabled') === true && !!look.grade
+  store.project.render.profile = 'medio'
+  await frame()
+  report.grade={base,changed,lowGrade,lowActive,lowUi,mediumUi,highUi,retainedOnMedium}
+
+  button('General').click()
+  await frame()
+  button('Forward+').click()
+  await frame()
+  check('Forward+ se aplica sin interactuar con el viewport y conserva la escala',
+    look.cfg.look === 'realista' && look.cfg.profile === 'alto' && look.cfg.resScale === .25)
+
+  button('Compatibility').click()
+  await frame()
+  const psxToggle = field('Estilo PSX').querySelector('input')
+  psxToggle.click()
+  await frame()
+  check('Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport',
+    store.project.render.psx && look.cfg.look === 'clasico' && !look.outlineEnabled && look.psxTarget?.height === 240 &&
+    document.querySelector('#render-scale').matches(':disabled') && store.project.render.resScale === .25)
+  psxToggle.click()
+  await frame()
+
+  const sun = makeObject('light', 'directional', { id: 'qa-sun' })
+  sun.color = '#ffffff'
+  sun.light.energy = 0.7
+  sun.light.shadow = false
+  store.project.objects.push(sun)
+  editor.syncObject(sun.id)
+  const sunLight = editor.nodes.get(sun.id).userData.light
+  target = new THREE.WebGLRenderTarget(8, 8)
+  surface = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshLambertMaterial({ color: '#ffffff', fog: false }))
+  const lightCam = new THREE.PerspectiveCamera(30, 1, 0.05, 10)
+  const layer = 27
+  surface.layers.set(layer)
+  lightCam.layers.set(layer)
+  sunLight.layers.set(layer)
+  vp.scene.add(surface)
+  await editor.radiance.prepare()
+  const sampleDirectLight = (energy) => {
+    store.project.objects.find(o=>o.id===sun.id).light.energy=energy
+    editor.syncObject(sun.id)
+    vp.scene.updateMatrixWorld(true)
+    const dir=sunLight.getWorldPosition(new THREE.Vector3()).sub(sunLight.target.getWorldPosition(new THREE.Vector3())).normalize()
+    surface.lookAt(dir)
+    lightCam.position.copy(dir).multiplyScalar(4)
+    lightCam.lookAt(0,0,0)
+    const previous=renderer.getRenderTarget()
+    renderer.setRenderTarget(target)
+    try {
+      editor.radiance.drawDirect(true,()=>renderer.render(vp.scene,lightCam))
+      const pixel=new Uint8Array(4)
+      renderer.readRenderTargetPixels(target,4,4,1,1,pixel)
+      return [...pixel.subarray(0,3)]
+    } finally { renderer.setRenderTarget(previous) }
+  }
+  const clearLight=sampleDirectLight(.7),offLight=sampleDirectLight(0),returnedLight=sampleDirectLight(.7)
+  check('La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad',clearLight[0]>40&&offLight.every(channel=>channel<=2)&&returnedLight.every((channel,i)=>Math.abs(channel-clearLight[i])<=2),{clearLight,offLight,returnedLight})
+  report.directSun={clearLight,offLight,returnedLight}
+  surface.removeFromParent();surface.geometry.dispose();surface.material.dispose();surface=null
+  target.dispose();target=null
+  store.project.objects.splice(store.project.objects.findIndex(obj=>obj.id===sun.id),1)
+  editor.syncAll()
+
+  const cam = new THREE.PerspectiveCamera(60, 16 / 9, 0.05, 60)
+  vp.camera = cam
+  vp.playing = true
+  setCameraFov(cam, 90)
+  container.style.width = '405px'
+  const horizontalFov = () => THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * cam.aspect))
+  vp.resize()
+  check('El primer fotograma después del resize mantiene el FOV horizontal',
+    Math.abs(cam.aspect - 405 / 270) < 1e-8 && Math.abs(horizontalFov() - 90) < 1e-8)
+
+  const pivot = new THREE.Group()
+  const node = new THREE.Group()
+  pivot.add(node)
+  pivot.rotation.y = 0.45
+  const ctx = { _mainCameraNode: () => ({ node, obj: { id: 'camera', props: { fov: 60 } } }),
+    _nativePlayerId: 'player', _nativePitchCamera: () => ({ id: 'camera' }), g: { fov: 90 } }
+  cameraMethods._viewCamera.call(ctx, cam)
+  check('El giro del padre entra en la pose del mismo fotograma', Math.abs(cam.rotation.y - 0.45) < 1e-8 && Math.abs(cam.quaternion.length() - 1) < 1e-8)
+
+  editor.radiance.reset()
+  if (vp.editorSun) vp.editorSun.visible = false
+  vp.grid.visible = false
+  vp.overlay.visible = false
+  vp.scene.background = null
+  renderer.setClearColor('#233149', 1)
+  sphere = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 20), new THREE.MeshBasicMaterial({ color: 0xff0000 }))
+  sphere.position.z = -6
+  vp.scene.add(sphere)
+  const readSphere = (yaw) => {
+    cam.rotation.y = yaw
+    renderer.setRenderTarget(null)
+    vp.pipeline.draw()
+    const w = renderer.domElement.width, h = renderer.domElement.height
+    const pixels = new Uint8Array(w * h * 4)
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
+    let left = w, bottom = h, right = -1, top = -1
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4
+      if (pixels[i] < 140 || pixels[i + 1] > 90 || pixels[i + 2] > 85) continue
+      left = Math.min(left, x)
+      right = Math.max(right, x)
+      bottom = Math.min(bottom, y)
+      top = Math.max(top, y)
+    }
+    if (right < left) {
+      const center = (Math.floor(h / 2)*w + Math.floor(w / 2)) * 4
+      throw new Error('No apareció la esfera de prueba ' + JSON.stringify({
+        yaw, psx: look.cfg.psx, center: [...pixels.slice(center,center+4)], fov: cam.fov, aspect: cam.aspect,
+        camera: cam.position.toArray(), gl: gl.getError(),
+      }))
+    }
+    return (right - left + 1) / (top - bottom + 1)
+  }
+  const yaw = []
+  for (const psx of [false, true]) {
+    vp.pipeline.configure({ ...rendererPreset('forward'), ao: 0, bloom: 0, tonemap: 'lineal', psx, psxSnap: 0, psxAffine: false })
+    const projection = cam.projectionMatrix.clone()
+    const center = readSphere(0)
+    const edge = readSphere(THREE.MathUtils.degToRad(36))
+    check((psx ? 'PSX' : 'Forward+') + ' reproduce el ensanchamiento lateral con proyección, FOV y malla constantes',
+      center > .88 && center < 1.12 && edge > center * 1.12 && cam.projectionMatrix.equals(projection) && sphere.scale.x === 1)
+    yaw.push({ psx, center, edge })
+  }
+
+  vp.playing = false
+  cam.rotation.y = 0
+  sphere.material.color.set('#64748b')
+  const samplePsx = () => {
+    renderer.setRenderTarget(null)
+    renderer.setClearColor(renderer.getClearColor(new THREE.Color()), renderer.getClearAlpha())
+    const screenClear = [...gl.getParameter(gl.COLOR_CLEAR_VALUE)]
+    const started = performance.now()
+    vp.pipeline.draw()
+    const cpuSubmitMs = performance.now() - started
+    const { width, height } = renderer.domElement
+    const pixels = new Uint8Array(width * height * 4)
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
+    const sample = (x, y) => {
+      const i = (Math.floor(height * y) * width + Math.floor(width * x)) * 4
+      return [...pixels.subarray(i, i + 3)]
+    }
+    return { colors: [...sample(0.2, 0.2), ...sample(0.5, 0.5)], pixels, width, height, screenClear, cpuSubmitMs,
+      resident: {...renderer.info.memory}, calls: renderer.info.render.calls }
+  }
+  const inspectOutline = (before, during, after) => {
+    const {width, height} = before
+    cam.updateMatrixWorld(true)
+    sphere.updateWorldMatrix(true, false)
+    const bounds = new THREE.Box3().setFromObject(sphere)
+    let left = width, right = 0, bottom = height, top = 0
+    for (const x of [bounds.min.x,bounds.max.x]) for (const y of [bounds.min.y,bounds.max.y]) for (const z of [bounds.min.z,bounds.max.z]) {
+      const p = new THREE.Vector3(x,y,z).project(cam)
+      const px = (p.x+1)*width/2, py = (p.y+1)*height/2
+      left = Math.min(left,px); right = Math.max(right,px)
+      bottom = Math.min(bottom,py); top = Math.max(top,py)
+    }
+    // OutlinePass reduce la máscara y difumina el borde a resolución interna.
+    const margin = Math.ceil((look.editorOutlineCfg.width * 2 + 8) * Math.max(width/look.psxW,height/look.psxH))
+    const inside = (x,y) => x >= left-margin && x <= right+margin && y >= bottom-margin && y <= top+margin
+    let changedOutside=0, changedNear=0, changedAfter=0, maxOutsideDelta=0
+    for (let y=0;y<height;y++) for (let x=0;x<width;x++) {
+      const i=(y*width+x)*4
+      const delta=Math.max(Math.abs(before.pixels[i]-during.pixels[i]),Math.abs(before.pixels[i+1]-during.pixels[i+1]),Math.abs(before.pixels[i+2]-during.pixels[i+2]))
+      const restored=Math.max(Math.abs(before.pixels[i]-after.pixels[i]),Math.abs(before.pixels[i+1]-after.pixels[i+1]),Math.abs(before.pixels[i+2]-after.pixels[i+2]))
+      if (restored>2) changedAfter++
+      if (inside(x,y)) { if(delta>2) changedNear++ }
+      else { maxOutsideDelta=Math.max(maxOutsideDelta,delta); if(delta>2) changedOutside++ }
+    }
+    const exteriorSample=!inside(Math.floor(width*.2),Math.floor(height*.2))
+    const centerSample=width*.5>left && width*.5<right && height*.5>bottom && height*.5<top
+    return {bounds:{left,right,bottom,top,margin},exteriorSample,centerSample,changedOutside,changedNear,changedAfter,maxOutsideDelta}
+  }
+  const sameColors = (a, b) => a.every((channel, i) => Math.abs(channel - b[i]) <= 2)
+  const psxModes = [
+    ['Compatibility', rendererPreset('compat')],
+    ['Realista Bajo', { ...rendererPreset('mobile'), profile: 'bajo', tonemap: 'lineal', exposure: 0.65 }],
+    ['Forward+', { ...rendererPreset('forward'), ao: 0, bloom: 0, tonemap: 'lineal', exposure: 0.65 }],
+  ]
+  for (const [name, cfg] of psxModes) {
+    vp.pipeline.configure({ ...cfg, psx: true, psxHeight: 240, psxSnap: 0, psxAffine: false })
+    const material = sphere.material, color = material.color.clone()
+    const unselected = samplePsx()
+    look.setEditorOutline([sphere], true)
+    const selected = samplePsx()
+    const outline = !!look.outlinePass?.enabled
+    look.setEditorOutline([], false)
+    const deselected = samplePsx()
+    const spatial = inspectOutline(unselected, selected, deselected)
+    const intact = sphere.material === material && material.color.equals(color)
+    check(`${name} PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar`,
+      outline && intact && spatial.exteriorSample && spatial.centerSample && spatial.changedNear > 0 &&
+      spatial.changedOutside === 0 && spatial.changedAfter === 0 &&
+      sameColors(unselected.colors, selected.colors) && sameColors(unselected.colors, deselected.colors),
+      { unselected:unselected.colors, selected:selected.colors, deselected:deselected.colors, spatial, intact,
+        screenClear:unselected.screenClear, samples:[unselected,selected,deselected].map(({cpuSubmitMs,resident,calls})=>({cpuSubmitMs,resident,calls})) }, false)
+  }
+  const low = { ...psxModes[1][1], psx: true, psxHeight: 240, psxSnap: 0, psxAffine: false }
+  vp.pipeline.configure(low)
+  const dim = samplePsx().colors
+  vp.pipeline.configure({ ...low, exposure: 1.35 })
+  const bright = samplePsx().colors
+  check('PSX aplica la exposición sin selección activa', bright[3] > dim[3] + 15, { dim, bright }, false)
+  check('Sin errores WebGL durante los cambios de render', gl.getError() === gl.NO_ERROR, undefined, false)
+  report.yaw=yaw
+  check('El perfil Bajo conserva tonos y exposición sin gradación; el Inspector refleja las capacidades y preserva los valores',
+    !lowGrade && !lowActive && lowUi.label === 'Baja (Tone Mapping y exposición; sin gradación)' &&
+    lowUi.explanation && lowUi.postDisabled && lowUi.panelDisabled && lowUi.inputsDisabled && lowUi.lutDisabled &&
+    lowUi.toneEnabled && lowUi.exposureEnabled && lowUi.effectsDisabled && lowUi.retained && mediumUi && highUi && retainedOnMedium,
+    {lowGrade,lowActive,lowUi,mediumUi,highUi,retainedOnMedium}, false)
+ } catch (error) {
+  failure = String(error.stack || error)
+} finally {
+  const cleanup=(name,release)=>{try{release()}catch(error){cleanupErrors.push({name,error:String(error.stack||error)})}}
+  cleanup('observer',()=>observer?.unmount())
+  cleanup('settings',()=>app?.unmount())
+  cleanup('toolbar',()=>toolbar?.unmount())
+  cleanup('viewbar',()=>viewbar?.unmount())
+  cleanup('terrain',()=>blank?.dispose())
+  cleanup('surface',()=>{surface?.removeFromParent();surface?.geometry.dispose();surface?.material.dispose()})
+  cleanup('target',()=>target?.dispose())
+  cleanup('sphere',()=>{sphere?.removeFromParent();sphere?.geometry.dispose();sphere?.material.dispose()})
+  cleanup('editor',()=>editor?.dispose())
+  const pass=!failure&&cleanupErrors.length===0&&checks.length===28&&checks.every(item=>item.pass)
+  output.textContent=JSON.stringify({pass,checks,...report,error:failure,cleanupErrors})
+  output.dataset.pass=String(pass)
+}
+</script></body></html>

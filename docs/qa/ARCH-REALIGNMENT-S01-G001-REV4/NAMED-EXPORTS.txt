@@ -1,0 +1,2 @@
+new named-export diagnostics []
+baseline 0 revision 0

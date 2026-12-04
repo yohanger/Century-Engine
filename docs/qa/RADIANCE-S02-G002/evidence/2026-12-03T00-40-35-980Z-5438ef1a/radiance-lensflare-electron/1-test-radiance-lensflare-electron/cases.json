@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "tests": 1,
+    "failed": 0,
+    "passed": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 3241.735536,
+  "cases": [
+    {
+      "name": "Lens Flare mantiene continuidad espacial y preserva estrobo y oclusión",
+      "file": "/tmp/ce_rad/scripts/test-radiance-lensflare-electron.mjs",
+      "line": 6,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3236.36539,
+      "error": null
+    }
+  ]
+}

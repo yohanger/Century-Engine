@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Level defaults preserve essential gameplay permissions
+ok 1 - Level defaults preserve essential gameplay permissions
+  ---
+  duration_ms: 1.29943
+  type: 'test'
+  ...
+# Subtest: Level normalization retains numeric limits and fallbacks
+ok 2 - Level normalization retains numeric limits and fallbacks
+  ---
+  duration_ms: 0.216286
+  type: 'test'
+  ...
+# Subtest: Level data survives serialization without weather fields or input mutation
+ok 3 - Level data survives serialization without weather fields or input mutation
+  ---
+  duration_ms: 0.975051
+  type: 'test'
+  ...
+# Subtest: Level name and title alpha preserve presentation rules
+ok 4 - Level name and title alpha preserve presentation rules
+  ---
+  duration_ms: 0.241644
+  type: 'test'
+  ...
+# Subtest: Level settings have no imports and gameplay consumers use their independent authority
+ok 5 - Level settings have no imports and gameplay consumers use their independent authority
+  ---
+  duration_ms: 0.903132
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.858441

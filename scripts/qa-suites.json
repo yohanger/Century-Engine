@@ -1,0 +1,2173 @@
+{
+  "description": "Catálogo de pruebas por área; conserva los grupos históricos y verifica el comportamiento vigente mediante smoke.",
+  "groups": {
+    "postprocess-behavior-unit": {
+      "files": ["scripts/test-post-volume-behavior.mjs"]
+    },
+    "postprocess-authoring-regression": {
+      "files": ["scripts/test-resource-inspector-g001.mjs", "scripts/test-resource-inspector-g002.mjs", "scripts/test-resource-inspector-g003.mjs"]
+    },
+    "postprocess-volume-node": {
+      "files": ["scripts/test-post-s01-g001.mjs", "scripts/test-post-s01-g002.mjs", "scripts/test-post-volume-behavior-integration.mjs", "scripts/test-psx-outline-integrity.mjs"]
+    },
+    "postprocess-volume-electron": {
+      "files": ["scripts/test-postprocess-volume-electron.mjs"]
+    },
+    "scripting-fps-authored": {
+      "files": [
+        "scripts/test-generic-gameplay-input-lifecycle.mjs",
+        "scripts/test-generic-gameplay-fps-node.mjs",
+        "scripts/test-fps-authored-player-electron.mjs"
+      ]
+    },
+    "scripting-code-document": {
+      "files": [
+        "scripts/test-code-document-integrity-electron.mjs",
+        "scripts/test-script-editor-core-s06-corr004-electron.mjs"
+      ]
+    },
+    "scripting-code-tabs": {
+      "files": [
+        "scripts/test-code-tabs-persistence-electron.mjs"
+      ]
+    },
+    "scripting-typed-analysis": {
+      "files": [
+        "scripts/test-typed-node-api-scripting.mjs",
+        "scripts/test-typed-node-api-context.mjs"
+      ]
+    },
+    "scripting-typed-typescript": {
+      "files": [
+        "scripts/test-typed-node-api-typescript.mjs",
+        "scripts/test-fps-native-player-s16-g003-corr001-node-owner-types.mjs"
+      ]
+    },
+    "scripting-typed-runtime": {
+      "files": [
+        "scripts/test-typed-node-api-runtime.mjs",
+        "scripts/test-generic-gameplay-character-jolt.mjs",
+        "scripts/test-node-script-s05-g001.mjs",
+        "scripts/test-node-script-lifecycle-dispatch-corr-g001.mjs",
+        "scripts/test-node-area-signal-bridge-s05-g001.mjs",
+        "scripts/test-node-custom-signals-s04-g001.mjs",
+        "scripts/test-node-signals-native-catalog-s01-g001.mjs",
+        "scripts/test-node-signals-audio-s02-g001.mjs",
+        "scripts/test-camera-shake-s01-g001.mjs"
+      ]
+    },
+    "scripting-typed-historical": {
+      "files": [
+        "scripts/test-script-intellisense-jsdoc-s06-g001-integral.mjs",
+        "scripts/test-script-intellisense-jsdoc-s06-corr001.mjs",
+        "scripts/test-script-intellisense-jsdoc-s06-corr002.mjs",
+        "scripts/test-script-intellisense-jsdoc-s06-corr003.mjs",
+        "scripts/test-documentation-api-s01-g001.mjs",
+        "scripts/test-vscode-project-workspace-s01-g001.mjs",
+        "scripts/test-script-editables-s01-g001.mjs",
+        "scripts/test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab.mjs",
+        "scripts/test-architecture-realignment-world-settings.mjs",
+        "scripts/test-resource-inspector-g003.mjs",
+        "scripts/test-script-editor-core-s06-corr004.mjs",
+        "scripts/test-century-code-professional-workspace.mjs",
+        "scripts/test-code-workspace-integration.mjs"
+      ]
+    },
+    "scripting-typed-electron": {
+      "files": [
+        "scripts/test-script-intellisense-jsdoc-s06-g001-integral-electron.mjs",
+        "scripts/test-vscode-extension-integration-s03-g001-electron.mjs",
+        "scripts/test-documentation-api-s01-g001-electron.mjs",
+        "scripts/test-node-multiscript-electron-s01-g002.mjs"
+      ]
+    },
+    "generic-gameplay-physics-node": {
+      "files": [
+        "scripts/test-node-character-area-s04-g001.mjs",
+        "scripts/test-architecture-realignment-gamemode.mjs",
+        "scripts/test-timeline-universal-animation-s13-g008-g001-corr003-collision-shapes.mjs"
+      ]
+    },
+    "generic-gameplay-database-node": {
+      "files": [
+        "scripts/test-generic-gameplay-database.mjs",
+        "scripts/test-generic-gameplay-instance-save.mjs"
+      ]
+    },
+    "generic-gameplay-character-jolt": {
+      "files": [
+        "scripts/test-generic-gameplay-character-jolt.mjs",
+        "scripts/test-player-crouch.mjs"
+      ]
+    },
+    "generic-gameplay-world-jolt": {
+      "files": [
+        "scripts/test-runtime-jolt-wasm-real-corr-g001.mjs"
+      ]
+    },
+    "generic-gameplay-electron": {
+      "files": [
+        "scripts/test-generic-gameplay-electron.mjs"
+      ]
+    },
+    "generic-gameplay-qa-node": {
+      "files": [
+        "scripts/test-qa-fixture-groups.mjs",
+        "scripts/test-qa-consolidated-profile.mjs"
+      ]
+    },
+    "generic-gameplay-historical-node": {
+      "files": [
+        "scripts/test-architecture-realignment-level-settings.mjs",
+        "scripts/test-architecture-realignment-world-settings.mjs",
+        "scripts/test-architecture-realignment-responsibility-integrity.mjs"
+      ]
+    },
+    "generic-gameplay-inspector-history-node": {
+      "files": [
+        "scripts/test-resource-inspector-g003.mjs"
+      ]
+    },
+    "generic-gameplay-input-node": {
+      "files": [
+        "scripts/test-generic-gameplay-input-lifecycle.mjs",
+        "scripts/test-camera-shake-s01-g001.mjs",
+        "scripts/test-generic-gameplay-fps-node.mjs"
+      ]
+    },
+    "resource-creation-node": {
+      "files": [
+        "scripts/test-resource-creation-activation-separation.mjs"
+      ]
+    },
+    "resource-creation-electron": {
+      "files": [
+        "scripts/test-resource-creation-activation-electron.mjs"
+      ]
+    },
+    "resource-creation-timeline-electron": {
+      "files": [
+        "scripts/test-timeline-library-assets-s06-g001-electron.mjs"
+      ]
+    },
+    "resource-creation-timeline-node": {
+      "files": [
+        "scripts/test-timeline-library-assets-s06-g001.mjs"
+      ]
+    },
+    "native-tool-window-node": {
+      "files": [
+        "scripts/test-native-dock-universal.mjs",
+        "scripts/test-native-docking-restoration.mjs",
+        "scripts/test-docking-dom-lifecycle-integrity.mjs",
+        "scripts/test-century-code-native-drag-docking-corr003.mjs",
+        "scripts/test-dock-detach-points.mjs"
+      ]
+    },
+    "native-tool-window-electron": {
+      "files": [
+        "scripts/test-native-tool-window-lifecycle-electron.mjs"
+      ]
+    },
+    "architecture-realignment-level-settings": {
+      "files": [
+        "scripts/test-architecture-realignment-level-settings.mjs"
+      ]
+    },
+    "architecture-realignment-environment-removal": {
+      "files": [
+        "scripts/test-architecture-realignment-level-settings.mjs",
+        "scripts/test-architecture-realignment-environment-removal.mjs"
+      ]
+    },
+    "radiance-integration": {
+      "files": [
+        "scripts/test-radiance-integration.mjs"
+      ]
+    },
+    "radiance-integration-electron": {
+      "files": [
+        "scripts/test-radiance-integration-electron.mjs"
+      ]
+    },
+    "radiance-lensflare-electron": {
+      "files": ["scripts/test-radiance-lensflare-electron.mjs"]
+    },
+    "three-context-ownership-patch": {
+      "files": [
+        "scripts/test-three-context-ownership-patch.mjs",
+        "scripts/test-three-addon-ownership.mjs"
+      ]
+    },
+    "three-context-ownership-electron": {
+      "files": [
+        "scripts/test-three-context-ownership-electron.mjs"
+      ]
+    },
+    "native-docking-restoration": {
+      "files": [
+        "scripts/test-native-docking-restoration.mjs",
+        "scripts/test-dock-detach-points.mjs",
+        "scripts/test-native-dock-universal.mjs",
+        "scripts/test-docking-dom-lifecycle-integrity.mjs"
+      ]
+    },
+    "native-docking-restoration-electron": {
+      "files": [
+        "scripts/test-native-docking-restoration-electron.mjs"
+      ]
+    },
+    "asset-iconography-toolbar": {
+      "files": [
+        "scripts/test-asset-iconography-toolbar.mjs"
+      ]
+    },
+    "asset-iconography-toolbar-electron": {
+      "files": [
+        "scripts/test-asset-iconography-toolbar-electron.mjs"
+      ]
+    },
+    "mesh-modal-pointer-authority": {
+      "files": [
+        "scripts/test-mesh-modal-pointer-authority.mjs"
+      ]
+    },
+    "mesh-modal-pointer-authority-electron": {
+      "files": [
+        "scripts/test-mesh-modal-pointer-authority-electron.mjs"
+      ]
+    },
+    "psx-temporal": {
+      "files": [
+        "scripts/test-psx-temporal.mjs"
+      ]
+    },
+    "psx-temporal-electron": {
+      "files": [
+        "scripts/test-psx-temporal-electron.mjs"
+      ]
+    },
+    "integral-pointer-recovery": {
+      "files": [
+        "scripts/test-integral-pointer-recovery.mjs",
+        "scripts/test-editor-continuous-grab-corr-g001.mjs",
+        "scripts/test-editor-camera-continuous-grab-g001.mjs",
+        "scripts/test-editor-pointer-capture-authority.mjs",
+        "scripts/test-selection-independent-fly-navigation.mjs",
+        "scripts/test-editor-numeric-pointer-integrity.mjs"
+      ]
+    },
+    "integral-pointer-recovery-electron": {
+      "files": [
+        "scripts/test-integral-pointer-recovery-electron.mjs",
+        "scripts/test-selection-independent-fly-navigation-electron.mjs",
+        "scripts/test-editor-continuous-grab-electron-corr-g001.mjs",
+        "scripts/test-editor-camera-continuous-grab-electron-g001.mjs"
+      ]
+    },
+    "camera-aligned-placement": {
+      "files": [
+        "scripts/test-camera-aligned-placement.mjs",
+        "scripts/test-scene-clipboard-g001.mjs"
+      ]
+    },
+    "camera-aligned-placement-electron": {
+      "files": [
+        "scripts/test-camera-aligned-placement-electron.mjs"
+      ]
+    },
+    "documentation-api": {
+      "files": [
+        "scripts/test-documentation-api-s01-g001.mjs",
+        "scripts/test-docs-web-g001.mjs",
+        "scripts/test-vcs-docs-g001.mjs"
+      ]
+    },
+    "documentation-api-electron": {
+      "files": [
+        "scripts/test-documentation-api-s01-g001-electron.mjs"
+      ]
+    },
+    "preferences-section-alignment": {
+      "files": [
+        "scripts/test-preferences-section-alignment.mjs"
+      ]
+    },
+    "preferences-section-alignment-electron": {
+      "files": [
+        "scripts/test-preferences-section-alignment-electron.mjs"
+      ]
+    },
+    "docking-dom-lifecycle-integrity": {
+      "files": [
+        "scripts/test-docking-dom-lifecycle-integrity.mjs"
+      ]
+    },
+    "docking-dom-lifecycle-integrity-electron": {
+      "files": [
+        "scripts/test-docking-dom-lifecycle-integrity-electron.mjs"
+      ]
+    },
+    "editor-pointer-capture-authority": {
+      "files": [
+        "scripts/test-editor-pointer-capture-authority.mjs"
+      ]
+    },
+    "editor-pointer-capture-authority-electron": {
+      "files": [
+        "scripts/test-selection-independent-fly-navigation-electron.mjs"
+      ]
+    },
+    "numeric-display-precision": {
+      "files": [
+        "scripts/test-editor-numeric-field-commit.mjs",
+        "scripts/test-mesh-transform-numeric-g001.mjs",
+        "scripts/test-node-inspector-professional-ux.mjs"
+      ]
+    },
+    "selection-independent-fly-navigation": {
+      "files": [
+        "scripts/test-selection-independent-fly-navigation.mjs"
+      ]
+    },
+    "selection-independent-fly-navigation-electron": {
+      "files": [
+        "scripts/test-selection-independent-fly-navigation-electron.mjs"
+      ]
+    },
+    "numeric-display-precision-electron": {
+      "files": [
+        "scripts/test-numeric-display-precision-electron.mjs"
+      ]
+    },
+    "history-scene-graph-synchronization": {
+      "files": [
+        "scripts/test-history-scene-graph-synchronization.mjs"
+      ]
+    },
+    "undo-context-and-mouse-sensitivity": {
+      "files": [
+        "scripts/test-undo-context-and-mouse-sensitivity.mjs"
+      ]
+    },
+    "editor-mouse-sensitivity-config": {
+      "files": [
+        "scripts/test-editor-mouse-sensitivity-config.mjs"
+      ]
+    },
+    "undo-context-and-mouse-sensitivity-electron": {
+      "files": [
+        "scripts/test-undo-context-and-mouse-sensitivity-electron.mjs"
+      ]
+    },
+    "editor-workspace-session": {
+      "files": [
+        "scripts/test-editor-workspace-session.mjs"
+      ]
+    },
+    "editor-workspace-session-electron": {
+      "files": [
+        "scripts/test-editor-workspace-session-electron.mjs"
+      ]
+    },
+    "node-inspector-professional-ux": {
+      "files": [
+        "scripts/test-node-inspector-professional-ux.mjs"
+      ]
+    },
+    "toolbar-build-popup-electron": {
+      "files": [
+        "scripts/test-toolbar-build-popup-electron.mjs"
+      ]
+    },
+    "node-inspector-professional-ux-electron": {
+      "files": [
+        "scripts/test-node-inspector-professional-ux-electron.mjs"
+      ]
+    },
+    "scene-fixture-diagnostics": {
+      "files": [
+        "scripts/test-scene-fixture-diagnostics.mjs",
+        "scripts/test-qa-http-transport.mjs"
+      ]
+    },
+    "scene-inspector-professional-ux": {
+      "files": [
+        "scripts/test-scene-inspector-professional-ux.mjs"
+      ]
+    },
+    "scene-inspector-professional-ux-electron": {
+      "files": [
+        "scripts/test-scene-inspector-professional-ux-electron.mjs"
+      ]
+    },
+    "edit-mesh-inspector-ux": {
+      "files": [
+        "scripts/test-edit-mesh-inspector-ux.mjs"
+      ]
+    },
+    "edit-mesh-inspector-ux-electron": {
+      "files": [
+        "scripts/test-edit-mesh-inspector-ux-electron.mjs"
+      ]
+    },
+    "gizmo-axis-pivot-integrity": {
+      "files": [
+        "scripts/test-gizmo-axis-pivot-integrity.mjs"
+      ]
+    },
+    "gizmo-axis-pivot-integrity-electron": {
+      "files": [
+        "scripts/test-gizmo-axis-pivot-integrity-electron.mjs"
+      ]
+    },
+    "material-editor-unified-electron": {
+      "files": [
+        "scripts/test-material-editor-unified-electron.mjs"
+      ]
+    },
+    "asset-inspector-integrity": {
+      "files": [
+        "scripts/test-asset-inspector-integrity.mjs",
+        "scripts/test-texture-import-settings.mjs",
+        "scripts/test-sprite3d-pivot-g001.mjs"
+      ]
+    },
+    "asset-inspector-integrity-electron": {
+      "files": [
+        "scripts/test-asset-inspector-integrity-electron.mjs"
+      ]
+    },
+    "road-material-regression": {
+      "files": [
+        "scripts/test-road-material-s01-g001.mjs",
+        "scripts/test-road-material-s02-g001.mjs"
+      ]
+    },
+    "material-editor-refinement": {
+      "files": [
+        "scripts/test-material-editor-refinement.mjs",
+        "scripts/test-material-uv-transform.mjs"
+      ]
+    },
+    "model-material-inspector-ux": {
+      "files": [
+        "scripts/test-model-material-inspector-ux.mjs"
+      ]
+    },
+    "model-material-inspector-ux-electron": {
+      "files": [
+        "scripts/test-model-material-inspector-ux-electron.mjs"
+      ]
+    },
+    "move-to-collection-group": {
+      "files": [
+        "scripts/test-move-to-collection-group.mjs"
+      ]
+    },
+    "move-to-collection-group-electron": {
+      "files": [
+        "scripts/test-move-to-collection-group-electron.mjs"
+      ]
+    },
+    "hierarchical-viewport-selection": {
+      "files": [
+        "scripts/test-hierarchical-viewport-selection.mjs"
+      ]
+    },
+    "mesh-local-view": {
+      "files": [
+        "scripts/test-mesh-local-view.mjs"
+      ]
+    },
+    "escape-property-focus": {
+      "files": [
+        "scripts/test-editor-escape-property-focus.mjs",
+        "scripts/test-editor-property-readability-s01-g001.mjs",
+        "scripts/test-script-editor-godot-ux-s04-g001-integral.mjs",
+        "scripts/test-mesh-edit-modal-transform-corr-g001.mjs",
+        "scripts/test-timeline-library-picker-ux-s12-g005.mjs"
+      ]
+    },
+    "box-fit": {
+      "files": [
+        "scripts/test-collision-box-fit-g001.mjs",
+        "scripts/test-box-fit-integration-g001.mjs",
+        "scripts/test-box-fit-scene-g001.mjs"
+      ]
+    },
+    "trimesh": {
+      "files": [
+        "scripts/test-node-trimesh-g001.mjs",
+        "scripts/test-node-physics-s02-g001.mjs",
+        "scripts/test-node-physics-runtime-s03-g001.mjs"
+      ]
+    },
+    "vcs": {
+      "files": [
+        "scripts/test-vcs-s01-g001.mjs",
+        "scripts/test-vcs-s02-g001.mjs",
+        "scripts/test-vcs-s03-g001.mjs",
+        "scripts/test-vcs-s04-g001.mjs",
+        "scripts/test-vcs-s04-https.mjs"
+      ]
+    },
+    "mesh-topology": {
+      "files": [
+        "scripts/test-mesh-parametric-topology.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs"
+      ]
+    },
+    "mesh-loopcut-selection": {
+      "files": [
+        "scripts/test-mesh-loopcut-selection-integrity.mjs",
+        "scripts/test-mesh-parametric-topology.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "bevel-vertex": {
+      "files": [
+        "scripts/test-mesh-bevel-vertex-corr-g001.mjs"
+      ]
+    },
+    "snap-shift": {
+      "files": [
+        "scripts/test-editor-snap-shift-g001.mjs"
+      ]
+    },
+    "viewbar-ux": {
+      "files": [
+        "scripts/test-editor-viewbar-ux-g001.mjs"
+      ]
+    },
+    "liquid-hydrology": {
+      "files": [
+        "scripts/test-liquid-hydrology-s06-g001.mjs",
+        "scripts/test-water-s01.mjs",
+        "scripts/test-water-s02.mjs",
+        "scripts/test-water-s03.mjs",
+        "scripts/test-water-s03-corr001.mjs",
+        "scripts/test-water-s04.mjs",
+        "scripts/test-liquid-arch-s05-g001.mjs",
+        "scripts/test-render-pipe-s01.mjs"
+      ]
+    },
+    "liquid-arch": {
+      "files": [
+        "scripts/test-liquid-arch-s05-g001.mjs",
+        "scripts/test-water-s01.mjs",
+        "scripts/test-water-s02.mjs",
+        "scripts/test-water-s03.mjs",
+        "scripts/test-water-s03-corr001.mjs",
+        "scripts/test-water-s04.mjs"
+      ]
+    },
+    "uniform-scale": {
+      "files": [
+        "scripts/test-transform-uniform-scale-s04-g001.mjs"
+      ]
+    },
+    "editmode-ux": {
+      "files": [
+        "scripts/test-editor-editmode-ux-s02-g002.mjs",
+        "scripts/test-editor-viewbar-ux-g001.mjs"
+      ]
+    },
+    "assets-slot-dnd": {
+      "files": [
+        "scripts/test-assets-slot-dnd-s01-g001.mjs",
+        "scripts/test-assets-slot-dnd-s01-g002.mjs",
+        "scripts/test-assets-slot-dnd-s01-g003.mjs",
+        "scripts/test-assets-slot-dnd-s01-g004.mjs"
+      ]
+    },
+    "ui-designer-ux": {
+      "files": [
+        "scripts/test-ui-designer-ux-s03-g001.mjs",
+        "scripts/test-assets-slot-dnd-s01-g003.mjs"
+      ]
+    },
+    "liquid-rainflow": {
+      "files": [
+        "scripts/test-liquid-rainflow-s07-g001.mjs",
+        "scripts/test-liquid-hydrology-s06-g001.mjs",
+        "scripts/test-water-s01.mjs",
+        "scripts/test-water-s02.mjs",
+        "scripts/test-water-s03.mjs",
+        "scripts/test-water-s03-corr001.mjs",
+        "scripts/test-water-s04.mjs",
+        "scripts/test-liquid-arch-s05-g001.mjs",
+        "scripts/test-render-pipe-s01.mjs"
+      ]
+    },
+    "liquid-waterbody-coupling": {
+      "files": [
+        "scripts/test-liquid-waterbody-coupling-s09-g001.mjs",
+        "scripts/test-liquid-rainflow-s07-g001.mjs",
+        "scripts/test-liquid-hydrology-s06-g001.mjs",
+        "scripts/test-liquid-arch-s05-g001.mjs",
+        "scripts/test-water-s01.mjs",
+        "scripts/test-water-s02.mjs",
+        "scripts/test-water-s03.mjs",
+        "scripts/test-water-s03-corr001.mjs",
+        "scripts/test-water-s04.mjs",
+        "scripts/test-render-pipe-s01.mjs",
+        "scripts/test-node-physics-s02-g001.mjs",
+        "scripts/test-node-physics-runtime-s03-g001.mjs",
+        "scripts/test-audio-s01.mjs",
+        "scripts/test-audio-s02.mjs",
+        "scripts/test-audio-s02-corr001.mjs"
+      ]
+    },
+    "liquid-containers": {
+      "files": [
+        "scripts/test-liquid-containers-s10-g001.mjs",
+        "scripts/test-liquid-waterbody-coupling-s09-g001.mjs",
+        "scripts/test-liquid-rainflow-s07-g001.mjs",
+        "scripts/test-liquid-hydrology-s06-g001.mjs",
+        "scripts/test-liquid-arch-s05-g001.mjs",
+        "scripts/test-water-s01.mjs",
+        "scripts/test-water-s02.mjs",
+        "scripts/test-water-s03.mjs",
+        "scripts/test-water-s03-corr001.mjs",
+        "scripts/test-water-s04.mjs",
+        "scripts/test-render-pipe-s01.mjs",
+        "scripts/test-node-physics-s02-g001.mjs",
+        "scripts/test-node-physics-runtime-s03-g001.mjs",
+        "scripts/test-audio-s01.mjs",
+        "scripts/test-audio-s02.mjs",
+        "scripts/test-audio-s02-corr001.mjs"
+      ]
+    },
+    "weather-lightning-world": {
+      "files": [
+        "scripts/test-liquid-containers-s10-g001.mjs",
+        "scripts/test-liquid-waterbody-coupling-s09-g001.mjs",
+        "scripts/test-liquid-rainflow-s07-g001.mjs",
+        "scripts/test-liquid-hydrology-s06-g001.mjs",
+        "scripts/test-liquid-arch-s05-g001.mjs",
+        "scripts/test-water-s01.mjs",
+        "scripts/test-water-s02.mjs",
+        "scripts/test-water-s03.mjs",
+        "scripts/test-water-s03-corr001.mjs",
+        "scripts/test-water-s04.mjs",
+        "scripts/test-render-pipe-s01.mjs",
+        "scripts/test-node-physics-s02-g001.mjs",
+        "scripts/test-node-physics-runtime-s03-g001.mjs",
+        "scripts/test-audio-s01.mjs",
+        "scripts/test-audio-s02.mjs",
+        "scripts/test-audio-s02-corr001.mjs"
+      ]
+    },
+    "viewbar-render-selector": {
+      "files": [
+        "scripts/test-editor-viewbar-render-selector-corr-g001.mjs",
+        "scripts/test-editor-viewbar-ux-g001.mjs",
+        "scripts/test-scene-inspector-s01-g001.mjs",
+        "scripts/test-camera-fov-horizontal-g001.mjs",
+        "scripts/test-editor-snap-shift-g001.mjs",
+        "scripts/test-assets-slot-dnd-s01-g001.mjs",
+        "scripts/test-assets-slot-dnd-s01-g002.mjs",
+        "scripts/test-assets-slot-dnd-s01-g003.mjs",
+        "scripts/test-assets-slot-dnd-s01-g004.mjs"
+      ]
+    },
+    "runtime-jolt-contract": {
+      "files": [
+        "scripts/test-node-physics-runtime-s03-g001.mjs",
+        "scripts/test-node-physics-s02-g001.mjs",
+        "scripts/test-gameplay-physics.mjs",
+        "scripts/test-runtime-jolt-play-corr-g001.mjs"
+      ]
+    },
+    "viewbar-nav-device": {
+      "files": [
+        "scripts/test-editor-viewbar-nav-device-corr-g001.mjs",
+        "scripts/test-editor-viewbar-render-selector-corr-g001.mjs",
+        "scripts/test-editor-viewbar-ux-g001.mjs",
+        "scripts/test-scene-inspector-s01-g001.mjs",
+        "scripts/test-camera-fov-horizontal-g001.mjs",
+        "scripts/test-editor-snap-shift-g001.mjs",
+        "scripts/test-assets-slot-dnd-s01-g001.mjs",
+        "scripts/test-assets-slot-dnd-s01-g002.mjs",
+        "scripts/test-assets-slot-dnd-s01-g003.mjs",
+        "scripts/test-assets-slot-dnd-s01-g004.mjs",
+        "scripts/test-editor-editmode-ux-s02-g002.mjs"
+      ]
+    },
+    "editor-hub-feedback": {
+      "files": [
+        "scripts/test-editor-hub-feedback-corr-g001.mjs",
+        "scripts/test-editor-hub-s02-g001.mjs",
+        "scripts/test-editor-hub-polish-g001.mjs",
+        "scripts/test-hub-templates-s01-g001.mjs",
+        "scripts/test-hub-templates-s01-g001-corr-001.mjs",
+        "scripts/test-project-safe.mjs"
+      ]
+    },
+    "vfx-inspector": {
+      "files": [
+        "scripts/test-vfx-inspector-s01-g001.mjs",
+        "scripts/test-vfx-editor-s03-g001.mjs",
+        "scripts/test-vfx-simulation-s02-g001.mjs",
+        "scripts/test-vfx-node-s02-g002.mjs",
+        "scripts/test-assets-slot-dnd-s01-g004.mjs",
+        "scripts/test-resource-inspector-g001.mjs",
+        "scripts/test-resource-inspector-g002.mjs",
+        "scripts/test-resource-inspector-g003.mjs",
+        "scripts/test-scene-inspector-s01-g001.mjs"
+      ]
+    },
+    "vfx-inspector:ui": {
+      "files": [
+        "scripts/test-vfx-ui-s03-g001.mjs"
+      ]
+    },
+    "vfx-inspector:full": {
+      "steps": [
+        {
+          "group": "vfx-inspector"
+        },
+        {
+          "files": [
+            "scripts/test-vfx-resource-s01-g001.mjs",
+            "scripts/test-vfx-player-s02-g002.mjs"
+          ]
+        },
+        {
+          "group": "vfx-inspector:ui"
+        }
+      ]
+    },
+    "editor-gizmos": {
+      "files": [
+        "scripts/test-editor-gizmo-independent-visibility.mjs",
+        "scripts/test-editor-ux-hub-gizmos-g001.mjs",
+        "scripts/test-editor-ux-s01-g002.mjs",
+        "scripts/test-physics-gizmo-s01-g001.mjs"
+      ]
+    },
+    "smoke": {
+      "files": [
+        "scripts/test-tooling-s00-g001-electron-and-scripts.mjs",
+        "scripts/test-water-legacy-restoration.mjs"
+      ]
+    },
+    "fluids": {
+      "files": [
+        "scripts/test-fluid-module.mjs",
+        "scripts/test-water-empty-domain.mjs",
+        "scripts/test-water-native-s01-g001.mjs",
+        "scripts/test-water-s01.mjs",
+        "scripts/test-water-s02.mjs",
+        "scripts/test-water-s03.mjs",
+        "scripts/test-water-s03-corr001.mjs",
+        "scripts/test-water-s04.mjs",
+        "scripts/test-liquid-arch-s05-g001.mjs",
+        "scripts/test-liquid-hydrology-s06-g001.mjs",
+        "scripts/test-liquid-rainflow-s07-g001.mjs",
+        "scripts/test-liquid-waterbody-coupling-s09-g001.mjs",
+        "scripts/test-liquid-containers-s10-g001.mjs",
+        "scripts/test-node-physics-runtime-s03-g001.mjs",
+        "scripts/test-runtime-jolt-wasm-real-corr-g001.mjs",
+        "scripts/test-fluid-props.mjs"
+      ]
+    },
+    "water-visibility-electron": {
+      "files": [
+        "scripts/test-water-empty-domain-electron.mjs"
+      ]
+    },
+    "fluid-integration": {
+      "files": [
+        "scripts/test-fluid-props.mjs",
+        "scripts/test-fluid-integration-electron.mjs",
+        "scripts/test-water-empty-domain-electron.mjs"
+      ]
+    },
+    "render-diagnostics": {
+      "steps": [
+        {
+          "files": [
+            "scripts/test-render-diagnostics-reduction-regression.mjs",
+            "scripts/test-shader-source-metrics-corr001.mjs",
+            "scripts/test-lod-projected-error.mjs",
+            "scripts/test-trianghor-s17-g003-corr003.mjs",
+            "scripts/test-performance-s17-g001-profiler-contract.mjs",
+            "scripts/test-performance-s17-g003-ao-g001-cost-diagnosis.mjs",
+            "scripts/test-performance-s17-g003-ao-g002-optimization.mjs",
+            "scripts/test-performance-s17-g003-ao-g003-composite-scene-diagnosis.mjs",
+            "scripts/test-performance-s17-g003-ao-g004-composite-optimization.mjs",
+            "scripts/test-performance-s17-g003-corr001.mjs",
+            "scripts/test-performance-s17-g003-corr002-viewport-ux.mjs",
+            "scripts/test-performance-s17-g003-diagnostics.mjs",
+            "scripts/test-performance-s17-g003-integral.mjs",
+            "scripts/test-editor-viewmodes-s01-g001.mjs"
+          ]
+        },
+        {
+          "files": [
+            "scripts/test-editor-viewmodes-electron-s01-g001.mjs"
+          ]
+        },
+        {
+          "files": [
+            "scripts/test-render-diagnostics-reduction-electron.mjs"
+          ]
+        }
+      ]
+    },
+    "performance-controller": {
+      "steps": [
+        {
+          "files": [
+            "scripts/test-performance-controller.mjs"
+          ]
+        },
+        {
+          "files": [
+            "scripts/test-performance-controller-electron.mjs"
+          ]
+        }
+      ]
+    },
+    "editor-player-visual-parity": {
+      "files": [
+        "scripts/test-player-scene-visual-parity.mjs"
+      ]
+    },
+    "editor-console-input": {
+      "files": [
+        "scripts/test-editor-console-input.mjs",
+        "scripts/test-editor-continuous-grab-corr-g001.mjs"
+      ]
+    },
+    "editor-stairs": {
+      "files": [
+        "scripts/test-stairs-inspector-access.mjs",
+        "scripts/test-stairs-param-g001.mjs",
+        "scripts/test-stairs-curve-g001.mjs",
+        "scripts/test-stairs-sides-g001.mjs",
+        "scripts/test-stairs-integration-qa-g001.mjs",
+        "scripts/test-inspector-primitives-ux-s01-g001.mjs",
+        "scripts/test-inspector-global-folding-s13-g002.mjs"
+      ]
+    },
+    "trimesh-integrity": {
+      "files": [
+        "scripts/test-trimesh-reference-integrity.mjs",
+        "scripts/test-scene-clipboard-g001.mjs"
+      ]
+    },
+    "mesh-editor-stability": {
+      "files": [
+        "scripts/test-mesh-editor-console-correction.mjs",
+        "scripts/test-mesh-parametric-topology.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-mesh-integration-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "mesh-loopcut-region": {
+      "files": [
+        "scripts/test-mesh-loopcut-region-coverage.mjs",
+        "scripts/test-mesh-loopcut-selection-integrity.mjs",
+        "scripts/test-mesh-parametric-topology.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "mesh-loopcut-blender": {
+      "files": [
+        "scripts/test-mesh-loopcut-blender-topology.mjs",
+        "scripts/test-mesh-loopcut-region-coverage.mjs",
+        "scripts/test-mesh-loopcut-selection-integrity.mjs",
+        "scripts/test-mesh-parametric-topology.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "mesh-merge-faces": {
+      "files": [
+        "scripts/test-mesh-merge-selected-faces.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-mesh-loopcut-blender-topology.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "mesh-merge-runtime-dispatch": {
+      "files": [
+        "scripts/test-mesh-merge-runtime-dispatch.mjs",
+        "scripts/test-mesh-merge-selected-faces.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-mesh-loopcut-blender-topology.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "mesh-face-integrity": {
+      "files": [
+        "scripts/test-mesh-face-picking-and-merge-integrity.mjs",
+        "scripts/test-mesh-merge-runtime-dispatch.mjs",
+        "scripts/test-mesh-merge-selected-faces.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "mesh-topology-cleanup": {
+      "files": [
+        "scripts/test-mesh-topology-cleanup.mjs",
+        "scripts/test-mesh-face-picking-and-merge-integrity.mjs",
+        "scripts/test-mesh-merge-runtime-dispatch.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "csg-subtract-editable": {
+      "files": [
+        "scripts/test-editable-subtract-csg.mjs",
+        "scripts/test-mesh-parametric-topology.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "csg-subtract-geometry-stability": {
+      "files": [
+        "scripts/test-subtract-geometry-lifecycle.mjs",
+        "scripts/test-editable-subtract-csg.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "csg-subtract-live-edit": {
+      "files": [
+        "scripts/test-subtract-live-edit-visibility.mjs",
+        "scripts/test-subtract-geometry-lifecycle.mjs",
+        "scripts/test-editable-subtract-csg.mjs",
+        "scripts/test-mesh-edit-s02-g001.mjs",
+        "scripts/test-trimesh-reference-integrity.mjs"
+      ]
+    },
+    "viewmodes-gizmo-parity": {
+      "files": [
+        "scripts/test-editor-viewmodes-gizmo-parity.mjs",
+        "scripts/test-editor-viewmodes-s01-g001.mjs",
+        "scripts/test-editor-gizmo-independent-visibility.mjs",
+        "scripts/test-performance-s17-g003-corr002-viewport-ux.mjs"
+      ]
+    },
+    "viewport-infinite-grid": {
+      "files": [
+        "scripts/test-editor-infinite-grid.mjs",
+        "scripts/test-editor-viewmodes-gizmo-parity.mjs",
+        "scripts/test-editor-gizmo-independent-visibility.mjs"
+      ]
+    },
+    "viewmodes-trianghor-parity": {
+      "files": [
+        "scripts/test-viewmodes-wireframe-triangles-parity.mjs",
+        "scripts/test-editor-viewmodes-s01-g001.mjs",
+        "scripts/test-editor-viewmodes-gizmo-parity.mjs",
+        "scripts/test-editor-infinite-grid.mjs",
+        "scripts/test-trianghor-s17-g003-corr003.mjs"
+      ]
+    },
+    "trianghor-independent-consumer": {
+      "files": [
+        "scripts/test-century-trianghor-independent-integration.mjs",
+        "scripts/test-trianghor-s17-g003-corr003.mjs",
+        "scripts/test-performance-s17-g003-integral.mjs",
+        "scripts/test-performance-s17-g003-corr001.mjs",
+        "scripts/test-viewmodes-wireframe-triangles-parity.mjs"
+      ]
+    },
+    "subtract-picking-priority": {
+      "files": [
+        "scripts/test-subtract-picking-priority.mjs",
+        "scripts/test-editor-ux-s01-g001.mjs",
+        "scripts/test-editor-ux-s01-g002.mjs",
+        "scripts/test-editable-subtract-csg.mjs"
+      ]
+    },
+    "trianghor-npm-clean-install": {
+      "files": [
+        "scripts/test-century-trianghor-npm-lock.mjs",
+        "scripts/test-century-trianghor-independent-integration.mjs"
+      ]
+    },
+    "multi-inspector-universal-occlusion": {
+      "files": [
+        "scripts/test-multi-inspector-universal-occlusion.mjs",
+        "scripts/test-inspector-global-folding-s13-g002.mjs",
+        "scripts/test-camera-occlusion-s17-g002.mjs"
+      ]
+    },
+    "selection-highlight-multi-visibility": {
+      "files": [
+        "scripts/test-selection-highlight-multi-visibility.mjs",
+        "scripts/test-three-s04-g002.mjs",
+        "scripts/test-transform-global-local-corr-g001.mjs",
+        "scripts/test-editor-ux-s01-g001.mjs",
+        "scripts/test-editor-ux-s01-g002.mjs"
+      ]
+    },
+    "occlusion-bake-bounds-integrity": {
+      "files": [
+        "scripts/test-occlusion-bake-bounds-integrity.mjs",
+        "scripts/test-multi-inspector-universal-occlusion.mjs",
+        "scripts/test-inspector-global-folding-s13-g002.mjs"
+      ]
+    },
+    "multi-inspector-static-qa": {
+      "files": [
+        "scripts/test-multi-inspector-universal-occlusion.mjs",
+        "scripts/test-inspector-global-folding-s13-g002.mjs"
+      ]
+    },
+    "dockable-edit-play-camera-loopcut": {
+      "files": [
+        "scripts/test-viewport-docking-and-camera-loopcut-s02-g001.mjs",
+        "scripts/test-mesh-loopcut-region-coverage.mjs",
+        "scripts/test-mesh-loopcut-blender-topology.mjs",
+        "scripts/test-mesh-loopcut-selection-integrity.mjs"
+      ]
+    },
+    "water-legacy-restoration": {
+      "files": [
+        "scripts/test-water-legacy-restoration.mjs"
+      ]
+    },
+    "editor-numeric-pointer-integrity": {
+      "files": [
+        "scripts/test-editor-numeric-pointer-integrity.mjs",
+        "scripts/test-editor-numeric-field-commit.mjs"
+      ]
+    },
+    "editor-numeric-pointer-integrity-electron": {
+      "files": [
+        "scripts/test-editor-numeric-pointer-integrity-electron.mjs"
+      ]
+    },
+    "architecture-realignment-world-settings": {
+      "files": [
+        "scripts/test-architecture-realignment-world-settings.mjs",
+        "scripts/test-architecture-realignment-responsibility-integrity.mjs",
+        "scripts/test-architecture-realignment-explicit-gamemode.mjs"
+      ]
+    },
+    "architecture-realignment-world-settings-electron": {
+      "files": [
+        "scripts/test-architecture-realignment-responsibility-integrity-electron.mjs"
+      ]
+    },
+    "architecture-realignment-viewport-world": {
+      "files": [
+        "scripts/test-architecture-realignment-viewport-world.mjs",
+        "scripts/test-architecture-realignment-resource-isolation.mjs",
+        "scripts/test-architecture-realignment-geometry-detail.mjs",
+        "scripts/test-editor-ux-s01-g004.mjs"
+      ]
+    },
+    "architecture-realignment-viewport-world-electron": {
+      "files": [
+        "scripts/test-architecture-realignment-viewport-world-electron.mjs"
+      ]
+    },
+    "architecture-realignment-gamemode": {
+      "files": [
+        "scripts/test-architecture-realignment-gamemode.mjs"
+      ]
+    },
+    "editor-startup-readiness": {
+      "files": [
+        "scripts/test-editor-startup-config.mjs"
+      ]
+    },
+    "game-manager-optional-regression": {
+      "files": [
+        "scripts/test-game-manager-g001.mjs"
+      ]
+    },
+    "play-render-corrections-electron": {
+      "files": [
+        "scripts/test-play-render-corrections-electron.mjs"
+      ]
+    },
+    "psx-outline-integrity": {
+      "files": [
+        "scripts/test-psx-outline-integrity.mjs",
+        "scripts/test-selection-highlight-multi-visibility.mjs"
+      ]
+    },
+    "shader-graph-gestures-electron": {
+      "files": [
+        "scripts/test-shader-graph-gestures-electron.mjs"
+      ]
+    },
+    "physics-material-node": {
+      "files": [
+        "scripts/test-physics-material-resource.mjs",
+        "scripts/test-shader-graph-connections.mjs"
+      ]
+    },
+    "physics-material-packages": {
+      "files": [
+        "scripts/test-physics-material-packages.mjs"
+      ]
+    },
+    "material-historical-regression": {
+      "files": [
+        "scripts/test-shader-graph-s02-g001.mjs",
+        "scripts/test-shader-graph-ux-s02-g001.mjs",
+        "scripts/test-shader-graph-ux-s02-g001-corr001.mjs",
+        "scripts/test-shader-graph-ux-s02-g001-corr002.mjs",
+        "scripts/test-material-ux-s01-g001.mjs",
+        "scripts/test-imported-model-materials.mjs"
+      ]
+    },
+    "qa-consolidation-runner": {
+      "files": [
+        "scripts/test-qa-consolidated-profile.mjs"
+      ]
+    },
+    "node-catalog-registry": {
+      "files": [
+        "scripts/test-node-catalog-classification.mjs",
+        "scripts/test-add-menu.mjs",
+        "scripts/test-editor-add-menu-corr-g001.mjs",
+        "scripts/test-editor-addmenu-categories-corr-g001.mjs"
+      ]
+    },
+    "node-catalog-docking": {
+      "files": [
+        "scripts/test-code-workspace-integration.mjs",
+        "scripts/test-century-code-native-drag-docking-corr003.mjs",
+        "scripts/test-native-dock-universal.mjs",
+        "scripts/test-native-docking-restoration.mjs",
+        "scripts/test-docking-dom-lifecycle-integrity.mjs",
+        "scripts/test-viewport-dock-render-recovery.mjs",
+        "scripts/test-editor-docking-s03-g001-integral.mjs"
+      ]
+    },
+    "node-catalog-viewport": {
+      "files": [
+        "scripts/test-node-catalog-viewport-electron.mjs"
+      ]
+    },
+    "node-catalog-menu": {
+      "files": [
+        "scripts/test-editor-addmenu-categories-electron-corr-g001.mjs"
+      ]
+    },
+    "node-catalog-selection": {
+      "files": [
+        "scripts/test-hierarchical-viewport-selection.mjs",
+        "scripts/test-camera-orchestration-s15-g007.mjs"
+      ]
+    },
+    "project-optical-recovery": {
+      "files": [
+        "scripts/test-project-optical-recovery-electron.mjs"
+      ]
+    },
+    "trianghor-mesh-node": {
+      "files": [
+        "scripts/test-trianghor-mesh-consumer.mjs",
+        "scripts/test-century-trianghor-npm-lock.mjs",
+        "scripts/test-century-trianghor-independent-integration.mjs",
+        "scripts/test-trianghor-s17-g003-corr003.mjs"
+      ]
+    },
+    "trianghor-mesh-electron": {
+      "files": [
+        "scripts/test-trianghor-consumer-electron.mjs"
+      ]
+    },
+    "trianghor-mesh-regression": {
+      "files": [
+        "scripts/test-viewmodes-wireframe-triangles-parity.mjs",
+        "scripts/test-imported-model-materials.mjs",
+        "scripts/test-mesh-merge-runtime-dispatch.mjs",
+        "scripts/test-physics-material-resource.mjs",
+        "scripts/test-camera-occlusion-s17-g002.mjs",
+        "scripts/test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab.mjs"
+      ]
+    },
+    "viewmodes-fidelity-electron": {
+      "files": [
+        "scripts/test-viewmodes-material-fidelity-electron.mjs",
+        "scripts/test-editor-viewmodes-electron-s01-g001.mjs"
+      ]
+    },
+    "animation-graph-authoring": {
+      "files": ["scripts/test-animation-graph-authoring.mjs"]
+    },
+    "animation-tree-authority": {
+      "files": ["scripts/test-animation-tree-authority.mjs"]
+    },
+    "animation-tree-core": {
+      "files": [
+        "scripts/test-animation-blend-tree.mjs",
+        "scripts/test-animation-tree-integral.mjs",
+        "scripts/test-event-order.mjs",
+        "scripts/test-event-match.mjs"
+      ]
+    },
+    "animation-tree-electron": {
+      "files": [
+        "scripts/test-animation-tree-electron.mjs"
+      ]
+    },
+    "event-graphic-locomotion": {
+      "files": [
+        "scripts/test-event-graphic-locomotion.mjs"
+      ]
+    },
+    "radiance-work-budget": {
+      "files": [
+        "scripts/test-radiance-work-budget.mjs",
+        "scripts/test-radiance-optical-material.mjs",
+        "scripts/test-radiance-transport-regression.mjs"
+      ]
+    },
+    "radiance-standalone-electron": {
+      "files": ["scripts/test-radiance-standalone-electron.mjs"]
+    },
+    "radiance-batching-history": {
+      "files": ["scripts/test-three-s05.mjs"]
+    },
+    "radiance-parity-node": {
+      "files": [
+        "scripts/test-radiance-parity.mjs"
+      ]
+    },
+    "radiance-volume-edit-electron": {
+      "files": [
+        "scripts/test-radiance-volume-edit-electron.mjs"
+      ]
+    },
+    "radiance-parity-electron": {
+      "files": [
+        "scripts/test-radiance-parity-electron.mjs"
+      ]
+    },
+    "radiance-library-node": {
+      "files": [
+        "scripts/test-radiance-library-regression.mjs"
+      ]
+    },
+    "radiance-library-environment-electron": {
+      "files": [
+        "scripts/test-radiance-library-environment-electron.mjs"
+      ]
+    }
+  },
+  "profiles": {
+    "postprocess-volume": {
+      "name": "postprocess-volume",
+      "tasks": [
+        {"id":"postprocess-behavior-unit","objective":"Modulación pura, rangos, presets y semilla","group":"postprocess-behavior-unit"},
+        {"id":"postprocess-authoring-regression","objective":"Regresión de edición de recursos","group":"postprocess-authoring-regression"},
+        {"id":"postprocess-volume-node","objective":"Influencia interior, perfiles, modulación y regresiones","group":"postprocess-volume-node","requires":["postprocess-behavior-unit"]},
+        {"id":"postprocess-volume-electron","objective":"Contribución real al framebuffer","group":"postprocess-volume-electron","backend":"swiftshader","requires":["postprocess-volume-node"]},
+        {"id":"radiance-volume-edit-electron","objective":"Edición nativa, guías y persistencia","group":"radiance-volume-edit-electron","backend":"swiftshader","requires":["postprocess-volume-node"]},
+        {"id":"host-build","objective":"Compilación Editor y Runtime","action":"host-build"}
+      ]
+    },
+    "scripting-typed-node": {
+      "name": "scripting-typed-node",
+      "tasks": [
+        {
+          "id": "scripting-typed-analysis",
+          "objective": "Declaraciones e inferencia contextual Code",
+          "group": "scripting-typed-analysis"
+        },
+        {
+          "id": "scripting-typed-typescript",
+          "objective": "Servicio TypeScript y plugin propietario",
+          "group": "scripting-typed-typescript"
+        },
+        {
+          "id": "scripting-typed-runtime",
+          "objective": "Registro y física productivos",
+          "group": "scripting-typed-runtime"
+        },
+        {
+          "id": "scripting-typed-historical",
+          "objective": "Regresiones IntelliSense y workspace",
+          "group": "scripting-typed-historical"
+        },
+        {
+          "id": "host-build",
+          "objective": "Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "scripting-code-document",
+          "objective": "Integridad documental y teclado nativo de Code",
+          "group": "scripting-code-document"
+        },
+        {
+          "id": "scripting-code-tabs",
+          "objective": "Pestañas, sangría y persistencia individual de Code",
+          "group": "scripting-code-tabs"
+        },
+        {
+          "id": "scripting-typed-electron",
+          "objective": "Code, Inspector y regresión del puente editorial conservado",
+          "group": "scripting-typed-electron",
+          "requires": [
+            "host-build"
+          ]
+        },
+        {
+          "id": "scripting-fps-authored",
+          "objective": "Prefab FPS autorado y entrada nativa",
+          "group": "scripting-fps-authored"
+        },
+        {
+          "id": "scripting-package-gameplay",
+          "objective": "Paridad Play y Runtime desde paquete real",
+          "group": "generic-gameplay-electron"
+        }
+      ],
+      "coverageGaps": [
+        "CA-002: VS Code externo en Queue; regresiones existentes se conservan. Pendiente: cobertura funcional individual de capacidades específicas del catálogo, recursos y flujos dinámicos no cubiertos, validación visual Windows del caso reportado y ventanas nativas, reproducción de la inmovilidad del Prefab FPS en el proyecto concreto, ejecución autónoma del juego distribuido, rendimiento integral y CSP."
+      ]
+    },
+    "materials-corr004": {
+      "name": "materials-corr004",
+      "tasks": [
+        {
+          "id": "host-build",
+          "objective": "Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "material-editor-refinement",
+          "objective": "Material y Shader",
+          "group": "material-editor-refinement"
+        },
+        {
+          "id": "asset-inspector-integrity",
+          "objective": "Texturas y activos",
+          "group": "asset-inspector-integrity"
+        },
+        {
+          "id": "model-material-inspector-ux",
+          "objective": "Slots de modelos",
+          "group": "model-material-inspector-ux"
+        },
+        {
+          "id": "material-historical-regression",
+          "objective": "Regresiones de Materiales",
+          "group": "material-historical-regression"
+        },
+        {
+          "id": "physics-material-node",
+          "objective": "Contacto compartido y conexiones de grafos",
+          "group": "physics-material-node"
+        },
+        {
+          "id": "physics-material-packages",
+          "objective": "Persistencia y paquetes reales",
+          "group": "physics-material-packages"
+        },
+        {
+          "id": "generic-gameplay-world-jolt",
+          "objective": "Contacto real y regresión Jolt",
+          "group": "generic-gameplay-world-jolt"
+        },
+        {
+          "id": "material-editor-unified-electron",
+          "objective": "Inspector real",
+          "group": "material-editor-unified-electron"
+        },
+        {
+          "id": "asset-inspector-integrity-electron",
+          "objective": "Project y Texture Inspector reales",
+          "group": "asset-inspector-integrity-electron"
+        },
+        {
+          "id": "model-material-inspector-ux-electron",
+          "objective": "Modelos e Inspector real",
+          "group": "model-material-inspector-ux-electron"
+        },
+        {
+          "id": "shader-graph-gestures-electron",
+          "objective": "Gestos del componente real Shader Graph",
+          "group": "shader-graph-gestures-electron"
+        },
+        {
+          "id": "vfx-inspector-regression",
+          "objective": "Regresiones VFX e inspectores compartidos",
+          "group": "vfx-inspector:full"
+        },
+        {
+          "id": "road-material-regression",
+          "objective": "Materiales de carretera, caché y exportación GLB",
+          "group": "road-material-regression"
+        }
+      ],
+      "coverageGaps": [
+        "CORR-004 abierto: proyección de miniaturas y preview automática en Electron, regresiones de carreteras con dependencias reales, DnD entre ventanas nativas y paridad acoplada, compilación GLSL real y Runtime exportado, soporte condicionado de formatos, diagnóstico X4122 y costes comparativos; aprobación visual final necesaria."
+      ]
+    },
+    "generic-gameplay-framework": {
+      "name": "generic-gameplay-framework",
+      "tasks": [
+        {
+          "id": "host-build",
+          "objective": "Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "generic-gameplay-qa-node",
+          "objective": "Aislamiento y clasificación de resultados de QA",
+          "group": "generic-gameplay-qa-node"
+        },
+        {
+          "id": "generic-gameplay-historical-node",
+          "objective": "Regresiones reconciliadas de reglas y World Settings",
+          "group": "generic-gameplay-historical-node"
+        },
+        {
+          "id": "generic-gameplay-inspector-history-node",
+          "objective": "Regresión histórica de recursos e historial",
+          "group": "generic-gameplay-inspector-history-node"
+        },
+        {
+          "id": "generic-gameplay-input-node",
+          "objective": "Independencia temporal y entrada",
+          "group": "generic-gameplay-input-node"
+        },
+        {
+          "id": "generic-gameplay-physics-node",
+          "objective": "Instancias físicas y precedencia temporal (frontera simulada)",
+          "group": "generic-gameplay-physics-node"
+        },
+        {
+          "id": "generic-gameplay-database-node",
+          "objective": "Datos y guardado lógico independiente",
+          "group": "generic-gameplay-database-node"
+        },
+        {
+          "id": "generic-gameplay-character-jolt",
+          "objective": "CharacterBody3D real y regresión de cápsula FPS",
+          "group": "generic-gameplay-character-jolt"
+        },
+        {
+          "id": "generic-gameplay-world-jolt",
+          "objective": "Cuerpos físicos y liberación en Jolt WASM",
+          "group": "generic-gameplay-world-jolt"
+        },
+        {
+          "id": "generic-gameplay-electron",
+          "objective": "Play y Runtime del paquete con nodos, InputMap, guardado y rollback",
+          "group": "generic-gameplay-electron"
+        }
+      ],
+      "coverageGaps": [
+        "G001 abierto: quedan pendientes la cobertura funcional completa por requisito, la ejecución del binario distribuible y los costes comparativos."
+      ]
+    },
+    "resource-creation-activation": {
+      "name": "resource-creation-activation",
+      "tasks": [
+        {
+          "id": "host-build",
+          "objective": "Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "resource-creation-node",
+          "objective": "Creación independiente y rutas editoriales",
+          "group": "resource-creation-node"
+        },
+        {
+          "id": "resource-creation-timeline-node",
+          "objective": "Timeline, persistencia e historial",
+          "group": "resource-creation-timeline-node"
+        },
+        {
+          "id": "resource-creation-electron",
+          "objective": "Project real",
+          "group": "resource-creation-electron"
+        },
+        {
+          "id": "resource-creation-timeline-electron",
+          "objective": "Biblioteca y estado Timeline reales",
+          "group": "resource-creation-timeline-electron"
+        }
+      ],
+      "coverageGaps": [
+        "QA manual: crear Cinematic, escena, recursos desde inspectores, Code y comprobar ausencia de ventanas/foco; verificar persistencia local y costes comparativos."
+      ]
+    },
+    "native-tool-window-lifecycle": {
+      "name": "native-tool-window-lifecycle",
+      "tasks": [
+        {
+          "id": "host-build",
+          "objective": "Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "native-tool-window-node",
+          "objective": "Ciclo de vida y regresiones Node",
+          "group": "native-tool-window-node"
+        },
+        {
+          "id": "native-tool-window-electron",
+          "objective": "Ventanas auxiliares nativas",
+          "group": "native-tool-window-electron"
+        },
+        {
+          "id": "docking-electron",
+          "objective": "Regresión del gesto de Docking",
+          "group": "native-docking-restoration-electron"
+        }
+      ],
+      "coverageGaps": [
+        "QA manual Windows: movimiento nativo, centrado multimonitor/DPI, editores de recursos reales, borrador Event Editor, Code y costes comparativos."
+      ]
+    },
+    "render-stability-closure": {
+      "name": "render-stability-closure",
+      "tasks": [
+        {
+          "id": "host-build",
+          "objective": "08 — Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "world-node",
+          "objective": "02 — EditorWorld y PlayWorld",
+          "group": "architecture-realignment-viewport-world"
+        },
+        {
+          "id": "world-intel",
+          "objective": "02 — EditorWorld y PlayWorld",
+          "group": "architecture-realignment-viewport-world-electron",
+          "backend": "intel"
+        },
+        {
+          "id": "world-swiftshader",
+          "objective": "02 — EditorWorld y PlayWorld",
+          "group": "architecture-realignment-viewport-world-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "pointer-node",
+          "objective": "03 — Entrada",
+          "group": "integral-pointer-recovery"
+        },
+        {
+          "id": "pointer-electron",
+          "objective": "03 — Entrada",
+          "group": "integral-pointer-recovery-electron"
+        },
+        {
+          "id": "pointer-mesh-node",
+          "objective": "03 — Entrada",
+          "group": "mesh-modal-pointer-authority"
+        },
+        {
+          "id": "pointer-mesh-electron",
+          "objective": "03 — Entrada",
+          "group": "mesh-modal-pointer-authority-electron"
+        },
+        {
+          "id": "pointer-numeric-electron",
+          "objective": "03 — Entrada",
+          "group": "editor-numeric-pointer-integrity-electron"
+        },
+        {
+          "id": "radiance-build",
+          "objective": "04 — Preparación vendor existente",
+          "action": "radiance-build"
+        },
+        {
+          "id": "radiance-node",
+          "objective": "04 — Radiance",
+          "group": "radiance-integration",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-intel",
+          "objective": "04 — Radiance",
+          "group": "radiance-integration-electron",
+          "backend": "intel"
+        },
+        {
+          "id": "radiance-swiftshader",
+          "objective": "04 — Radiance",
+          "group": "radiance-integration-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "startup-node",
+          "objective": "05 — Disponibilidad",
+          "group": "editor-startup-readiness"
+        },
+        {
+          "id": "gameplay-world-node",
+          "objective": "06 — GameManager y World Settings",
+          "group": "architecture-realignment-world-settings"
+        },
+        {
+          "id": "gamemode-node",
+          "objective": "06 — GameMode",
+          "group": "architecture-realignment-gamemode"
+        },
+        {
+          "id": "gamemanager-regression",
+          "objective": "06 — GameManager",
+          "group": "game-manager-optional-regression"
+        },
+        {
+          "id": "gameplay-electron",
+          "objective": "06 — GameManager y persistencia",
+          "group": "architecture-realignment-world-settings-electron"
+        },
+        {
+          "id": "visual-player-node",
+          "objective": "07 — Presentación de jugador",
+          "group": "editor-player-visual-parity"
+        },
+        {
+          "id": "psx-outline-node",
+          "objective": "07 — Integridad cromática",
+          "group": "psx-outline-integrity"
+        },
+        {
+          "id": "play-render-electron",
+          "objective": "07 — Render y efectos",
+          "group": "play-render-corrections-electron",
+          "backend": "intel"
+        },
+        {
+          "id": "play-render-swiftshader",
+          "objective": "07 — Render y efectos",
+          "group": "play-render-corrections-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "qa-transport",
+          "objective": "08 — QA asíncrono",
+          "group": "scene-fixture-diagnostics"
+        },
+        {
+          "id": "qa-orchestration",
+          "objective": "08 — QA consolidado",
+          "group": "qa-consolidation-runner"
+        },
+        {
+          "id": "docking-node",
+          "objective": "08 — Regresión editorial",
+          "group": "native-docking-restoration"
+        },
+        {
+          "id": "docking-electron",
+          "objective": "08 — Regresión editorial",
+          "group": "native-docking-restoration-electron"
+        },
+        {
+          "id": "material-editor-refinement",
+          "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+          "group": "material-editor-refinement"
+        },
+        {
+          "id": "material-editor-unified-electron",
+          "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+          "group": "material-editor-unified-electron"
+        },
+        {
+          "id": "asset-inspector-integrity",
+          "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+          "group": "asset-inspector-integrity"
+        },
+        {
+          "id": "asset-inspector-integrity-electron",
+          "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+          "group": "asset-inspector-integrity-electron"
+        },
+        {
+          "id": "model-material-inspector-ux",
+          "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+          "group": "model-material-inspector-ux"
+        },
+        {
+          "id": "model-material-inspector-ux-electron",
+          "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+          "group": "model-material-inspector-ux-electron"
+        },
+        {
+          "id": "material-historical-regression",
+          "objective": "10 — Materiales (auditoría, sin autorización de implementación)",
+          "group": "material-historical-regression"
+        }
+      ],
+      "coverageGaps": [
+        "02 — Escena original y familias adicionales de recursos; pérdida de contexto con mundo suspendido.",
+        "03 — Consumidor exacto de excepción minificada y solicitudes tardías reales; interacción editorial manual.",
+        "04 — Cancelación integral Build Lighting/Environment/All y cobertura de todas las operaciones ópticas.",
+        "05 — Cancelación de tareas subyacentes, cambios de proyecto/escena, LUT/follaje y presentación efectiva.",
+        "06 — Ejecutable distribuido sin GameManager no acreditado.",
+        "07 — Paridad óptica integral de observador: atlas, ILC, reflexión, AO y HDR; comparación de vistas.",
+        "08 — Origen X4122, CSP distribución, coste comparativo CPU/GPU/RAM/VRAM; obligaciones históricas de QA.",
+        "09 — Reconciliación contractual y aprobación de Render Stability S01 G001/CORR-001/CORR-002.",
+        "10 — Materiales: contratos y cobertura restantes, incluido Physics Material; autorización individual necesaria."
+      ]
+    },
+    "node-catalog": {
+      "name": "node-catalog",
+      "tasks": [
+        {
+          "id": "node-catalog-registry",
+          "objective": "Registro y proyecciones de 41 tipos",
+          "group": "node-catalog-registry"
+        },
+        {
+          "id": "node-catalog-docking",
+          "objective": "Docking y separación de Code",
+          "group": "node-catalog-docking"
+        },
+        {
+          "id": "node-catalog-selection",
+          "objective": "Selección y cámaras",
+          "group": "node-catalog-selection"
+        },
+        {
+          "id": "node-catalog-viewport",
+          "objective": "Creación productiva y modos reales",
+          "group": "node-catalog-viewport",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "node-catalog-menu",
+          "objective": "Categorías y búsqueda en menú real",
+          "group": "node-catalog-menu",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "host-build",
+          "objective": "Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "code-tabs",
+          "objective": "Documentos y persistencia Code",
+          "group": "scripting-code-tabs"
+        },
+        {
+          "id": "fps-authored",
+          "objective": "Entrada nativa y Prefab FPS",
+          "group": "scripting-fps-authored"
+        }
+      ],
+      "coverageGaps": [
+        "Funcionamiento especializado de los 41 nodos y desacoplamiento nativo visual requieren evidencia específica; la creación de datos no sustituye QA funcional individual."
+      ]
+    },
+    "project-stability": {
+      "name": "project-stability",
+      "tasks": [
+        {
+          "id": "project-optical-recovery",
+          "objective": "Apertura y restauración óptica real",
+          "group": "project-optical-recovery",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "radiance-build",
+          "objective": "Preparación vendor existente",
+          "action": "radiance-build"
+        },
+        {
+          "id": "radiance-integration",
+          "objective": "Regresiones Radiance",
+          "group": "radiance-integration",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-swiftshader",
+          "objective": "Restauración óptica y render real",
+          "group": "radiance-integration-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "node-catalog-docking",
+          "objective": "Docking",
+          "group": "node-catalog-docking"
+        },
+        {
+          "id": "node-catalog-selection",
+          "objective": "Selección y cámara",
+          "group": "node-catalog-selection"
+        },
+        {
+          "id": "fps-authored",
+          "objective": "Prefab FPS productivo",
+          "group": "scripting-fps-authored",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "node-catalog-viewport",
+          "objective": "Catálogo y Code",
+          "group": "node-catalog-viewport",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "host-build",
+          "objective": "Editor y Runtime",
+          "action": "host-build"
+        }
+      ],
+      "coverageGaps": [
+        "CSP: ejecución dinámica; X4122: verificación ANGLE D3D11 Windows."
+      ]
+    },
+    "trianghor-mesh-consumer": {
+      "name": "trianghor-mesh-consumer",
+      "tasks": [
+        {
+          "id": "trianghor-mesh-node",
+          "objective": "API pública, propiedad de índices, terreno, Worker y npm local",
+          "group": "trianghor-mesh-node"
+        },
+        {
+          "id": "trianghor-mesh-regression",
+          "objective": "Regresiones visuales, modelado, materiales, física y Prefab",
+          "group": "trianghor-mesh-regression"
+        },
+        {
+          "id": "trianghor-mesh-electron",
+          "objective": "Horneado real, persistencia, dibujo y paquete",
+          "group": "trianghor-mesh-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "radiance-integration",
+          "objective": "Regresiones Radiance",
+          "group": "radiance-integration"
+        },
+        {
+          "id": "radiance-swiftshader",
+          "objective": "Radiance real en Electron",
+          "group": "radiance-integration-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "fps-authored",
+          "objective": "Prefab FPS y Jolt real",
+          "group": "scripting-fps-authored",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "host-build",
+          "objective": "Editor y Runtime",
+          "action": "host-build"
+        }
+      ],
+      "coverageGaps": [
+        "GPU/VRAM física y FPS en hardware objetivo no acreditados por SwiftShader; AppImage autónomo pendiente; cobertura por tipo limitada a geometrías elegibles."
+      ]
+    },
+    "viewport-viewmodes": {
+      "name": "viewport-viewmodes",
+      "tasks": [
+        {
+          "id": "viewmodes-fidelity-electron",
+          "objective": "Píxeles y modos WebGL2",
+          "group": "viewmodes-fidelity-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "viewmodes-parity",
+          "objective": "Paridad geométrica",
+          "group": "viewmodes-trianghor-parity"
+        },
+        {
+          "id": "trianghor-mesh-electron",
+          "objective": "Geometría efectiva y Runtime",
+          "group": "trianghor-mesh-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "material-historical-regression",
+          "objective": "Regresión: material-historical-regression",
+          "group": "material-historical-regression"
+        },
+        {
+          "id": "trianghor-mesh-regression",
+          "objective": "Regresión: trianghor-mesh-regression",
+          "group": "trianghor-mesh-regression"
+        },
+        {
+          "id": "radiance-integration",
+          "objective": "Regresión: radiance-integration",
+          "group": "radiance-integration"
+        },
+        {
+          "id": "radiance-integration-electron",
+          "objective": "Regresión: radiance-integration-electron",
+          "group": "radiance-integration-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "node-catalog-docking",
+          "objective": "Regresión: node-catalog-docking",
+          "group": "node-catalog-docking"
+        },
+        {
+          "id": "node-catalog-selection",
+          "objective": "Regresión: node-catalog-selection",
+          "group": "node-catalog-selection"
+        },
+        {
+          "id": "scripting-fps-authored",
+          "objective": "Regresión: scripting-fps-authored",
+          "group": "scripting-fps-authored",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "host-build",
+          "objective": "Editor y Runtime",
+          "action": "host-build"
+        }
+      ],
+      "coverageGaps": [
+        "GPU/VRAM física, AppImage y cobertura exhaustiva de shaders pendientes."
+      ]
+    },
+    "animation-tree": {
+      "name": "animation-tree",
+      "tasks": [
+        {
+          "id": "animation-graph-authoring",
+          "objective": "Selección, conexiones, geometría, persistencia y autoría colectiva",
+          "group": "animation-graph-authoring"
+        },
+        {
+          "id": "animation-tree-authority",
+          "objective": "Contratos de recursos, parámetros y comandos",
+          "group": "animation-tree-authority"
+        },
+        {
+          "id": "animation-tree-core",
+          "objective": "Grafo y poses",
+          "group": "animation-tree-core"
+        },
+        {
+          "id": "event-graphic-locomotion",
+          "objective": "Rutas y locomoción de gráficos",
+          "group": "event-graphic-locomotion"
+        },
+        {
+          "id": "animation-tree-electron",
+          "objective": "Editor, Events y paquete",
+          "group": "animation-tree-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "node-catalog-registry",
+          "objective": "Catálogo",
+          "group": "node-catalog-registry"
+        },
+        {
+          "id": "scripting-typed-analysis",
+          "objective": "API y análisis",
+          "group": "scripting-typed-analysis"
+        },
+        {
+          "id": "scripting-typed-runtime",
+          "objective": "Regresión de scripts",
+          "group": "scripting-typed-runtime"
+        },
+        {
+          "id": "scripting-typed-typescript",
+          "objective": "Tipos TS",
+          "group": "scripting-typed-typescript"
+        },
+        {
+          "id": "host-build",
+          "objective": "Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "radiance-build",
+          "objective": "Compilar autoridad Radiance",
+          "action": "radiance-build"
+        },
+        {
+          "id": "radiance-work-budget",
+          "objective": "Planificación y regresiones de transporte",
+          "group": "radiance-work-budget",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-integration",
+          "objective": "Integración de Radiance en Century",
+          "group": "radiance-integration",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-integration-electron",
+          "objective": "Radiance en Electron",
+          "group": "radiance-integration-electron",
+          "backend": "swiftshader",
+          "requires": [
+            "radiance-build"
+          ]
+        }
+      ],
+      "coverageGaps": [
+        "CONT-002: grafos anidados, composición de autoridad Timeline/FilmMaker, filtros y sincronización de todas las pistas, editor y preview exhaustivos, locomoción gráfica exhaustiva, IntelliSense interactivo, distribución autónoma y hardware objetivo pendientes.",
+        "Radiance: reproducción con The Room actual no disponible; coste físico GPU/VRAM y validación de configuraciones que superan el presupuesto total real pendientes."
+      ]
+    },
+    "radiance-parity": {
+      "name": "radiance-parity",
+      "tasks": [
+        {
+          "id": "radiance-build",
+          "objective": "Compilación de la biblioteca",
+          "action": "radiance-build"
+        },
+        {
+          "id": "radiance-library-node",
+          "objective": "Regresión productiva de la biblioteca",
+          "group": "radiance-library-node",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-integration",
+          "objective": "Regresión de consumidores",
+          "group": "radiance-integration",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-work-budget",
+          "objective": "Lightmass y transporte",
+          "group": "radiance-work-budget",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-parity-node",
+          "objective": "Identidad y archivos",
+          "group": "radiance-parity-node",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "material-historical-regression",
+          "objective": "Regresiones de Shader Graph y materiales importados",
+          "group": "material-historical-regression"
+        },
+        {
+          "id": "physics-material-node",
+          "objective": "Conexiones productivas de Shader Graph y materiales",
+          "group": "physics-material-node"
+        },
+        {
+          "id": "radiance-parity-electron",
+          "objective": "Contribución y persistencia óptica",
+          "group": "radiance-parity-electron",
+          "requires": [
+            "radiance-build"
+          ],
+          "backend": "swiftshader"
+        },
+        {
+          "id": "radiance-library-environment-electron",
+          "objective": "Contribución óptica de la biblioteca",
+          "group": "radiance-library-environment-electron",
+          "backend": "swiftshader",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-integration-electron",
+          "objective": "Regresión gráfica extensa",
+          "group": "radiance-integration-electron",
+          "requires": [
+            "radiance-build"
+          ],
+          "backend": "swiftshader"
+        },
+        {
+          "id": "radiance-volume-edit-electron",
+          "objective": "Edición rectangular e identidad espacial",
+          "group": "radiance-volume-edit-electron",
+          "backend": "swiftshader",
+          "requires": ["radiance-build"]
+        },
+        {
+          "id": "mesh-local-view",
+          "objective": "Regresión del aislamiento editorial",
+          "group": "mesh-local-view"
+        },
+        {
+          "id": "mesh-modal-pointer-authority",
+          "objective": "Regresión de propiedad del puntero",
+          "group": "mesh-modal-pointer-authority"
+        },
+        {
+          "id": "mesh-modal-pointer-authority-electron",
+          "objective": "Regresión nativa de la propiedad del puntero",
+          "group": "mesh-modal-pointer-authority-electron",
+          "backend": "swiftshader"
+        },
+        {
+          "id": "three-context-ownership-patch",
+          "objective": "Regresión de addons Three.js",
+          "group": "three-context-ownership-patch"
+        },
+        {
+          "id": "radiance-lensflare-electron",
+          "objective": "Continuidad del destello y preservación de iluminación intencionada",
+          "group": "radiance-lensflare-electron",
+          "backend": "swiftshader",
+          "requires": ["three-context-ownership-patch"]
+        },
+        {
+          "id": "radiance-batching-history",
+          "objective": "Regresión histórica del batching y su autoridad geométrica",
+          "group": "radiance-batching-history"
+        },
+        {
+          "id": "host-build",
+          "objective": "Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "radiance-standalone-electron",
+          "objective": "Contribución óptica en Runtime autónomo compilado",
+          "group": "radiance-standalone-electron",
+          "backend": "swiftshader",
+          "requires": ["radiance-build", "host-build"]
+        }
+      ],
+      "coverageGaps": [
+        "The Room actual, referencia independiente posterior, todos los pipelines y materiales, GPU física, rendimiento de hardware y matriz óptica completa del Runtime autónomo sujetos a evidencia."
+      ]
+    }
+  }
+}

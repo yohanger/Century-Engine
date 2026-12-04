@@ -1,0 +1,5 @@
+# S05 — Cierre contractual ratificado
+
+El titular aprobó S05 y ratificó su cierre explícitamente al autorizar S06. El diagnóstico local original se conserva en `docs/qa/evidence/S05-LOCAL/diagnostics.json`. La grabación permanece como evidencia externa, identificada por SHA-256 (no se incrusta el vídeo). No se reetiquetan pruebas no ejecutadas como PASS.
+
+600 sondas / 572 utilizables / 333 celdas seguras, 29.796 bytes empaquetados; 1.051,1 ms construcción; 17.626 raycasts de horneado; 22.853 hits / 387 misses; 385 refits y una construcción BLAS/TLAS. Benchmark ILC 90 muestras por fase, 749×334, RAF p50/p95 OFF 16,7/16,8 ms y ON 16,7/16,8 ms, CPU p50 1,2/1,1 ms, 1 malla vinculada ON. El raycast de escena activa final corresponde a la herramienta de selección registrada. Tras cambiar luces Stationary, volumen invalidado y adaptador off. No es prueba de píxeles aislados, cobertura de todas las instancias móviles, GPU time, escala de producción, ni QA WebGL automatizado. La aprobación no modifica las limitaciones técnicas del volumen conservador.

@@ -1,0 +1,3 @@
+# S06-G001 change manifest
+
+Input S05 SOURCE_BASELINE SHA-256 `7fbb45a3292258d3b4603a5141402f83c3690ba0afe1dfa9a318a87f53dc0e82`. Relative to independent module root. Prior S05 ledger/change/source manifest archived; closure ratified with local evidence preserved. S06 shared sky transport, reflection descriptor policy, initial native Three.js HDR/PMREM consumer and Playground, tests and SSR evaluation. No file deletions or new dependency; package root version only. Exact browser build and graphical QA blocked. Gate remains open. Full hashes in ledger/SOURCE-MANIFEST.json. No integration, Git writes, modifications to Generation I or UE.

@@ -1,0 +1,769 @@
+Microsoft Windows [Version 10.0.19045.2965]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm ci
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated @npmcli/move-file@2.0.1: This functionality has been moved to @npmcli/fs
+npm warn deprecated npmlog@6.0.2: This package is no longer supported.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated are-we-there-yet@3.0.1: This package is no longer supported.
+npm warn deprecated gauge@4.0.4: This package is no longer supported.
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 505 packages, and audited 508 packages in 2m
+
+93 packages are looking for funding
+  run `npm fund` for details
+
+21 vulnerabilities (7 moderate, 13 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @vscode/vsce-sign@2.1.0 (postinstall: node ./src/postinstall.js)
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- radiance-integration-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs radiance-integration-electron
+
+Downloading Electron binary...
+Electron WebGL: WebGL 2.0 (OpenGL ES 3.0 Chromium); verificaciones: 49
+✔ Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime (109411.6478ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109692.5096
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>cd vendor\century-radiance
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>npm run verify:manifest
+
+> @century/radiance@0.0.8-s07.2 verify:manifest
+> node tools/VerifyManifest.mjs
+
+PASS: 526 manifest entries match size and SHA-256
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>npm run typecheck
+
+> @century/radiance@0.0.8-s07.2 typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p tsconfig.browser.json
+
+adapters/three/CaptureDependencies.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+adapters/three/CaptureDependencies.ts:6:42 - error TS18046: 'value' is of type 'unknown'.
+
+6   if(value instanceof THREE.Color)return value.toArray();if(value instanceof THREE.Vector2)return value.toArray();if(typeof value==='number'&&!Number.isFinite(value))return String(value);return value??null;
+                                           ~~~~~
+
+adapters/three/CaptureDependencies.ts:6:99 - error TS18046: 'value' is of type 'unknown'.
+
+6   if(value instanceof THREE.Color)return value.toArray();if(value instanceof THREE.Vector2)return value.toArray();if(typeof value==='number'&&!Number.isFinite(value))return String(value);return value??null;
+                                                                                                    ~~~~~
+
+adapters/three/HDRCapture.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+adapters/three/HDRCapture.ts:36:34 - error TS7006: Parameter 'object' implicitly has an 'any' type.
+
+36     if(traceDraws)scene.traverse(object=>{if(!(object instanceof THREE.Mesh))return;const mesh=object,before=mesh.onBeforeRender,after=mesh.onAfterRender,label=mesh.name||mesh.uuid;hooks.push({mesh,before,after});mesh.onBeforeRender=function(...args){trace('hdr-before-draw',label);before.apply(this,args);};mesh.onAfterRender=function(...args){after.apply(this,args);trace('hdr-after-draw',label);};});
+                                    ~~~~~~
+
+adapters/three/HDRCapture.ts:36:243 - error TS7019: Rest parameter 'args' implicitly has an 'any[]' type.
+
+36     if(traceDraws)scene.traverse(object=>{if(!(object instanceof THREE.Mesh))return;const mesh=object,before=mesh.onBeforeRender,after=mesh.onAfterRender,label=mesh.name||mesh.uuid;hooks.push({mesh,before,after});mesh.onBeforeRender=function(...args){trace('hdr-before-draw',label);before.apply(this,args);};mesh.onAfterRender=function(...args){after.apply(this,args);trace('hdr-after-draw',label);};});
+                                                                                                                                                                                                                                                     ~~~~~~~
+
+adapters/three/HDRCapture.ts:36:337 - error TS7019: Rest parameter 'args' implicitly has an 'any[]' type.
+
+36     if(traceDraws)scene.traverse(object=>{if(!(object instanceof THREE.Mesh))return;const mesh=object,before=mesh.onBeforeRender,after=mesh.onAfterRender,label=mesh.name||mesh.uuid;hooks.push({mesh,before,after});mesh.onBeforeRender=function(...args){trace('hdr-before-draw',label);before.apply(this,args);};mesh.onAfterRender=function(...args){after.apply(this,args);trace('hdr-after-draw',label);};});
+                                                                                                                                                                                                                                                                                                                                                   ~~~~~~~
+
+adapters/three/HDRCapture.ts:37:48 - error TS7006: Parameter 'object' implicitly has an 'any' type.
+
+37     let hasShadows=false;scene.traverseVisible(object=>{if((object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight)&&object.castShadow){hasShadows=true;object.shadow.needsUpdate=true;}});renderer.shadowMap.enabled=hasShadows;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=hasShadows;
+                                                  ~~~~~~
+
+adapters/three/HDRImport.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+adapters/three/HDRImport.ts:2:27 - error TS7016: Could not find a declaration file for module 'three/addons/loaders/HDRLoader.js'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/examples/jsm/loaders/HDRLoader.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three/addons/loaders/HDRLoader.js';`
+
+2 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+adapters/three/HDRImport.ts:3:27 - error TS7016: Could not find a declaration file for module 'three/addons/loaders/EXRLoader.js'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/examples/jsm/loaders/EXRLoader.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three/addons/loaders/EXRLoader.js';`
+
+3 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+adapters/three/ThreeAmbientOcclusion.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+adapters/three/ThreeAmbientOcclusion.ts:74:167 - error TS7006: Parameter 'program' implicitly has an 'any' type.
+
+74     if(!binding){const material=host.clone();const compile=host.onBeforeCompile;material.customProgramCacheKey=()=>key+'|century-screen-ao';material.onBeforeCompile=(program,renderer)=>{compile.call(material,program,renderer);Object.assign(program.uniforms,this.uniforms);program.fragmentShader=patchScreenAO(program.fragmentShader);};material.onBeforeRender=host.onBeforeRender;binding={material,version:host.version,key,compile,render:host.onBeforeRender};this.overlays.set(host,binding);}
+                                                                                                                                                                         ~~~~~~~
+
+adapters/three/ThreeAmbientOcclusion.ts:74:175 - error TS7006: Parameter 'renderer' implicitly has an 'any' type.
+
+74     if(!binding){const material=host.clone();const compile=host.onBeforeCompile;material.customProgramCacheKey=()=>key+'|century-screen-ao';material.onBeforeCompile=(program,renderer)=>{compile.call(material,program,renderer);Object.assign(program.uniforms,this.uniforms);program.fragmentShader=patchScreenAO(program.fragmentShader);};material.onBeforeRender=host.onBeforeRender;binding={material,version:host.version,key,compile,render:host.onBeforeRender};this.overlays.set(host,binding);}
+                                                                                                                                                                                 ~~~~~~~~
+
+adapters/three/ThreeEnvironmentAdapter.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+adapters/three/ThreeEnvironmentAdapter.ts:91:136 - error TS7006: Parameter 'shader' implicitly has an 'any' type.
+
+91           material.onBeforeRender=b.baseRender;material.customProgramCacheKey=()=>key+'|century-environment';material.onBeforeCompile=(shader,renderer)=>{binding.baseCompile.call(material,shader,renderer);Object.assign(shader.uniforms,binding.uniforms);shader.fragmentShader=patchEnvironment(shader.fragmentShader,THREE.ShaderChunk.envmap_physical_pars_fragment,THREE.ShaderChunk.lights_physical_pars_fragment);};
+                                                                                                                                          ~~~~~~
+
+adapters/three/ThreeEnvironmentAdapter.ts:91:143 - error TS7006: Parameter 'renderer' implicitly has an 'any' type.
+
+91           material.onBeforeRender=b.baseRender;material.customProgramCacheKey=()=>key+'|century-environment';material.onBeforeCompile=(shader,renderer)=>{binding.baseCompile.call(material,shader,renderer);Object.assign(shader.uniforms,binding.uniforms);shader.fragmentShader=patchEnvironment(shader.fragmentShader,THREE.ShaderChunk.envmap_physical_pars_fragment,THREE.ShaderChunk.lights_physical_pars_fragment);};
+                                                                                                                                                 ~~~~~~~~
+
+adapters/three/ThreeEnvironmentAdapter.ts:132:290 - error TS7006: Parameter 'shader' implicitly has an 'any' type.
+
+132       for(const mesh of captureMeshes){const m=mesh.material,v=sampleEnvironmentVisibility(this.visibility,this.radiance.scene,String(mesh.userData.radiancePrimitiveId));m.envMapIntensity=v.reduce((sum,n)=>sum+n,0)/6;if(m.lightMap&&this.radiance.lightmaps.hasBakedSky()){m.onBeforeCompile=shader=>{shader.fragmentShader=patchCaptureDiffuse(shader.fragmentShader,THREE.ShaderChunk.lights_physical_pars_fragment);};m.customProgramCacheKey=()=> 'century-capture-baked-sky';}}
+                                                                                                                                                                                                                                                                                                     ~~~~~~
+
+adapters/three/ThreeEnvironmentAdapter.ts:148:32 - error TS7006: Parameter 'object' implicitly has an 'any' type.
+
+148     this.scene.traverseVisible(object=>{if(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight){const id=this.identifyLight?.(object)??object.userData.radianceLightId;const descriptor=typeof id==='string'?this.radiance.lights.get(id):undefined;if(!descriptor||descriptor.mobility==='Movable'||!descriptor.enabled)return;const l=object.clone();l.position.copy(object.getWorldPosition(new THREE.Vector3()));const plan=assigned.get(id);l.castShadow=!!plan;l.shadow.autoUpdate=false;l.shadow.needsUpdate=!!plan;if(plan)l.shadow.mapSize.set(plan.resolution,plan.resolution);if(l instanceof THREE.DirectionalLight||l instanceof THREE.SpotLight){const original=object as THREE.DirectionalLight|THREE.SpotLight;l.target.position.copy(original.target.getWorldPosition(new THREE.Vector3()));target.add(l.target);}lights.push(l);target.add(l);}});
+                                   ~~~~~~
+
+adapters/three/ThreeIndirectAdapter.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+adapters/three/ThreeIndirectAdapter.ts:28:35 - error TS7006: Parameter 'shader' implicitly has an 'any' type.
+
+28         material.onBeforeCompile=(shader,renderer)=>{original.onBeforeCompile.call(material,shader,renderer);shader.uniforms.centuryVolumeSH=uniform;try{shader.fragmentShader=patchIndirectSH(shader.fragmentShader);}catch(e){this.error=e instanceof Error?e.message:String(e);}};
+                                     ~~~~~~
+
+adapters/three/ThreeIndirectAdapter.ts:28:42 - error TS7006: Parameter 'renderer' implicitly has an 'any' type.
+
+28         material.onBeforeCompile=(shader,renderer)=>{original.onBeforeCompile.call(material,shader,renderer);shader.uniforms.centuryVolumeSH=uniform;try{shader.fragmentShader=patchIndirectSH(shader.fragmentShader);}catch(e){this.error=e instanceof Error?e.message:String(e);}};
+                                            ~~~~~~~~
+
+adapters/three/ThreeLightingAdapter.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+adapters/three/ThreeLightingAdapter.ts:39:43 - error TS7006: Parameter 'object' implicitly has an 'any' type.
+
+39     if(!resolveNativeLight)scene.traverse(object=>{if(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight)throw new Error('Direct lights already owned by the consumer');});
+                                             ~~~~~~
+
+adapters/three/ThreeLightingAdapter.ts:52:25 - error TS7006: Parameter 'object' implicitly has an 'any' type.
+
+52     this.scene.traverse(object=>{if(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight)save(object);});
+                           ~~~~~~
+
+adapters/three/ThreeLightingAdapter.ts:78:32 - error TS7006: Parameter 'object' implicitly has an 'any' type.
+
+78     this.scene.traverseVisible(object=>{
+                                  ~~~~~~
+
+adapters/three/ThreeLightingAdapter.ts:81:214 - error TS7006: Parameter 'm' implicitly has an 'any' type.
+
+81       const deform=object instanceof THREE.SkinnedMesh||object instanceof THREE.InstancedMesh||!!object.morphTargetInfluences?.length||!!object.customDepthMaterial||!!object.customDistanceMaterial||materials.some(m=>!!(m as THREE.MeshStandardMaterial).displacementMap);
+                                                                                                                                                                                                                        ~
+
+adapters/three/ThreeLightingAdapter.ts:82:326 - error TS7006: Parameter 'm' implicitly has an 'any' type.
+
+82       const signature=JSON.stringify([object.matrixWorld.elements,geometry.uuid,geometry.attributes.position instanceof THREE.InterleavedBufferAttribute?geometry.attributes.position.data.version:geometry.attributes.position?.version,geometry.index?.version,geometry.drawRange,geometry.groups,object.layers.mask,materials.map(m=>[m.uuid,m.version,m.visible,m.side,m.alphaTest,m.alphaHash,m.opacity,(m as THREE.MeshStandardMaterial).map?.uuid,(m as THREE.MeshStandardMaterial).map?.version,(m as THREE.MeshStandardMaterial).alphaMap?.uuid,(m as THREE.MeshStandardMaterial).alphaMap?.version])]);
+                                                                                                                                                                                                                                                                                                                                        ~
+
+adapters/three/ThreeLightingAdapter.ts:104:25 - error TS7006: Parameter 'o' implicitly has an 'any' type.
+
+104     this.scene.traverse(o=>{if(!(o instanceof THREE.DirectionalLight||o instanceof THREE.PointLight||o instanceof THREE.SpotLight))return;const sh=o.shadow;saved.set(o,{visible:o.visible,castShadow:o.castShadow,autoUpdate:sh.autoUpdate,needsUpdate:sh.needsUpdate,size:sh.mapSize.clone(),map:sh.map,mapPass:sh.mapPass});});
+                            ~
+
+adapters/three/ThreeLightingAdapter.ts:224:32 - error TS7006: Parameter 'object' implicitly has an 'any' type.
+
+224     this.scene.traverseVisible(object=>{
+                                   ~~~~~~
+
+adapters/three/ThreeLightmapAdapter.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+adapters/three/ThreeLightmapAdapter.ts:61:157 - error TS18046: 'v' is of type 'unknown'.
+
+61       const channel=[1,2,3].find(n=>this.meshes.every(m=>!m.geometry.getAttribute(`uv${n}`)&&!Object.values(m.material).some(v=>v instanceof THREE.Texture&&v.channel===n)));
+                                                                                                                                                               ~
+
+adapters/three/ThreeLightmapAdapter.ts:86:35 - error TS7006: Parameter 'shader' implicitly has an 'any' type.
+
+86         material.onBeforeCompile=(shader,renderer)=>compile.call(material,shader,renderer);
+                                     ~~~~~~
+
+adapters/three/ThreeLightmapAdapter.ts:86:42 - error TS7006: Parameter 'renderer' implicitly has an 'any' type.
+
+86         material.onBeforeCompile=(shader,renderer)=>compile.call(material,shader,renderer);
+                                            ~~~~~~~~
+
+adapters/three/ThreeLightmapAdapter.ts:91:37 - error TS7006: Parameter 'shader' implicitly has an 'any' type.
+
+91           material.onBeforeCompile=(shader,renderer)=>{
+                                       ~~~~~~
+
+adapters/three/ThreeLightmapAdapter.ts:91:44 - error TS7006: Parameter 'renderer' implicitly has an 'any' type.
+
+91           material.onBeforeCompile=(shader,renderer)=>{
+                                              ~~~~~~~~
+
+adapters/three/ThreeLightmapAdapter.ts:99:37 - error TS7006: Parameter 'shader' implicitly has an 'any' type.
+
+99           material.onBeforeCompile=(shader,renderer)=>{
+                                       ~~~~~~
+
+adapters/three/ThreeLightmapAdapter.ts:99:44 - error TS7006: Parameter 'renderer' implicitly has an 'any' type.
+
+99           material.onBeforeCompile=(shader,renderer)=>{
+                                              ~~~~~~~~
+
+adapters/three/ThreeVisualAdapter.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+examples/playground/EnvironmentPreview.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+examples/playground/IndirectPreview.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+examples/playground/LightingPreview.ts:2:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+2 import * as THREE from 'three';
+                         ~~~~~~~
+
+examples/playground/LightmapPreview.ts:1:29 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import type * as THREE from 'three';
+                              ~~~~~~~
+
+examples/playground/LightmassPreview.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+examples/playground/main.ts:5:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+5 import * as THREE from 'three';
+                         ~~~~~~~
+
+examples/playground/main.ts:10:31 - error TS7016: Could not find a declaration file for module 'three/examples/jsm/controls/OrbitControls.js'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/examples/jsm/controls/OrbitControls.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three/examples/jsm/controls/OrbitControls.js';`
+
+10 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+examples/playground/main.ts:234:102 - error TS7006: Parameter 'x' implicitly has an 'any' type.
+
+234   selection.textContent = `${object.name}\n${object.type}\nPosición: ${object.position.toArray().map(x => x.toFixed(2)).join(', ')}`;
+                                                                                                         ~
+
+examples/playground/main.ts:237:44 - error TS7006: Parameter 'child' implicitly has an 'any' type.
+
+237 for (const object of scene.children.filter(child => child.name)) {
+                                               ~~~~~
+
+examples/playground/SpatialPreview.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+examples/playground/SpatialPreview.ts:20:20 - error TS7006: Parameter 'object' implicitly has an 'any' type.
+
+20     scene.traverse(object => {
+                      ~~~~~~
+
+examples/playground/VisualPreview.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+tests/browser/Environment.browser.ts:2:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+2 import * as THREE from 'three';
+                         ~~~~~~~
+
+tests/browser/Indirect.browser.ts:2:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+2 import * as THREE from 'three';
+                         ~~~~~~~
+
+tests/browser/Indirect.browser.ts:14:30 - error TS7006: Parameter 'shader' implicitly has an 'any' type.
+
+14   m.onBeforeCompile=function(shader){
+                                ~~~~~~
+
+tests/browser/Lighting.browser.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+tests/browser/Lighting.browser.ts:34:50 - error TS7006: Parameter 'o' implicitly has an 'any' type.
+
+34     adapter.dispose();let count=0;scene.traverse(o=>{if(o instanceof THREE.Light)count++;});check('lighting-dispose',count===0&&adapter.diagnostics().shadowTargets===0&&renderer.shadowMap.autoUpdate,'No owned direct lights or maps remain');
+                                                    ~
+
+tests/browser/Lightmaps.browser.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+tests/browser/ReflectionBindingTrace.ts:1:29 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import type * as THREE from 'three';
+                              ~~~~~~~
+
+tests/browser/StaticDiffuse.browser.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+tests/browser/Visual.browser.ts:1:24 - error TS7016: Could not find a declaration file for module 'three'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/build/three.module.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three';`
+
+1 import * as THREE from 'three';
+                         ~~~~~~~
+
+tests/browser/Visual.browser.ts:2:37 - error TS7016: Could not find a declaration file for module 'three/addons/helpers/RectAreaLightHelper.js'. 'C:/Users/Ariel GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/node_modules/three/examples/jsm/helpers/RectAreaLightHelper.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/three` if it exists or add a new declaration (.d.ts) file containing `declare module 'three/addons/helpers/RectAreaLightHelper.js';`
+
+2 import { RectAreaLightHelper } from 'three/addons/helpers/RectAreaLightHelper.js';
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+tests/browser/Visual.browser.ts:37:103 - error TS7006: Parameter 'o' implicitly has an 'any' type.
+
+37     const originalMaterials=new Map<THREE.Object3D,THREE.Material|THREE.Material[]>();helper.traverse(o=>{if('material' in o)originalMaterials.set(o,(o as THREE.Mesh).material);});
+                                                                                                         ~
+
+
+Found 62 errors in 24 files.
+
+Errors  Files
+     3  adapters/three/CaptureDependencies.ts:1
+     5  adapters/three/HDRCapture.ts:1
+     3  adapters/three/HDRImport.ts:1
+     3  adapters/three/ThreeAmbientOcclusion.ts:1
+     5  adapters/three/ThreeEnvironmentAdapter.ts:1
+     3  adapters/three/ThreeIndirectAdapter.ts:1
+     8  adapters/three/ThreeLightingAdapter.ts:1
+     8  adapters/three/ThreeLightmapAdapter.ts:1
+     1  adapters/three/ThreeVisualAdapter.ts:1
+     1  examples/playground/EnvironmentPreview.ts:1
+     1  examples/playground/IndirectPreview.ts:1
+     1  examples/playground/LightingPreview.ts:2
+     1  examples/playground/LightmapPreview.ts:1
+     1  examples/playground/LightmassPreview.ts:1
+     4  examples/playground/main.ts:5
+     2  examples/playground/SpatialPreview.ts:1
+     1  examples/playground/VisualPreview.ts:1
+     1  tests/browser/Environment.browser.ts:2
+     2  tests/browser/Indirect.browser.ts:2
+     2  tests/browser/Lighting.browser.ts:1
+     1  tests/browser/Lightmaps.browser.ts:1
+     1  tests/browser/ReflectionBindingTrace.ts:1
+     1  tests/browser/StaticDiffuse.browser.ts:1
+     3  tests/browser/Visual.browser.ts:1
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>npm test
+
+> @century/radiance@0.0.8-s07.2 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> @century/radiance@0.0.8-s07.2 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> @century/radiance@0.0.8-s07.2 clean
+> node tools/Clean.mjs
+
+✔ HDR cube axes and texel centers agree on all six faces (6.4903ms)
+✔ HDR source is bounded, linear and does not alias caller data (3.9555ms)
+✔ sky revision participates in bake fingerprint but identical updates do not invalidate (56.2485ms)
+✔ unoccluded constant sky integrates to pi L in shared surface transport without direct energy (34.6381ms)
+✔ constant sky volume recovers analytic diffuse irradiance with antipodal SH samples (22.4252ms)
+✔ disabled or zero bounce sky contributes no energy (10.3259ms)
+✔ sphere and box priority blend partition preserves unit weight and sky fallback (2.2191ms)
+✔ parallax corrected rays hit analytic sphere and axis aligned box (1.1096ms)
+✔ reflection registry validates capture shape, budget, defensive copies and reset (2.4731ms)
+✔ real Worker sky reaches Lightmap and ILC, and sky edit invalidates both without a bake (409.8589ms)
+✔ shader patch preserves native multiscattering specular and gates only environment diffuse (296.7416ms)
+✔ foreground gameplay restarts phase warmup after long pause and retains measured stalls (5.1495ms)
+✔ invalid timestamp and exhausted warmup restart preserve exact phase and interval (2.4116ms)
+✔ GPU isolation only reports paired deltas after full measured coverage (1.6794ms)
+✔ a blocked high-priority capture cannot consume a visible lower-priority weight (139.104ms)
+✔ GLSL visibility precedes weight normalization and sky residual (60.2717ms)
+✔ ILC receiver eligibility is independent of covered cell while volume stays current (53.2463ms)
+✔ sky mobility separates runtime radiance from baked authority and lower hemisphere (7.9ms)
+✔ rotated box uses local influence, world projection and conservative overlap (2.4192ms)
+✔ linear panorama preserves hemisphere and row orientation (2.9614ms)
+✔ capture archive validates checksum, dependencies, descriptor and resolution (43.4738ms)
+✔ open visibility field interpolates without runtime rays and invalidates on static geometry (17.1504ms)
+✔ closed room excludes sky visibility with precalculated rays (28.0842ms)
+✔ benchmark reports exact changed state categories (379.5077ms)
+✔ capture history retains a failed sky operation across later successful local captures (10.2353ms)
+✔ capture history caps retained attempts and events while retaining latest failure (1.2984ms)
+✔ revision work skips stable frames and commits the post-work attachment revision (1.9618ms)
+✔ revision work invalidates on every token, reset and failed transaction (1.4871ms)
+✔ stable selection work is bounded independently of mesh count after publication (16.061ms)
+✔ GL trace attributes unexpected numeric errors to their boundary and retains failures after a clean sample (5.4041ms)
+✔ GL trace distinguishes explicitly observed context loss from unexpected errors (0.7076ms)
+✔ GL trace never excuses a context loss code outside an observed loss boundary (0.7923ms)
+✔ GL trace marks an exhausted error sampling budget as incomplete (0.665ms)
+✔ GL trace fails if the actual context state differs from the expected state even with no queued error (0.7664ms)
+✔ packed half values preserve HDR energy, subnormals and finite limits (4.5955ms)
+✔ packed face flips both axes into the optical convention (0.6298ms)
+✔ failed readback, NaN and negative HDR cannot publish (1.6573ms)
+✔ empty capture registry and actual budget overflow are distinct (0.9968ms)
+✔ capture depth rejects receiver behind static wall without runtime raycasts (69.0128ms)
+✔ primitive journal deduplicates transforms and distinguishes shared material, geometry, addition and removal (17.1138ms)
+✔ journal history overflow and reset request full reconciliation; static move is not local (20.0433ms)
+✔ one moved primitive updates shadow membership without full scene queries and preserves counts (17.6267ms)
+✔ selector using journal matches full reference over deterministic motion (49.6038ms)
+✔ GPU timer polls without blocking, bounds outstanding queries and drops disjoint results (2.4676ms)
+✔ gameplay trial preserves phase attribution and excludes warmup samples (4.2439ms)
+✔ SH L0 constant and L1 directional cosine convolution (4.1598ms)
+✔ bounded volume plan rejects bad extents and budgets (1.5319ms)
+✔ no light injection in dark scene or from direct sources without reflective surfaces (52.3252ms)
+✔ real chromatic emissive transport and deterministic coefficients (42.4324ms)
+✔ Stationary contributes reflected transport, Movable light does not (62.5482ms)
+✔ trilinear interpolation is bounded and blocked cells have no fallback across walls (35.6561ms)
+✔ real Worker, import, cache hits, movable edits, no runtime raycasts (388.1957ms)
+✔ cancel and stale result preserve previous volume; malformed imports rejected (391.5451ms)
+✔ build budgets and reset reject partial publication (7.8021ms)
+✔ module lifecycle owns ILC and serializes editorial builds (253.4995ms)
+✔ shader patch adds only native indirect irradiance and rejects invalid shader structure (196.3253ms)
+✔ movable receiver opt-out does not invalidate a published static ILC volume (308.7691ms)
+✔ inventory excludes generated outputs and detects additions, changes, deletions and duplicates (103.4159ms)
+✔ boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports (102.7051ms)
+✔ browser discovery respects an explicit executable and rejects missing paths (8.1093ms)
+✔ lifecycle is idempotent, resettable, and disposable (8.6574ms)
+✔ context loss is observable and restoration reinitializes resources (9.1293ms)
+✔ worker channel recovery is explicit and never replays transferred requests (88.1941ms)
+✔ reset while context is lost prevents unsolicited restoration (0.9502ms)
+✔ light descriptors are validated, defensively copied and unchanged edits are no-ops (8.1209ms)
+✔ mobility classifies preview and future bake eligibility, with runtime restrictions (2.9943ms)
+✔ directional, point and spot direct irradiance obey direction, cutoff and distance (1.6768ms)
+✔ influence queries reuse TLAS and reject AABB corners beyond local sphere (11.0859ms)
+✔ shadow budgets account for point views, atlas reservation and stable priority (4.4419ms)
+✔ stable scene and optical edits reuse submitted maps, camera is not a planner input (4.962ms)
+✔ old and new bounds invalidate only relevant local lights, directional is conservative (4.5317ms)
+✔ geometry replacement even with unchanged AABB invalidates map; history overflow falls back conservatively (15.1614ms)
+✔ stale shadow submission cannot acknowledge newer geometry or removed light (1.2885ms)
+✔ disable, budget reassignment, context invalidation and reset require fresh tokens (2.0695ms)
+✔ device texture limit constrains point atlas reservation and rejects unsupported resolution (1.2553ms)
+✔ authored inverse-linear falloff and finite cutoff are independent of shadow clipping (1.1288ms)
+✔ unbounded local light retains distant members and clipping change invalidates its shadow token (1.7833ms)
+✔ authored shadow resolution and priority respect live and static capture budgets (2.6879ms)
+✔ raster-only caster changes invalidate affected maps without rebuilding transport membership (33.4447ms)
+✔ shadow resolution and priority do not invalidate static transport fingerprints (44.123ms)
+✔ deterministic chart packing, nonoverlapping tiles, movable excluded, per-instance texel targets (16.6036ms)
+✔ valid source UV repacked, malformed and degenerate UV fall back without modifying source (2.3345ms)
+✔ dilation never mixes charts; HDR channels remain independent (5.1896ms)
+✔ atlas budgets reject excessive allocations and invalid HDR data (3.5173ms)
+✔ real Worker evaluates exact texel targets and analytic irradiance (250.0851ms)
+✔ moving object does not invalidate atlas, static edit does (206.1235ms)
+✔ cancel and budget failure retain the previous published atlas (310.0015ms)
+✔ validated import checks content fingerprint, layout and finite HDR; prior result preserved (216.7284ms)
+✔ stale Worker result rejected, reset clears atlas (270.5373ms)
+✔ benchmark history retains complete measurements after cancellation or another benchmark (1074.8021ms)
+✔ texel transport receives actual chromatic emission and never adds it to direct HDR (365.7168ms)
+✔ disabling indirect reception keeps static geometry as a ray occluder but excludes its atlas charts (4.2004ms)
+✔ presets and bounds validate explicit finite work budgets (8.091ms)
+✔ dark scene has no artificial direct or indirect energy (66.3498ms)
+✔ Static direct irradiance equals analytic directional cosine; Stationary and Movable excluded from baked direct (19.9389ms)
+✔ point source matches inverse-square attenuation with cosine and smooth cutoff (10.1362ms)
+✔ static occluder blocks direct transport, movable occluder is excluded (38.9563ms)
+✔ emitting plane transfers real chromatic irradiance; zero bounce and black scene do not (279.1855ms)
+✔ stationary source contributes at diffuse bounces and metallic surface contributes no diffuse reflection (293.2874ms)
+✔ multi-bounce uses bounded paths, identical sample locations and nonnegative added energy (189.4656ms)
+✔ importance prioritizes equal-area triangles without removing outside transport geometry (17.0396ms)
+✔ snapshot reuses existing BLAS packet; mirror normal uses inverse transpose and source remains isolated (3.6496ms)
+✔ real Worker publishes valid HDR result, movable edit leaves it valid, static edit marks stale without auto bake (235.6278ms)
+✔ real Worker cancellation and stale revision preserve last published result (299.3254ms)
+✔ ray budget exhaustion and corrupt response never publish partial results (239.0383ms)
+✔ reset cancels pending Worker and prevents old publication; module lifecycle owns Lightmass (131.4525ms)
+✔ real worker preserves inverse-linear unbounded authored light in baked direct transport (221.6027ms)
+✔ frame metrics use observed intervals and distinguish CPU submission (4.6738ms)
+✔ operation log is bounded, snapshot independent and clearable (1.0265ms)
+✔ diagnostic JSON preserves nested values and unavailable measurements (0.9433ms)
+✔ copy uses the complete text and propagates fallback failure (2.3986ms)
+✔ root entry targets the real playground and build preserves both validation entries (26.6662ms)
+✔ shared geometry creates one BLAS, immutable consumer copies and separate instances (15.784ms)
+✔ ray query matches independent exhaustive world-space intersections across 400 deterministic rays (249.9359ms)
+✔ negative and nonuniform scale, rotation around Y, world distance, parallel ray and max distance (7.5903ms)
+✔ moving a primitive refits ancestors without rebuilding BLAS/TLAS or static revision (27.4001ms)
+✔ bounds queries match exhaustive AABB tests and observe removal/reinsertion (16.2726ms)
+✔ regions are lazy, subdivision occupied-only, bounded LRU and selective invalidation (4.0768ms)
+✔ geometry edits replace only affected BLAS, material edits do not change spatial tree (1.618ms)
+✔ invalid input is rejected atomically and references must be released before resources (3.3607ms)
+✔ real Worker builds geometry, returns typed binary and reports monotonic progress (248.3969ms)
+✔ real Worker cancellation keeps the previous geometry and prevents stale publication (138.9817ms)
+✔ reset cancels publication, clears owned registry resources, and allows reuse (245.739ms)
+✔ malformed Worker tree packet cannot replace a valid BLAS (1.5623ms)
+✔ CenturyRadiance owns scene lifetime without making geometry dependent on WebGL (3.2069ms)
+✔ binary Worker BLAS with multiple branches matches synchronous construction (299.429ms)
+✔ mask respects native shadow and cookie priority, stable order, and independent kind indices (6.8066ms)
+✔ patch wraps only selected native diffuse accumulations and adds baked contribution once (5.0783ms)
+✔ unsupported shader layout or invalid masks are rejected before binding (1.2164ms)
+✔ visual defaults preserve native exposure and neutral effects; invalid values rejected (5.3683ms)
+✔ local visual volume blends outside bounds and preserves unrelated settings (1.8065ms)
+✔ global and local volume priority and stable ID tie break are deterministic (1.1199ms)
+✔ volume publication is defensive and invalid changes are atomic (1.6133ms)
+✔ AO settings blend and parameter errors identify the exact field and range (2.0255ms)
+✔ WebGL2 backend allocates, reports, resets, and releases owned resources (4.2745ms)
+✔ consumer bindings survive successful initialization (0.8847ms)
+✔ consumer bindings survive failed initialization (1.2926ms)
+✔ exception during target allocation releases owned objects (0.5957ms)
+✔ worker transfers ownership and returns deterministic result (103.8699ms)
+✔ worker cancellation rejects and releases the request (92.0879ms)
+✔ channel error rejects all in-flight jobs and terminates once (2.3617ms)
+✔ silent endpoint times out and invalid limits are rejected before transfer (26.1025ms)
+✔ dispose settles pending requests and failed post marks the channel terminal (2.2037ms)
+✔ malformed response fails the channel without orphaning a promise (56.4187ms)
+ℹ tests 144
+ℹ suites 0
+ℹ pass 144
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9268.4305
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>cd ..\..
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run build
+
+> century@0.26.13 build
+> vite build && vite build --mode runtime
+
+vite v6.4.4 building for production...
+✓ 934 modules transformed.
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.data             0.00 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.data           0.00 kB
+dist/build-started-at.txt                                        0.01 kB │ gzip:     0.03 kB
+dist/build-source-manifest.json                                  0.15 kB │ gzip:     0.14 kB
+dist/mediapipe/hands/hands.binarypb                              0.55 kB
+dist/mediapipe/pose/pose_web.binarypb                            1.01 kB
+dist/filmmaker.html                                              1.22 kB │ gzip:     0.46 kB
+dist/index.html                                                  2.39 kB │ gzip:     0.67 kB
+dist/mediapipe/pose/pose_solution_packed_assets_loader.js        8.00 kB
+dist/mediapipe/hands/hands_solution_packed_assets_loader.js      8.33 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff        22.10 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2       22.59 kB
+dist/assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff        23.88 kB
+dist/assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff        23.92 kB
+dist/assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2       24.18 kB
+dist/assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2       24.25 kB
+dist/assets/RadianceWorker-_o3VgS6b.js                          37.36 kB
+dist/assets/selawksb-D2uE_0oe.ttf                               44.19 kB
+dist/assets/selawk-C-v0f3OO.ttf                                 44.22 kB
+dist/mediapipe/hands/hands.js                                   45.58 kB
+dist/mediapipe/pose/pose.js                                     47.09 kB
+dist/assets/basis_transcoder-o4Hde_L7.js                        57.53 kB
+dist/three-decoders/basis/basis_transcoder.js                   57.53 kB
+dist/assets/draco_wasm_wrapper-fZCQGLGb.js                      58.46 kB
+dist/three-decoders/draco/draco_wasm_wrapper.js                 58.46 kB
+dist/assets/draco_wasm_wrapper-DxJM36Ib.js                      58.76 kB
+dist/assets/levelforge-splash-D7WzRX03.webp                     95.61 kB
+dist/assets/draco_decoder-Z1_iN-Ht.wasm                        192.42 kB │ gzip:    63.46 kB
+dist/three-decoders/draco/draco_decoder.wasm                   192.42 kB │ gzip:    63.46 kB
+dist/assets/JetBrainsMono-Regular-Dh36KTnx.ttf                 273.90 kB
+dist/mediapipe/pose/pose_solution_wasm_bin.js                  276.47 kB
+dist/mediapipe/hands/hands_solution_wasm_bin.js                276.47 kB
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.js             276.48 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.js           276.48 kB
+dist/assets/draco_decoder-C32yEggz.wasm                        285.75 kB │ gzip:    88.64 kB
+dist/three-decoders/draco/draco_decoder.js                     512.47 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm                     527.33 kB │ gzip:   247.62 kB
+dist/three-decoders/basis/basis_transcoder.wasm                527.33 kB │ gzip:   247.62 kB
+dist/assets/draco_decoder-fzg4nYZr.js                          719.41 kB
+dist/assets/jolt-physics.wasm-CvlHROwB.wasm                  2,021.57 kB │ gzip:   748.49 kB
+dist/mediapipe/hands/hand_landmark_lite.tflite               2,071.41 kB
+dist/mediapipe/pose/pose_landmark_lite.tflite                2,819.82 kB
+dist/mediapipe/pose/pose_solution_packed_assets.data         2,962.29 kB
+dist/mediapipe/hands/hands_solution_packed_assets.data       4,326.73 kB
+dist/mediapipe/hands/hand_landmark_full.tflite               5,478.69 kB
+dist/mediapipe/hands/hands_solution_wasm_bin.wasm            5,917.21 kB │ gzip: 1,821.46 kB
+dist/mediapipe/pose/pose_solution_wasm_bin.wasm              5,994.57 kB │ gzip: 1,843.60 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.wasm       6,026.26 kB │ gzip: 1,823.32 kB
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.wasm         6,104.37 kB │ gzip: 1,844.97 kB
+dist/mediapipe/pose/pose_landmark_full.tflite                6,440.51 kB
+dist/assets/RtInventoryGrid-u2JAvt9g.css                         1.20 kB │ gzip:     0.55 kB
+dist/assets/film-CZ9y1kQa.css                                    1.28 kB │ gzip:     0.61 kB
+dist/assets/ColorGradePanel-D_bQF5W4.css                         1.87 kB │ gzip:     0.74 kB
+dist/assets/EngineSettingsModal-DyQL_mK1.css                     2.35 kB │ gzip:     0.82 kB
+dist/assets/ColorInput-DB6a6IPX.css                              2.66 kB │ gzip:     1.03 kB
+dist/assets/MobileCapabilities-D39Et5hP.css                      3.09 kB │ gzip:     1.15 kB
+dist/assets/EXRLoader-CqWmesK4.css                               7.87 kB │ gzip:     2.54 kB
+dist/assets/EventEditor-s5KHN47-.css                             8.46 kB │ gzip:     2.16 kB
+dist/assets/filmmaker-C2yNSK3t.css                              15.41 kB │ gzip:     4.11 kB
+dist/assets/ShaderGraphEditor-s_RX13OW.css                      17.29 kB │ gzip:     4.08 kB
+dist/assets/ScriptEditor-DtzhE4Od.css                           18.31 kB │ gzip:     3.81 kB
+dist/assets/UiEditor-BMWJKasG.css                               22.96 kB │ gzip:     4.65 kB
+dist/assets/FilmApp-C5vm4NwB.css                                23.81 kB │ gzip:     4.96 kB
+dist/assets/AskWindows-BCAaZ2mI.css                             85.92 kB │ gzip:    15.26 kB
+dist/assets/index-iBDf1jXO.css                                 228.32 kB │ gzip:    44.00 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                0.09 kB │ gzip:     0.10 kB
+dist/assets/jolt-physics.wasm-IG-a1VFR.js                        0.10 kB │ gzip:     0.11 kB
+dist/assets/web-RWEuxXVB.js                                      0.36 kB │ gzip:     0.25 kB
+dist/assets/editorBake-DdkA4k1z.js                               0.37 kB │ gzip:     0.26 kB
+dist/assets/index-DH28UZcW.js                                    0.59 kB │ gzip:     0.37 kB
+dist/assets/files-DxNgTzV5.js                                    1.42 kB │ gzip:     0.79 kB
+dist/assets/index-B4fJ3IAT.js                                    1.87 kB │ gzip:     0.91 kB
+dist/assets/filmmaker-CeRKWRlw.js                                2.38 kB │ gzip:     1.09 kB
+dist/assets/tooltips-KzF_fdle.js                                 3.04 kB │ gzip:     1.24 kB
+dist/assets/tools-CZUcjVDs.js                                    4.09 kB │ gzip:     2.00 kB
+dist/assets/ColorGradePanel-DNkRHjxg.js                          4.35 kB │ gzip:     2.09 kB
+dist/assets/ColorInput-CzPyTMHs.js                               6.83 kB │ gzip:     3.00 kB
+dist/assets/occlusion-bake-DROqaipD.js                           7.54 kB │ gzip:     3.28 kB
+dist/assets/vscode-C_c1Lkvy.js                                   8.17 kB │ gzip:     3.50 kB
+dist/assets/index-Cm4UvZWK.js                                    8.29 kB │ gzip:     3.39 kB
+dist/assets/web-ByyS0-bI.js                                      9.04 kB │ gzip:     3.13 kB
+dist/assets/EngineSettingsModal-CChUGGrZ.js                      9.17 kB │ gzip:     3.79 kB
+dist/assets/session-C_E85Tmx.js                                 10.62 kB │ gzip:     3.89 kB
+dist/assets/components-DP0qY_VQ.js                              15.12 kB │ gzip:     5.70 kB
+dist/assets/worker-client-F6mzxZHP.js                           15.66 kB │ gzip:     6.06 kB
+dist/assets/ScriptEditor-BQgoeVuP.js                            22.97 kB │ gzip:     8.21 kB
+dist/assets/MobileCapabilities-sdtQnPlQ.js                      27.86 kB │ gzip:    10.55 kB
+dist/assets/EventEditor-Iz_Cdj3k.js                             28.45 kB │ gzip:    10.73 kB
+dist/assets/EXRLoader-B0qUwPDU.js                               37.71 kB │ gzip:    13.85 kB
+dist/assets/ShaderGraphEditor-BW_hNNxK.js                       44.50 kB │ gzip:    15.78 kB
+dist/assets/standalone-BazYaFez.js                              77.82 kB │ gzip:    26.04 kB
+dist/assets/node-reference-BZH-W9Ww.js                          83.43 kB │ gzip:    26.29 kB
+dist/assets/jszip.min-FRb2G0DQ.js                               97.87 kB │ gzip:    30.42 kB
+dist/assets/UiEditor-DCygLnEw.js                               123.12 kB │ gzip:    47.97 kB
+dist/assets/tools-register-BYxCjWtt.js                         133.34 kB │ gzip:    45.25 kB
+dist/assets/html-B-qLsy26.js                                   144.92 kB │ gzip:    46.64 kB
+dist/assets/editor-CBDZqAas.js                                 145.22 kB │ gzip:    44.77 kB
+dist/assets/postcss-_X8MqbBc.js                                150.41 kB │ gzip:    43.25 kB
+dist/assets/century-radiance-miQSjwe5.js                       167.92 kB │ gzip:    51.14 kB
+dist/assets/vue-DMHeCWcm.js                                    179.84 kB │ gzip:    67.15 kB
+dist/assets/FilmApp-CSKRsEs4.js                                182.38 kB │ gzip:    60.22 kB
+dist/assets/estree-B2JyRpo9.js                                 200.14 kB │ gzip:    57.42 kB
+dist/assets/three-ltc-Bvpr0vzY.js                              247.12 kB │ gzip:   101.09 kB
+dist/assets/three-core-BV5litIg.js                             318.40 kB │ gzip:    87.32 kB
+dist/assets/film-BedOGxc1.js                                   320.96 kB │ gzip:   105.73 kB
+dist/assets/babel-q9-XJZEE.js                                  322.51 kB │ gzip:    85.05 kB
+dist/assets/three-webgl-A0GJTLOS.js                            358.45 kB │ gzip:    87.63 kB
+dist/assets/engine-geometry-wbFqMqOd.js                        417.65 kB │ gzip:   145.93 kB
+dist/assets/engine-play-CrrJW3Jo.js                            703.03 kB │ gzip:   229.40 kB
+dist/assets/index-Dp1LzdLY.js                                  756.32 kB │ gzip:   248.42 kB
+dist/assets/jolt-physics.wasm-Bdl3HMv9.js                      930.94 kB │ gzip:   134.78 kB
+dist/assets/engine-scene-BgowIz_7.js                         1,057.29 kB │ gzip:   359.33 kB
+dist/assets/AskWindows-DV84ITBO.js                           1,116.82 kB │ gzip:   364.95 kB
+✓ built in 1m 16s
+vite v6.4.4 building for runtime...
+✓ 437 modules transformed.
+dist-runtime/runtime.html                                    1.68 kB │ gzip:   0.59 kB
+dist-runtime/assets/ngm-engine-emblem-oqbgL822.webp         34.90 kB
+dist-runtime/assets/RadianceWorker-_o3VgS6b.js              37.36 kB
+dist-runtime/assets/selawksb-D2uE_0oe.ttf                   44.19 kB
+dist-runtime/assets/selawk-C-v0f3OO.ttf                     44.22 kB
+dist-runtime/assets/basis_transcoder-o4Hde_L7.js            57.53 kB
+dist-runtime/three-decoders/basis/basis_transcoder.js       57.53 kB
+dist-runtime/assets/draco_wasm_wrapper-fZCQGLGb.js          58.46 kB
+dist-runtime/three-decoders/draco/draco_wasm_wrapper.js     58.46 kB
+dist-runtime/assets/draco_wasm_wrapper-DxJM36Ib.js          58.76 kB
+dist-runtime/assets/levelforge-splash-D7WzRX03.webp         95.61 kB
+dist-runtime/assets/draco_decoder-Z1_iN-Ht.wasm            192.42 kB │ gzip:  63.46 kB
+dist-runtime/three-decoders/draco/draco_decoder.wasm       192.42 kB │ gzip:  63.46 kB
+dist-runtime/assets/JetBrainsMono-Regular-Dh36KTnx.ttf     273.90 kB
+dist-runtime/assets/draco_decoder-C32yEggz.wasm            285.75 kB │ gzip:  88.64 kB
+dist-runtime/three-decoders/draco/draco_decoder.js         512.47 kB
+dist-runtime/assets/basis_transcoder-VXdx5NbI.wasm         527.33 kB │ gzip: 247.62 kB
+dist-runtime/three-decoders/basis/basis_transcoder.wasm    527.33 kB │ gzip: 247.62 kB
+dist-runtime/assets/draco_decoder-fzg4nYZr.js              719.41 kB
+dist-runtime/assets/jolt-physics.wasm-CvlHROwB.wasm      2,021.57 kB │ gzip: 748.49 kB
+dist-runtime/assets/runtime-DYiqOuGo.css                    15.95 kB │ gzip:   4.44 kB
+dist-runtime/assets/jolt-physics.wasm-IG-a1VFR.js            0.10 kB │ gzip:   0.11 kB
+dist-runtime/assets/worker-client-CyrmrECQ.js               15.66 kB │ gzip:   6.06 kB
+dist-runtime/assets/EXRLoader-C3GFjdfF.js                   36.99 kB │ gzip:  13.51 kB
+dist-runtime/assets/runtime-GIPcQbaA.js                     45.74 kB │ gzip:  16.70 kB
+dist-runtime/assets/jszip.min-D6lIi_ay.js                   97.86 kB │ gzip:  30.42 kB
+dist-runtime/assets/century-radiance-rMhh2weh.js           167.92 kB │ gzip:  51.14 kB
+dist-runtime/assets/vue-CVIspzqI.js                        179.69 kB │ gzip:  67.07 kB
+dist-runtime/assets/three-ltc-BNODKl_K.js                  247.13 kB │ gzip: 101.09 kB
+dist-runtime/assets/three-core-BbkHredX.js                 306.81 kB │ gzip:  84.53 kB
+dist-runtime/assets/three-webgl-BOn9LqeU.js                358.44 kB │ gzip:  87.63 kB
+dist-runtime/assets/engine-geometry-BNlpv3IC.js            410.63 kB │ gzip: 143.30 kB
+dist-runtime/assets/engine-play-BIUHdtgO.js                629.65 kB │ gzip: 204.08 kB
+dist-runtime/assets/jolt-physics.wasm-DLPce5h6.js          930.94 kB │ gzip: 134.78 kB
+dist-runtime/assets/engine-scene-bAs03kJF.js             1,009.86 kB │ gzip: 343.19 kB
+✓ built in 25.61s
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run electron
+
+> century@0.26.13 electron
+> node scripts/electron-start.mjs
+
+
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>

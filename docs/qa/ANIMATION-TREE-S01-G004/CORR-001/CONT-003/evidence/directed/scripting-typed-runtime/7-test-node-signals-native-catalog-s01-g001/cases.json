@@ -1,0 +1,196 @@
+{
+  "counts": {
+    "tests": 18,
+    "failed": 0,
+    "passed": 18,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 18,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 26.766467,
+  "cases": [
+    {
+      "name": "SIG-CAT-01 · registro simplificado conserva metadata nativa Area3D",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 12,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.915695,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-02 · metadata nativa identifica fuente y fase física",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.293198,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-03 · firma física preserva el evento real del runtime",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.716062,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-04 · todas las señales reservadas aparecen en el registro",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.158142,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-05 · otros nodos no tienen señales inventadas",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.701474,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-06 · nombre no registrado devuelve null",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 33,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.10295,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-07 · lista y metadata son inmutables",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 37,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.45303,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-08 · metadata defectuosa/duplicada se rechaza",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.367026,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-09 · el registro estándar y el físico usan la misma constante",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 50,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.395812,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-10 · NodeScriptRuntime no mantiene lista propia de nativas",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 54,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.654367,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-11 · el sensor reutiliza registro y conserva un solo mapa de listeners",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 61,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.39047,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-12 · Inspector lee la metadata sin ejecutar JS del usuario",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 67,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.513937,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-13 · Inspector conserva conexiones de escena y diálogo actual",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 72,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.428421,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-14 · registro nativo no requiere instanciar un runtime",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 78,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.252208,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-15 · un catálogo sin emisores no se presenta como implementado",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 83,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.120974,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-16 · no hay segundo bucle de despacho de señales",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 86,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.794409,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-17 · la metadata personalizada puede registrar un tipo futuro, sin crear emisor",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 90,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.198054,
+      "error": null
+    },
+    {
+      "name": "SIG-CAT-18 · contrato base de conexión y desconexión sigue disponible",
+      "file": "/tmp/ce003/scripts/test-node-signals-native-catalog-s01-g001.mjs",
+      "line": 96,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.064864,
+      "error": null
+    }
+  ]
+}

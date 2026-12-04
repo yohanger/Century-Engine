@@ -1,0 +1,934 @@
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- scene-fixture-diagnostics
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs scene-fixture-diagnostics
+
+✔ Respuesta HTTP de 1.2 segundos no se aborta ni se reintenta (1334.1486ms)
+✔ Readiness HTTP no transforma ni consume la página de fixture (26.5753ms)
+✔ Servidor ajeno con HTTP 200 no acredita disponibilidad (15.8125ms)
+✔ Cabecera válida con cuerpo incorrecto no acredita identidad (9.3806ms)
+✔ HTTP 503 y redirección se registran sin reintentos (17.3189ms)
+✔ Conexión rechazada se conserva hasta que el listener inicia (458.085ms)
+✔ Presupuesto agotado durante respuesta conserva timeout y evidencia HTTP (279.1829ms)
+✔ Cancelación interrumpe petición activa sin esperar el presupuesto (21.7756ms)
+✔ Cierre inesperado de proceso interrumpe espera HTTP y conserva código (369.2235ms)
+✔ Cierre de conexión HTTP durante respuesta conserva excepción real (19.0121ms)
+✔ Proceso real acredita etapas completas y un resultado íntegro (82.9639ms)
+✔ Un resultado PASS no acredita etapas omitidas (87.659ms)
+✔ Transición de etapa inválida no acredita resultado (77.3141ms)
+✔ Timeout de preparación termina proceso, conserva stdout y etapa (348.8574ms)
+✔ Timeout de ejecución no se confunde con fallo de aserción (356.2341ms)
+✔ Cancelación termina proceso y conserva clasificación (329.843ms)
+✔ Proceso terminado sin marcador conserva código y stderr (81.8898ms)
+✔ Resultado funcional fallido conserva aserción, no reintenta (77.8886ms)
+✔ Presupuestos independientes validan entradas inválidas (0.9346ms)
+✔ Informe JSON existe incluso antes de iniciar Vite (12.2017ms)
+✔ Timeout conserva el último progreso parcial sin acreditarlo como PASS (342.4941ms)
+✔ Bootstrap informa su estado antes de importar (6.5421ms)
+✔ Fallo de script de módulo informa URL y etapa (2.8053ms)
+✔ Error de importación rechazado conserva etapa y excepción (3.0005ms)
+✔ Excepción global y rechazo no ocultos (3.8203ms)
+✔ Progreso conserva comprobaciones y un fallo no se convierte en PASS (3.1324ms)
+✔ Error de limpieza invalida un resultado exitoso (2.4205ms)
+✔ Carga de módulos bajo captura y 19 comprobaciones conservadas (1.5165ms)
+✔ Runner conserva stderr y stdout incluso con resultado estructurado (1.4368ms)
+✔ Resultado exitoso conserva datos originales y diagnósticos (4.0189ms)
+✔ Ausencia o corrupción de marcador conserva evidencia (3.0602ms)
+✔ Runner conserva error original aunque también exista un resultado estructurado (0.8047ms)
+✔ El marcador exitoso no acredita un proceso que terminó con error (0.681ms)
+✔ Una comprobación fallida invalida un marcador exitoso (2.4777ms)
+✔ Timeout, cancelación y problema del entorno conservan clasificación y etapa (1.0759ms)
+✔ El protocolo no acepta resultados múltiples o estados ausentes (0.8047ms)
+✔ El runner especializado conserva su contrato de resultado sin campo pass (0.7401ms)
+✔ Ctrl+C no se registra como fallo funcional (2.9303ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4713.7399
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- toolbar-build-popup-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs toolbar-build-popup-electron
+
+✖ Build y Snap: menús visibles, interacción nativa y redimensionamiento (27935.3795ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28122.9218
+
+✖ failing tests:
+
+test at scripts\test-toolbar-build-popup-electron.mjs:7:1
+✖ Build y Snap: menús visibles, interacción nativa y redimensionamiento (27935.3795ms)
+  Error: [ENVIRONMENT] {
+    "status": "ENVIRONMENT",
+    "stage": "validate",
+    "reloads": null,
+    "stages": [
+      {
+        "phase": "startup",
+        "atMs": 0
+      },
+      {
+        "phase": "prepare",
+        "atMs": 896
+      },
+      {
+        "phase": "execute",
+        "atMs": 11873
+      },
+      {
+        "phase": "validate",
+        "atMs": 25249
+      }
+    ],
+    "progress": null,
+    "result": {
+      "pass": true,
+      "checks": [
+        {
+          "name": "World Settings comienza oculto",
+          "pass": true
+        },
+        {
+          "name": "Build abierto por puntero nativo y fuera del contenedor recortado",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": {
+              "left": 408,
+              "right": 718.8125,
+              "top": 33.5,
+              "bottom": 183.5,
+              "width": 310.8125,
+              "height": 150
+            },
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" data-testid=\"build-all\">Build All</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Las cinco acciones son visibles y reciben hit-test",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": {
+              "left": 408,
+              "right": 718.8125,
+              "top": 33.5,
+              "bottom": 183.5,
+              "width": 310.8125,
+              "height": 150
+            },
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" data-testid=\"build-all\">Build All</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Segundo clic cierra Build",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" class=\"pill\" data-testid=\"build-trigger\" aria-expanded=\"false\" aria-label=\"Build\">Build ▾</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Build vuelve a abrir",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": {
+              "left": 408,
+              "right": 718.8125,
+              "top": 33.5,
+              "bottom": 183.5,
+              "width": 310.8125,
+              "height": 150
+            },
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" data-testid=\"build-all\">Build All</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Clic fuera cierra Build sin interceptar el destino",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<button id=\"qa-outside\">Fuera</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Escape cierra y restaura el foco",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" class=\"pill\" data-testid=\"build-trigger\" aria-expanded=\"false\" aria-label=\"Build\">Build ▾</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Redimensionamiento nativo mantiene Build dentro de la ventana",
+          "pass": true,
+          "detail": {
+            "window": [
+              520,
+              340
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": {
+              "left": 205.1875,
+              "right": 516,
+              "top": 33.5,
+              "bottom": 183.5,
+              "width": 310.8125,
+              "height": 150
+            },
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" data-testid=\"build-all\">Build All</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Desplazamiento de barra reposiciona el panel visible",
+          "pass": true,
+          "detail": {
+            "window": [
+              520,
+              340
+            ],
+            "anchor": {
+              "left": 288,
+              "right": 354.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": {
+              "left": 205.1875,
+              "right": 516,
+              "top": 33.5,
+              "bottom": 183.5,
+              "width": 310.8125,
+              "height": 150
+            },
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" data-testid=\"build-all\">Build All</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Cerrar y volver al tamaño original",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" class=\"pill\" data-testid=\"build-trigger\" aria-expanded=\"false\" aria-label=\"Build\">Build ▾</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Calidad de iluminación disponible",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": {
+              "left": 408,
+              "right": 718.8125,
+              "top": 33.5,
+              "bottom": 183.5,
+              "width": 310.8125,
+              "height": 150
+            },
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" data-testid=\"build-all\">Build All</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Lighting Quality modifica World Settings mediante su consumidor",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": {
+              "left": 408,
+              "right": 718.8125,
+              "top": 33.5,
+              "bottom": 183.5,
+              "width": 310.8125,
+              "height": 150
+            },
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" data-testid=\"build-all\">Build All</button>",
+            "calls": []
+          }
+        },
+        {
+          "name": "Build All llama al coordinador real y cierra el menú",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<body><div id=\"app\" data-v-app=\"\"><div data-v-d0da8fdb=\"\" class=\"tb\" role=\"toolbar\" aria-label=\"Herramientas\"><div data-v-d0da8fdb=\"\" class=\"g play\" role=\"group\" aria-label=\"Control del juego\"><button data-v-d0da8fdb=\"\" ",
+            "calls": [
+              "all"
+            ]
+          }
+        },
+        {
+          "name": "Build Lighting Only conserva su acción",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<body><div id=\"app\" data-v-app=\"\"><div data-v-d0da8fdb=\"\" class=\"tb\" role=\"toolbar\" aria-label=\"Herramientas\"><div data-v-d0da8fdb=\"\" class=\"g play\" role=\"group\" aria-label=\"Control del juego\"><button data-v-d0da8fdb=\"\" ",
+            "calls": [
+              "all",
+              "lighting"
+            ]
+          }
+        },
+        {
+          "name": "Build Environment conserva su acción",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<body><div id=\"app\" data-v-app=\"\"><div data-v-d0da8fdb=\"\" class=\"tb\" role=\"toolbar\" aria-label=\"Herramientas\"><div data-v-d0da8fdb=\"\" class=\"g play\" role=\"group\" aria-label=\"Control del juego\"><button data-v-d0da8fdb=\"\" ",
+            "calls": [
+              "all",
+              "lighting",
+              "environment"
+            ]
+          }
+        },
+        {
+          "name": "Lighting Info revela World Settings",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<button data-v-d0da8fdb=\"\" type=\"button\" class=\"pill\" data-testid=\"build-trigger\" aria-expanded=\"false\" aria-label=\"Build\">Build ▾</button>",
+            "calls": [
+              "all",
+              "lighting",
+              "environment"
+            ]
+          }
+        },
+        {
+          "name": "Snap mantiene su panel flotante y cierra Build",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<input data-v-c0741a9f=\"\" type=\"checkbox\" checked=\"\" aria-label=\"Snap Movimiento\">",
+            "calls": [
+              "all",
+              "lighting",
+              "environment"
+            ]
+          }
+        },
+        {
+          "name": "Snap también cierra por clic fuera",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<button id=\"qa-outside\">Fuera</button>",
+            "calls": [
+              "all",
+              "lighting",
+              "environment"
+            ]
+          }
+        },
+        {
+          "name": "Play cierra Build y deshabilita la construcción editorial",
+          "pass": true,
+          "detail": {
+            "window": [
+              1000,
+              650
+            ],
+            "anchor": {
+              "left": 408,
+              "right": 474.40625,
+              "top": 5.5,
+              "bottom": 29.5,
+              "width": 66.40625,
+              "height": 24
+            },
+            "panel": null,
+            "active": "<body><div id=\"app\" data-v-app=\"\"><div data-v-d0da8fdb=\"\" class=\"tb\" role=\"toolbar\" aria-label=\"Herramientas\"><div data-v-d0da8fdb=\"\" class=\"g play\" role=\"group\" aria-label=\"Control del juego\"><button data-v-d0da8fdb=\"\" ",
+            "calls": [
+              "all",
+              "lighting",
+              "environment"
+            ]
+          }
+        },
+        {
+          "name": "Secuencia completa de puntero nativo",
+          "pass": true
+        }
+      ],
+      "gl": "Toolbar Vue / DOM / entradas CDP"
+    },
+    "error": {
+      "message": "Fuentes modificadas o servidor terminado durante QA",
+      "previous": null
+    },
+    "diagnostics": {
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "\r\nLF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:0\",\"index\":0}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:1\",\"index\":1}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:2\",\"index\":2}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:3\",\"index\":3}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:4\",\"index\":4}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:5\",\"index\":5}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:6\",\"index\":6}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:7\",\"index\":7}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:8\",\"index\":8}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:9\",\"index\":9}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:10\",\"index\":10}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:11\",\"index\":11}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:12\",\"index\":12}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:13\",\"index\":13}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:14\",\"index\":14}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:15\",\"index\":15}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:16\",\"index\":16}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:17\",\"index\":17}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:18\",\"index\":18}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:19\",\"index\":19}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:20\",\"index\":20}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:21\",\"index\":21}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:22\",\"index\":22}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:23\",\"index\":23}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:24\",\"index\":24}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:25\",\"index\":25}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:26\",\"index\":26}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:27\",\"index\":27}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:28\",\"index\":28}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:29\",\"index\":29}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:30\",\"index\":30}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:31\",\"index\":31}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:32\",\"index\":32}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:33\",\"index\":33}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:34\",\"index\":34}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:35\",\"index\":35}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:36\",\"index\":36}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-pointer:37\",\"index\":37}\nLF_WEBGL_QA_STAGE:validate\n",
+      "stderr": "[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+    },
+    "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m1171\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44483\u001b[22m/\u001b[39m\nLF_QA_SOURCE_CHANGED: change src/core/state/lighting-build.js\n"
+  }
+      at qaError (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-http-ready.mjs:10:24)
+      at run (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:167:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async verifyWebGL (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:170:69)
+      at async TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/test-toolbar-build-popup-electron.mjs:8:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    status: 'ENVIRONMENT',
+    evidence: { result: { ok: false, data: [Object], status: 'ENVIRONMENT', diagnostics: [Object], stage: 'validate', stages: [Array], error: [Object] } },
+    [cause]: null
+  }
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- radiance-integration-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs radiance-integration-electron
+
+✖ Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime (52025.3119ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53101.0103
+
+✖ failing tests:
+
+test at scripts\test-radiance-integration-electron.mjs:4:1
+✖ Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime (52025.3119ms)
+  Error: [ENVIRONMENT] {
+    "status": "ENVIRONMENT",
+    "stage": "validate",
+    "reloads": null,
+    "stages": [
+      {
+        "phase": "startup",
+        "atMs": 0
+      },
+      {
+        "phase": "prepare",
+        "atMs": 375
+      },
+      {
+        "phase": "execute",
+        "atMs": 21600
+      },
+      {
+        "phase": "validate",
+        "atMs": 49097
+      }
+    ],
+    "progress": null,
+    "result": {
+      "pass": true,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "checks": [
+        {
+          "name": "lazy session initially idle",
+          "pass": true
+        },
+        {
+          "name": "native baseline stable without Radiance",
+          "pass": true
+        },
+        {
+          "name": "native baseline GL clean",
+          "pass": true
+        },
+        {
+          "name": "same session and context",
+          "pass": true
+        },
+        {
+          "name": "point registered from native node",
+          "pass": true
+        },
+        {
+          "name": "native attenuation preserved and area classified",
+          "pass": true
+        },
+        {
+          "name": "real browser worker published spatial geometry",
+          "pass": true
+        },
+        {
+          "name": "same native objects and no additional light",
+          "pass": true
+        },
+        {
+          "name": "native image unchanged",
+          "pass": true
+        },
+        {
+          "name": "GL clean",
+          "pass": true
+        },
+        {
+          "name": "production renderer uses Radiance for mounted emitters",
+          "pass": true
+        },
+        {
+          "name": "Radiance view policy changes drawn pixels with native state preserved",
+          "pass": true
+        },
+        {
+          "name": "restoring direct light restores the production image",
+          "pass": true
+        },
+        {
+          "name": "editor Build publishes a real Lightmaps asset",
+          "pass": true
+        },
+        {
+          "name": "Lightmass consumes the quality selected in World Settings",
+          "pass": true
+        },
+        {
+          "name": "production PBR binds the published atlas with static diffuse replacement",
+          "pass": true
+        },
+        {
+          "name": "the same Build publishes indirect probes for the movable receiver",
+          "pass": true
+        },
+        {
+          "name": "a movable receiver outside the volume loses SH without rebuilding",
+          "pass": true
+        },
+        {
+          "name": "returning to coverage restores SH without rebuilding",
+          "pass": true
+        },
+        {
+          "name": "baked static energy changes real PBR pixels",
+          "pass": true
+        },
+        {
+          "name": "restoring the published atlas restores the baked image",
+          "pass": true
+        },
+        {
+          "name": "baked draw keeps the editable geometry and material",
+          "pass": true
+        },
+        {
+          "name": "cancelling the worker preserves the last published assets",
+          "pass": true
+        },
+        {
+          "name": "packaged host owns independent session",
+          "pass": true
+        },
+        {
+          "name": "packaged light identity and mobility",
+          "pass": true
+        },
+        {
+          "name": "packaged runtime renderer activates direct Radiance",
+          "pass": true
+        },
+        {
+          "name": "runtime reopens the published atlas without rebuilding",
+          "pass": true
+        },
+        {
+          "name": "runtime reopens the indirect volume without rebuilding",
+          "pass": true
+        },
+        {
+          "name": "reset releases module and keeps host",
+          "pass": true
+        },
+        {
+          "name": "Play mounts its own Radiance session",
+          "pass": true
+        },
+        {
+          "name": "Play consumes published Lightmaps and SH without rebuilding",
+          "pass": true
+        },
+        {
+          "name": "stopping Play restores authoring and releases the Play session",
+          "pass": true
+        },
+        {
+          "name": "runtime disposal releases its module",
+          "pass": true
+        },
+        {
+          "name": "native SkyMap changes actual pixels without registering Sky Light",
+          "pass": true
+        },
+        {
+          "name": "native Sky Light and two reflection nodes register actual descriptors",
+          "pass": true
+        },
+        {
+          "name": "Build All publishes environment visibility, captures, atlas and ILC",
+          "pass": true
+        },
+        {
+          "name": "Lightmass consumes native importance bounds",
+          "pass": true
+        },
+        {
+          "name": "native environment has real resident HDR and valid captures",
+          "pass": true
+        }
+      ],
+      "pixelTrace": [
+        {
+          "stage": "control",
+          "changedBytes": 0,
+          "changedPixels": 0,
+          "maxDelta": 0,
+          "first": null
+        },
+        {
+          "stage": "before-initialization-gl",
+          "code": 0
+        },
+        {
+          "stage": "prepare",
+          "changedBytes": 0,
+          "changedPixels": 0,
+          "maxDelta": 0,
+          "first": null
+        },
+        {
+          "stage": "inspect-lights",
+          "changedBytes": 0,
+          "changedPixels": 0,
+          "maxDelta": 0,
+          "first": null
+        },
+        {
+          "stage": "inspect-spatial",
+          "changedBytes": 0,
+          "changedPixels": 0,
+          "maxDelta": 0,
+          "first": null
+        },
+        {
+          "stage": "production-restored",
+          "changedBytes": 0,
+          "changedPixels": 0,
+          "maxDelta": 0,
+          "first": null
+        },
+        {
+          "stage": "production-baked",
+          "changedBytes": 9670,
+          "changedPixels": 3839,
+          "maxDelta": 27,
+          "first": {
+            "x": 0,
+            "y": 0,
+            "before": [
+              9,
+              8,
+              6,
+              255
+            ],
+            "after": [
+              10,
+              9,
+              7,
+              255
+            ]
+          },
+          "atlas": {
+            "boundMeshes": 1,
+            "textureResident": true,
+            "allocatedBytes": 15552,
+            "staticDirectTextureResident": true,
+            "composition": "static-diffuse-baked; indirect-baked; native specular and dynamic direct retained",
+            "lastError": null
+          }
+        },
+        {
+          "stage": "production-zero-static-energy",
+          "changedBytes": 12288,
+          "changedPixels": 4096,
+          "maxDelta": 136,
+          "first": {
+            "x": 0,
+            "y": 0,
+            "before": [
+              10,
+              9,
+              7,
+              255
+            ],
+            "after": [
+              4,
+              4,
+              3,
+              255
+            ]
+          }
+        },
+        {
+          "stage": "production-baked-restored",
+          "changedBytes": 0,
+          "changedPixels": 0,
+          "maxDelta": 0,
+          "first": null
+        },
+        {
+          "stage": "cancelled-bake",
+          "changedBytes": 0,
+          "changedPixels": 0,
+          "maxDelta": 0,
+          "first": null
+        }
+      ]
+    },
+    "error": {
+      "message": "Fuentes modificadas o servidor terminado durante QA",
+      "previous": null
+    },
+    "diagnostics": {
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "odule and keeps host\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play mounts its own Radiance session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play consumes published Lightmaps and SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"stopping Play restores authoring and releases the Play session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime disposal releases its module\\\",\\\"pass\\\":true}]}\"}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"native SkyMap changes actual pixels without registering Sky Light\",\"text\":\"{\\\"checks\\\":[{\\\"name\\\":\\\"lazy session initially idle\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native baseline stable without Radiance\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native baseline GL clean\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"same session and context\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"point registered from native node\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native attenuation preserved and area classified\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"real browser worker published spatial geometry\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"same native objects and no additional light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native image unchanged\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"GL clean\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production renderer uses Radiance for mounted emitters\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Radiance view policy changes drawn pixels with native state preserved\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"restoring direct light restores the production image\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"editor Build publishes a real Lightmaps asset\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Lightmass consumes the quality selected in World Settings\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production PBR binds the published atlas with static diffuse replacement\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"the same Build publishes indirect probes for the movable receiver\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"a movable receiver outside the volume loses SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"returning to coverage restores SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"baked static energy changes real PBR pixels\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"restoring the published atlas restores the baked image\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"baked draw keeps the editable geometry and material\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"cancelling the worker preserves the last published assets\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"packaged host owns independent session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"packaged light identity and mobility\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"packaged runtime renderer activates direct Radiance\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime reopens the published atlas without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime reopens the indirect volume without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"reset releases module and keeps host\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play mounts its own Radiance session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play consumes published Lightmaps and SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"stopping Play restores authoring and releases the Play session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime disposal releases its module\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native SkyMap changes actual pixels without registering Sky Light\\\",\\\"pass\\\":true}]}\"}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"native Sky Light and two reflection nodes register actual descriptors\",\"text\":\"{\\\"checks\\\":[{\\\"name\\\":\\\"lazy session initially idle\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native baseline stable without Radiance\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native baseline GL clean\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"same session and context\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"point registered from native node\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native attenuation preserved and area classified\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"real browser worker published spatial geometry\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"same native objects and no additional light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native image unchanged\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"GL clean\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production renderer uses Radiance for mounted emitters\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Radiance view policy changes drawn pixels with native state preserved\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"restoring direct light restores the production image\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"editor Build publishes a real Lightmaps asset\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Lightmass consumes the quality selected in World Settings\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production PBR binds the published atlas with static diffuse replacement\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"the same Build publishes indirect probes for the movable receiver\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"a movable receiver outside the volume loses SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"returning to coverage restores SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"baked static energy changes real PBR pixels\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"restoring the published atlas restores the baked image\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"baked draw keeps the editable geometry and material\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"cancelling the worker preserves the last published assets\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"packaged host owns independent session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"packaged light identity and mobility\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"packaged runtime renderer activates direct Radiance\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime reopens the published atlas without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime reopens the indirect volume without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"reset releases module and keeps host\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play mounts its own Radiance session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play consumes published Lightmaps and SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"stopping Play restores authoring and releases the Play session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime disposal releases its module\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native SkyMap changes actual pixels without registering Sky Light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native Sky Light and two reflection nodes register actual descriptors\\\",\\\"pass\\\":true}]}\"}}\nLF_WEBGL_QA_STAGE:validate\n",
+      "stderr": "[WebGL] THREE.WebGLProgram: Program Info Log: (835,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n[WebGL] THREE.WebGLProgram: Program Info Log: (660,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (845,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (845,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (835,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] No se pudo capturar el ratón [object DOMException] (http://127.0.0.1:44379/src/engine/runtime/events/play-controls.js:12)\n[WebGL] THREE.WebGLProgram: Program Info Log: (835,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (1281,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (1286,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (1282,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=8aeb2418:302)\n"
+    },
+    "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m1433\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44379\u001b[22m/\u001b[39m\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/radiance/public-api.ts\nLF_QA_SOURCE_CHANGED: change vendor/century-radiance/adapters/browser.ts\nLF_QA_SOURCE_CHANGED: change vendor/century-radiance/adapters/three/ThreeEnvironmentAdapter.ts\nLF_QA_SOURCE_CHANGED: change vendor/century-radiance/src/scene/SceneRegistry.ts\nLF_QA_SOURCE_CHANGED: change vendor/century-radiance/src/indirect/IndirectLightingCache.ts\nLF_QA_SOURCE_CHANGED: change vendor/century-radiance/src/lightmaps/Atlas.ts\n"
+  }
+      at qaError (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-http-ready.mjs:10:24)
+      at run (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:167:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async verifyWebGL (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:170:69)
+      at async TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/test-radiance-integration-electron.mjs:5:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    status: 'ENVIRONMENT',
+    evidence: { result: { ok: false, data: [Object], status: 'ENVIRONMENT', diagnostics: [Object], stage: 'validate', stages: [Array], error: [Object] } },
+    [cause]: null
+  }
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- node-inspector-professional-ux-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs node-inspector-professional-ux-electron
+
+Electron WebGL: Inspector Vue / DOM; verificaciones: 19
+✔ Inspector de nodos real: ejes, materiales, scripts, historial y responsividad (30148.7026ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30328.183
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>

@@ -1,0 +1,7 @@
+Syntax 35 checked; errors 0 []
+Relative/absolute source module specifiers: 4852 4817
+New unresolved: []
+Preexisting unresolved: 105 remaining: 104
+QA catalogue: 113 groups; missing: []
+Radiance identical: True
+Deleted files: 15 Changed/new: 42

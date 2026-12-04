@@ -1,0 +1,3 @@
+# S03-G001 change manifest
+
+Input: S02 SOURCE_BASELINE, verified external SHA-256 and internal 108 entries. Changes relative to module root; no deletions. S02 approval and closure recorded with unresolved QA preserved. S03 adds Lightmass snapshot, transport, controller, worker command, Playground diagnostics and export, tests and benchmark. Core retains S00–S02 authority and existing dependencies. Source archive excludes builds, caches and dependencies. Gate and QA report describe limitations. No repository operations or modifications outside the independent module. See ledger/SOURCE-MANIFEST.json and external Ledger for file traceability.

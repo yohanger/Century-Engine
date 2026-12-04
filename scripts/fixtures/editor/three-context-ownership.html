@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+@author: ArielByx
+Fecha: 30/11/2026
+Descripcion del archivo: Verifica la propiedad de recursos de Three.js al restaurar WebGL2 y liberar geometrías, texturas y Render Targets.
+-->
+<html lang="en"><head><meta charset="utf-8"><title>Three.js context ownership QA</title></head><body><pre id="three-context-ownership-result" data-stage="bootstrap">Preparing</pre>
+<script type="module">
+import * as THREE from 'three'
+const output=document.getElementById('three-context-ownership-result')
+const checks=[], stale=[], errors=[]
+let renderer, sharedRenderer, sharedScene, scene, camera, retained, detached, material, gl, generation=1, device=null, failure=null
+const textures=[],targets=[]
+function stage(value){output.dataset.stage=value;output.dataset.checks=String(checks.length);console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:value}))}
+function check(name,pass,detail){checks.push({name,pass:!!pass,detail});output.dataset.checks=String(checks.length);console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:output.dataset.stage,check:{name,pass:!!pass}}))}
+function sample(name){const value=gl.getError();errors.push({name,value});check(name,value===gl.NO_ERROR,value)}
+try {
+  renderer=new THREE.WebGLRenderer({antialias:false});renderer.setSize(64,64);document.body.appendChild(renderer.domElement)
+  gl=renderer.getContext();const debug=gl.getExtension('WEBGL_debug_renderer_info');device=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)
+  const owners=new WeakMap()
+  for(const [create,remove] of ['Buffer','VertexArray','Texture','Framebuffer','Renderbuffer'].map(type=>['create'+type,'delete'+type])){
+    const originalCreate=gl[create].bind(gl),originalRemove=gl[remove].bind(gl)
+    gl[create]=(...args)=>{const value=originalCreate(...args);if(value)owners.set(value,generation);return value}
+    gl[remove]=(value,...args)=>{const owner=value&&owners.get(value);if(owner&&owner!==generation)stale.push({method:remove,owner,generation,stack:new Error().stack});return originalRemove(value,...args)}
+  }
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,1,.1,100);camera.position.z=5
+  material=new THREE.MeshBasicMaterial({color:0xabcdef})
+  retained=new THREE.Mesh(new THREE.BoxGeometry(),material);detached=new THREE.Mesh(new THREE.SphereGeometry(.5),material);detached.position.x=1;scene.add(retained,detached)
+  const data=new THREE.DataTexture(new Uint8Array([255,120,40,255]),1,1);data.needsUpdate=true
+  const canvas=document.createElement('canvas');canvas.width=2;canvas.height=2;const canvasTexture=new THREE.CanvasTexture(canvas)
+  const faces=Array.from({length:6},()=>canvas);const cube=new THREE.CubeTexture(faces);cube.needsUpdate=true
+  const clone=data.clone();clone.needsUpdate=true
+  textures.push(data,canvasTexture,cube,clone)
+  const plain=new THREE.WebGLRenderTarget(8,8), depth=new THREE.WebGLRenderTarget(8,8,{depthTexture:new THREE.DepthTexture(8,8)}), multisample=new THREE.WebGLRenderTarget(8,8,{samples:2}), cubetarget=new THREE.WebGLCubeRenderTarget(8)
+  targets.push(plain,depth,multisample,cubetarget)
+  function allocateTextures(r,ts){for(const texture of ts)r.initTexture(texture)}
+  function allocateTargets(r,ts){for(const target of ts){r.setRenderTarget(target);r.clear();r.setRenderTarget(null)}}
+  stage('initial-draw');renderer.render(scene,camera);sample('initial GL clean')
+  allocateTextures(renderer,textures);allocateTargets(renderer,targets);sample('initial textures and targets GL clean')
+  scene.remove(detached)
+  sharedRenderer=new THREE.WebGLRenderer({antialias:false});sharedRenderer.setSize(64,64);sharedScene=new THREE.Scene();sharedScene.add(new THREE.Mesh(retained.geometry,material));sharedRenderer.render(sharedScene,camera)
+  allocateTextures(sharedRenderer,[data,clone]);const sharedGL=sharedRenderer.getContext();check('independent context owns shared geometry',sharedGL!==gl&&sharedRenderer.info.memory.geometries===1&&sharedGL.getError()===sharedGL.NO_ERROR)
+  renderer.domElement.addEventListener('webglcontextrestored',()=>{generation++},{capture:true})
+  const extension=gl.getExtension('WEBGL_lose_context');check('context loss extension available',!!extension);if(!extension)throw Error('WEBGL_lose_context unavailable')
+  stage('context-lost');const lost=new Promise(resolve=>renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();resolve()},{once:true}));extension.loseContext();await lost;check('real context lost',gl.isContextLost())
+  stage('context-restored');const restored=new Promise(resolve=>renderer.domElement.addEventListener('webglcontextrestored',resolve,{once:true}));await new Promise(resolve=>setTimeout(resolve,0));extension.restoreContext();await restored;check('real context restored',!gl.isContextLost())
+  stage('restored-draw');renderer.render(scene,camera);sample('restored draw GL clean');allocateTextures(renderer,[data,clone]);allocateTargets(renderer,[depth,multisample]);sample('restored textures and targets GL clean')
+  const secondExtension=gl.getExtension('WEBGL_lose_context');if(!secondExtension)throw Error('WEBGL_lose_context unavailable after restoration')
+  stage('second-context-lost');const secondLost=new Promise(resolve=>renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();resolve()},{once:true}));secondExtension.loseContext();await secondLost;check('second real context loss',gl.isContextLost())
+  stage('second-context-restored');const secondRestored=new Promise(resolve=>renderer.domElement.addEventListener('webglcontextrestored',resolve,{once:true}));await new Promise(resolve=>setTimeout(resolve,0));secondExtension.restoreContext();await secondRestored;check('second real context restored',!gl.isContextLost()&&generation===3)
+  renderer.render(scene,camera);sample('second restored draw GL clean');allocateTextures(renderer,[data]);allocateTargets(renderer,[depth]);sample('second restored textures and targets GL clean')
+  sharedRenderer.render(sharedScene,camera);check('shared context remains resident after other context restored',sharedRenderer.info.memory.geometries===1&&sharedGL.getError()===sharedGL.NO_ERROR)
+  stage('dispose-detached');detached.geometry.dispose();sample('detached geometry disposal GL clean');canvasTexture.dispose();cube.dispose();plain.dispose();cubetarget.dispose();multisample.dispose();sample('detached textures and targets disposal GL clean')
+  stage('dispose-retained');scene.remove(retained);retained.geometry.dispose();sample('retained geometry disposal GL clean');check('shared context releases its own geometry',sharedRenderer.info.memory.geometries===0&&sharedGL.getError()===sharedGL.NO_ERROR)
+  clone.dispose();data.dispose();depth.dispose();sample('retained textures and targets disposal GL clean');check('shared context releases its own textures',sharedRenderer.info.memory.textures===0&&sharedGL.getError()===sharedGL.NO_ERROR)
+} catch(error){failure=String(error.stack||error)}
+finally {
+  stage('cleanup');try{for(const t of targets)t.dispose();for(const t of textures)t.dispose();material?.dispose();sharedRenderer?.dispose();renderer?.dispose();if(gl&&!gl.isContextLost())sample('renderer cleanup GL clean')}catch(error){failure=[failure,String(error.stack||error)].filter(Boolean).join('\n')}
+  check('no stale GPU deletion',stale.length===0,stale.length)
+  const pass=!failure&&checks.length===21&&checks.every(item=>item.pass)
+  output.textContent=JSON.stringify({pass,checks,staleGpuOperations:stale,errors,renderer:device,revision:THREE.REVISION,error:failure});output.dataset.pass=String(pass)
+}
+</script></body></html>

@@ -1,0 +1,1345 @@
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>npm run test:suite -- render-stability-closure --only radiance-intel --only radiance-swiftshader --only play-render-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs render-stability-closure --only radiance-intel --only radiance-swiftshader --only play-render-electron
+
+[QA] Perfil render-stability-closure
+[QA] Evidencias: C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE\test-results\consolidated-qa\2026-12-01T01-09-31-889Z-5cf639ac
+
+========================================================================
+[INICIO SUITE 1/3] radiance-intel
+Objetivo: 04 — Radiance | Backend: intel
+========================================================================
+
+----- [INICIO ARCHIVO] scripts/test-radiance-integration-electron.mjs -----
+[QA] radiance-integration-result: verificando dependencias
+[QA] Iniciando Vite; esperando identidad HTTP
+[INICIO TEST] Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime
+9:09:42 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v6.4.4  ready in 4229 ms
+
+  ➜  Local:   http://127.0.0.1:44379/
+[QA] Vite disponible; preparando Electron
+[QA] Electron: startup
+
+[QA] prepare
+[QA] fixture navigation
+[QA] Proceso activo: 10 s transcurridos
+[QA] Electron: fixture navigation; 10 s transcurridos
+[QA] Proceso activo: 20 s transcurridos
+[QA] Electron: fixture navigation; 20 s transcurridos
+[QA] Proceso activo: 30 s transcurridos
+[QA] Electron: fixture navigation; 30 s transcurridos
+[QA] Proceso activo: 40 s transcurridos
+[QA] lazy session initially idle
+[QA] PASS — lazy session initially idle
+[QA] Electron: lazy session initially idle; 40 s transcurridos
+[QA] execute
+[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (node:electron/js2c/sandbox_bundle:2)
+[QA] native baseline stable without Radiance
+[QA] PASS — native baseline stable without Radiance
+[QA] native baseline GL clean
+[QA] PASS — native baseline GL clean
+[QA] fixture-result
+[QA] native baseline GL clean
+[QA] same session and context
+[QA] PASS — same session and context
+[QA] point registered from native node
+[QA] PASS — point registered from native node
+[QA] native attenuation preserved and area classified
+[QA] PASS — native attenuation preserved and area classified
+[QA] Proceso activo: 50 s transcurridos
+[QA] real browser worker published spatial geometry
+[QA] PASS — real browser worker published spatial geometry
+[QA] same native objects and no additional light
+[QA] PASS — same native objects and no additional light
+[QA] native image unchanged
+[QA] PASS — native image unchanged
+[QA] GL clean
+[QA] PASS — GL clean
+[QA] production AO excludes real rectangular helper without replacing its materials
+[QA] PASS — production AO excludes real rectangular helper without replacing its materials
+[QA] production renderer uses Radiance for mounted emitters
+[QA] PASS — production renderer uses Radiance for mounted emitters
+[QA] Radiance view policy changes drawn pixels with native state preserved
+[QA] PASS — Radiance view policy changes drawn pixels with native state preserved
+[QA] restoring direct light restores the production image
+[QA] PASS — restoring direct light restores the production image
+[QA] editor Build publishes a real Lightmaps asset
+[QA] PASS — editor Build publishes a real Lightmaps asset
+[QA] Lightmass consumes the quality selected in World Settings
+[QA] PASS — Lightmass consumes the quality selected in World Settings
+[QA] production PBR binds the published atlas with static diffuse replacement
+[QA] PASS — production PBR binds the published atlas with static diffuse replacement
+[QA] the same Build publishes indirect probes for the movable receiver
+[QA] PASS — the same Build publishes indirect probes for the movable receiver
+[QA] a movable receiver outside the volume loses SH without rebuilding
+[QA] PASS — a movable receiver outside the volume loses SH without rebuilding
+[QA] returning to coverage restores SH without rebuilding
+[QA] PASS — returning to coverage restores SH without rebuilding
+[QA] baked static energy changes real PBR pixels
+[QA] PASS — baked static energy changes real PBR pixels
+[QA] Electron: baked static energy changes real PBR pixels; 50 s transcurridos
+[QA] restoring the published atlas restores the baked image
+[QA] PASS — restoring the published atlas restores the baked image
+[QA] baked draw keeps the editable geometry and material
+[QA] PASS — baked draw keeps the editable geometry and material
+[QA] cancelling the worker preserves the last published assets
+[QA] PASS — cancelling the worker preserves the last published assets
+[QA] packaged host owns independent session
+[QA] PASS — packaged host owns independent session
+[QA] packaged light identity and mobility
+[QA] PASS — packaged light identity and mobility
+[QA] packaged runtime renderer activates direct Radiance
+[QA] PASS — packaged runtime renderer activates direct Radiance
+[QA] Proceso activo: 60 s transcurridos
+[QA] runtime reopens the published atlas without rebuilding
+[QA] PASS — runtime reopens the published atlas without rebuilding
+[QA] runtime reopens the indirect volume without rebuilding
+[QA] PASS — runtime reopens the indirect volume without rebuilding
+[QA] reset releases module and keeps host
+[QA] PASS — reset releases module and keeps host
+[QA] Play mounts its own Radiance session
+[QA] PASS — Play mounts its own Radiance session
+[QA] Play consumes published Lightmaps and SH without rebuilding
+[QA] PASS — Play consumes published Lightmaps and SH without rebuilding
+[QA] stopping Play restores authoring and releases the Play session
+[QA] PASS — stopping Play restores authoring and releases the Play session
+[QA] runtime disposal releases its module
+[QA] PASS — runtime disposal releases its module
+[QA] native SkyMap changes actual pixels without registering Sky Light
+[QA] PASS — native SkyMap changes actual pixels without registering Sky Light
+[QA] Electron: native SkyMap changes actual pixels without registering Sky Light; 60 s transcurridos
+[QA] visual LDR sky keeps 128px faces independent of 64px optical budget
+[QA] PASS — visual LDR sky keeps 128px faces independent of 64px optical budget
+[QA] full resolution LDR background contributes actual pixels
+[QA] PASS — full resolution LDR background contributes actual pixels
+[QA] spatial revision keeps configured background during draw
+[QA] PASS — spatial revision keeps configured background during draw
+[WebGL] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+
+
+ (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-6Y2LU2OA.js?v=f5a81093:302)
+[QA] Proceso activo: 70 s transcurridos
+[QA] native Sky Light and two reflection nodes register actual descriptors
+[QA] PASS — native Sky Light and two reflection nodes register actual descriptors
+[WebGL] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+
+
+ (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-6Y2LU2OA.js?v=f5a81093:302)
+[QA] Build All publishes environment visibility, captures, atlas and ILC
+[QA] PASS — Build All publishes environment visibility, captures, atlas and ILC
+[QA] Lightmass consumes native importance bounds
+[QA] PASS — Lightmass consumes native importance bounds
+[QA] Electron: Lightmass consumes native importance bounds; 70 s transcurridos
+[QA] native environment has real resident HDR and valid captures
+[QA] PASS — native environment has real resident HDR and valid captures
+[QA] WebGL exposes real context loss testing
+[QA] PASS — WebGL exposes real context loss testing
+[QA] waiting webglcontextlost
+[QA] WebGL exposes real context loss testing
+[QA] real WebGL loss pauses host drawing and releases optical adapters
+[QA] PASS — real WebGL loss pauses host drawing and releases optical adapters
+[QA] loss preserves authored resources and built archives
+[QA] PASS — loss preserves authored resources and built archives
+[QA] waiting webglcontextrestored
+[QA] loss preserves authored resources and built archives
+[QA] real context restoration reuses Renderer and Radiance module
+[QA] PASS — real context restoration reuses Renderer and Radiance module
+[QA] Proceso activo: 80 s transcurridos
+[WebGL] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+
+
+ (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-6Y2LU2OA.js?v=f5a81093:302)
+[QA] restored generation reconstructs built environment, atlas and probes
+[QA] PASS — restored generation reconstructs built environment, atlas and probes
+[QA] recovered draw preserves authored resources, archives and pixels
+[QA] PASS — recovered draw preserves authored resources, archives and pixels
+[QA] production HDR uses Radiance auto exposure and borrowed buffers
+[QA] PASS — production HDR uses Radiance auto exposure and borrowed buffers
+[QA] production HDR bloom owns only quarter resolution targets
+[QA] PASS — production HDR bloom owns only quarter resolution targets
+[QA] disabling optical effects releases Radiance HDR targets
+[QA] PASS — disabling optical effects releases Radiance HDR targets
+[QA] shadow-prepare-session
+[QA] production Shadow Manager assigns one map
+[QA] PASS — production Shadow Manager assigns one map
+[QA] production Shadow Manager assigns requested point light
+[QA] PASS — production Shadow Manager assigns requested point light
+[QA] production Shadow Manager respects point resolution
+[QA] PASS — production Shadow Manager respects point resolution
+[QA] production Shadow Manager submits map
+[QA] PASS — production Shadow Manager submits map
+[QA] production Shadow Manager owns one shadow target
+[QA] PASS — production Shadow Manager owns one shadow target
+[QA] production Shadow Manager GL clean
+[QA] PASS — production Shadow Manager GL clean
+[QA] production shadow changes actual receiver pixels without changing authored light
+[QA] PASS — production shadow changes actual receiver pixels without changing authored light
+[QA] stable production shadow reuses submitted map
+[QA] PASS — stable production shadow reuses submitted map
+[QA] moving native caster invalidates and resubmits its map
+[QA] PASS — moving native caster invalidates and resubmits its map
+[QA] disabling Shadow Manager releases native map with no equivalent provider
+[QA] PASS — disabling Shadow Manager releases native map with no equivalent provider
+[QA] production ambient occlusion uses Radiance depth and PBR receivers
+[QA] PASS — production ambient occlusion uses Radiance depth and PBR receivers
+[QA] disabling production ambient occlusion releases its depth target
+[QA] PASS — disabling production ambient occlusion releases its depth target
+[QA] production directional descriptor overrides inherited raster settings
+[QA] PASS — production directional descriptor overrides inherited raster settings
+[QA] production directional map changes actual pixels within budget
+[QA] PASS — production directional map changes actual pixels within budget
+[QA] intersecting caster invalidates directional map and changes pixels
+[QA] PASS — intersecting caster invalidates directional map and changes pixels
+[QA] intersecting directional shadow is stable across identical frames
+[QA] PASS — intersecting directional shadow is stable across identical frames
+[QA] returning geometry from intersection restores directional image
+[QA] PASS — returning geometry from intersection restores directional image
+[QA] observed GPU deletions belong to current generation
+[QA] PASS — observed GPU deletions belong to current generation
+[QA] cleanup
+[QA] PASS — cleanup completes without GL errors
+[QA] PASS — all GPU deletions including cleanup belong to current generation
+[QA] validate
+[QA] validating fixture result
+[QA] Liberando procesos y perfil temporal
+[QA] Proceso activo: 90 s transcurridos
+[QA] radiance-integration-result: cleanup; 90 s transcurridos
+Electron WebGL: WebGL 2.0 (OpenGL ES 3.0 Chromium); verificaciones: 71
+Renderizador acreditado: ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)
+[FIN TEST] PASS — Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime (92807.79 ms)
+[QA] tests 1
+[QA] suites 0
+[QA] pass 1
+[QA] fail 0
+[QA] cancelled 0
+[QA] skipped 0
+[QA] todo 0
+[QA] duration_ms 92838.5199
+[RESULTADO FIXTURE] PASS — lazy session initially idle
+[RESULTADO FIXTURE] PASS — native baseline stable without Radiance
+[RESULTADO FIXTURE] PASS — native baseline GL clean
+[RESULTADO FIXTURE] PASS — same session and context
+[RESULTADO FIXTURE] PASS — point registered from native node
+[RESULTADO FIXTURE] PASS — native attenuation preserved and area classified
+[RESULTADO FIXTURE] PASS — real browser worker published spatial geometry
+[RESULTADO FIXTURE] PASS — same native objects and no additional light
+[RESULTADO FIXTURE] PASS — native image unchanged
+[RESULTADO FIXTURE] PASS — GL clean
+[RESULTADO FIXTURE] PASS — production AO excludes real rectangular helper without replacing its materials
+[RESULTADO FIXTURE] PASS — production renderer uses Radiance for mounted emitters
+[RESULTADO FIXTURE] PASS — Radiance view policy changes drawn pixels with native state preserved
+[RESULTADO FIXTURE] PASS — restoring direct light restores the production image
+[RESULTADO FIXTURE] PASS — editor Build publishes a real Lightmaps asset
+[RESULTADO FIXTURE] PASS — Lightmass consumes the quality selected in World Settings
+[RESULTADO FIXTURE] PASS — production PBR binds the published atlas with static diffuse replacement
+[RESULTADO FIXTURE] PASS — the same Build publishes indirect probes for the movable receiver
+[RESULTADO FIXTURE] PASS — a movable receiver outside the volume loses SH without rebuilding
+[RESULTADO FIXTURE] PASS — returning to coverage restores SH without rebuilding
+[RESULTADO FIXTURE] PASS — baked static energy changes real PBR pixels
+[RESULTADO FIXTURE] PASS — restoring the published atlas restores the baked image
+[RESULTADO FIXTURE] PASS — baked draw keeps the editable geometry and material
+[RESULTADO FIXTURE] PASS — cancelling the worker preserves the last published assets
+[RESULTADO FIXTURE] PASS — packaged host owns independent session
+[RESULTADO FIXTURE] PASS — packaged light identity and mobility
+[RESULTADO FIXTURE] PASS — packaged runtime renderer activates direct Radiance
+[RESULTADO FIXTURE] PASS — runtime reopens the published atlas without rebuilding
+[RESULTADO FIXTURE] PASS — runtime reopens the indirect volume without rebuilding
+[RESULTADO FIXTURE] PASS — reset releases module and keeps host
+[RESULTADO FIXTURE] PASS — Play mounts its own Radiance session
+[RESULTADO FIXTURE] PASS — Play consumes published Lightmaps and SH without rebuilding
+[RESULTADO FIXTURE] PASS — stopping Play restores authoring and releases the Play session
+[RESULTADO FIXTURE] PASS — runtime disposal releases its module
+[RESULTADO FIXTURE] PASS — native SkyMap changes actual pixels without registering Sky Light
+[RESULTADO FIXTURE] PASS — visual LDR sky keeps 128px faces independent of 64px optical budget
+[RESULTADO FIXTURE] PASS — full resolution LDR background contributes actual pixels
+[RESULTADO FIXTURE] PASS — spatial revision keeps configured background during draw
+[RESULTADO FIXTURE] PASS — native Sky Light and two reflection nodes register actual descriptors
+[RESULTADO FIXTURE] PASS — Build All publishes environment visibility, captures, atlas and ILC
+[RESULTADO FIXTURE] PASS — Lightmass consumes native importance bounds
+[RESULTADO FIXTURE] PASS — native environment has real resident HDR and valid captures
+[RESULTADO FIXTURE] PASS — WebGL exposes real context loss testing
+[RESULTADO FIXTURE] PASS — real WebGL loss pauses host drawing and releases optical adapters
+[RESULTADO FIXTURE] PASS — loss preserves authored resources and built archives
+[RESULTADO FIXTURE] PASS — real context restoration reuses Renderer and Radiance module
+[RESULTADO FIXTURE] PASS — restored generation reconstructs built environment, atlas and probes
+[RESULTADO FIXTURE] PASS — recovered draw preserves authored resources, archives and pixels
+[RESULTADO FIXTURE] PASS — production HDR uses Radiance auto exposure and borrowed buffers
+[RESULTADO FIXTURE] PASS — production HDR bloom owns only quarter resolution targets
+[RESULTADO FIXTURE] PASS — disabling optical effects releases Radiance HDR targets
+[RESULTADO FIXTURE] PASS — production Shadow Manager assigns one map
+[RESULTADO FIXTURE] PASS — production Shadow Manager assigns requested point light
+[RESULTADO FIXTURE] PASS — production Shadow Manager respects point resolution
+[RESULTADO FIXTURE] PASS — production Shadow Manager submits map
+[RESULTADO FIXTURE] PASS — production Shadow Manager owns one shadow target
+[RESULTADO FIXTURE] PASS — production Shadow Manager GL clean
+[RESULTADO FIXTURE] PASS — production shadow changes actual receiver pixels without changing authored light
+[RESULTADO FIXTURE] PASS — stable production shadow reuses submitted map
+[RESULTADO FIXTURE] PASS — moving native caster invalidates and resubmits its map
+[RESULTADO FIXTURE] PASS — disabling Shadow Manager releases native map with no equivalent provider
+[RESULTADO FIXTURE] PASS — production ambient occlusion uses Radiance depth and PBR receivers
+[RESULTADO FIXTURE] PASS — disabling production ambient occlusion releases its depth target
+[RESULTADO FIXTURE] PASS — production directional descriptor overrides inherited raster settings
+[RESULTADO FIXTURE] PASS — production directional map changes actual pixels within budget
+[RESULTADO FIXTURE] PASS — intersecting caster invalidates directional map and changes pixels
+[RESULTADO FIXTURE] PASS — intersecting directional shadow is stable across identical frames
+[RESULTADO FIXTURE] PASS — returning geometry from intersection restores directional image
+[RESULTADO FIXTURE] PASS — observed GPU deletions belong to current generation
+[RESULTADO FIXTURE] PASS — cleanup completes without GL errors
+[RESULTADO FIXTURE] PASS — all GPU deletions including cleanup belong to current generation
+----- [FIN ARCHIVO] scripts/test-radiance-integration-electron.mjs — PASS -----
+
+[FIN SUITE] radiance-intel — PASS
+PASS 1 | FAIL 0 | SKIP 0 | TODO 0 | BLOCKED 0 | CANCELLED 0 | 93198 ms
+Fixture: PASS 71 | FAIL 0
+========================================================================
+
+========================================================================
+[INICIO SUITE 2/3] radiance-swiftshader
+Objetivo: 04 — Radiance | Backend: swiftshader
+========================================================================
+
+----- [INICIO ARCHIVO] scripts/test-radiance-integration-electron.mjs -----
+[QA] radiance-integration-result: verificando dependencias
+[QA] Iniciando Vite; esperando identidad HTTP
+[INICIO TEST] Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime
+
+  VITE v6.4.4  ready in 3778 ms
+
+  ➜  Local:   http://127.0.0.1:44379/
+[QA] Vite disponible; preparando Electron
+[QA] Electron: startup
+
+[QA] prepare
+[QA] fixture navigation
+[QA] Proceso activo: 10 s transcurridos
+[QA] Electron: fixture navigation; 10 s transcurridos
+[QA] Proceso activo: 20 s transcurridos
+[QA] Electron: fixture navigation; 20 s transcurridos
+[QA] lazy session initially idle
+[QA] PASS — lazy session initially idle
+[QA] Proceso activo: 30 s transcurridos
+[QA] execute
+[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (node:electron/js2c/sandbox_bundle:2)
+[QA] native baseline stable without Radiance
+[QA] PASS — native baseline stable without Radiance
+[QA] native baseline GL clean
+[QA] PASS — native baseline GL clean
+[QA] fixture-result
+[QA] native baseline GL clean
+[QA] same session and context
+[QA] PASS — same session and context
+[QA] point registered from native node
+[QA] PASS — point registered from native node
+[QA] native attenuation preserved and area classified
+[QA] PASS — native attenuation preserved and area classified
+[QA] real browser worker published spatial geometry
+[QA] PASS — real browser worker published spatial geometry
+[QA] same native objects and no additional light
+[QA] PASS — same native objects and no additional light
+[QA] native image unchanged
+[QA] PASS — native image unchanged
+[QA] GL clean
+[QA] PASS — GL clean
+[QA] production AO excludes real rectangular helper without replacing its materials
+[QA] PASS — production AO excludes real rectangular helper without replacing its materials
+[QA] Electron: production AO excludes real rectangular helper without replacing its materials; 30 s transcurridos
+[QA] production renderer uses Radiance for mounted emitters
+[QA] PASS — production renderer uses Radiance for mounted emitters
+[QA] Radiance view policy changes drawn pixels with native state preserved
+[QA] PASS — Radiance view policy changes drawn pixels with native state preserved
+[QA] restoring direct light restores the production image
+[QA] PASS — restoring direct light restores the production image
+[QA] editor Build publishes a real Lightmaps asset
+[QA] PASS — editor Build publishes a real Lightmaps asset
+[QA] Lightmass consumes the quality selected in World Settings
+[QA] PASS — Lightmass consumes the quality selected in World Settings
+[QA] Proceso activo: 40 s transcurridos
+[QA] production PBR binds the published atlas with static diffuse replacement
+[QA] PASS — production PBR binds the published atlas with static diffuse replacement
+[QA] the same Build publishes indirect probes for the movable receiver
+[QA] PASS — the same Build publishes indirect probes for the movable receiver
+[QA] a movable receiver outside the volume loses SH without rebuilding
+[QA] PASS — a movable receiver outside the volume loses SH without rebuilding
+[QA] returning to coverage restores SH without rebuilding
+[QA] PASS — returning to coverage restores SH without rebuilding
+[QA] baked static energy changes real PBR pixels
+[QA] PASS — baked static energy changes real PBR pixels
+[QA] restoring the published atlas restores the baked image
+[QA] PASS — restoring the published atlas restores the baked image
+[QA] baked draw keeps the editable geometry and material
+[QA] PASS — baked draw keeps the editable geometry and material
+[QA] cancelling the worker preserves the last published assets
+[QA] PASS — cancelling the worker preserves the last published assets
+[QA] packaged host owns independent session
+[QA] PASS — packaged host owns independent session
+[QA] packaged light identity and mobility
+[QA] PASS — packaged light identity and mobility
+[QA] packaged runtime renderer activates direct Radiance
+[QA] PASS — packaged runtime renderer activates direct Radiance
+[QA] Electron: packaged runtime renderer activates direct Radiance; 40 s transcurridos
+[QA] runtime reopens the published atlas without rebuilding
+[QA] PASS — runtime reopens the published atlas without rebuilding
+[QA] runtime reopens the indirect volume without rebuilding
+[QA] PASS — runtime reopens the indirect volume without rebuilding
+[QA] reset releases module and keeps host
+[QA] PASS — reset releases module and keeps host
+[QA] Proceso activo: 50 s transcurridos
+[QA] Play mounts its own Radiance session
+[QA] PASS — Play mounts its own Radiance session
+[QA] Play consumes published Lightmaps and SH without rebuilding
+[QA] PASS — Play consumes published Lightmaps and SH without rebuilding
+[QA] stopping Play restores authoring and releases the Play session
+[QA] PASS — stopping Play restores authoring and releases the Play session
+[QA] runtime disposal releases its module
+[QA] PASS — runtime disposal releases its module
+[QA] Electron: runtime disposal releases its module; 50 s transcurridos
+[QA] native SkyMap changes actual pixels without registering Sky Light
+[QA] PASS — native SkyMap changes actual pixels without registering Sky Light
+[QA] Proceso activo: 60 s transcurridos
+[QA] visual LDR sky keeps 128px faces independent of 64px optical budget
+[QA] PASS — visual LDR sky keeps 128px faces independent of 64px optical budget
+[QA] full resolution LDR background contributes actual pixels
+[QA] PASS — full resolution LDR background contributes actual pixels
+[QA] spatial revision keeps configured background during draw
+[QA] PASS — spatial revision keeps configured background during draw
+[QA] native Sky Light and two reflection nodes register actual descriptors
+[QA] PASS — native Sky Light and two reflection nodes register actual descriptors
+[QA] Electron: native Sky Light and two reflection nodes register actual descriptors; 60 s transcurridos
+[QA] Build All publishes environment visibility, captures, atlas and ILC
+[QA] PASS — Build All publishes environment visibility, captures, atlas and ILC
+[QA] Lightmass consumes native importance bounds
+[QA] PASS — Lightmass consumes native importance bounds
+[QA] Proceso activo: 70 s transcurridos
+[QA] native environment has real resident HDR and valid captures
+[QA] PASS — native environment has real resident HDR and valid captures
+[QA] WebGL exposes real context loss testing
+[QA] PASS — WebGL exposes real context loss testing
+[QA] waiting webglcontextlost
+[QA] WebGL exposes real context loss testing
+[QA] real WebGL loss pauses host drawing and releases optical adapters
+[QA] PASS — real WebGL loss pauses host drawing and releases optical adapters
+[QA] loss preserves authored resources and built archives
+[QA] PASS — loss preserves authored resources and built archives
+[QA] waiting webglcontextrestored
+[QA] loss preserves authored resources and built archives
+[QA] real context restoration reuses Renderer and Radiance module
+[QA] PASS — real context restoration reuses Renderer and Radiance module
+[QA] Electron: real context restoration reuses Renderer and Radiance module; 70 s transcurridos
+[QA] restored generation reconstructs built environment, atlas and probes
+[QA] PASS — restored generation reconstructs built environment, atlas and probes
+[QA] recovered draw preserves authored resources, archives and pixels
+[QA] PASS — recovered draw preserves authored resources, archives and pixels
+[QA] Proceso activo: 80 s transcurridos
+[QA] production HDR uses Radiance auto exposure and borrowed buffers
+[QA] PASS — production HDR uses Radiance auto exposure and borrowed buffers
+[QA] production HDR bloom owns only quarter resolution targets
+[QA] PASS — production HDR bloom owns only quarter resolution targets
+[QA] disabling optical effects releases Radiance HDR targets
+[QA] PASS — disabling optical effects releases Radiance HDR targets
+[QA] shadow-prepare-session
+[QA] production Shadow Manager assigns one map
+[QA] PASS — production Shadow Manager assigns one map
+[QA] production Shadow Manager assigns requested point light
+[QA] PASS — production Shadow Manager assigns requested point light
+[QA] production Shadow Manager respects point resolution
+[QA] PASS — production Shadow Manager respects point resolution
+[QA] production Shadow Manager submits map
+[QA] PASS — production Shadow Manager submits map
+[QA] production Shadow Manager owns one shadow target
+[QA] PASS — production Shadow Manager owns one shadow target
+[QA] production Shadow Manager GL clean
+[QA] PASS — production Shadow Manager GL clean
+[QA] production shadow changes actual receiver pixels without changing authored light
+[QA] PASS — production shadow changes actual receiver pixels without changing authored light
+[QA] stable production shadow reuses submitted map
+[QA] PASS — stable production shadow reuses submitted map
+[QA] moving native caster invalidates and resubmits its map
+[QA] PASS — moving native caster invalidates and resubmits its map
+[QA] disabling Shadow Manager releases native map with no equivalent provider
+[QA] PASS — disabling Shadow Manager releases native map with no equivalent provider
+[QA] production ambient occlusion uses Radiance depth and PBR receivers
+[QA] PASS — production ambient occlusion uses Radiance depth and PBR receivers
+[QA] disabling production ambient occlusion releases its depth target
+[QA] PASS — disabling production ambient occlusion releases its depth target
+[QA] Electron: disabling production ambient occlusion releases its depth target; 80 s transcurridos
+[QA] production directional descriptor overrides inherited raster settings
+[QA] PASS — production directional descriptor overrides inherited raster settings
+[QA] production directional map changes actual pixels within budget
+[QA] PASS — production directional map changes actual pixels within budget
+[QA] intersecting caster invalidates directional map and changes pixels
+[QA] PASS — intersecting caster invalidates directional map and changes pixels
+[QA] intersecting directional shadow is stable across identical frames
+[QA] PASS — intersecting directional shadow is stable across identical frames
+[QA] returning geometry from intersection restores directional image
+[QA] PASS — returning geometry from intersection restores directional image
+[QA] observed GPU deletions belong to current generation
+[QA] PASS — observed GPU deletions belong to current generation
+[QA] cleanup
+[QA] PASS — cleanup completes without GL errors
+[QA] PASS — all GPU deletions including cleanup belong to current generation
+[QA] validate
+[QA] validating fixture result
+[QA] Proceso activo: 90 s transcurridos
+[QA] Liberando procesos y perfil temporal
+[QA] radiance-integration-result: cleanup; 90 s transcurridos
+Electron WebGL: WebGL 2.0 (OpenGL ES 3.0 Chromium); verificaciones: 71
+Renderizador acreditado: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[FIN TEST] PASS — Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime (92632.82 ms)
+[QA] tests 1
+[QA] suites 0
+[QA] pass 1
+[QA] fail 0
+[QA] cancelled 0
+[QA] skipped 0
+[QA] todo 0
+[QA] duration_ms 92651.0339
+[RESULTADO FIXTURE] PASS — lazy session initially idle
+[RESULTADO FIXTURE] PASS — native baseline stable without Radiance
+[RESULTADO FIXTURE] PASS — native baseline GL clean
+[RESULTADO FIXTURE] PASS — same session and context
+[RESULTADO FIXTURE] PASS — point registered from native node
+[RESULTADO FIXTURE] PASS — native attenuation preserved and area classified
+[RESULTADO FIXTURE] PASS — real browser worker published spatial geometry
+[RESULTADO FIXTURE] PASS — same native objects and no additional light
+[RESULTADO FIXTURE] PASS — native image unchanged
+[RESULTADO FIXTURE] PASS — GL clean
+[RESULTADO FIXTURE] PASS — production AO excludes real rectangular helper without replacing its materials
+[RESULTADO FIXTURE] PASS — production renderer uses Radiance for mounted emitters
+[RESULTADO FIXTURE] PASS — Radiance view policy changes drawn pixels with native state preserved
+[RESULTADO FIXTURE] PASS — restoring direct light restores the production image
+[RESULTADO FIXTURE] PASS — editor Build publishes a real Lightmaps asset
+[RESULTADO FIXTURE] PASS — Lightmass consumes the quality selected in World Settings
+[RESULTADO FIXTURE] PASS — production PBR binds the published atlas with static diffuse replacement
+[RESULTADO FIXTURE] PASS — the same Build publishes indirect probes for the movable receiver
+[RESULTADO FIXTURE] PASS — a movable receiver outside the volume loses SH without rebuilding
+[RESULTADO FIXTURE] PASS — returning to coverage restores SH without rebuilding
+[RESULTADO FIXTURE] PASS — baked static energy changes real PBR pixels
+[RESULTADO FIXTURE] PASS — restoring the published atlas restores the baked image
+[RESULTADO FIXTURE] PASS — baked draw keeps the editable geometry and material
+[RESULTADO FIXTURE] PASS — cancelling the worker preserves the last published assets
+[RESULTADO FIXTURE] PASS — packaged host owns independent session
+[RESULTADO FIXTURE] PASS — packaged light identity and mobility
+[RESULTADO FIXTURE] PASS — packaged runtime renderer activates direct Radiance
+[RESULTADO FIXTURE] PASS — runtime reopens the published atlas without rebuilding
+[RESULTADO FIXTURE] PASS — runtime reopens the indirect volume without rebuilding
+[RESULTADO FIXTURE] PASS — reset releases module and keeps host
+[RESULTADO FIXTURE] PASS — Play mounts its own Radiance session
+[RESULTADO FIXTURE] PASS — Play consumes published Lightmaps and SH without rebuilding
+[RESULTADO FIXTURE] PASS — stopping Play restores authoring and releases the Play session
+[RESULTADO FIXTURE] PASS — runtime disposal releases its module
+[RESULTADO FIXTURE] PASS — native SkyMap changes actual pixels without registering Sky Light
+[RESULTADO FIXTURE] PASS — visual LDR sky keeps 128px faces independent of 64px optical budget
+[RESULTADO FIXTURE] PASS — full resolution LDR background contributes actual pixels
+[RESULTADO FIXTURE] PASS — spatial revision keeps configured background during draw
+[RESULTADO FIXTURE] PASS — native Sky Light and two reflection nodes register actual descriptors
+[RESULTADO FIXTURE] PASS — Build All publishes environment visibility, captures, atlas and ILC
+[RESULTADO FIXTURE] PASS — Lightmass consumes native importance bounds
+[RESULTADO FIXTURE] PASS — native environment has real resident HDR and valid captures
+[RESULTADO FIXTURE] PASS — WebGL exposes real context loss testing
+[RESULTADO FIXTURE] PASS — real WebGL loss pauses host drawing and releases optical adapters
+[RESULTADO FIXTURE] PASS — loss preserves authored resources and built archives
+[RESULTADO FIXTURE] PASS — real context restoration reuses Renderer and Radiance module
+[RESULTADO FIXTURE] PASS — restored generation reconstructs built environment, atlas and probes
+[RESULTADO FIXTURE] PASS — recovered draw preserves authored resources, archives and pixels
+[RESULTADO FIXTURE] PASS — production HDR uses Radiance auto exposure and borrowed buffers
+[RESULTADO FIXTURE] PASS — production HDR bloom owns only quarter resolution targets
+[RESULTADO FIXTURE] PASS — disabling optical effects releases Radiance HDR targets
+[RESULTADO FIXTURE] PASS — production Shadow Manager assigns one map
+[RESULTADO FIXTURE] PASS — production Shadow Manager assigns requested point light
+[RESULTADO FIXTURE] PASS — production Shadow Manager respects point resolution
+[RESULTADO FIXTURE] PASS — production Shadow Manager submits map
+[RESULTADO FIXTURE] PASS — production Shadow Manager owns one shadow target
+[RESULTADO FIXTURE] PASS — production Shadow Manager GL clean
+[RESULTADO FIXTURE] PASS — production shadow changes actual receiver pixels without changing authored light
+[RESULTADO FIXTURE] PASS — stable production shadow reuses submitted map
+[RESULTADO FIXTURE] PASS — moving native caster invalidates and resubmits its map
+[RESULTADO FIXTURE] PASS — disabling Shadow Manager releases native map with no equivalent provider
+[RESULTADO FIXTURE] PASS — production ambient occlusion uses Radiance depth and PBR receivers
+[RESULTADO FIXTURE] PASS — disabling production ambient occlusion releases its depth target
+[RESULTADO FIXTURE] PASS — production directional descriptor overrides inherited raster settings
+[RESULTADO FIXTURE] PASS — production directional map changes actual pixels within budget
+[RESULTADO FIXTURE] PASS — intersecting caster invalidates directional map and changes pixels
+[RESULTADO FIXTURE] PASS — intersecting directional shadow is stable across identical frames
+[RESULTADO FIXTURE] PASS — returning geometry from intersection restores directional image
+[RESULTADO FIXTURE] PASS — observed GPU deletions belong to current generation
+[RESULTADO FIXTURE] PASS — cleanup completes without GL errors
+[RESULTADO FIXTURE] PASS — all GPU deletions including cleanup belong to current generation
+----- [FIN ARCHIVO] scripts/test-radiance-integration-electron.mjs — PASS -----
+
+[FIN SUITE] radiance-swiftshader — PASS
+PASS 1 | FAIL 0 | SKIP 0 | TODO 0 | BLOCKED 0 | CANCELLED 0 | 93019 ms
+Fixture: PASS 71 | FAIL 0
+========================================================================
+
+========================================================================
+[INICIO SUITE 3/3] play-render-electron
+Objetivo: 07 — Render y efectos | Backend: no específico
+========================================================================
+
+----- [INICIO ARCHIVO] scripts/test-play-render-corrections-electron.mjs -----
+[QA] play-render-corrections-result: verificando dependencias
+[QA] Iniciando Vite; esperando identidad HTTP
+[INICIO TEST] Vista de juego, luz direccional, gradación, refresco y giro lateral reales en Electron
+9:12:49 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v6.4.4  ready in 7769 ms
+
+  ➜  Local:   http://127.0.0.1:44401/
+[QA] Vite disponible; preparando Electron
+[QA] Electron: startup
+
+[QA] prepare
+[QA] fixture navigation
+[QA] Proceso activo: 10 s transcurridos
+[QA] Electron: fixture navigation; 10 s transcurridos
+[QA] Proceso activo: 20 s transcurridos
+[QA] Electron: fixture navigation; 20 s transcurridos
+[QA] Proceso activo: 30 s transcurridos
+[QA] Electron: fixture navigation; 30 s transcurridos
+[QA] Proceso activo: 40 s transcurridos
+[QA] Las dos vistas están juntas y Edit Mode es la inicial
+[QA] PASS — Las dos vistas están juntas y Edit Mode es la inicial
+[QA] La vista previa indica que no hay cámara y deja el juego detenido
+[QA] PASS — La vista previa indica que no hay cámara y deja el juego detenido
+[QA] Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales
+[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (node:electron/js2c/sandbox_bundle:2)
+[QA] PASS — Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales
+[QA] execute
+[QA] fixture-result
+[QA] Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales
+[QA] Electron: Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales; 40 s transcurridos
+[QA] La vista previa actualiza la cámara asignada por el GameManager
+[QA] PASS — La vista previa actualiza la cámara asignada por el GameManager
+[QA] Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas
+[QA] PASS — Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas
+[QA] Juego abre su propia ventana sin ajustes de render
+[QA] PASS — Juego abre su propia ventana sin ajustes de render
+[QA] Los Ajustes del motor abren con la escala visible y guardan 25 %
+[QA] PASS — Los Ajustes del motor abren con la escala visible y guardan 25 %
+[QA] Iluminación presenta AO y radio de Radiance sin ocultar la escala
+[QA] PASS — Iluminación presenta AO y radio de Radiance sin ocultar la escala
+[QA] El visor muestra la previsualización Compatibility
+[QA] PASS — El visor muestra la previsualización Compatibility
+[QA] La previsualización Compatibility no modifica el Render del proyecto
+[QA] PASS — La previsualización Compatibility no modifica el Render del proyecto
+[QA] Al retirar la previsualización se recupera el Render del proyecto sin mutarlo
+[QA] PASS — Al retirar la previsualización se recupera el Render del proyecto sin mutarlo
+[QA] El perfil Bajo conserva tone mapping Lineal y exposición base
+[QA] PASS — El perfil Bajo conserva tone mapping Lineal y exposición base
+[QA] El perfil Medio conserva gradación y exposición configuradas
+[QA] PASS — El perfil Medio conserva gradación y exposición configuradas
+[QA] Color y exposición se actualizan desde el Inspector sin interacción con el viewport
+[QA] PASS — Color y exposición se actualizan desde el Inspector sin interacción con el viewport
+[QA] Proceso activo: 50 s transcurridos
+[QA] Restaurar los valores reproduce la gradación y exposición base
+[QA] PASS — Restaurar los valores reproduce la gradación y exposición base
+[QA] Forward+ se aplica sin interactuar con el viewport y conserva la escala
+[QA] PASS — Forward+ se aplica sin interactuar con el viewport y conserva la escala
+[QA] Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport
+[QA] PASS — Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport
+[QA] La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad
+[QA] PASS — La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad
+[QA] El primer fotograma después del resize mantiene el FOV horizontal
+[QA] PASS — El primer fotograma después del resize mantiene el FOV horizontal
+[QA] El giro del padre entra en la pose del mismo fotograma
+[QA] PASS — El giro del padre entra en la pose del mismo fotograma
+[QA] Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes
+[QA] PASS — Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes
+[QA] PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes
+[QA] PASS — PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes
+[QA] Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar
+[QA] FAIL — Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar
+[QA] validate
+[QA] validating fixture result
+[QA] Liberando procesos y perfil temporal
+[FIN TEST] FAIL — Vista de juego, luz direccional, gradación, refresco y giro lateral reales en Electron (57137.93 ms)
+[Error [ERR_TEST_FAILURE]: [FAIL] {
+  "status": "FAIL",
+  "stage": "validate",
+  "reloads": null,
+  "stages": [
+    {
+      "phase": "startup",
+      "atMs": 0
+    },
+    {
+      "phase": "prepare",
+      "atMs": 198
+    },
+    {
+      "phase": "execute",
+      "atMs": 39664
+    },
+    {
+      "phase": "validate",
+      "atMs": 47673
+    }
+  ],
+  "progress": {
+    "stage": "validate",
+    "waiting": "validating fixture result"
+  },
+  "result": {
+    "pass": false,
+    "checks": [
+      {
+        "name": "Las dos vistas están juntas y Edit Mode es la inicial",
+        "pass": true
+      },
+      {
+        "name": "La vista previa indica que no hay cámara y deja el juego detenido",
+        "pass": true
+      },
+      {
+        "name": "Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales",
+        "pass": true
+      },
+      {
+        "name": "La vista previa actualiza la cámara asignada por el GameManager",
+        "pass": true
+      },
+      {
+        "name": "Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas",
+        "pass": true
+      },
+      {
+        "name": "Juego abre su propia ventana sin ajustes de render",
+        "pass": true
+      },
+      {
+        "name": "Los Ajustes del motor abren con la escala visible y guardan 25 %",
+        "pass": true
+      },
+      {
+        "name": "Iluminación presenta AO y radio de Radiance sin ocultar la escala",
+        "pass": true
+      },
+      {
+        "name": "El visor muestra la previsualización Compatibility",
+        "pass": true
+      },
+      {
+        "name": "La previsualización Compatibility no modifica el Render del proyecto",
+        "pass": true
+      },
+      {
+        "name": "Al retirar la previsualización se recupera el Render del proyecto sin mutarlo",
+        "pass": true
+      },
+      {
+        "name": "El perfil Bajo conserva tone mapping Lineal y exposición base",
+        "pass": true
+      },
+      {
+        "name": "El perfil Medio conserva gradación y exposición configuradas",
+        "pass": true,
+        "detail": {
+          "temp": 0.15,
+          "exposure": 1.25
+        }
+      },
+      {
+        "name": "Color y exposición se actualizan desde el Inspector sin interacción con el viewport",
+        "pass": true,
+        "detail": {
+          "temp": -0.25,
+          "exposure": 0.75
+        }
+      },
+      {
+        "name": "Restaurar los valores reproduce la gradación y exposición base",
+        "pass": true
+      },
+      {
+        "name": "Forward+ se aplica sin interactuar con el viewport y conserva la escala",
+        "pass": true
+      },
+      {
+        "name": "Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport",
+        "pass": true
+      },
+      {
+        "name": "La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad",
+        "pass": true,
+        "detail": {
+          "clearLight": [
+            178,
+            178,
+            178
+          ],
+          "offLight": [
+            0,
+            0,
+            0
+          ],
+          "returnedLight": [
+            178,
+            178,
+            178
+          ]
+        }
+      },
+      {
+        "name": "El primer fotograma después del resize mantiene el FOV horizontal",
+        "pass": true
+      },
+      {
+        "name": "El giro del padre entra en la pose del mismo fotograma",
+        "pass": true
+      },
+      {
+        "name": "Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes",
+        "pass": true
+      },
+      {
+        "name": "PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes",
+        "pass": true
+      },
+      {
+        "name": "Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar",
+        "pass": false,
+        "detail": {
+          "unselected": [
+            35,
+            49,
+            73,
+            100,
+            116,
+            139
+          ],
+          "selected": [
+            104,
+            121,
+            146,
+            100,
+            116,
+            139
+          ],
+          "deselected": [
+            35,
+            49,
+            73,
+            100,
+            116,
+            139
+          ]
+        }
+      }
+    ],
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "grade": {
+      "base": {
+        "temp": 0.15,
+        "exposure": 1.25
+      },
+      "changed": {
+        "temp": -0.25,
+        "exposure": 0.75
+      },
+      "lowGrade": false
+    },
+    "directSun": {
+      "clearLight": [
+        178,
+        178,
+        178
+      ],
+      "offLight": [
+        0,
+        0,
+        0
+      ],
+      "returnedLight": [
+        178,
+        178,
+        178
+      ]
+    },
+    "error": "Error: Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar\n    at check (http://127.0.0.1:44401/scripts/fixtures/editor/play-render-corrections.html?html-proxy&index=0.js:28:25)\n    at http://127.0.0.1:44401/scripts/fixtures/editor/play-render-corrections.html?html-proxy&index=0.js:344:5",
+    "cleanupErrors": []
+  },
+  "error": null,
+  "diagnostics": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "r con el viewport y conserva la escala\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Forward+ se aplica sin interactuar con el viewport y conserva la escala\",\"checks\":null,\"text\":\"{\\\"checks\\\":[{\\\"name\\\":\\\"Las dos vistas están juntas y Edit Mode es la inicial\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La vista previa indica que no hay cámara y deja el juego detenido\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La vista previa actualiza la cámara asignada por el GameManager\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Juego abre su propia ventana sin ajustes de render\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Los Ajustes del motor abren con la escala visible y guardan 25 %\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Iluminación presenta AO y radio de Radiance sin ocultar la escala\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El visor muestra la previsualización Compatibility\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La previsualización Compatibility no modifica el Render del proyecto\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Al retirar la previsualización se recupera el Render del proyecto sin mutarlo\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El perfil Bajo conserva tone mapping Lineal y exposición base\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El perfil Medio conserva gradación y exposición configuradas\\\",\\\"pass\\\":true,\\\"detail\\\":{\\\"temp\\\":0.15,\\\"exposure\\\":1.25}},{\\\"name\\\":\\\"Color y exposición se actualizan desde el Inspector sin interacción con el viewport\\\",\\\"pass\\\":true,\\\"detail\\\":{\\\"temp\\\":-0.25,\\\"exposure\\\":0.75}},{\\\"name\\\":\\\"Restaurar los valores reproduce la gradación y exposición base\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Forward+ se aplica sin interactuar con el viewport y conserva la escala\\\",\\\"pass\\\":true}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\",\"check\":{\"name\":\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\",\"checks\":null,\"text\":\"{\\\"checks\\\":[{\\\"name\\\":\\\"Las dos vistas están juntas y Edit Mode es la inicial\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La vista previa indica que no hay cámara y deja el juego detenido\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La vista previa actualiza la cámara asignada por el GameManager\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Juego abre su propia ventana sin ajustes de render\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Los Ajustes del motor abren con la escala visible y guardan 25 %\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Iluminación presenta AO y radio de Radiance sin ocultar la escala\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El visor muestra la previsualización Compatibility\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La previsualización Compatibility no modifica el Render del proyecto\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Al retirar la previsualización se recupera el Render del proyecto sin mutarlo\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El perfil Bajo conserva tone mapping Lineal y exposición base\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El perfil Medio conserva gradación y exposición configuradas\\\",\\\"pass\\\":true,\\\"detail\\\":{\\\"temp\\\":0.15,\\\"exposure\\\":1.25}},{\\\"name\\\":\\\"Color y exposición se actualizan desde el Inspector sin interacción con el viewport\\\",\\\"pass\\\":true,\\\"detail\\\":{\\\"temp\\\":-0.25,\\\"exposure\\\":0.75}},{\\\"name\\\":\\\"Restaurar los valores reproduce la gradación y exposición base\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Forward+ se aplica sin interactuar con el viewport y conserva la escala\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\\\",\\\"pass\\\":true}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad\",\"check\":{\"name\":\"La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad\",\"pass\":true,\"detail\":{\"clearLight\":[178,178,178],\"offLight\":[0,0,0],\"returnedLight\":[178,178,178]}}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"El primer fotograma después del resize mantiene el FOV horizontal\",\"check\":{\"name\":\"El primer fotograma después del resize mantiene el FOV horizontal\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"El giro del padre entra en la pose del mismo fotograma\",\"check\":{\"name\":\"El giro del padre entra en la pose del mismo fotograma\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes\",\"check\":{\"name\":\"Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes\",\"check\":{\"name\":\"PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar\",\"check\":{\"name\":\"Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar\",\"pass\":false,\"detail\":{\"unselected\":[35,49,73,100,116,139],\"selected\":[104,121,146,100,116,139],\"deselected\":[35,49,73,100,116,139]}}}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+    "stderr": "[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+  },
+  "vite": "\u001b[2m9:12:49 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m Re-optimizing dependencies because vite config has changed\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m7769\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44401\u001b[22m/\u001b[39m\n"
+}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: [FAIL] {
+    "status": "FAIL",
+    "stage": "validate",
+    "reloads": null,
+    "stages": [
+      {
+        "phase": "startup",
+        "atMs": 0
+      },
+      {
+        "phase": "prepare",
+        "atMs": 198
+      },
+      {
+        "phase": "execute",
+        "atMs": 39664
+      },
+      {
+        "phase": "validate",
+        "atMs": 47673
+      }
+    ],
+    "progress": {
+      "stage": "validate",
+      "waiting": "validating fixture result"
+    },
+    "result": {
+      "pass": false,
+      "checks": [
+        {
+          "name": "Las dos vistas están juntas y Edit Mode es la inicial",
+          "pass": true
+        },
+        {
+          "name": "La vista previa indica que no hay cámara y deja el juego detenido",
+          "pass": true
+        },
+        {
+          "name": "Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales",
+          "pass": true
+        },
+        {
+          "name": "La vista previa actualiza la cámara asignada por el GameManager",
+          "pass": true
+        },
+        {
+          "name": "Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas",
+          "pass": true
+        },
+        {
+          "name": "Juego abre su propia ventana sin ajustes de render",
+          "pass": true
+        },
+        {
+          "name": "Los Ajustes del motor abren con la escala visible y guardan 25 %",
+          "pass": true
+        },
+        {
+          "name": "Iluminación presenta AO y radio de Radiance sin ocultar la escala",
+          "pass": true
+        },
+        {
+          "name": "El visor muestra la previsualización Compatibility",
+          "pass": true
+        },
+        {
+          "name": "La previsualización Compatibility no modifica el Render del proyecto",
+          "pass": true
+        },
+        {
+          "name": "Al retirar la previsualización se recupera el Render del proyecto sin mutarlo",
+          "pass": true
+        },
+        {
+          "name": "El perfil Bajo conserva tone mapping Lineal y exposición base",
+          "pass": true
+        },
+        {
+          "name": "El perfil Medio conserva gradación y exposición configuradas",
+          "pass": true,
+          "detail": {
+            "temp": 0.15,
+            "exposure": 1.25
+          }
+        },
+        {
+          "name": "Color y exposición se actualizan desde el Inspector sin interacción con el viewport",
+          "pass": true,
+          "detail": {
+            "temp": -0.25,
+            "exposure": 0.75
+          }
+        },
+        {
+          "name": "Restaurar los valores reproduce la gradación y exposición base",
+          "pass": true
+        },
+        {
+          "name": "Forward+ se aplica sin interactuar con el viewport y conserva la escala",
+          "pass": true
+        },
+        {
+          "name": "Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport",
+          "pass": true
+        },
+        {
+          "name": "La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad",
+          "pass": true,
+          "detail": {
+            "clearLight": [
+              178,
+              178,
+              178
+            ],
+            "offLight": [
+              0,
+              0,
+              0
+            ],
+            "returnedLight": [
+              178,
+              178,
+              178
+            ]
+          }
+        },
+        {
+          "name": "El primer fotograma después del resize mantiene el FOV horizontal",
+          "pass": true
+        },
+        {
+          "name": "El giro del padre entra en la pose del mismo fotograma",
+          "pass": true
+        },
+        {
+          "name": "Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes",
+          "pass": true
+        },
+        {
+          "name": "PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes",
+          "pass": true
+        },
+        {
+          "name": "Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar",
+          "pass": false,
+          "detail": {
+            "unselected": [
+              35,
+              49,
+              73,
+              100,
+              116,
+              139
+            ],
+            "selected": [
+              104,
+              121,
+              146,
+              100,
+              116,
+              139
+            ],
+            "deselected": [
+              35,
+              49,
+              73,
+              100,
+              116,
+              139
+            ]
+          }
+        }
+      ],
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "grade": {
+        "base": {
+          "temp": 0.15,
+          "exposure": 1.25
+        },
+        "changed": {
+          "temp": -0.25,
+          "exposure": 0.75
+        },
+        "lowGrade": false
+      },
+      "directSun": {
+        "clearLight": [
+          178,
+          178,
+          178
+        ],
+        "offLight": [
+          0,
+          0,
+          0
+        ],
+        "returnedLight": [
+          178,
+          178,
+          178
+        ]
+      },
+      "error": "Error: Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar\n    at check (http://127.0.0.1:44401/scripts/fixtures/editor/play-render-corrections.html?html-proxy&index=0.js:28:25)\n    at http://127.0.0.1:44401/scripts/fixtures/editor/play-render-corrections.html?html-proxy&index=0.js:344:5",
+      "cleanupErrors": []
+    },
+    "error": null,
+    "diagnostics": {
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "r con el viewport y conserva la escala\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Forward+ se aplica sin interactuar con el viewport y conserva la escala\",\"checks\":null,\"text\":\"{\\\"checks\\\":[{\\\"name\\\":\\\"Las dos vistas están juntas y Edit Mode es la inicial\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La vista previa indica que no hay cámara y deja el juego detenido\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La vista previa actualiza la cámara asignada por el GameManager\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Juego abre su propia ventana sin ajustes de render\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Los Ajustes del motor abren con la escala visible y guardan 25 %\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Iluminación presenta AO y radio de Radiance sin ocultar la escala\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El visor muestra la previsualización Compatibility\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La previsualización Compatibility no modifica el Render del proyecto\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Al retirar la previsualización se recupera el Render del proyecto sin mutarlo\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El perfil Bajo conserva tone mapping Lineal y exposición base\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El perfil Medio conserva gradación y exposición configuradas\\\",\\\"pass\\\":true,\\\"detail\\\":{\\\"temp\\\":0.15,\\\"exposure\\\":1.25}},{\\\"name\\\":\\\"Color y exposición se actualizan desde el Inspector sin interacción con el viewport\\\",\\\"pass\\\":true,\\\"detail\\\":{\\\"temp\\\":-0.25,\\\"exposure\\\":0.75}},{\\\"name\\\":\\\"Restaurar los valores reproduce la gradación y exposición base\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Forward+ se aplica sin interactuar con el viewport y conserva la escala\\\",\\\"pass\\\":true}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\",\"check\":{\"name\":\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\",\"checks\":null,\"text\":\"{\\\"checks\\\":[{\\\"name\\\":\\\"Las dos vistas están juntas y Edit Mode es la inicial\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La vista previa indica que no hay cámara y deja el juego detenido\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La vista previa actualiza la cámara asignada por el GameManager\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Juego abre su propia ventana sin ajustes de render\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Los Ajustes del motor abren con la escala visible y guardan 25 %\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Iluminación presenta AO y radio de Radiance sin ocultar la escala\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El visor muestra la previsualización Compatibility\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"La previsualización Compatibility no modifica el Render del proyecto\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Al retirar la previsualización se recupera el Render del proyecto sin mutarlo\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El perfil Bajo conserva tone mapping Lineal y exposición base\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"El perfil Medio conserva gradación y exposición configuradas\\\",\\\"pass\\\":true,\\\"detail\\\":{\\\"temp\\\":0.15,\\\"exposure\\\":1.25}},{\\\"name\\\":\\\"Color y exposición se actualizan desde el Inspector sin interacción con el viewport\\\",\\\"pass\\\":true,\\\"detail\\\":{\\\"temp\\\":-0.25,\\\"exposure\\\":0.75}},{\\\"name\\\":\\\"Restaurar los valores reproduce la gradación y exposición base\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Forward+ se aplica sin interactuar con el viewport y conserva la escala\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\\\",\\\"pass\\\":true}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad\",\"check\":{\"name\":\"La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad\",\"pass\":true,\"detail\":{\"clearLight\":[178,178,178],\"offLight\":[0,0,0],\"returnedLight\":[178,178,178]}}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"El primer fotograma después del resize mantiene el FOV horizontal\",\"check\":{\"name\":\"El primer fotograma después del resize mantiene el FOV horizontal\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"El giro del padre entra en la pose del mismo fotograma\",\"check\":{\"name\":\"El giro del padre entra en la pose del mismo fotograma\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes\",\"check\":{\"name\":\"Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes\",\"check\":{\"name\":\"PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar\",\"check\":{\"name\":\"Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar\",\"pass\":false,\"detail\":{\"unselected\":[35,49,73,100,116,139],\"selected\":[104,121,146,100,116,139],\"deselected\":[35,49,73,100,116,139]}}}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+      "stderr": "[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+    },
+    "vite": "\u001b[2m9:12:49 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m Re-optimizing dependencies because vite config has changed\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m7769\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44401\u001b[22m/\u001b[39m\n"
+  }
+      at qaError (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE/scripts/qa-http-ready.mjs:10:24)
+      at run (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:184:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async verifyWebGL (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:187:69)
+      at async TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE/scripts/test-play-render-corrections-electron.mjs:5:37)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    status: 'FAIL',
+    evidence: {
+      result: {
+        ok: false,
+        data: {
+          pass: false,
+          checks: [
+            {
+              name: 'Las dos vistas están juntas y Edit Mode es la inicial',
+              pass: true
+            },
+            {
+              name: 'La vista previa indica que no hay cámara y deja el juego detenido',
+              pass: true
+            },
+            {
+              name: 'Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales',
+              pass: true
+            },
+            {
+              name: 'La vista previa actualiza la cámara asignada por el GameManager',
+              pass: true
+            },
+            {
+              name: 'Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas',
+              pass: true
+            },
+            {
+              name: 'Juego abre su propia ventana sin ajustes de render',
+              pass: true
+            },
+            {
+              name: 'Los Ajustes del motor abren con la escala visible y guardan 25 %',
+              pass: true
+            },
+            {
+              name: 'Iluminación presenta AO y radio de Radiance sin ocultar la escala',
+              pass: true
+            },
+            {
+              name: 'El visor muestra la previsualización Compatibility',
+              pass: true
+            },
+            {
+              name: 'La previsualización Compatibility no modifica el Render del proyecto',
+              pass: true
+            },
+            {
+              name: 'Al retirar la previsualización se recupera el Render del proyecto sin mutarlo',
+              pass: true
+            },
+            {
+              name: 'El perfil Bajo conserva tone mapping Lineal y exposición base',
+              pass: true
+            },
+            {
+              name: 'El perfil Medio conserva gradación y exposición configuradas',
+              pass: true,
+              detail: { temp: 0.15, exposure: 1.25 }
+            },
+            {
+              name: 'Color y exposición se actualizan desde el Inspector sin interacción con el viewport',
+              pass: true,
+              detail: { temp: -0.25, exposure: 0.75 }
+            },
+            {
+              name: 'Restaurar los valores reproduce la gradación y exposición base',
+              pass: true
+            },
+            {
+              name: 'Forward+ se aplica sin interactuar con el viewport y conserva la escala',
+              pass: true
+            },
+            {
+              name: 'Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport',
+              pass: true
+            },
+            {
+              name: 'La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad',
+              pass: true,
+              detail: {
+                clearLight: [ 178, 178, 178 ],
+                offLight: [ 0, 0, 0 ],
+                returnedLight: [ 178, 178, 178 ]
+              }
+            },
+            {
+              name: 'El primer fotograma después del resize mantiene el FOV horizontal',
+              pass: true
+            },
+            {
+              name: 'El giro del padre entra en la pose del mismo fotograma',
+              pass: true
+            },
+            {
+              name: 'Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes',
+              pass: true
+            },
+            {
+              name: 'PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes',
+              pass: true
+            },
+            {
+              name: 'Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar',
+              pass: false,
+              detail: {
+                unselected: [ 35, 49, 73, 100, 116, 139 ],
+                selected: [ 104, 121, 146, 100, 116, 139 ],
+                deselected: [ 35, 49, 73, 100, 116, 139 ]
+              }
+            }
+          ],
+          gl: 'WebGL 2.0 (OpenGL ES 3.0 Chromium)',
+          renderer: 'ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+          grade: {
+            base: { temp: 0.15, exposure: 1.25 },
+            changed: { temp: -0.25, exposure: 0.75 },
+            lowGrade: false
+          },
+          directSun: {
+            clearLight: [ 178, 178, 178 ],
+            offLight: [ 0, 0, 0 ],
+            returnedLight: [ 178, 178, 178 ]
+          },
+          error: 'Error: Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar\n' +
+            '    at check (http://127.0.0.1:44401/scripts/fixtures/editor/play-render-corrections.html?html-proxy&index=0.js:28:25)\n' +
+            '    at http://127.0.0.1:44401/scripts/fixtures/editor/play-render-corrections.html?html-proxy&index=0.js:344:5',
+          cleanupErrors: []
+        },
+        status: 'FAIL',
+        diagnostics: {
+          exitCode: 0,
+          signal: null,
+          stdout: 'r con el viewport y conserva la escala","pass":true}}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"Forward+ se aplica sin interactuar con el viewport y conserva la escala","checks":null,"text":"{\\"checks\\":[{\\"name\\":\\"Las dos vistas están juntas y Edit Mode es la inicial\\",\\"pass\\":true},{\\"name\\":\\"La vista previa indica que no hay cámara y deja el juego detenido\\",\\"pass\\":true},{\\"name\\":\\"Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales\\",\\"pass\\":true},{\\"name\\":\\"La vista previa actualiza la cámara asignada por el GameManager\\",\\"pass\\":true},{\\"name\\":\\"Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas\\",\\"pass\\":true},{\\"name\\":\\"Juego abre su propia ventana sin ajustes de render\\",\\"pass\\":true},{\\"name\\":\\"Los Ajustes del motor abren con la escala visible y guardan 25 %\\",\\"pass\\":true},{\\"name\\":\\"Iluminación presenta AO y radio de Radiance sin ocultar la escala\\",\\"pass\\":true},{\\"name\\":\\"El visor muestra la previsualización Compatibility\\",\\"pass\\":true},{\\"name\\":\\"La previsualización Compatibility no modifica el Render del proyecto\\",\\"pass\\":true},{\\"name\\":\\"Al retirar la previsualización se recupera el Render del proyecto sin mutarlo\\",\\"pass\\":true},{\\"name\\":\\"El perfil Bajo conserva tone mapping Lineal y exposición base\\",\\"pass\\":true},{\\"name\\":\\"El perfil Medio conserva gradación y exposición configuradas\\",\\"pass\\":true,\\"detail\\":{\\"temp\\":0.15,\\"exposure\\":1.25}},{\\"name\\":\\"Color y exposición se actualizan desde el Inspector sin interacción con el viewport\\",\\"pass\\":true,\\"detail\\":{\\"temp\\":-0.25,\\"exposure\\":0.75}},{\\"name\\":\\"Restaurar los valores reproduce la gradación y exposición base\\",\\"pass\\":true},{\\"name\\":\\"Forward+ se aplica sin interactuar con el viewport y conserva la escala\\",\\"pass\\":true}]}","readyState":"complete","codeMirror":false}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport","check":{"name":"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport","pass":true}}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport","checks":null,"text":"{\\"checks\\":[{\\"name\\":\\"Las dos vistas están juntas y Edit Mode es la inicial\\",\\"pass\\":true},{\\"name\\":\\"La vista previa indica que no hay cámara y deja el juego detenido\\",\\"pass\\":true},{\\"name\\":\\"Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales\\",\\"pass\\":true},{\\"name\\":\\"La vista previa actualiza la cámara asignada por el GameManager\\",\\"pass\\":true},{\\"name\\":\\"Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas\\",\\"pass\\":true},{\\"name\\":\\"Juego abre su propia ventana sin ajustes de render\\",\\"pass\\":true},{\\"name\\":\\"Los Ajustes del motor abren con la escala visible y guardan 25 %\\",\\"pass\\":true},{\\"name\\":\\"Iluminación presenta AO y radio de Radiance sin ocultar la escala\\",\\"pass\\":true},{\\"name\\":\\"El visor muestra la previsualización Compatibility\\",\\"pass\\":true},{\\"name\\":\\"La previsualización Compatibility no modifica el Render del proyecto\\",\\"pass\\":true},{\\"name\\":\\"Al retirar la previsualización se recupera el Render del proyecto sin mutarlo\\",\\"pass\\":true},{\\"name\\":\\"El perfil Bajo conserva tone mapping Lineal y exposición base\\",\\"pass\\":true},{\\"name\\":\\"El perfil Medio conserva gradación y exposición configuradas\\",\\"pass\\":true,\\"detail\\":{\\"temp\\":0.15,\\"exposure\\":1.25}},{\\"name\\":\\"Color y exposición se actualizan desde el Inspector sin interacción con el viewport\\",\\"pass\\":true,\\"detail\\":{\\"temp\\":-0.25,\\"exposure\\":0.75}},{\\"name\\":\\"Restaurar los valores reproduce la gradación y exposición base\\",\\"pass\\":true},{\\"name\\":\\"Forward+ se aplica sin interactuar con el viewport y conserva la escala\\",\\"pass\\":true},{\\"name\\":\\"Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport\\",\\"pass\\":true}]}","readyState":"complete","codeMirror":false}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad","check":{"name":"La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad","pass":true,"detail":{"clearLight":[178,178,178],"offLight":[0,0,0],"returnedLight":[178,178,178]}}}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"El primer fotograma después del resize mantiene el FOV horizontal","check":{"name":"El primer fotograma después del resize mantiene el FOV horizontal","pass":true}}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"El giro del padre entra en la pose del mismo fotograma","check":{"name":"El giro del padre entra en la pose del mismo fotograma","pass":true}}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes","check":{"name":"Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes","pass":true}}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes","check":{"name":"PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes","pass":true}}}\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"fixture-result","fixture":{"stage":"Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar","check":{"name":"Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar","pass":false,"detail":{"unselected":[35,49,73,100,116,139],"selected":[104,121,146,100,116,139],"deselected":[35,49,73,100,116,139]}}}}\n' +
+            'LF_WEBGL_QA_STAGE:validate\n' +
+            'LF_WEBGL_QA_PROGRESS:{"stage":"validate","waiting":"validating fixture result"}\n',
+          stderr: '[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n' +
+            '  Policy set or a policy with "unsafe-eval" enabled. This exposes users of\n' +
+            '  this app to unnecessary security risks.\n' +
+            '\n' +
+            'For more information and help, consult\n' +
+            'https://electronjs.org/docs/tutorial/security.\n' +
+            'This warning will not show up\n' +
+            'once the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n'
+        },
+        stage: 'validate',
+        stages: [
+          { phase: 'startup', atMs: 0 },
+          { phase: 'prepare', atMs: 198 },
+          { phase: 'execute', atMs: 39664 },
+          { phase: 'validate', atMs: 47673 }
+        ],
+        progress: { stage: 'validate', waiting: 'validating fixture result' }
+      }
+    },
+    [cause]: null
+  }
+}
+[QA] tests 1
+[QA] suites 0
+[QA] pass 0
+[QA] fail 1
+[QA] cancelled 0
+[QA] skipped 0
+[QA] todo 0
+[QA] duration_ms 57165.7915
+[RESULTADO FIXTURE] PASS — Las dos vistas están juntas y Edit Mode es la inicial
+[RESULTADO FIXTURE] PASS — La vista previa indica que no hay cámara y deja el juego detenido
+[RESULTADO FIXTURE] PASS — Play Mode dibuja el encuadre mundial y el FOV de la cámara principal sin ayudas editoriales
+[RESULTADO FIXTURE] PASS — La vista previa actualiza la cámara asignada por el GameManager
+[RESULTADO FIXTURE] PASS — Edit Mode devuelve la cámara ortográfica, su encuadre, sus controles y sus ayudas
+[RESULTADO FIXTURE] PASS — Juego abre su propia ventana sin ajustes de render
+[RESULTADO FIXTURE] PASS — Los Ajustes del motor abren con la escala visible y guardan 25 %
+[RESULTADO FIXTURE] PASS — Iluminación presenta AO y radio de Radiance sin ocultar la escala
+[RESULTADO FIXTURE] PASS — El visor muestra la previsualización Compatibility
+[RESULTADO FIXTURE] PASS — La previsualización Compatibility no modifica el Render del proyecto
+[RESULTADO FIXTURE] PASS — Al retirar la previsualización se recupera el Render del proyecto sin mutarlo
+[RESULTADO FIXTURE] PASS — El perfil Bajo conserva tone mapping Lineal y exposición base
+[RESULTADO FIXTURE] PASS — El perfil Medio conserva gradación y exposición configuradas
+[RESULTADO FIXTURE] PASS — Color y exposición se actualizan desde el Inspector sin interacción con el viewport
+[RESULTADO FIXTURE] PASS — Restaurar los valores reproduce la gradación y exposición base
+[RESULTADO FIXTURE] PASS — Forward+ se aplica sin interactuar con el viewport y conserva la escala
+[RESULTADO FIXTURE] PASS — Ajustes del motor dibuja PSX 240p sin seleccionar un nodo ni pulsar el viewport
+[RESULTADO FIXTURE] PASS — La luz direccional nativa aporta energía efectiva al receptor y se apaga desde su propiedad
+[RESULTADO FIXTURE] PASS — El primer fotograma después del resize mantiene el FOV horizontal
+[RESULTADO FIXTURE] PASS — El giro del padre entra en la pose del mismo fotograma
+[RESULTADO FIXTURE] PASS — Forward+ reproduce el ensanchamiento lateral con proyección, FOV y malla constantes
+[RESULTADO FIXTURE] PASS — PSX reproduce el ensanchamiento lateral con proyección, FOV y malla constantes
+[RESULTADO FIXTURE] FAIL — Compatibility PSX mantiene los colores fuera del contorno al seleccionar y deseleccionar
+----- [FIN ARCHIVO] scripts/test-play-render-corrections-electron.mjs — FAIL -----
+
+[FIN SUITE] play-render-electron — FAIL
+PASS 0 | FAIL 1 | SKIP 0 | TODO 0 | BLOCKED 0 | CANCELLED 0 | 57455 ms
+Fixture: PASS 22 | FAIL 1
+========================================================================
+
+================ RESUMEN CONSOLIDADO ================
+PASS         radiance-intel
+PASS         radiance-swiftshader
+FAIL         play-render-electron — test-results/consolidated-qa/2026-12-01T01-09-31-889Z-5cf639ac/play-render-electron/suite.log
+
+Resultado: FAIL (selección, no cierre integral)
+Informe: C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE\test-results\consolidated-qa\2026-12-01T01-09-31-889Z-5cf639ac\summary.json
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>

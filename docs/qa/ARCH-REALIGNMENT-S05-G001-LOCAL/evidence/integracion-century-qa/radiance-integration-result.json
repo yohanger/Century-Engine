@@ -1,0 +1,256 @@
+{
+  "ok": true,
+  "data": {
+    "pass": true,
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "checks": [
+      {
+        "name": "lazy session initially idle",
+        "pass": true
+      },
+      {
+        "name": "native baseline stable without Radiance",
+        "pass": true
+      },
+      {
+        "name": "native baseline GL clean",
+        "pass": true
+      },
+      {
+        "name": "same session and context",
+        "pass": true
+      },
+      {
+        "name": "point registered from native node",
+        "pass": true
+      },
+      {
+        "name": "native attenuation preserved and area classified",
+        "pass": true
+      },
+      {
+        "name": "real browser worker published spatial geometry",
+        "pass": true
+      },
+      {
+        "name": "same native objects and no additional light",
+        "pass": true
+      },
+      {
+        "name": "native image unchanged",
+        "pass": true
+      },
+      {
+        "name": "GL clean",
+        "pass": true
+      },
+      {
+        "name": "production renderer uses Radiance for mounted emitters",
+        "pass": true
+      },
+      {
+        "name": "Radiance view policy changes drawn pixels with native state preserved",
+        "pass": true
+      },
+      {
+        "name": "restoring direct light restores the production image",
+        "pass": true
+      },
+      {
+        "name": "editor Build publishes a real Lightmaps asset",
+        "pass": true
+      },
+      {
+        "name": "Lightmass consumes the quality selected in World Settings",
+        "pass": true
+      },
+      {
+        "name": "production PBR binds the published atlas with static diffuse replacement",
+        "pass": true
+      },
+      {
+        "name": "the same Build publishes indirect probes for the movable receiver",
+        "pass": true
+      },
+      {
+        "name": "a movable receiver outside the volume loses SH without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "returning to coverage restores SH without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "baked static energy changes real PBR pixels",
+        "pass": true
+      },
+      {
+        "name": "restoring the published atlas restores the baked image",
+        "pass": true
+      },
+      {
+        "name": "baked draw keeps the editable geometry and material",
+        "pass": true
+      },
+      {
+        "name": "cancelling the worker preserves the last published assets",
+        "pass": true
+      },
+      {
+        "name": "packaged host owns independent session",
+        "pass": true
+      },
+      {
+        "name": "packaged light identity and mobility",
+        "pass": true
+      },
+      {
+        "name": "packaged runtime renderer activates direct Radiance",
+        "pass": true
+      },
+      {
+        "name": "runtime reopens the published atlas without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "runtime reopens the indirect volume without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "reset releases module and keeps host",
+        "pass": true
+      },
+      {
+        "name": "Play mounts its own Radiance session",
+        "pass": true
+      },
+      {
+        "name": "Play consumes published Lightmaps and SH without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "stopping Play restores authoring and releases the Play session",
+        "pass": true
+      },
+      {
+        "name": "runtime disposal releases its module",
+        "pass": true
+      }
+    ],
+    "pixelTrace": [
+      {
+        "stage": "control",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "before-initialization-gl",
+        "code": 0
+      },
+      {
+        "stage": "prepare",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "inspect-lights",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "inspect-spatial",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "production-restored",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "production-baked",
+        "changedBytes": 9715,
+        "changedPixels": 3846,
+        "maxDelta": 27,
+        "first": {
+          "x": 0,
+          "y": 0,
+          "before": [
+            9,
+            8,
+            6,
+            255
+          ],
+          "after": [
+            10,
+            9,
+            7,
+            255
+          ]
+        },
+        "atlas": {
+          "boundMeshes": 1,
+          "textureResident": true,
+          "allocatedBytes": 15552,
+          "staticDirectTextureResident": true,
+          "composition": "static-diffuse-baked; indirect-baked; native specular and dynamic direct retained",
+          "lastError": null
+        }
+      },
+      {
+        "stage": "production-zero-static-energy",
+        "changedBytes": 12288,
+        "changedPixels": 4096,
+        "maxDelta": 136,
+        "first": {
+          "x": 0,
+          "y": 0,
+          "before": [
+            10,
+            9,
+            7,
+            255
+          ],
+          "after": [
+            4,
+            4,
+            3,
+            255
+          ]
+        }
+      },
+      {
+        "stage": "production-baked-restored",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "cancelled-bake",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      }
+    ]
+  },
+  "diagnostics": {
+    "exitCode": 0,
+    "stdout": "\r\n",
+    "stderr": "[WebGL] THREE.WebGLProgram: Program Info Log: (835,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n[WebGL] THREE.WebGLProgram: Program Info Log: (660,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (845,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (845,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (835,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (845,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (845,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] No se pudo capturar el ratón [object DOMException] (http://127.0.0.1:44379/src/engine/runtime/events/play-controls.js:12)\n[WebGL] THREE.WebGLProgram: Program Info Log: (835,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (845,1): warning X4000: use of potentially uninitialized variable (f_lfMetricGlyph)\n\n\n\u0000 (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n"
+  },
+  "fixture": "scripts/fixtures/editor/radiance-integration.html",
+  "vite": "\n  VITE v6.4.4  ready in 3289 ms\n\n  ➜  Local:   http://127.0.0.1:44379/\n"
+}

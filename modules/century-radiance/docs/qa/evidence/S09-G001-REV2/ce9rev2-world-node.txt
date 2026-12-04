@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: G003-01: escenas anteriores conservan iluminación de una sola direccional
+ok 1 - G003-01: escenas anteriores conservan iluminación de una sola direccional
+  ---
+  duration_ms: 1.03413
+  type: 'test'
+  ...
+# Subtest: G003-02: World conserva keyDir/keyMul y publica factores independientes
+ok 2 - G003-02: World conserva keyDir/keyMul y publica factores independientes
+  ---
+  duration_ms: 2.930923
+  type: 'test'
+  ...
+# Subtest: G003-03: luz rectangular usa helper oficial, centrado y unido al emisor
+ok 3 - G003-03: luz rectangular usa helper oficial, centrado y unido al emisor
+  ---
+  duration_ms: 0.19898
+  type: 'test'
+  ...
+# Subtest: G003-04: sin sombras o mapas adicionales para RectAreaLight ni Luna
+ok 4 - G003-04: sin sombras o mapas adicionales para RectAreaLight ni Luna
+  ---
+  duration_ms: 0.162225
+  type: 'test'
+  ...
+# Subtest: G003-05: ciclo de vida de luna al cambiar escena o liberar Graph
+ok 5 - G003-05: ciclo de vida de luna al cambiar escena o liberar Graph
+  ---
+  duration_ms: 0.177358
+  type: 'test'
+  ...
+# Subtest: G003-06: opción heredada usa keyMul y no crea luz de luna
+ok 6 - G003-06: opción heredada usa keyMul y no crea luz de luna
+  ---
+  duration_ms: 0.580376
+  type: 'test'
+  ...
+# Subtest: G003-07: modo nuevo conserva luz solar y crea luna independiente sin sombras
+ok 7 - G003-07: modo nuevo conserva luz solar y crea luna independiente sin sombras
+  ---
+  duration_ms: 0.607157
+  type: 'test'
+  ...
+# Subtest: G003-08: luna se apaga y se elimina al llegar al día o desactivar opción
+ok 8 - G003-08: luna se apaga y se elimina al llegar al día o desactivar opción
+  ---
+  duration_ms: 0.314275
+  type: 'test'
+  ...
+# Subtest: G003-09: view.lights deshabilita sol y luna sin tocar los datos de escena
+ok 9 - G003-09: view.lights deshabilita sol y luna sin tocar los datos de escena
+  ---
+  duration_ms: 0.369397
+  type: 'test'
+  ...
+# Subtest: G003-10: desactivar reloj restaura la direccional manual y limpia luna
+ok 10 - G003-10: desactivar reloj restaura la direccional manual y limpia luna
+  ---
+  duration_ms: 0.528538
+  type: 'test'
+  ...
+# Subtest: G003-11: luz anidada en padre rotado compensa orientación mundial
+ok 11 - G003-11: luz anidada en padre rotado compensa orientación mundial
+  ---
+  duration_ms: 0.290198
+  type: 'test'
+  ...
+# Subtest: G003-12: helper oficial no invade el modo Player
+ok 12 - G003-12: helper oficial no invade el modo Player
+  ---
+  duration_ms: 0.100592
+  type: 'test'
+  ...
+# Subtest: G003-13: no se crea luna sin DirectionalLight de escena
+ok 13 - G003-13: no se crea luna sin DirectionalLight de escena
+  ---
+  duration_ms: 0.100792
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.543485

@@ -1,0 +1,15 @@
+✔ Clústeres conservan el contrato de servicios y restauran índices compartidos incluso con instancias invisibles (1.538145ms)
+✔ El coordinador concede una sola autoridad de modificación y conserva el orden de actualización (1.746933ms)
+✔ LOD libera niveles derivados al podar instancias y restaura la geometría original (0.797895ms)
+✔ La propiedad explícita de scripting sobre un recurso de nodo sobrevive al desmontaje (0.385568ms)
+✔ La liberación fallida de un proveedor no impide desmontar el otro (1.177965ms)
+✔ Los módulos especializados no instancian el otro ni se instancian desde Renderer (1.576442ms)
+✔ Un error de liberación no cancela el montaje de la escena restaurada (0.798887ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.020726

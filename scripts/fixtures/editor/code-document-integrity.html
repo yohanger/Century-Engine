@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 01/12/2026
+Descripcion del archivo: Ejercita CodeMirror productivo y recursos mediante teclado nativo. -->
+<html lang="es"><head><meta charset="utf-8"><title>Century · Integridad documental</title></head><body>
+<pre id="code-document-integrity-result" data-stage="Inicializando">Inicializando</pre><div id="qa"></div>
+<script type="module">
+import { createApp, nextTick } from 'vue'
+import { EditorView } from '@codemirror/view'
+import { EditorSelection, StateEffect }  from '@codemirror/state'
+import { undoDepth } from '@codemirror/commands'
+import { startCompletion, closeCompletion, currentCompletions, completionStatus, selectedCompletion, pickedCompletion } from '@codemirror/autocomplete'
+import { store, openScriptEditor, setScriptCode } from '/apps/authoring/store.js'
+import { createProjectData } from '/apps/authoring/project.js'
+import { activateCodeDock } from '/apps/authoring/editor/view-dock-session.js'
+import ScriptEditor from '/apps/editor/ui/components/ScriptEditor.vue'
+import '/apps/shared/ui/styles.css'
+const out=document.querySelector('#code-document-integrity-result'), checks=[]
+const original='const value = "leftright";\nfunction _ready() {}\n'
+const cursor=original.indexOf('right')
+const before={project:store.project,id:store.scriptEditId,mode:store.ui.mode,layout:store.prefs.dockLayout}
+const view=()=>EditorView.findFromDOM(document.querySelector('.edwin.se .cm-editor'))
+const text=()=>view().state.doc.toString()
+const script=()=>store.project.scripts.find(s=>s.id===store.scriptEditId)
+const check=(name,pass,detail='')=>{checks.push({name,pass:!!pass,detail:String(detail)});out.dataset.stage=name;out.dataset.checks=String(checks.length)}
+const tick=async()=>{await nextTick();await new Promise(requestAnimationFrame);await nextTick()}
+const focus='.edwin.se .cm-content'
+const letters=[...('abcXYZ123')].map(c=>({key:c,code:/\d/.test(c)?`Digit${c}`:`Key${c.toUpperCase()}`,keyCode:c.toUpperCase().charCodeAt(0),text:c,modifiers:/[A-Z]/.test(c)?8:0,focus}))
+const keys=[...letters,{key:'Backspace',code:'Backspace',keyCode:8,focus},{key:'ArrowLeft',code:'ArrowLeft',keyCode:37,focus},{key:'Delete',code:'Delete',keyCode:46,focus},{key:'q',code:'KeyQ',keyCode:81,text:'q',focus},{key:'z',code:'KeyZ',keyCode:90,modifiers:2,focus},{key:'Z',code:'KeyZ',keyCode:90,modifiers:10,focus},{key:'Enter',code:'Enter',keyCode:13,focus},{key:'2',code:'Digit2',keyCode:50,text:'2',focus},{key:')',code:'Digit0',keyCode:48,text:')',modifiers:8,focus},{key:'x',code:'KeyX',keyCode:88,text:'x',focus},...Array.from({length:16},()=>({key:'/',code:'Slash',keyCode:191,text:'/',focus})),...Array.from({length:16},()=>({key:'*',code:'Digit8',keyCode:56,text:'*',modifiers:8,focus}))]
+let app,doneResolve
+const done=new Promise(resolve=>{doneResolve=resolve})
+window.__lfNativeKeyReady=(async()=>{
+ store.ui.mode='desktop';store.project=createProjectData('Code QA');store.project.scripts=[{id:'a',name:'A.js',folder:'Assets',execution:'node',code:original},{id:'b',name:'B.js',folder:'Assets',execution:'global',code:'const other = 1;\n'}];store.scriptEditId='a'
+ activateCodeDock(store)
+ app=createApp(ScriptEditor);app.mount('#qa');await tick()
+ const editor=view();editor.dispatch({selection:EditorSelection.cursor(cursor)});editor.focus()
+ check('CodeMirror montado',!!editor)
+ window.__lfNativeKeySteps=keys
+ let expected=original,head=cursor, completionEvent=false
+ const editCount=letters.length+4
+ const when=async predicate=>{const deadline=performance.now()+5000;while(!predicate()){if(performance.now()>deadline)throw Error('Condición editorial no alcanzada');await new Promise(requestAnimationFrame)}}
+ window.__lfNativeKeyAfter=async i=>{
+  try {
+   await tick()
+   const k=keys[i]
+   if(i<editCount){
+   if(i<letters.length){expected=expected.slice(0,head)+k.text+expected.slice(head);head++}
+   else if(k.key==='Backspace'){expected=expected.slice(0,head-1)+expected.slice(head);head--}
+   else if(k.key==='ArrowLeft')head--
+   else if(k.key==='Delete')expected=expected.slice(0,head)+expected.slice(head+1)
+   else if(k.key==='q'){expected=expected.slice(0,head)+'q'+expected.slice(head);head++}
+   if(k.key!=='z'){
+    check(`Entrada ${i+1}: texto íntegro`,text()===expected,JSON.stringify({actual:text(),expected}))
+    check(`Entrada ${i+1}: cursor`,view().state.selection.main.head===head,`${view().state.selection.main.head}/${head}`)
+    check(`Entrada ${i+1}: recurso sincronizado`,script().code===expected)
+   } else check('Undo de teclado actualiza el recurso',text()!==expected&&script().code===text())
+   if(i===editCount-1){
+    const selection=view().state.selection.main.head, depth=undoDepth(view().state), current=text()
+    openScriptEditor('b');await tick();check('Cambio a B conserva contenido',text()==='const other = 1;\n');check('CodeMirror único al navegar',view()===editor)
+    openScriptEditor('a');await tick();check('Retorno A conserva texto',text()===current);check('Retorno A conserva cursor',view().state.selection.main.head===selection,`${view().state.selection.main.head}/${selection}`);check('Retorno A conserva Undo',undoDepth(view().state)===depth&&depth>0,`${undoDepth(view().state)}/${depth}`)
+   }
+   }
+   if(i===editCount){
+    check('Undo de teclado actualiza el recurso',text()!==expected&&script().code===text())
+   }
+   if(i===editCount+1){
+    check('Redo de teclado recupera el texto íntegro',text()===expected&&script().code===expected)
+    const inactive='const other = 22;\n';setScriptCode('b',inactive);openScriptEditor('b');await tick();check('Documento inactivo incorpora cambios externos',text()===inactive);openScriptEditor('a');await tick()
+    const v=view(),pos=Math.min(10,v.state.doc.length);v.dispatch({selection:EditorSelection.range(pos-2,pos)})
+    const prefix='// nuevo\n',prior=text();setScriptCode('a',prefix+prior);await tick()
+    check('Edición externa preserva documento',text()===prefix+prior)
+    check('Edición externa mapea rango',view().state.selection.main.from===pos-2+prefix.length&&view().state.selection.main.to===pos+prefix.length,JSON.stringify(view().state.selection.main.toJSON()))
+    const newProject=createProjectData('Otro proyecto');newProject.scripts=[{id:'a',name:'A.js',folder:'Assets',execution:'node',code:'const newProject = true;\n'}]
+    store.project=newProject;await tick();check('Identidad de proyecto aunque coincida ID',text()===newProject.scripts[0].code);check('Otro proyecto no hereda Undo',undoDepth(view().state)===0)
+    setScriptCode('a','game.wai');await tick();view().dispatch({selection:EditorSelection.cursor(8),effects:StateEffect.appendConfig.of(EditorView.updateListener.of(u=>{for(const tr of u.transactions)if(tr.annotation(pickedCompletion)?.label==='wait'&&tr.isUserEvent('input.complete'))completionEvent=true}))});startCompletion(view());await when(()=>completionStatus(view().state)==='active'&&selectedCompletion(view().state)?.label==='wait');const ready=performance.now();await when(()=>performance.now()-ready>=75)
+   }
+   if(i===editCount+2){check('Enter acepta método tipado',text()==='game.wait()');check('Cursor dentro de argumentos',view().state.selection.main.head===10);check('Transacción nativa de autocompletado reconocida',completionEvent);check('Autocompletado sincroniza recurso',script().code===text())}
+   if(i===editCount+3)check('Escritura tras completar conserva delimitadores',text()==='game.wait(2)')
+   if(i===editCount+4){check('Cierre explícito no duplica paréntesis',text()==='game.wait(2)');setScriptCode('a','const a = 1;\r\nconst b = 2;\r\n');await tick();view().dispatch({selection:EditorSelection.cursor(6)})}
+   if(i===editCount+5){
+    check('Escritura CRLF conserva finales de línea',script().code==='const xa = 1;\r\nconst b = 2;\r\n',JSON.stringify(script().code))
+    store.project.objects=[{id:'sky',name:'SkyMap',type:'skyMap',parentId:null},{id:'lamp',name:'Lamp',type:'light',parentId:null}]
+    store.project.materials=[{id:'sky-mat',name:'Sky.material',mat:{shader:'builtin:skybox'}},{id:'stone',name:'Stone.material',mat:{shader:'builtin:standard'}}]
+    await tick()
+    async function complete(code){closeCompletion(view());setScriptCode('a',code);await tick();view().dispatch({selection:EditorSelection.cursor(view().state.doc.length)});startCompletion(view());await when(()=>completionStatus(view().state)==='active');await tick();return currentCompletions(view().state).map(o=>o.label)}
+    const refs=await complete('game.node(')
+    check('NodeLike sugiere referencia de escena',refs.includes('SkyMap')&&refs.includes('Lamp'),JSON.stringify(refs))
+    check('NodeLike excluye instrucciones y fragmentos',!refs.some(x=>['try','while','yield','var'].includes(x)),JSON.stringify(refs))
+    const mats=await complete('game.node("SkyMap").setMaterial(')
+    check('SkyMap sugiere únicamente materiales ambientales',mats.includes('Sky.material')&&!mats.includes('Stone.material'),JSON.stringify(mats))
+    const members=await complete('game.node("SkyMap").')
+    check('SkyMap muestra API específica',members.includes('setMaterial')&&members.includes('material'),JSON.stringify(members))
+    await when(()=>!!document.querySelector('.cm-completionInfo'))
+    const list=document.querySelector('.cm-tooltip-autocomplete > ul'),info=document.querySelector('.cm-completionInfo'),a=list.getBoundingClientRect(),b=info.getBoundingClientRect()
+    const shown=getComputedStyle(info).visibility!=='hidden',intersects=a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top
+    check('Información no cubre la lista',!shown||!intersects,JSON.stringify({shown,list:a.toJSON(),info:b.toJSON()}))
+    closeCompletion(view());setScriptCode('a','');await tick();view().dispatch({selection:EditorSelection.cursor(0)})
+   }
+   if(i>editCount+5){
+    const n=i-(editCount+5), sequence='/'.repeat(Math.min(n,16))+'*'.repeat(Math.max(n-16,0))
+    check(`Secuencia extensa ${n}: documento y recurso`,text()===sequence&&script().code===sequence,JSON.stringify({text:text(),sequence}))
+    if(n===32){
+      const line=view().dom.querySelector('.cm-line'),font=getComputedStyle(line),xs=[]
+      for(let j=0;j<=sequence.length;j++)xs.push(view().coordsAtPos(j)?.left)
+      check('Cada carácter tiene avance visual',xs.every(Number.isFinite)&&xs.slice(1).every((x,j)=>x-xs[j]>1),JSON.stringify(xs))
+      check('Ligaduras contextuales deshabilitadas',font.fontVariantLigatures==='none'&&font.fontFeatureSettings.includes('"calt" 0'),font.fontFeatureSettings)
+      await document.fonts.ready
+      check('Fuente de Code disponible',document.fonts.check('13.5px JetBrainsMono')&&font.fontFamily.includes('JetBrainsMono'),font.fontFamily)
+      const rect=line.getBoundingClientRect(),x=Math.floor(xs[0]),y=Math.floor(rect.top),width=Math.ceil(xs.at(-1))-x,height=Math.ceil(rect.bottom)-y
+      const comment=line.querySelector('span'),color=getComputedStyle(comment||line).color.match(/\d+/g).slice(0,3).map(Number)
+      window.__lfNativeKeyCapture=counts=>{check('Cada glifo del comentario tiene píxeles visibles',counts.length===sequence.length&&counts.every(n=>n>1),JSON.stringify(counts));doneResolve();return true}
+      return {ok:true,capture:{x,y,width,height,cells:xs.map(v=>v-x),color}}
+    }
+   }
+   return {ok:true}
+  }catch(e){doneResolve();return {ok:false,error:String(e.stack||e),checks}}
+ }
+ return true
+})()
+try{await window.__lfNativeKeyReady;await done;const pass=checks.every(c=>c.pass);out.dataset.pass=String(pass);out.textContent=JSON.stringify({pass,gl:'Entrada nativa CDP, CodeMirror y Vue',checks},null,2)}catch(e){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,error:String(e.stack||e),checks},null,2)}finally{app?.unmount();store.project=before.project;store.scriptEditId=before.id;store.ui.mode=before.mode;store.prefs.dockLayout=before.layout}
+</script></body></html>

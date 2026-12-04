@@ -1,0 +1,28 @@
+vite.config.js PASS
+scripts/test-scene-fixture-diagnostics.mjs PASS
+scripts/qa-electron-webgl.cjs PASS
+scripts/test-toolbar-build-popup-electron.mjs PASS
+scripts/test-node-inspector-professional-ux-electron.mjs PASS
+scripts/test-radiance-integration-electron.mjs PASS
+scripts/qa-electron-webgl-runner.mjs PASS
+src/components/toolbar-popup.js PASS
+src/components/Toolbar.vue 0 PASS
+src/components/SnapControls.vue 0 PASS
+scripts/fixtures/editor/toolbar-build-popup.html 0 PASS
+scripts/fixtures/editor/toolbar-build-popup.html 1 PASS
+scripts/fixtures/editor/node-inspector-professional-ux.html 0 PASS
+scripts/fixtures/editor/node-inspector-professional-ux.html 1 PASS
+files 13
+vite.config.js
+scripts/test-scene-fixture-diagnostics.mjs
+scripts/qa-electron-webgl.cjs
+scripts/qa-suites.json
+scripts/test-toolbar-build-popup-electron.mjs
+scripts/test-node-inspector-professional-ux-electron.mjs
+scripts/test-radiance-integration-electron.mjs
+scripts/qa-electron-webgl-runner.mjs
+src/components/toolbar-popup.js
+src/components/Toolbar.vue
+src/components/SnapControls.vue
+scripts/fixtures/editor/toolbar-build-popup.html
+scripts/fixtures/editor/node-inspector-professional-ux.html

@@ -1,0 +1,1 @@
+PASS: 526 manifest entries match size and SHA-256

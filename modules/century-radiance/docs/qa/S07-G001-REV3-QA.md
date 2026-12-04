@@ -1,0 +1,15 @@
+# S07-G001 — revisión 3 · secuencia de restauración
+
+Entrada 0.0.8-s07.1; SHA-256 9fe4b3dc86ae86502ef518b7e0ebf28570d99e476ef6e97ae3576a3f0f9742d2, 437/437 manifiesto verificado. Salida 0.0.8-s07.2, mismo Gate autorizado y abierto. No se modifica la ruta de producción ni las dependencias. Cambios locales no publicados NO VERIFICADOS fuera del manifiesto recibido.
+
+## Evidencia local de revisión 2
+
+`evidence/S07-G001-REV3/rev2-intel-initial.txt`: npm ci PASS (0 vulnerabilidades, aviso esbuild), fronteras, typecheck, 136/136 Node y build PASS. Manifiesto inicial 17 discrepancias documentales. `rev2-intel-repeat.txt`: restauración documental acreditada 437/437, build PASS. Ambos runners Intel UHD 605 D3D11: 119/120 comprobaciones emitidas; `unexpected-error` por `visual webglcontextrestored timeout`, tres comprobaciones posteriores no emitidas. AO contacto/directa/baked/ILC, MSAA HDR 4x, exposición manual/auto, Bloom, grading, bypass, resize y estado GL previo a pérdida PASS. R02/R03/R05/R09 coste y R08 recuperación pendiente. No extrapolar a SwiftShader ni a escenas de producción.
+
+## Diagnóstico y corrección de fixture
+
+`tests/browser/Visual.browser.ts` resolvía la promesa directamente dentro del listener de `webglcontextlost` y solicitaba restauración inmediatamente tras `await`. Los fixtures S06 sondeos por tarea posterior. Chromium establece `restore_allowed_` al terminar el despacho y verificar cancelación; `ForceRestoreContext` rechaza solicitud prematura. Referencia pública: https://chromium.googlesource.com/chromium/src/third_party/+/master/blink/renderer/modules/webgl/webgl_rendering_context_base.cc . No se ha verificado la revisión binaria exacta de Edge local. Carrera plausible, causa raíz en ejecución aún no acreditada. Se resuelve promesa en tarea posterior (`setTimeout(...,0)`), se mantienen listeners previos a solicitud, se conservan 10 s de timeout sin reintento, se verifica cancelación, contexto perdido y liberación de targets/variantes AO, y se registran códigos GL de pérdida y solicitud y recepción del evento real de restauración. Se conservan comprobaciones de recreación HDR, paridad AO, reset y dispose; se añade información de diagnóstico en timeout sin ocultar error. No se modifica `src/`, `adapters/`, `examples/`, fixtures S06 ni shaders. No hay copia de código propietario de UE; CR-CA-017 se mantiene vigente.
+
+## QA de salida
+
+Node 22.16.0/TS 5.8.3 alternativo: fronteras PASS, 136/136 Node PASS, typecheck núcleo PASS (primera parte de runner), transpile fixture PASS. Browser typecheck bloqueado TS2688 vite/client; Vite no encontrado. WebGL revisión 3 NO EJECUTADO. Sin ampliación del alcance ni reducción de umbrales. R08 pendiente de evidencia real, R09 benchmark pendiente, R10 aprobación/cierre pendientes. 123/127 comprobaciones normales/traza esperadas; 124 normal con benchmark de 8 fases/720 muestras GPU. Después de Intel normal PASS, ejecutar restantes backends y mediciones descritos en QA revisión 2, sin repetir pruebas innecesarias de la revisión 2 salvo la regresión completa de runner para la nueva revisión.

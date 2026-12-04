@@ -1,0 +1,136 @@
+{
+  "counts": {
+    "tests": 12,
+    "failed": 0,
+    "passed": 12,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 12,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 20.653108,
+  "cases": [
+    {
+      "name": "Copia mutable y referencias originales separadas",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.981259,
+      "error": null
+    },
+    {
+      "name": "Las escenas temporales preservan datos sin modificar el origen de lectura",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.380594,
+      "error": null
+    },
+    {
+      "name": "Una lectura pendiente no puede publicar después de cerrar",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.916081,
+      "error": null
+    },
+    {
+      "name": "Escrituras y apertura de otro contexto rechazadas mientras se ejecuta",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.253022,
+      "error": null
+    },
+    {
+      "name": "Un proyecto con valores no finitos se rechaza antes de adquirir el contexto",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.208024,
+      "error": null
+    },
+    {
+      "name": "Show Flags desactivan contribuciones individuales sin mutar configuración del juego",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.38057,
+      "error": null
+    },
+    {
+      "name": "Play/Runtime consumen el mismo render sin preset editorial ni flags",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 38,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.665222,
+      "error": null
+    },
+    {
+      "name": "Show Flags persisten en workspace y no se introducen en project.render",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.49071,
+      "error": null
+    },
+    {
+      "name": "Renderer posee el contexto y compositor; Viewport solicita dibujo",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 43,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.696069,
+      "error": null
+    },
+    {
+      "name": "El contrato de host distingue transición temporal y autoría",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.9625,
+      "error": null
+    },
+    {
+      "name": "No hay ruta WebGPU activa en las entradas auditadas",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.302896,
+      "error": null
+    },
+    {
+      "name": "Fallo al montar Play devuelve identidad y datos de autoría y libera la frontera",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-viewport-world.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.204732,
+      "error": null
+    }
+  ]
+}

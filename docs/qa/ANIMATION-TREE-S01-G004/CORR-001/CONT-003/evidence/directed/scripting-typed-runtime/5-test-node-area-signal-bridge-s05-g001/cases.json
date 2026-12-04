@@ -1,0 +1,196 @@
+{
+  "counts": {
+    "tests": 18,
+    "failed": 0,
+    "passed": 18,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 18,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 38.362809,
+  "cases": [
+    {
+      "name": "AREA-01 · body_entered desde sensor sin script en emisor",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 49,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 7.195401,
+      "error": null
+    },
+    {
+      "name": "AREA · body_exited respeta contrato interno",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 55,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.986929,
+      "error": null
+    },
+    {
+      "name": "AREA · area_entered respeta contrato interno",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 55,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.988602,
+      "error": null
+    },
+    {
+      "name": "AREA · area_exited respeta contrato interno",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 55,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.389569,
+      "error": null
+    },
+    {
+      "name": "AREA-05 · múltiples receptores, orden y listener físico único",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 60,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.294674,
+      "error": null
+    },
+    {
+      "name": "AREA-06 · duplicado, desconectar e idempotencia",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 65,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.960354,
+      "error": null
+    },
+    {
+      "name": "AREA-07 · método no publicado y receptor inválido rechazados sin crear listeners",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 71,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.0617,
+      "error": null
+    },
+    {
+      "name": "AREA-08 · área sin sensor físico no admite conectar",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 76,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.564707,
+      "error": null
+    },
+    {
+      "name": "AREA-09 · señal inexistente sin declaración y señal reservada de Area3D",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 81,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.116876,
+      "error": null
+    },
+    {
+      "name": "AREA-10 · destrucción de receptor limpia listeners y conexión bilateral",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 86,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.948751,
+      "error": null
+    },
+    {
+      "name": "AREA-11 · destrucción de emisor sin script limpia conexión y conserva receptor",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 90,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.486265,
+      "error": null
+    },
+    {
+      "name": "AREA-12 · reutilización de ID no revivifica conexiones antiguas",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 94,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.612789,
+      "error": null
+    },
+    {
+      "name": "AREA-13 · Stop/Play y cambio de escena limpian conexiones",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 99,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.442294,
+      "error": null
+    },
+    {
+      "name": "AREA-14 · desconexión durante emisión y conexión nueva usan instantánea",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 104,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.121995,
+      "error": null
+    },
+    {
+      "name": "AREA-15 · errores independientes y Promises rechazadas se reportan",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 112,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.83856,
+      "error": null
+    },
+    {
+      "name": "AREA-16 · fuentes distintas, limpieza bilateral y sin callbacks periódicos extra",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 118,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.316986,
+      "error": null
+    },
+    {
+      "name": "AREA-17 · fuente física no se confunde con señal global",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 124,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.250521,
+      "error": null
+    },
+    {
+      "name": "AREA-18 · integración tipada y JoltWorld sigue siendo propietario del tick",
+      "file": "/tmp/ce003/scripts/test-node-area-signal-bridge-s05-g001.mjs",
+      "line": 128,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.832915,
+      "error": null
+    }
+  ]
+}

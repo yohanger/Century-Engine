@@ -1,0 +1,565 @@
+{
+  "schema": "century-radiance-source-manifest/v1",
+  "package": "@century/radiance",
+  "version": "0.0.3-s02",
+  "generatedAt": "2026-11-27T19:46:25.459Z",
+  "exclusions": [
+    "node_modules",
+    ".git",
+    "dist",
+    "build",
+    "coverage",
+    ".vite",
+    ".cache",
+    ".npm",
+    ".pnpm-store",
+    ".yarn",
+    "__pycache__",
+    "*.tsbuildinfo",
+    "*.log",
+    "ledger/SOURCE-MANIFEST.json"
+  ],
+  "fileCount": 108,
+  "files": [
+    {
+      "path": "CHANGE-MANIFEST.md",
+      "bytes": 767,
+      "sha256": "b8896d635a652cc0e11f7fbff40dde15f8a001d163efa0774a5bcc03dfb56f66"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4991,
+      "sha256": "3cc4676f7fb6e489994c876c43022eb3a6d71b212c70694ed3b54fb4c91b36d6"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 813,
+      "sha256": "54891a587896ec549dfa4df4fb5c8981b0fc563058552d79e6d9075036fddeba"
+    },
+    {
+      "path": "adapters/three/ThreeLightingAdapter.ts",
+      "bytes": 6267,
+      "sha256": "4d73eb7aef1488bea5063cbe06165d5e0960d65ee73c075b7fa6f9e07bea5f24"
+    },
+    {
+      "path": "benchmarks/lighting.mjs",
+      "bytes": 1918,
+      "sha256": "284221d8c0addde2d5e935b625329944f7046805d158ae8a81ee4a5b70caf26e"
+    },
+    {
+      "path": "benchmarks/spatial.mjs",
+      "bytes": 2872,
+      "sha256": "27130417d40b1b7b50014cd00e442b3f7d239c4a22c84535ce32f435485173ec"
+    },
+    {
+      "path": "docs/Roadmap.md",
+      "bytes": 1329,
+      "sha256": "32e8d4c74c4a32cef65e660b21f7d8ee612c84b648d38a7693e6ddeababc302b"
+    },
+    {
+      "path": "docs/architecture/ArchitectureBible.md",
+      "bytes": 6499,
+      "sha256": "eb98a1de23d004ba6ab90dbce68744e2b0e562cba0933d8e12f7a4c317d676b5"
+    },
+    {
+      "path": "docs/architecture/AuthorityMatrix.md",
+      "bytes": 1634,
+      "sha256": "79a625585f7398bd7d8e6a9bc0259934a7c16f0c099a8ce14f05710727c69482"
+    },
+    {
+      "path": "docs/architecture/DirectLighting.md",
+      "bytes": 6502,
+      "sha256": "42f861ca17f2bcad72af238bde446a463b851cfd98194033343ee9d12956f7c5"
+    },
+    {
+      "path": "docs/architecture/SceneAndSpatial.md",
+      "bytes": 7240,
+      "sha256": "c437f53119f556126ec6a6c2dc5693315668d389473ec735b4485fcccef7de64"
+    },
+    {
+      "path": "docs/architecture/UnrealEngine41Reference.md",
+      "bytes": 3057,
+      "sha256": "4203699104aceaa384a17826430704b9e6e244c3555d40cb34eb1cc5a55e0e5a"
+    },
+    {
+      "path": "docs/contracts/CR-CA-017-TYPESCRIPT-NATIVE-ARCHITECTURAL-REFOUNDATION.md",
+      "bytes": 3930,
+      "sha256": "f64b10776cbcc0c9e79a15e3df4a33c64010ab513383b625f15cbec7f2122329"
+    },
+    {
+      "path": "docs/contracts/CR-PA-001-CENTURY-RADIANCE-GENERATION-II.md",
+      "bytes": 1002,
+      "sha256": "1884f772cc3e305eec51eded9be0718790d3da139ccb8b4c48c32d632a4dc3a5"
+    },
+    {
+      "path": "docs/gates/CENTURY-RADIANCE-S00-G001-CORR-001-FOUNDATION-INTEGRITY-AND-CROSS-PLATFORM-QA.md",
+      "bytes": 2908,
+      "sha256": "a76e771527bab758b3431d9954a5bb4d166eb1d4f18acb914c10efbc4a4d7d1d"
+    },
+    {
+      "path": "docs/gates/CENTURY-RADIANCE-S00-G001-CORR-002-PLAYGROUND-UX-AND-DIAGNOSTIC-EXPORT.md",
+      "bytes": 2543,
+      "sha256": "dd77700e9c53472fd8e032592d7c5d11738501246922659926db7d37359b38c9"
+    },
+    {
+      "path": "docs/gates/CENTURY-RADIANCE-S00-G001-UNREAL-INSPIRED-LIGHTING-FOUNDATION.md",
+      "bytes": 2069,
+      "sha256": "a34c9f64fecf06fe5ad09030ed088176c4972855667370f6cae2afffcbac390c"
+    },
+    {
+      "path": "docs/gates/CENTURY-RADIANCE-S01-G001-SCENE-REGISTRY-AND-SPATIAL-ACCELERATION.md",
+      "bytes": 2828,
+      "sha256": "1b953d5c40f130b1d7a5240ec28a43908d123fd272b1340ac26e7f6edade5399"
+    },
+    {
+      "path": "docs/gates/CENTURY-RADIANCE-S02-G001-DIRECT-LIGHTING-AND-SHADOW-AUTHORITY.md",
+      "bytes": 2124,
+      "sha256": "b99a59a2acf697a7168ca68428ee80ab00acb542f1d0e5561f37509b63c57c09"
+    },
+    {
+      "path": "docs/history/S00-CLOSURE.md",
+      "bytes": 1305,
+      "sha256": "b93dbbdd9410eb4fa79070ccd777a5801c8199fa189125aaa0ef6fe2d1e2b606"
+    },
+    {
+      "path": "docs/history/S00-CORR-002-CHANGE-MANIFEST.md",
+      "bytes": 1320,
+      "sha256": "708c3a2aa6238014925f670a7301ddcbac43bf3793dfd3dc2dfaca87c4d205e6"
+    },
+    {
+      "path": "docs/history/S00-CORR-002-SOURCE-MANIFEST.json",
+      "bytes": 11863,
+      "sha256": "217b047ea8464ec8e804025ee16e444d489f8110c6f577bf960ddad3b8c9c788"
+    },
+    {
+      "path": "docs/history/S00-ORIGINAL-BROWSER-STATUS.md",
+      "bytes": 647,
+      "sha256": "993ada4585d021ccb1ac8a1f122b4e9c0bfbbd341be9b8974132f8a02c874be8"
+    },
+    {
+      "path": "docs/history/S00-ORIGINAL-CHANGE-MANIFEST.md",
+      "bytes": 1031,
+      "sha256": "babff980503123b696b0953c0c25283085c59bbad88d677435e71f2105043ae5"
+    },
+    {
+      "path": "docs/history/S00-ORIGINAL-SOURCE-MANIFEST.json",
+      "bytes": 20681,
+      "sha256": "501b0cc3e557a384be0ffda20ad8130164ff77879bbe24137adc15a2fa4e4617"
+    },
+    {
+      "path": "docs/history/S01-CHANGE-MANIFEST.md",
+      "bytes": 897,
+      "sha256": "788d66585a6105704db4ad0f87fe4e2d8d168588c7cf5ade1158e991eeacf4fa"
+    },
+    {
+      "path": "docs/history/S01-CLOSURE.md",
+      "bytes": 1815,
+      "sha256": "f46aa0aa36938a49868de6cf6eb1e3fad3359af67d25422f9299f28ca117938d"
+    },
+    {
+      "path": "docs/history/S01-INPUT-LEDGER.xlsx",
+      "bytes": 13027,
+      "sha256": "a2dd63bed12e72d6bfeeb2c516384d405aaf47995599ee766a72db53a31894b1"
+    },
+    {
+      "path": "docs/history/S01-SOURCE-MANIFEST.json",
+      "bytes": 15087,
+      "sha256": "be645572ccb196791c3fec2ddcb0b8b835bb45b59cd872d3f674a0e389096b58"
+    },
+    {
+      "path": "docs/qa/S00-G001-CORR-001-QA.md",
+      "bytes": 3644,
+      "sha256": "bd2e80042d546ac7886602af9e500516eca75e7cd9c1c2400337979e35e1e2a7"
+    },
+    {
+      "path": "docs/qa/S00-G001-CORR-002-QA.md",
+      "bytes": 3295,
+      "sha256": "1eee613aa6be34e450cb943e1c83dfee8e2724178a009038188a712369e6312e"
+    },
+    {
+      "path": "docs/qa/S01-G001-QA.md",
+      "bytes": 3474,
+      "sha256": "b2e5c50f9f15ce3c02e5e117b241dddd2938844d62a0f5551d639b67cbdabbfb"
+    },
+    {
+      "path": "docs/qa/S02-G001-QA.md",
+      "bytes": 3209,
+      "sha256": "ce42f18c47f3eaa1dd58e3d28507dd969d046a45e765316719c220774fba45ce"
+    },
+    {
+      "path": "docs/qa/evidence/CORR-002-node.txt",
+      "bytes": 4840,
+      "sha256": "1149900d1f44aa4e9eef7aea9a608485447c167a753a94cb0a77c353deae702a"
+    },
+    {
+      "path": "docs/qa/evidence/CORR-002-npm-offline.txt",
+      "bytes": 284,
+      "sha256": "67aa34d77f46ccd0944b23ea36c564776fee57d9061e50ae7dfc632348cdd352"
+    },
+    {
+      "path": "docs/qa/evidence/CORR-002-typecheck.txt",
+      "bytes": 285,
+      "sha256": "5ed13225c91e2e18639950aced0a2e0b67624c2ea4171759fd6a6b28cf51a0ea"
+    },
+    {
+      "path": "docs/qa/evidence/S00-G001-CORR-001/boundaries.txt",
+      "bytes": 150,
+      "sha256": "e608bcb364f7e34c3242ce1ef9b7902420f47bf2483b9f72344800223b304a29"
+    },
+    {
+      "path": "docs/qa/evidence/S00-G001-CORR-001/browser-attempt.txt",
+      "bytes": 4022,
+      "sha256": "20e82b4479e57ed9bf396fa1e54cd4bd6fc8b5eda0bda60edca5f2275229464c"
+    },
+    {
+      "path": "docs/qa/evidence/S00-G001-CORR-001/environment.txt",
+      "bytes": 1534,
+      "sha256": "3df71f12467a7d34b514ea69b67e457456407709d87a9e482e694973bddc041d"
+    },
+    {
+      "path": "docs/qa/evidence/S00-G001-CORR-001/node-tests.txt",
+      "bytes": 3811,
+      "sha256": "15c328cf441ccd6fdba78f7e809c3deaa99a9400bffafec2f349d873d31868f5"
+    },
+    {
+      "path": "docs/qa/evidence/S00-G001-CORR-001/npm-ci.txt",
+      "bytes": 270,
+      "sha256": "b9fbe57987f3fac691624cdaca15cb3d5b156f019ccf0227b534a406b4d4b310"
+    },
+    {
+      "path": "docs/qa/evidence/S01-G001/benchmark.json",
+      "bytes": 2749,
+      "sha256": "f9f3284dcfd5657c2858cfb2ffe00058e5c47c821619ed5a809d750d4f5c19bf"
+    },
+    {
+      "path": "docs/qa/evidence/S01-G001/boundaries.txt",
+      "bytes": 70,
+      "sha256": "cae499e000ee5a7bef57439b04953b14f8d62b4edde7727e22334bcf9518fcc2"
+    },
+    {
+      "path": "docs/qa/evidence/S01-G001/holder-windows.txt",
+      "bytes": 12590,
+      "sha256": "51401b45d96599d8b0e29fd514f32b16f320b584d2133d31db494b821591d479"
+    },
+    {
+      "path": "docs/qa/evidence/S01-G001/node.txt",
+      "bytes": 8110,
+      "sha256": "991ae5be2c59436fd432e6451f5a7cbb4ac11cee7134d06d481a5c21c6378c07"
+    },
+    {
+      "path": "docs/qa/evidence/S01-G001/npm-offline.txt",
+      "bytes": 284,
+      "sha256": "a83e712f0736bda066f276dfabef1edacc1fcbdb9d3a1c1553d8125ecebd8d42"
+    },
+    {
+      "path": "docs/qa/evidence/S01-G001/playground-syntax.txt",
+      "bytes": 266,
+      "sha256": "112d060c22397a9b5b533b2164efd02f0421227ff0303273898b16b27716c026"
+    },
+    {
+      "path": "docs/qa/evidence/S01-G001/typecheck.txt",
+      "bytes": 58,
+      "sha256": "4ebe8cadf56b03d0416ce954403b66780f2f7468218c0e91386b5c21628cc3ee"
+    },
+    {
+      "path": "docs/qa/evidence/S02-G001/benchmark.json",
+      "bytes": 762,
+      "sha256": "6f9e8c0ac7c2101b190d348196376044eadfbefa831d82ca27fa1b39902f93bd"
+    },
+    {
+      "path": "docs/qa/evidence/S02-G001/boundaries.txt",
+      "bytes": 150,
+      "sha256": "50777c3cc21edf01314dc64e55f47ace839c41023b0e1820f6f425e00b7bc24d"
+    },
+    {
+      "path": "docs/qa/evidence/S02-G001/browser-syntax.txt",
+      "bytes": 282,
+      "sha256": "23ad4a0f629d5612bf94096fae8fa3e5c53f8b632ca56cc86d7d5281a13afc5d"
+    },
+    {
+      "path": "docs/qa/evidence/S02-G001/node.txt",
+      "bytes": 10735,
+      "sha256": "28113ebda3e545c45ad5f21b8277ccf1a675ed9c4e1eac725810bd611c8a0a85"
+    },
+    {
+      "path": "docs/qa/evidence/S02-G001/npm-offline.txt",
+      "bytes": 284,
+      "sha256": "97e313e647a5762e1849a104778e6970ddc7ca79bb99976f68b69d6342b593df"
+    },
+    {
+      "path": "docs/qa/evidence/S02-G001/typecheck.txt",
+      "bytes": 342,
+      "sha256": "45e8a9728360cc561bf3cdaa8d6822194096d490c33e629ad5d7f37007d46bfc"
+    },
+    {
+      "path": "examples/playground/Diagnostics.ts",
+      "bytes": 2680,
+      "sha256": "e0c9f0564f527913d1a4a88f210a5394c16ce8b958f82d58b2eb069f60915539"
+    },
+    {
+      "path": "examples/playground/LightingPreview.ts",
+      "bytes": 11735,
+      "sha256": "9b98431ba55148cac4a5b416d45c99f73035d3e3b92029746bd79b17bbf28ec8"
+    },
+    {
+      "path": "examples/playground/SpatialPreview.ts",
+      "bytes": 6334,
+      "sha256": "b8cc7fe06be5401e466028a7c9f33205b8caf265cf09e780f4102f47cea11ed3"
+    },
+    {
+      "path": "examples/playground/index.html",
+      "bytes": 6447,
+      "sha256": "49a37b9d357ff3f49df95307df357ce6f6f7e76cb8600e027acdcd16c6943f97"
+    },
+    {
+      "path": "examples/playground/main.ts",
+      "bytes": 17930,
+      "sha256": "7d0ae6541c9a18b8e93ce92e2a509db05d26a25a08db546d13555cf64decc8b7"
+    },
+    {
+      "path": "examples/playground/style.css",
+      "bytes": 6213,
+      "sha256": "a0e8e76a7bf4716e1ded468269ac433ae6e28987138182541992363311265cf6"
+    },
+    {
+      "path": "index.html",
+      "bytes": 370,
+      "sha256": "faaf8c5ce9bac348aba1666c82a9604d6b0f5bf9894ba28159591502d0e6fcd2"
+    },
+    {
+      "path": "ledger/CENTURY_RADIANCE_GEN_II_LEDGER.xlsx",
+      "bytes": 17830,
+      "sha256": "057b998fd095a8329ada62e404d6d127149986d7e23fd90c4a8027766e68f815"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 39489,
+      "sha256": "cd25c534fcd51861be091e78c2ac7328bb5c7ba991d49cab5d35cff6b76b4b33"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1663,
+      "sha256": "9258320f3f66769e387b2f38cc44f73ed1cc8c230e39f2ed34350467b7b1865a"
+    },
+    {
+      "path": "src/api/CenturyRadiance.ts",
+      "bytes": 7118,
+      "sha256": "e090048a4afbba66da2ebdcc4dc3d0b7bb6650a8beaa8c171db727bc4eac3562"
+    },
+    {
+      "path": "src/api/RadianceDiagnostics.ts",
+      "bytes": 1269,
+      "sha256": "b7cacba1dd147d3b61025785ba07d7871b64c56b14ce2c01caa6021fa3f27178"
+    },
+    {
+      "path": "src/api/RadianceOptions.ts",
+      "bytes": 859,
+      "sha256": "543adb8daa10d90515ff2be7a5124f00fffebf96710a2f83cc9a04ac0948e6b4"
+    },
+    {
+      "path": "src/core/RadianceCapabilities.ts",
+      "bytes": 593,
+      "sha256": "75fa6316f66f2f85e88a1f3fe7b0d597ecbfe7a10b1c084a345f38d336278664"
+    },
+    {
+      "path": "src/core/RadianceError.ts",
+      "bytes": 794,
+      "sha256": "cd4c370ee748cfdfc560bc01ffc779101f2786491d8b7acbae0b7ec2eb63d70d"
+    },
+    {
+      "path": "src/core/RadianceLifecycle.ts",
+      "bytes": 114,
+      "sha256": "a4b19122a374bfaa35fdfdeb8f75f75c99154ad92953364902bb4244c23ceb82"
+    },
+    {
+      "path": "src/graphics/RadianceBackend.ts",
+      "bytes": 394,
+      "sha256": "6a824eff57fa57989ba16873ddecf25655783b0a3a54dbc6d6263d00eaefb460"
+    },
+    {
+      "path": "src/graphics/webgl2/WebGL2Backend.ts",
+      "bytes": 2361,
+      "sha256": "3432ada9436f6cfe22888f583b9f0cb5752ece124b74915ae658b5fa7b41e746"
+    },
+    {
+      "path": "src/graphics/webgl2/WebGL2Capabilities.ts",
+      "bytes": 1403,
+      "sha256": "479a25478133f587126dd56b7f41688cc8c8b826a1bc338ecb93a1912299e439"
+    },
+    {
+      "path": "src/graphics/webgl2/WebGL2Resources.ts",
+      "bytes": 5371,
+      "sha256": "e26466ce05535ce97ec584d96cece149de2301fc2a47aaeca5e1a33f8a1d23e9"
+    },
+    {
+      "path": "src/index.ts",
+      "bytes": 1529,
+      "sha256": "dd5ca160c36a5327474fa1b80e198f5d41dbdc31a9e7c86ca3fa0a53d8836b9e"
+    },
+    {
+      "path": "src/lighting/LightRegistry.ts",
+      "bytes": 6484,
+      "sha256": "374504ca7eb2ea8ea2de4873baae54d09d8a2391007c46a78541000c7ec9fbe9"
+    },
+    {
+      "path": "src/lighting/ShadowManager.ts",
+      "bytes": 5936,
+      "sha256": "51ec7ca878a5f8bb4d722c90c72b329396f0e5b9c0880c46b421a5596cd83817"
+    },
+    {
+      "path": "src/scene/SceneRegistry.ts",
+      "bytes": 19871,
+      "sha256": "f2810ec4e0b60fb6315fdc2d7a01b1731575a38367143255ed4c89d9ba65d48a"
+    },
+    {
+      "path": "src/spatial/Bvh.ts",
+      "bytes": 3857,
+      "sha256": "be0db2ba42417e802b31f0c384ebbc022cc4fde24b22132e24cf60163cebb88a"
+    },
+    {
+      "path": "src/spatial/Geometry.ts",
+      "bytes": 6434,
+      "sha256": "99373ef72f700028003a0c5f1a5dd5dd55308eb9dffb2c3613212eb7371ab41a"
+    },
+    {
+      "path": "src/spatial/Math.ts",
+      "bytes": 3988,
+      "sha256": "d4a7d0aee9b3aac6215ed81e9c7a7a522f0fc721c6517d22a2e56c332a0f0847"
+    },
+    {
+      "path": "src/workers/RadianceNodeWorker.ts",
+      "bytes": 532,
+      "sha256": "4f78f3b51bcdb4d85dcdc7bda3eea55294231c3bc072f25672341b661777aee9"
+    },
+    {
+      "path": "src/workers/RadianceWorker.ts",
+      "bytes": 628,
+      "sha256": "47a3aa1ca2eb61ba34808fc452517cd5f07c0b56f6a597899aa590581e3dc9fe"
+    },
+    {
+      "path": "src/workers/RadianceWorkerClient.ts",
+      "bytes": 8617,
+      "sha256": "f475fc28c20b36423e1a0667d5f77b297cf1ee0c166699f5633e83d8e914af15"
+    },
+    {
+      "path": "src/workers/RadianceWorkerHost.ts",
+      "bytes": 2216,
+      "sha256": "c8764c306fae408a15c7446847705c8d3e57d4d53efb5a2ea72be215a6284e6c"
+    },
+    {
+      "path": "src/workers/RadianceWorkerProcessor.ts",
+      "bytes": 2914,
+      "sha256": "dc245b6bdbc215e8ecee62b90c308a2ab03fb82d259d1c36c764378fb262e526"
+    },
+    {
+      "path": "src/workers/RadianceWorkerProtocol.ts",
+      "bytes": 1323,
+      "sha256": "872747d63631f6ce69f5c1ec8a018ef76f61ae41a3cc363a22f1028b14f18045"
+    },
+    {
+      "path": "tests/Integrity.test.mjs",
+      "bytes": 2664,
+      "sha256": "9220684d91dbe4a23e6ff2d913a6950423d20481c5ff1dfee5ec287a2df1f387"
+    },
+    {
+      "path": "tests/Lifecycle.test.mjs",
+      "bytes": 5117,
+      "sha256": "1e205f8d0cd421555955ddf08f7bd4540f9d0f0e6ce6a08e8bf8c8615e2f00eb"
+    },
+    {
+      "path": "tests/Lighting.test.mjs",
+      "bytes": 8375,
+      "sha256": "2fac51a3ea5bf2ee42ccab3cb9e5a10b2045d3d2cdb09f9023d8df2bbc6e4b40"
+    },
+    {
+      "path": "tests/Playground.test.mjs",
+      "bytes": 3945,
+      "sha256": "55e6f21a05f76e4c217be4665fc1e8bef424f97da74d51c9a26c622d3d40f6ca"
+    },
+    {
+      "path": "tests/Spatial.test.mjs",
+      "bytes": 13867,
+      "sha256": "fc83f20cd0213ac9b0d02526ca95fb831b8eb44dd1d7434ab5a46d5f28c0ed8c"
+    },
+    {
+      "path": "tests/WebGL2.test.mjs",
+      "bytes": 5810,
+      "sha256": "1d33320157bafb295641173ea01730e2570e47c24ecd7a69388a8cf22cdffa8a"
+    },
+    {
+      "path": "tests/Workers.test.mjs",
+      "bytes": 5143,
+      "sha256": "6adadf33a9085f7077bb6a2331705dee40d994af21eb8d598e462d6618bbafe3"
+    },
+    {
+      "path": "tests/browser/Lighting.browser.ts",
+      "bytes": 4791,
+      "sha256": "c1582a5b32aefef32ba6ae8f0b33871f675cd6d258d4bd8bd3a517b745823329"
+    },
+    {
+      "path": "tests/browser/STATUS.md",
+      "bytes": 930,
+      "sha256": "5fce99da1f1096b5f4cadbdb039359ca9ae0f999faf18003a3e380ed3ec94f09"
+    },
+    {
+      "path": "tests/browser/WebGL2.browser.ts",
+      "bytes": 7943,
+      "sha256": "8bb6e7f3d974731d3e7fc724703ed2add45b7c3fe331060982e8c2fa3e723743"
+    },
+    {
+      "path": "tests/browser/index.html",
+      "bytes": 282,
+      "sha256": "0654885479828c74ce0f360b06c658bdf8c82b9a130605608a6fcf2ce2c922f8"
+    },
+    {
+      "path": "tools/BrowserDiscovery.mjs",
+      "bytes": 1508,
+      "sha256": "0e2ca0d622df94bd89e4bec300aa9ac823f8dd7f5d99dc78427895f906c43794"
+    },
+    {
+      "path": "tools/CheckBoundaries.mjs",
+      "bytes": 3577,
+      "sha256": "ebdcec1be25d87e23cbc35383e8dfd4d72e1e50aadeb99131f5b91eaa416e7a5"
+    },
+    {
+      "path": "tools/Clean.mjs",
+      "bytes": 178,
+      "sha256": "9b115d377f80dc0edb716f399778b235fce907e4d07aca97e3f24a3fc54ed823"
+    },
+    {
+      "path": "tools/CreateManifest.mjs",
+      "bytes": 808,
+      "sha256": "faaf8616a3cabc7698525760403000da04aab0c0f7cd08beb6d5c4c673de7a62"
+    },
+    {
+      "path": "tools/RunWebGL2QA.mjs",
+      "bytes": 4043,
+      "sha256": "3eadc01d8c1c215ba6f70c24052d1db4839873a09d87aa35599db1b27f262e80"
+    },
+    {
+      "path": "tools/SourceInventory.mjs",
+      "bytes": 2113,
+      "sha256": "0fac1da36392f19190d54f8dd71bc0939d206cfe0cb823306ef85d4b8d4700b5"
+    },
+    {
+      "path": "tools/VerifyManifest.mjs",
+      "bytes": 685,
+      "sha256": "186f72155adc7524c403c891ce8f25516a42b19f954659d8a24c19cc1d48067f"
+    },
+    {
+      "path": "tsconfig.browser.json",
+      "bytes": 274,
+      "sha256": "84e7290eb1a8890c6c0050ca0f98d36acd811de0641dd6ddd13651b6d25b2293"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 671,
+      "sha256": "6dde23d64561932fc7db9c20cd221fb9bd8d081d2b4315b0a6f156e6300a219d"
+    },
+    {
+      "path": "vite.config.mjs",
+      "bytes": 574,
+      "sha256": "668a7637446b2b85d8204da80017272d75f639bd4ba11b636c2678e8d47aebfc"
+    }
+  ]
+}

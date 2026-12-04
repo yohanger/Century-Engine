@@ -1,0 +1,126 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+  "sourceFiles": 1825,
+  "profile": "radiance-parity",
+  "startedAt": "2026-12-02T23:44:53.735Z",
+  "selection": [
+    "mesh-local-view",
+    "mesh-modal-pointer-authority"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-mesh-local-view.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "mesh-local-view",
+      "objective": "Regresión del aislamiento editorial",
+      "backend": null,
+      "durationMs": 76
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-mesh-modal-pointer-authority.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "mesh-modal-pointer-authority",
+      "objective": "Regresión de propiedad del puntero",
+      "backend": null,
+      "durationMs": 3078
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-02T23:44:56.893Z",
+  "status": "PASS",
+  "sourceDifferences": []
+}

@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "tests": 1,
+    "failed": 0,
+    "passed": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 4267.219379,
+  "cases": [
+    {
+      "name": "Confirmación y cancelación en Edit Mesh con entradas nativas y fallback",
+      "file": "/tmp/ce_rad/scripts/test-mesh-modal-pointer-authority-electron.mjs",
+      "line": 3,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4261.361883,
+      "error": null
+    }
+  ]
+}

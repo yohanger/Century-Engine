@@ -1,0 +1,1 @@
+PASS: resolved source imports respect the independent module boundary

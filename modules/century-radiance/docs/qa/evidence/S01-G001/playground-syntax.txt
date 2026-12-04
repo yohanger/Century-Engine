@@ -1,0 +1,4 @@
+PASS syntax/transpile only: examples/playground/main.ts
+PASS syntax/transpile only: examples/playground/SpatialPreview.ts
+PASS syntax/transpile only: examples/playground/Diagnostics.ts
+Full consumer typecheck and Vite build not run; pinned dependencies unavailable.

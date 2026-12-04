@@ -1,0 +1,103 @@
+{
+  "environment": {
+    "node": "v22.16.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "linux"
+  },
+  "scope": "CPU Worker only, 72 disjoint triangles, one static directional light; no runtime GPU measurements",
+  "cases": [
+    {
+      "texelsPerEdge": 3,
+      "state": "complete",
+      "progress": 1,
+      "builds": 2,
+      "published": 2,
+      "valid": true,
+      "width": 63,
+      "height": 56,
+      "charts": 72,
+      "coveredTexels": 432,
+      "rgba16fBytes": 56448,
+      "totalMs": 124.36841699999997,
+      "planMs": 3.4818839999999796,
+      "fingerprintMs": 0.5486059999999782,
+      "transportWallMs": 118.59905799999999,
+      "assemblyMs": 1.679949999999991,
+      "lastError": null,
+      "worker": {
+        "rays": 7344,
+        "hits": 0,
+        "occluded": 0,
+        "lightTests": 432,
+        "trajectories": 6912,
+        "surfaceTriangles": 72,
+        "importanceSamples": 0,
+        "prepareMs": 2.7432520000000125,
+        "transportMs": 110.30361000000002
+      },
+      "serializedBytes": 71583
+    },
+    {
+      "texelsPerEdge": 5,
+      "state": "complete",
+      "progress": 1,
+      "builds": 3,
+      "published": 3,
+      "valid": true,
+      "width": 81,
+      "height": 72,
+      "charts": 72,
+      "coveredTexels": 1080,
+      "rgba16fBytes": 93312,
+      "totalMs": 292.88115899999997,
+      "planMs": 7.972104999999999,
+      "fingerprintMs": 5.902634999999975,
+      "transportWallMs": 275.30807,
+      "assemblyMs": 3.6207729999999856,
+      "lastError": null,
+      "worker": {
+        "rays": 18360,
+        "hits": 0,
+        "occluded": 0,
+        "lightTests": 1080,
+        "trajectories": 17280,
+        "surfaceTriangles": 72,
+        "importanceSamples": 0,
+        "prepareMs": 1.3007489999999962,
+        "transportMs": 262.081906
+      },
+      "serializedBytes": 108408
+    },
+    {
+      "texelsPerEdge": 8,
+      "state": "complete",
+      "progress": 1,
+      "builds": 4,
+      "published": 4,
+      "valid": true,
+      "width": 108,
+      "height": 96,
+      "charts": 72,
+      "coveredTexels": 2592,
+      "rgba16fBytes": 165888,
+      "totalMs": 669.535842,
+      "planMs": 4.953159000000028,
+      "fingerprintMs": 0.624369999999999,
+      "transportWallMs": 662.7018909999999,
+      "assemblyMs": 1.1860160000001088,
+      "lastError": null,
+      "worker": {
+        "rays": 44064,
+        "hits": 0,
+        "occluded": 0,
+        "lightTests": 2592,
+        "trajectories": 41472,
+        "surfaceTriangles": 72,
+        "importanceSamples": 0,
+        "prepareMs": 2.6776219999999284,
+        "transportMs": 619.966813
+      },
+      "serializedBytes": 181101
+    }
+  ]
+}

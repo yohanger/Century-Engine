@@ -1,0 +1,1066 @@
+{
+  "counts": {
+    "tests": 105,
+    "failed": 0,
+    "passed": 105,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 105,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 714.375257,
+  "cases": [
+    {
+      "name": "HDR cube axes and texel centers agree on all six faces",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.162406,
+      "error": null
+    },
+    {
+      "name": "HDR source is bounded, linear and does not alias caller data",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.967622,
+      "error": null
+    },
+    {
+      "name": "sky revision participates in bake fingerprint but identical updates do not invalidate",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 28.230407,
+      "error": null
+    },
+    {
+      "name": "unoccluded constant sky integrates to pi L in shared surface transport without direct energy",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.947593,
+      "error": null
+    },
+    {
+      "name": "constant sky volume recovers analytic diffuse irradiance with antipodal SH samples",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 21,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.458413,
+      "error": null
+    },
+    {
+      "name": "disabled or zero bounce sky contributes no energy",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.30416,
+      "error": null
+    },
+    {
+      "name": "sphere and box priority blend partition preserves unit weight and sky fallback",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.528649,
+      "error": null
+    },
+    {
+      "name": "parallax corrected rays hit analytic sphere and axis aligned box",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.292982,
+      "error": null
+    },
+    {
+      "name": "reflection registry validates capture shape, budget, defensive copies and reset",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.805166,
+      "error": null
+    },
+    {
+      "name": "real Worker sky reaches Lightmap and ILC, and sky edit invalidates both without a bake",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 77.107587,
+      "error": null
+    },
+    {
+      "name": "shader patch preserves native multiscattering specular and gates only environment diffuse",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Environment.test.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 6.193153,
+      "error": null
+    },
+    {
+      "name": "sky mobility separates runtime radiance from baked authority and lower hemisphere",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentIntegrity.test.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.294595,
+      "error": null
+    },
+    {
+      "name": "rotated box uses local influence, world projection and conservative overlap",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentIntegrity.test.mjs",
+      "line": 12,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.247164,
+      "error": null
+    },
+    {
+      "name": "linear panorama preserves hemisphere and row orientation",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentIntegrity.test.mjs",
+      "line": 13,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.425212,
+      "error": null
+    },
+    {
+      "name": "capture archive validates checksum, dependencies, descriptor and resolution",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentIntegrity.test.mjs",
+      "line": 14,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.519205,
+      "error": null
+    },
+    {
+      "name": "open visibility field interpolates without runtime rays and invalidates on static geometry",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentIntegrity.test.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.705396,
+      "error": null
+    },
+    {
+      "name": "closed room excludes sky visibility with precalculated rays",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentIntegrity.test.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.344272,
+      "error": null
+    },
+    {
+      "name": "benchmark reports exact changed state categories",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentIntegrity.test.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 8.957769,
+      "error": null
+    },
+    {
+      "name": "capture history retains a failed sky operation across later successful local captures",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentRuntime.test.mjs",
+      "line": 5,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.56943,
+      "error": null
+    },
+    {
+      "name": "capture history caps retained attempts and events while retaining latest failure",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentRuntime.test.mjs",
+      "line": 13,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.21209,
+      "error": null
+    },
+    {
+      "name": "revision work skips stable frames and commits the post-work attachment revision",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentRuntime.test.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.411962,
+      "error": null
+    },
+    {
+      "name": "revision work invalidates on every token, reset and failed transaction",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentRuntime.test.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.442829,
+      "error": null
+    },
+    {
+      "name": "stable selection work is bounded independently of mesh count after publication",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentRuntime.test.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.568319,
+      "error": null
+    },
+    {
+      "name": "GL trace attributes unexpected numeric errors to their boundary and retains failures after a clean sample",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/GlErrorTrace.test.mjs",
+      "line": 9,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.295516,
+      "error": null
+    },
+    {
+      "name": "GL trace distinguishes explicitly observed context loss from unexpected errors",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/GlErrorTrace.test.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.096806,
+      "error": null
+    },
+    {
+      "name": "GL trace never excuses a context loss code outside an observed loss boundary",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/GlErrorTrace.test.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.117618,
+      "error": null
+    },
+    {
+      "name": "GL trace marks an exhausted error sampling budget as incomplete",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/GlErrorTrace.test.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.157127,
+      "error": null
+    },
+    {
+      "name": "GL trace fails if the actual context state differs from the expected state even with no queued error",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/GlErrorTrace.test.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.102775,
+      "error": null
+    },
+    {
+      "name": "packed half values preserve HDR energy, subnormals and finite limits",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/HDRCaptureIntegrity.test.mjs",
+      "line": 7,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.262557,
+      "error": null
+    },
+    {
+      "name": "packed face flips both axes into the optical convention",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/HDRCaptureIntegrity.test.mjs",
+      "line": 8,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.148153,
+      "error": null
+    },
+    {
+      "name": "failed readback, NaN and negative HDR cannot publish",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/HDRCaptureIntegrity.test.mjs",
+      "line": 9,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.168254,
+      "error": null
+    },
+    {
+      "name": "empty capture registry and actual budget overflow are distinct",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/HDRCaptureIntegrity.test.mjs",
+      "line": 10,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.206042,
+      "error": null
+    },
+    {
+      "name": "capture depth rejects receiver behind static wall without runtime raycasts",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/HDRCaptureIntegrity.test.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 13.65968,
+      "error": null
+    },
+    {
+      "name": "primitive journal deduplicates transforms and distinguishes shared material, geometry, addition and removal",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/IncrementalGameplay.test.mjs",
+      "line": 9,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.742581,
+      "error": null
+    },
+    {
+      "name": "journal history overflow and reset request full reconciliation; static move is not local",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/IncrementalGameplay.test.mjs",
+      "line": 10,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.267325,
+      "error": null
+    },
+    {
+      "name": "one moved primitive updates shadow membership without full scene queries and preserves counts",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/IncrementalGameplay.test.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.100523,
+      "error": null
+    },
+    {
+      "name": "selector using journal matches full reference over deterministic motion",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/IncrementalGameplay.test.mjs",
+      "line": 12,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 10.651558,
+      "error": null
+    },
+    {
+      "name": "GPU timer polls without blocking, bounds outstanding queries and drops disjoint results",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/IncrementalGameplay.test.mjs",
+      "line": 14,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.474396,
+      "error": null
+    },
+    {
+      "name": "lifecycle is idempotent, resettable, and disposable",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lifecycle.test.mjs",
+      "line": 72,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.659726,
+      "error": null
+    },
+    {
+      "name": "context loss is observable and restoration reinitializes resources",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lifecycle.test.mjs",
+      "line": 93,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.742732,
+      "error": null
+    },
+    {
+      "name": "worker channel recovery is explicit and never replays transferred requests",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lifecycle.test.mjs",
+      "line": 111,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.803173,
+      "error": null
+    },
+    {
+      "name": "reset while context is lost prevents unsolicited restoration",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lifecycle.test.mjs",
+      "line": 139,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.201104,
+      "error": null
+    },
+    {
+      "name": "light descriptors are validated, defensively copied and unchanged edits are no-ops",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.531072,
+      "error": null
+    },
+    {
+      "name": "mobility classifies preview and future bake eligibility, with runtime restrictions",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.467356,
+      "error": null
+    },
+    {
+      "name": "directional, point and spot direct irradiance obey direction, cutoff and distance",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.3048,
+      "error": null
+    },
+    {
+      "name": "influence queries reuse TLAS and reject AABB corners beyond local sphere",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.359984,
+      "error": null
+    },
+    {
+      "name": "shadow budgets account for point views, atlas reservation and stable priority",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.729121,
+      "error": null
+    },
+    {
+      "name": "stable scene and optical edits reuse submitted maps, camera is not a planner input",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.505975,
+      "error": null
+    },
+    {
+      "name": "old and new bounds invalidate only relevant local lights, directional is conservative",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.360054,
+      "error": null
+    },
+    {
+      "name": "geometry replacement even with unchanged AABB invalidates map; history overflow falls back conservatively",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 38,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.040422,
+      "error": null
+    },
+    {
+      "name": "stale shadow submission cannot acknowledge newer geometry or removed light",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.222266,
+      "error": null
+    },
+    {
+      "name": "disable, budget reassignment, context invalidation and reset require fresh tokens",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.320324,
+      "error": null
+    },
+    {
+      "name": "device texture limit constrains point atlas reservation and rejects unsupported resolution",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 48,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.216507,
+      "error": null
+    },
+    {
+      "name": "authored inverse-linear falloff and finite cutoff are independent of shadow clipping",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 53,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.308616,
+      "error": null
+    },
+    {
+      "name": "unbounded local light retains distant members and clipping change invalidates its shadow token",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 60,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.301866,
+      "error": null
+    },
+    {
+      "name": "authored shadow resolution and priority respect live and static capture budgets",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 67,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.507206,
+      "error": null
+    },
+    {
+      "name": "raster-only caster changes invalidate affected maps without rebuilding transport membership",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 77,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 6.267987,
+      "error": null
+    },
+    {
+      "name": "shadow resolution and priority do not invalidate static transport fingerprints",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Lighting.test.mjs",
+      "line": 84,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.385594,
+      "error": null
+    },
+    {
+      "name": "shared geometry creates one BLAS, immutable consumer copies and separate instances",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.394656,
+      "error": null
+    },
+    {
+      "name": "ray query matches independent exhaustive world-space intersections across 400 deterministic rays",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 55,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 49.633743,
+      "error": null
+    },
+    {
+      "name": "negative and nonuniform scale, rotation around Y, world distance, parallel ray and max distance",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 61,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.323499,
+      "error": null
+    },
+    {
+      "name": "moving a primitive refits ancestors without rebuilding BLAS/TLAS or static revision",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 68,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.53573,
+      "error": null
+    },
+    {
+      "name": "bounds queries match exhaustive AABB tests and observe removal/reinsertion",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 76,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.837135,
+      "error": null
+    },
+    {
+      "name": "regions are lazy, subdivision occupied-only, bounded LRU and selective invalidation",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 83,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.744013,
+      "error": null
+    },
+    {
+      "name": "geometry edits replace only affected BLAS, material edits do not change spatial tree",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 91,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.356188,
+      "error": null
+    },
+    {
+      "name": "invalid input is rejected atomically and references must be released before resources",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 98,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.440505,
+      "error": null
+    },
+    {
+      "name": "real Worker builds geometry, returns typed binary and reports monotonic progress",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 106,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 40.128126,
+      "error": null
+    },
+    {
+      "name": "real Worker cancellation keeps the previous geometry and prevents stale publication",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 111,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 40.492035,
+      "error": null
+    },
+    {
+      "name": "reset cancels publication, clears owned registry resources, and allows reuse",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 118,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 46.196231,
+      "error": null
+    },
+    {
+      "name": "malformed Worker tree packet cannot replace a valid BLAS",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 122,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.759106,
+      "error": null
+    },
+    {
+      "name": "CenturyRadiance owns scene lifetime without making geometry dependent on WebGL",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 126,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.477471,
+      "error": null
+    },
+    {
+      "name": "binary Worker BLAS with multiple branches matches synchronous construction",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Spatial.test.mjs",
+      "line": 130,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 59.335215,
+      "error": null
+    },
+    {
+      "name": "visual defaults preserve native exposure and neutral effects; invalid values rejected",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/VisualComposition.test.mjs",
+      "line": 5,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.432783,
+      "error": null
+    },
+    {
+      "name": "local visual volume blends outside bounds and preserves unrelated settings",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/VisualComposition.test.mjs",
+      "line": 9,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.704404,
+      "error": null
+    },
+    {
+      "name": "global and local volume priority and stable ID tie break are deterministic",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/VisualComposition.test.mjs",
+      "line": 14,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.407946,
+      "error": null
+    },
+    {
+      "name": "volume publication is defensive and invalid changes are atomic",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/VisualComposition.test.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.282787,
+      "error": null
+    },
+    {
+      "name": "AO settings blend and parameter errors identify the exact field and range",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/VisualComposition.test.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.451522,
+      "error": null
+    },
+    {
+      "name": "WebGL2 backend allocates, reports, resets, and releases owned resources",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/WebGL2.test.mjs",
+      "line": 79,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.678094,
+      "error": null
+    },
+    {
+      "name": "consumer bindings survive successful initialization",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/WebGL2.test.mjs",
+      "line": 101,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.198039,
+      "error": null
+    },
+    {
+      "name": "consumer bindings survive failed initialization",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/WebGL2.test.mjs",
+      "line": 101,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.116275,
+      "error": null
+    },
+    {
+      "name": "exception during target allocation releases owned objects",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/WebGL2.test.mjs",
+      "line": 128,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.168365,
+      "error": null
+    },
+    {
+      "name": "worker transfers ownership and returns deterministic result",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Workers.test.mjs",
+      "line": 34,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 41.984931,
+      "error": null
+    },
+    {
+      "name": "worker cancellation rejects and releases the request",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Workers.test.mjs",
+      "line": 50,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 38.098009,
+      "error": null
+    },
+    {
+      "name": "channel error rejects all in-flight jobs and terminates once",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Workers.test.mjs",
+      "line": 71,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.846569,
+      "error": null
+    },
+    {
+      "name": "silent endpoint times out and invalid limits are rejected before transfer",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Workers.test.mjs",
+      "line": 86,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 16.055348,
+      "error": null
+    },
+    {
+      "name": "dispose settles pending requests and failed post marks the channel terminal",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Workers.test.mjs",
+      "line": 98,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.390841,
+      "error": null
+    },
+    {
+      "name": "malformed response fails the channel without orphaning a promise",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Workers.test.mjs",
+      "line": 112,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.293072,
+      "error": null
+    },
+    {
+      "name": "inventory excludes generated outputs and detects additions, changes, deletions and duplicates",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Integrity.test.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 6.952731,
+      "error": null
+    },
+    {
+      "name": "boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Integrity.test.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 7.010368,
+      "error": null
+    },
+    {
+      "name": "browser discovery respects an explicit executable and rejects missing paths",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Integrity.test.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.565023,
+      "error": null
+    },
+    {
+      "name": "gameplay trial preserves phase attribution and excludes warmup samples",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/IncrementalGameplay.test.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.930726,
+      "error": null
+    },
+    {
+      "name": "foreground gameplay restarts phase warmup after long pause and retains measured stalls",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentCompletion.test.mjs",
+      "line": 12,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.181764,
+      "error": null
+    },
+    {
+      "name": "invalid timestamp and exhausted warmup restart preserve exact phase and interval",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentCompletion.test.mjs",
+      "line": 13,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.17201,
+      "error": null
+    },
+    {
+      "name": "GPU isolation only reports paired deltas after full measured coverage",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentCompletion.test.mjs",
+      "line": 14,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.22472,
+      "error": null
+    },
+    {
+      "name": "a blocked high-priority capture cannot consume a visible lower-priority weight",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentCompletion.test.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 15.761014,
+      "error": null
+    },
+    {
+      "name": "GLSL visibility precedes weight normalization and sky residual",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentCompletion.test.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.790425,
+      "error": null
+    },
+    {
+      "name": "ILC receiver eligibility is independent of covered cell while volume stays current",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/EnvironmentCompletion.test.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.834702,
+      "error": null
+    },
+    {
+      "name": "mask respects native shadow and cookie priority, stable order, and independent kind indices",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/StaticDiffuse.test.mjs",
+      "line": 12,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.334865,
+      "error": null
+    },
+    {
+      "name": "patch wraps only selected native diffuse accumulations and adds baked contribution once",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/StaticDiffuse.test.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.581739,
+      "error": null
+    },
+    {
+      "name": "unsupported shader layout or invalid masks are rejected before binding",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/StaticDiffuse.test.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.20522,
+      "error": null
+    },
+    {
+      "name": "frame metrics use observed intervals and distinguish CPU submission",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Playground.test.mjs",
+      "line": 9,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.466184,
+      "error": null
+    },
+    {
+      "name": "operation log is bounded, snapshot independent and clearable",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Playground.test.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.160763,
+      "error": null
+    },
+    {
+      "name": "diagnostic JSON preserves nested values and unavailable measurements",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Playground.test.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.157298,
+      "error": null
+    },
+    {
+      "name": "copy uses the complete text and propagates fallback failure",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Playground.test.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.307514,
+      "error": null
+    },
+    {
+      "name": "root entry targets the real playground and build preserves both validation entries",
+      "file": "/tmp/ce_rad/vendor/century-radiance/tests/Playground.test.mjs",
+      "line": 48,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.732216,
+      "error": null
+    }
+  ]
+}

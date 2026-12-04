@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "tests": 9,
+    "failed": 0,
+    "passed": 9,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 9,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 46.984049,
+  "cases": [
+    {
+      "name": "El parche de las fuentes exactas es reproducible e idempotente",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.572984,
+      "error": null
+    },
+    {
+      "name": "Retira callbacks antiguos de geometrías visibles y retiradas, sin emitir borrados",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.812507,
+      "error": null
+    },
+    {
+      "name": "Invalidar una generación conserva callbacks de otro renderizador y datos CPU",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 37,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.203407,
+      "error": null
+    },
+    {
+      "name": "La liberación ordinaria mantiene el contrato existente de atributos y VAO",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.180312,
+      "error": null
+    },
+    {
+      "name": "Las anclas del bundle permiten aplicación idempotente sin modificar contenido ajeno",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.283465,
+      "error": null
+    },
+    {
+      "name": "El paquete instalado y el bundle WebGL pasan la preparación reproducible",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 50,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 11.152198,
+      "error": null
+    },
+    {
+      "name": "Texturas y targets de una generación perdida retiran solo sus callbacks sin borrar recursos",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 67,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.033448,
+      "error": null
+    },
+    {
+      "name": "Asociaciones de profundidad se retiran sin disponer la textura compartida",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 76,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.833918,
+      "error": null
+    },
+    {
+      "name": "El parche de texturas es idempotente y actualiza el renderer con el parche anterior",
+      "file": "/tmp/ce_rad/scripts/test-three-context-ownership-patch.mjs",
+      "line": 82,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 13.409446,
+      "error": null
+    }
+  ]
+}

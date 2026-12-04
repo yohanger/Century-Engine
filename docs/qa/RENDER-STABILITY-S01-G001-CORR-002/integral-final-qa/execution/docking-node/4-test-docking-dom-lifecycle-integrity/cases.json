@@ -1,0 +1,56 @@
+{
+  "counts": {
+    "tests": 4,
+    "failed": 0,
+    "passed": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 4,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 13.936678,
+  "cases": [
+    {
+      "name": "cierre programático retira el destino y espera a que Vue devuelva el contenido",
+      "file": "/tmp/ce_integral_runner/scripts/test-docking-dom-lifecycle-integrity.mjs",
+      "line": 21,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.032622,
+      "error": null
+    },
+    {
+      "name": "cierre nativo permitido solicita devolución exactamente una vez antes del cierre",
+      "file": "/tmp/ce_integral_runner/scripts/test-docking-dom-lifecycle-integrity.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.389063,
+      "error": null
+    },
+    {
+      "name": "un veto de cierre mantiene la ventana y el destino",
+      "file": "/tmp/ce_integral_runner/scripts/test-docking-dom-lifecycle-integrity.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.203733,
+      "error": null
+    },
+    {
+      "name": "resolver el target tras el parche mantiene identidad física y evita callbacks tras desmontar",
+      "file": "/tmp/ce_integral_runner/scripts/test-docking-dom-lifecycle-integrity.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.96882,
+      "error": null
+    }
+  ]
+}

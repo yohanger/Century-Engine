@@ -1,0 +1,73 @@
+{
+  "node": "v26.13.1",
+  "platform": "win32",
+  "sourceSha256": "4ad965afb370efbc21d5b90218471353c62a72db892b3b36c06b3d1fc665b6d8",
+  "sourceFiles": 1750,
+  "profile": "generic-gameplay-framework",
+  "startedAt": "2026-12-01T20:06:20.813Z",
+  "selection": [
+    "generic-gameplay-electron"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-generic-gameplay-electron.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 64,
+            "failed": 0,
+            "blocked": 0,
+            "environment": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "timeout": 0
+          },
+          "fixtureReports": [
+            "generic-gameplay-electron\\1-test-generic-gameplay-electron\\fixtures\\generic-gameplay-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 64,
+        "failed": 0,
+        "blocked": 0,
+        "environment": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "timeout": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "generic-gameplay-electron",
+      "objective": "Play y Runtime del paquete con nodos, InputMap, guardado y rollback",
+      "backend": null,
+      "durationMs": 41919
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-01T20:07:02.743Z",
+  "status": "PASS",
+  "sourceDifferences": []
+}

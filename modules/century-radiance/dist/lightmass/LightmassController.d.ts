@@ -1,0 +1,70 @@
+import type { SceneRegistry } from '../scene/SceneRegistry.js';
+import type { LightRegistry } from '../lighting/LightRegistry.js';
+import type { TransferDiagnosticOptions, TransferDiagnosticResult } from '../api/RadianceOptions.js';
+import { type BakeSettings, type BakeRequest, type BakeResult, type SurfaceSample, type BakeTarget } from './Types.js';
+export type BakeOptions = Pick<TransferDiagnosticOptions, 'signal' | 'timeoutMs' | 'onProgress'>;
+type BakeWorker = (request: BakeRequest, options: BakeOptions) => Promise<TransferDiagnosticResult>;
+export declare class LightmassController {
+    private readonly scene;
+    private readonly lights;
+    private readonly worker;
+    private readonly blocked;
+    private job;
+    private result;
+    private status;
+    private progress;
+    private builds;
+    private published;
+    private discarded;
+    private resultBytes;
+    private snapshotBytes;
+    private snapshotMs;
+    private workerWallMs;
+    private publicationMs;
+    private totalMs;
+    private lastError;
+    private disposed;
+    constructor(scene: SceneRegistry, lights: LightRegistry, worker: BakeWorker, blocked?: () => boolean);
+    private usable;
+    private current;
+    build(input: BakeSettings, options?: BakeOptions, targets?: readonly BakeTarget[]): Promise<BakeResult>;
+    cancel(): void;
+    getResult(): BakeResult | null;
+    getPreviewSamples(limit?: number): SurfaceSample[];
+    diagnostics(): {
+        state: "idle" | "building" | "complete" | "cancelled" | "failed";
+        progress: number;
+        builds: number;
+        published: number;
+        discarded: number;
+        valid: boolean;
+        result: {
+            sceneRevision: number;
+            lightRevision: number;
+            settings: BakeSettings;
+            samples: number;
+            stats: {
+                rays: number;
+                hits: number;
+                occluded: number;
+                lightTests: number;
+                trajectories: number;
+                surfaceTriangles: number;
+                importanceSamples: number;
+                prepareMs: number;
+                transportMs: number;
+            };
+            encodedBytes: number;
+        } | null;
+        snapshotBytes: number;
+        snapshotMs: number;
+        workerWallMs: number;
+        publicationMs: number;
+        totalMs: number;
+        lastError: string | null;
+    };
+    reset(): void;
+    dispose(): void;
+}
+export {};
+//# sourceMappingURL=LightmassController.d.ts.map

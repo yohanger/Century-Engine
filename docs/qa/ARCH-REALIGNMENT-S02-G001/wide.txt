@@ -1,0 +1,3120 @@
+TAP version 13
+# Subtest: G004-01 · cámara activa invisible de GameManager sirve como fuente base al exportar
+ok 1 - G004-01 · cámara activa invisible de GameManager sirve como fuente base al exportar
+  ---
+  duration_ms: 2.079872
+  type: 'test'
+  ...
+# Subtest: G004-02 · cámara inactiva aunque visible no se cuenta como cámara base
+ok 2 - G004-02 · cámara inactiva aunque visible no se cuenta como cámara base
+  ---
+  duration_ms: 0.453019
+  type: 'test'
+  ...
+# Subtest: G004-03 · padre inactivo también invalida la cámara seleccionada
+ok 3 - G004-03 · padre inactivo también invalida la cámara seleccionada
+  ---
+  duration_ms: 0.164343
+  type: 'test'
+  ...
+# Subtest: G004-04 · sin cámara base, el aviso permite adquisición posterior por evento/script/Timeline
+ok 4 - G004-04 · sin cámara base, el aviso permite adquisición posterior por evento/script/Timeline
+  ---
+  duration_ms: 0.221307
+  type: 'test'
+  ...
+# Subtest: G004-05 · no se diagnostica la escena activa del Editor como si fuera la inicial exportada
+ok 5 - G004-05 · no se diagnostica la escena activa del Editor como si fuera la inicial exportada
+  ---
+  duration_ms: 0.145555
+  type: 'test'
+  ...
+# Subtest: G004-06 · el runtime exportado instancia PlayMode y no una segunda autoridad de cámaras
+ok 6 - G004-06 · el runtime exportado instancia PlayMode y no una segunda autoridad de cámaras
+  ---
+  duration_ms: 0.308366
+  type: 'test'
+  ...
+# Subtest: G004-07 · el paquete real conserva los ID Camera3D, nodos inactivos, recursos y pistas
+not ok 7 - G004-07 · el paquete real conserva los ID Camera3D, nodos inactivos, recursos y pistas
+  ---
+  duration_ms: 1.900197
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-camera-orchestration-s15-g004.mjs:67:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find package 'jszip' imported from /tmp/ce02/src/engine/runtime/package/format.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+    packageResolve (node:internal/modules/esm/resolve:768:81)
+    moduleResolve (node:internal/modules/esm/resolve:854:18)
+    defaultResolve (node:internal/modules/esm/resolve:984:11)
+    ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:643:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:344:14)
+  ...
+# Subtest: G004-08 · cambio de orden de Build mantiene identidad de la escena con GameManager
+not ok 8 - G004-08 · cambio de orden de Build mantiene identidad de la escena con GameManager
+  ---
+  duration_ms: 0.530023
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-camera-orchestration-s15-g004.mjs:99:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find package 'jszip' imported from /tmp/ce02/src/engine/runtime/package/format.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+    packageResolve (node:internal/modules/esm/resolve:768:81)
+    moduleResolve (node:internal/modules/esm/resolve:854:18)
+    defaultResolve (node:internal/modules/esm/resolve:984:11)
+    ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:643:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:344:14)
+  ...
+# Subtest: G004-09 · el host real hidrata la escena inicial y cambia sin perder referencias de cámara
+not ok 9 - G004-09 · el host real hidrata la escena inicial y cambia sin perder referencias de cámara
+  ---
+  duration_ms: 11.563741
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-camera-orchestration-s15-g004.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find package '@vue/reactivity' imported from /tmp/ce02/src/engine/runtime/package/host.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+    packageResolve (node:internal/modules/esm/resolve:768:81)
+    moduleResolve (node:internal/modules/esm/resolve:854:18)
+    defaultResolve (node:internal/modules/esm/resolve:984:11)
+    ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    ModuleJob._link (node:internal/modules/esm/module_job:137:49)
+  ...
+# Subtest: RI2-01 · Inspector reutiliza el editor real de materiales por ID
+ok 10 - RI2-01 · Inspector reutiliza el editor real de materiales por ID
+  ---
+  duration_ms: 0.95476
+  type: 'test'
+  ...
+# Subtest: RI2-02 · Inspector reutiliza el editor real de GameManager por ID
+ok 11 - RI2-02 · Inspector reutiliza el editor real de GameManager por ID
+  ---
+  duration_ms: 0.130162
+  type: 'test'
+  ...
+# Subtest: RI2-03 · ambos usan formularios embebidos, sin AppWindow ni ventanas en App
+ok 12 - RI2-03 · ambos usan formularios embebidos, sin AppWindow ni ventanas en App
+  ---
+  duration_ms: 0.362546
+  type: 'test'
+  ...
+# Subtest: RI2-04 · no se crean IDs alternativos ni estado modal de recursos
+ok 13 - RI2-04 · no se crean IDs alternativos ni estado modal de recursos
+  ---
+  duration_ms: 0.183
+  type: 'test'
+  ...
+# Subtest: RI2-05 · entrar desde material compartido lleva al Inspector y conserva el ID
+not ok 14 - RI2-05 · entrar desde material compartido lleva al Inspector y conserva el ID
+  ---
+  duration_ms: 1.243267
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-resource-inspector-g002.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /openMaterialEditor\(resource\.id\)/. Input:
+    
+    '<script setup>\n' +
+      '// Inspector estilo recurso: el objeto referencia un material; no duplica las propiedades compartidas.\n' +
+      "import { computed, nextTick, ref, watch } from 'vue'\n" +
+      "import { store, updateObject, createMaterial, assignMaterial, makeMaterialLocal, updateMaterial, openShaderEditor, openMaterialEditor, commit, assetUrl } from '../core/store.js'\n" +
+      "import { effectiveMaterialObject } from '../engine/runtime/render/material-resource.js'\n" +
+      "import { normalizedRunoff } from '../engine/runtime/render/material-resource.js'\n" +
+      "import { allEntries } from '../core/project.js'\n" +
+      "import { MODEL_MAPS } from '../engine/runtime/render/native-maps.js'\n" +
+      "import { inheritedModelMap } from '../engine/runtime/render/model-material.js'\n" +
+      "import { PHYSICAL_DEFAULTS } from '../engine/runtime/render/pbr.js'\n" +
+      "import MaterialShader from './MaterialShader.vue'\n" +
+      "import MaterialSurfaceDetail from './MaterialSurfaceDetail.vue'\n" +
+      "import NumberField from './NumberField.vue'\n" +
+      "import PropertyKey from './PropertyKey.vue'\n" +
+      "import Icon from './Icon.vue'\n" +
+      "import ResourceDropSlot from './ResourceDropSlot.vue'\n" +
+      '\n' +
+      "const props = defineProps({ obj: { type: Object, default: () => ({}) }, resourceId: { type: String, default: '' }, primitiveLayout: { type: Boolean, default: false }, slotEdit: { type: Function, default: null }, slotChoose: { type: Function, default: null }, slotOriginal: { type: Boolean, default: false }, slotName: { type: String, default: '' }, slotUv: { type: Boolean, default: true }, slotImported: { type: Object, default: null }, slotRestore: { type: Function, default: null }, keyable: { type: Function, default: null }, keyMarked: { type: Function, default: null } })\n" +
+      'const nodeMaterial = computed(() => !props.resourceId && !props.slotEdit)\n' +
+      "const emit = defineEmits(['insert-key'])\n" +
+      'const keyId = key => `${props.obj?.type}.${key}`\n' +
+      "const canKey = key => !props.resourceId && ['primitive','mesh'].includes(props.obj?.type) && props.keyable?.(keyId(key)) === true\n" +
+      'const marked = key => props.keyMarked?.(keyId(key)) === true\n' +
+      'const host = computed(() => props.resourceId ? { materialId: props.resourceId, mat: {} } : props.obj)\n' +
+      'const materials = computed(() => store.project?.materials || [])\n' +
+      'const resource = computed(() => materials.value.find((m) => m.id === host.value.materialId) || null)\n' +
+      'const effective = computed(() => effectiveMaterialObject(host.value, materials.value))\n' +
+      'const shared = computed(() => !!resource.value)\n' +
+      "const textures = computed(() => allEntries(store.project).filter(a => a.kind === 'texture'))\n" +
+      "function setMap(key, id) { set({ mat: { maps: { ...(effective.value.mat?.maps || {}), [key]: id } } }, 'Asignar textura') }\n" +
+      'const fields = [\n' +
+      "  { key: 'clearcoat', label: 'Barniz', min: 0, max: 1, step: 0.01 },\n" +
+      "  { key: 'clearcoatRoughness', label: 'Rugosidad barniz', min: 0, max: 1, step: 0.01 },\n" +
+      "  { key: 'transmission', label: 'Transmisión', min: 0, max: 1, step: 0.01 },\n" +
+      "  { key: 'ior', label: 'Índice de refracción', min: 1, max: 2.333, step: 0.01 },\n" +
+      "  { key: 'thickness', label: 'Espesor', min: 0, max: 100, step: 0.01 },\n" +
+      "  { key: 'sheen', label: 'Sheen', min: 0, max: 1, step: 0.01 },\n" +
+      "  { key: 'sheenRoughness', label: 'Rugosidad tela', min: 0, max: 1, step: 0.01 },\n" +
+      "  { key: 'iridescence', label: 'Iridiscencia', min: 0, max: 1, step: 0.01 },\n" +
+      "  { key: 'iridescenceIOR', label: 'IOR iridiscencia', min: 1, max: 2.333, step: 0.01 },\n" +
+      "  { key: 'anisotropy', label: 'Anisotropía', min: 0, max: 1, step: 0.01 },\n" +
+      ']\n' +
+      'const runoff = computed(() => normalizedRunoff(effective.value?.mat?.runoff))\n' +
+      'function setRunoff(key, value, save=false) {\n' +
+      "  set({ mat: { runoff: { ...runoff.value, [key]: value } } }, 'Escurrimiento superficial', save)\n" +
+      '}\n' +
+      'const physical = computed(() => ({ ...PHYSICAL_DEFAULTS, ...(effective.value?.mat?.physical || {}) }))\n' +
+      "const title = computed(() => resource.value?.name || (props.slotOriginal ? 'Material original' : effective.value.mat?.shader === 'builtin:blockout' ? 'Blockout (local)' : 'Material local'))\n" +
+      'const doc = computed(() => store.project?.shaders?.find((s) => s.id === effective.value.mat?.shader))\n' +
+      "function set(patch, label='Editar material', save=true) {\n" +
+      '  if (shared.value) updateMaterial(resource.value.id, patch, { commit: save })\n' +
+      '  else if (props.slotEdit) props.slotEdit(patch, label, save)\n' +
+      '  else if (!props.resourceId) updateObject(props.obj.id, patch, { label, commit: save })\n' +
+      '}\n' +
+      'function setField(key, value, save=false) { set({ [key]: value }, `Editar ${key}`, save) }\n' +
+      'function setPhysical(key, value, save=false) {\n' +
+      '  set({ mat: { physical: { [key]: value } } }, `Editar ${key}`, save)\n' +
+      '}\n' +
+      'function create() {\n' +
+      "  const m = createMaterial(effective.value, 'Assets/Materials', props.obj.type === 'primitive' && effective.value.mat?.shader === 'builtin:blockout' ? 'Blockout.material' : 'Material.material')\n" +
+      '  choose(m.id)\n' +
+      '}\n' +
+      'function choose(id) { if (props.slotChoose) return props.slotChoose(id); if (!id) makeMaterialLocal(props.obj.id); else assignMaterial(props.obj.id, id) }\n' +
+      "const panel = ref(null), materialSelect = ref(null), texturePreview = ref('')\n" +
+      'const importedMap = key => inheritedModelMap(props.slotOriginal ? { ...effective.value, inheritImportedMaps: true } : effective.value, props.slotImported, key)\n' +
+      "const mapValue = key => effective.value.mat?.maps?.[key] || (importedMap(key) ? '__imported__' : '')\n" +
+      "const compactMapLabels = { albedo:'Albedo', normal:'Normal', roughness:'Rugosidad', metallic:'Metálico', ao:'Oclusión ambiental', emission:'Emisión' }\n" +
+      "const sphereStyle = computed(() => ({ '--material-color': effective.value.color || '#9aa4b5',\n" +
+      "  '--material-shine': 0.2 + (1 - (effective.value.roughness ?? 0.8)) * 0.6,\n" +
+      "  '--material-opacity': effective.value.opacity ?? 1,\n" +
+      "  '--material-metal': 0.2 + (effective.value.metallic ?? 0) * 0.4 }))\n" +
+      "watch([() => props.slotEdit || nodeMaterial.value ? effective.value.mat?.maps?.albedo : '', () => store.project?.id, () => props.slotEdit ? importedMap('albedo')?.image?.src : ''], async ([id, projectId, importedUrl], _, onCleanup) => {\n" +
+      '  let valid = true\n' +
+      '  onCleanup(() => { valid = false })\n' +
+      "  texturePreview.value = ''\n" +
+      "  if (!id || !projectId) { if (typeof importedUrl === 'string') texturePreview.value = importedUrl; return }\n" +
+      "  try { const url = await assetUrl(id, projectId); if (valid) texturePreview.value = url || '' } catch { /* La esfera conserva el color si no se puede leer la imagen. */ }\n" +
+      '}, { immediate: true })\n' +
+      "const materialChoice = computed(() => props.slotOriginal ? '__original__' : resource.value?.id || '')\n" +
+      "function selectMaterial(value) { if (value === '__original__') props.slotRestore?.(); else choose(value) }\n" +
+      'async function focusMaterial() {\n' +
+      '  if (props.slotEdit && panel.value) panel.value.open = true\n' +
+      '  await nextTick()\n' +
+      '  materialSelect.value?.focus()\n' +
+      '  try { materialSelect.value?.showPicker?.() } catch { /* El selector sigue disponible mediante teclado. */ }\n' +
+      '}\n' +
+      'function openSlotMenu(event) {\n' +
+      '  const button = event.currentTarget\n' +
+      '  const r = button.getBoundingClientRect()\n' +
+      '  store.menu = { x:r.left, y:r.bottom+2, returnFocus:button, items:[\n' +
+      "    { label:'Asignar material…', icon:'sphere', run:focusMaterial },\n" +
+      "    { label:'Hacer local', icon:'copy', disabled:!props.slotOriginal && !shared.value, run:() => choose('') },\n" +
+      "    { label:'Guardar como recurso…', icon:'save', run:create },\n" +
+      "    { label:'Editar recurso…', icon:'sliders', disabled:!shared.value, run:() => { if (resource.value) openMaterialEditor(resource.value.id) } },\n" +
+      '    ...(props.slotEdit ? [{ sep:true },\n' +
+      "      { label:'Restaurar original', icon:'refresh', disabled:props.slotOriginal, run:() => props.slotRestore?.() }] : []),\n" +
+      '  ] }\n' +
+      '}\n' +
+      '\n' +
+      '</script>\n' +
+      '\n' +
+      '<template>\n' +
+      `  <component :is="slotEdit ? 'details' : 'div'" ref="panel" :open="slotEdit ? true : undefined" class="mr" :class="{ 'mr-primitive': primitiveLayout, 'mr-model': slotEdit, 'mr-node': nodeMaterial }" data-testid="material-resource-panel">\n` +
+      `    <component :is="slotEdit ? 'summary' : 'div'" v-if="slotEdit || nodeMaterial" :class="slotEdit ? 'mr-slot-heading' : 'mr-node-heading'" :data-testid="slotEdit ? 'model-material-heading' : 'node-material-heading'">\n` +
+      '      <Icon v-if="slotEdit" name="chevron-right" :size="12" class="mr-slot-chevron" />\n' +
+      '      <span class="mr-sphere-stage" data-tooltip="Miniatura aproximada del material">\n' +
+      '        <span class="mr-sphere" :style="sphereStyle"><img v-if="texturePreview" :src="texturePreview" alt="" draggable="false" /></span>\n' +
+      '      </span>\n' +
+      '      <span class="mr-identity"><b :title="slotEdit ? slotName : title">{{ slotEdit ? slotName : title }}</b><small v-if="slotEdit || shared" :title="shared ? `${resource.name} · Los cambios afectan a todos sus usuarios` : \'\'">{{ shared ? \'Compartido\' : slotOriginal ? \'Importado\' : \'Local\' }}</small></span>\n' +
+      '      <Icon v-if="slotEdit && !slotUv" name="help" :size="13" data-tooltip="Este slot no tiene coordenadas UV" />\n' +
+      `      <button type="button" class="mr-more" :data-testid="slotEdit ? 'model-material-menu' : 'node-material-menu'" aria-label="Acciones del material" aria-haspopup="menu" data-tooltip="Acciones del material" @click.stop.prevent="openSlotMenu"><Icon name="more" :size="16" /></button>\n` +
+      '    </component>\n' +
+      '    <div v-if="slotEdit" class="field mr-slot-picker"><label>Material</label>\n' +
+      `      <ResourceDropSlot :kinds="['material']" :accepted-ids="materials.map(m => m.id)" @assign="choose">\n` +
+      '        <select ref="materialSelect" aria-label="Material del slot" :value="materialChoice" @change="selectMaterial($event.target.value)">\n' +
+      '          <option value="__original__">{{ slotName }}</option><option value="">Local</option>\n' +
+      '          <option v-for="m in materials" :key="m.id" :value="m.id">{{ m.name }}</option>\n' +
+      '        </select>\n' +
+      '      </ResourceDropSlot>\n' +
+      '    </div>\n' +
+      '    <div v-if="!slotEdit && !nodeMaterial" class="mr-resource">\n' +
+      `      <div class="mr-preview" :style="{ background: effective.color || '#9aa4b5' }" aria-hidden="true"></div>\n` +
+      `      <div class="mr-identity"><b>{{ title }}</b><small>{{ shared ? 'Recurso compartido · Assets/Materials' : slotOriginal ? 'Material importado' : 'Material local' }}</small></div>\n` +
+      '    </div>\n' +
+      '    <div v-i'... 10538 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <script setup>
+    // Inspector estilo recurso: el objeto referencia un material; no duplica las propiedades compartidas.
+    import { computed, nextTick, ref, watch } from 'vue'
+    import { store, updateObject, createMaterial, assignMaterial, makeMaterialLocal, updateMaterial, openShaderEditor, openMaterialEditor, commit, assetUrl } from '../core/store.js'
+    import { effectiveMaterialObject } from '../engine/runtime/render/material-resource.js'
+    import { normalizedRunoff } from '../engine/runtime/render/material-resource.js'
+    import { allEntries } from '../core/project.js'
+    import { MODEL_MAPS } from '../engine/runtime/render/native-maps.js'
+    import { inheritedModelMap } from '../engine/runtime/render/model-material.js'
+    import { PHYSICAL_DEFAULTS } from '../engine/runtime/render/pbr.js'
+    import MaterialShader from './MaterialShader.vue'
+    import MaterialSurfaceDetail from './MaterialSurfaceDetail.vue'
+    import NumberField from './NumberField.vue'
+    import PropertyKey from './PropertyKey.vue'
+    import Icon from './Icon.vue'
+    import ResourceDropSlot from './ResourceDropSlot.vue'
+    
+    const props = defineProps({ obj: { type: Object, default: () => ({}) }, resourceId: { type: String, default: '' }, primitiveLayout: { type: Boolean, default: false }, slotEdit: { type: Function, default: null }, slotChoose: { type: Function, default: null }, slotOriginal: { type: Boolean, default: false }, slotName: { type: String, default: '' }, slotUv: { type: Boolean, default: true }, slotImported: { type: Object, default: null }, slotRestore: { type: Function, default: null }, keyable: { type: Function, default: null }, keyMarked: { type: Function, default: null } })
+    const nodeMaterial = computed(() => !props.resourceId && !props.slotEdit)
+    const emit = defineEmits(['insert-key'])
+    const keyId = key => `${props.obj?.type}.${key}`
+    const canKey = key => !props.resourceId && ['primitive','mesh'].includes(props.obj?.type) && props.keyable?.(keyId(key)) === true
+    const marked = key => props.keyMarked?.(keyId(key)) === true
+    const host = computed(() => props.resourceId ? { materialId: props.resourceId, mat: {} } : props.obj)
+    const materials = computed(() => store.project?.materials || [])
+    const resource = computed(() => materials.value.find((m) => m.id === host.value.materialId) || null)
+    const effective = computed(() => effectiveMaterialObject(host.value, materials.value))
+    const shared = computed(() => !!resource.value)
+    const textures = computed(() => allEntries(store.project).filter(a => a.kind === 'texture'))
+    function setMap(key, id) { set({ mat: { maps: { ...(effective.value.mat?.maps || {}), [key]: id } } }, 'Asignar textura') }
+    const fields = [
+      { key: 'clearcoat', label: 'Barniz', min: 0, max: 1, step: 0.01 },
+      { key: 'clearcoatRoughness', label: 'Rugosidad barniz', min: 0, max: 1, step: 0.01 },
+      { key: 'transmission', label: 'Transmisión', min: 0, max: 1, step: 0.01 },
+      { key: 'ior', label: 'Índice de refracción', min: 1, max: 2.333, step: 0.01 },
+      { key: 'thickness', label: 'Espesor', min: 0, max: 100, step: 0.01 },
+      { key: 'sheen', label: 'Sheen', min: 0, max: 1, step: 0.01 },
+      { key: 'sheenRoughness', label: 'Rugosidad tela', min: 0, max: 1, step: 0.01 },
+      { key: 'iridescence', label: 'Iridiscencia', min: 0, max: 1, step: 0.01 },
+      { key: 'iridescenceIOR', label: 'IOR iridiscencia', min: 1, max: 2.333, step: 0.01 },
+      { key: 'anisotropy', label: 'Anisotropía', min: 0, max: 1, step: 0.01 },
+    ]
+    const runoff = computed(() => normalizedRunoff(effective.value?.mat?.runoff))
+    function setRunoff(key, value, save=false) {
+      set({ mat: { runoff: { ...runoff.value, [key]: value } } }, 'Escurrimiento superficial', save)
+    }
+    const physical = computed(() => ({ ...PHYSICAL_DEFAULTS, ...(effective.value?.mat?.physical || {}) }))
+    const title = computed(() => resource.value?.name || (props.slotOriginal ? 'Material original' : effective.value.mat?.shader === 'builtin:blockout' ? 'Blockout (local)' : 'Material local'))
+    const doc = computed(() => store.project?.shaders?.find((s) => s.id === effective.value.mat?.shader))
+    function set(patch, label='Editar material', save=true) {
+      if (shared.value) updateMaterial(resource.value.id, patch, { commit: save })
+      else if (props.slotEdit) props.slotEdit(patch, label, save)
+      else if (!props.resourceId) updateObject(props.obj.id, patch, { label, commit: save })
+    }
+    function setField(key, value, save=false) { set({ [key]: value }, `Editar ${key}`, save) }
+    function setPhysical(key, value, save=false) {
+      set({ mat: { physical: { [key]: value } } }, `Editar ${key}`, save)
+    }
+    function create() {
+      const m = createMaterial(effective.value, 'Assets/Materials', props.obj.type === 'primitive' && effective.value.mat?.shader === 'builtin:blockout' ? 'Blockout.material' : 'Material.material')
+      choose(m.id)
+    }
+    function choose(id) { if (props.slotChoose) return props.slotChoose(id); if (!id) makeMaterialLocal(props.obj.id); else assignMaterial(props.obj.id, id) }
+    const panel = ref(null), materialSelect = ref(null), texturePreview = ref('')
+    const importedMap = key => inheritedModelMap(props.slotOriginal ? { ...effective.value, inheritImportedMaps: true } : effective.value, props.slotImported, key)
+    const mapValue = key => effective.value.mat?.maps?.[key] || (importedMap(key) ? '__imported__' : '')
+    const compactMapLabels = { albedo:'Albedo', normal:'Normal', roughness:'Rugosidad', metallic:'Metálico', ao:'Oclusión ambiental', emission:'Emisión' }
+    const sphereStyle = computed(() => ({ '--material-color': effective.value.color || '#9aa4b5',
+      '--material-shine': 0.2 + (1 - (effective.value.roughness ?? 0.8)) * 0.6,
+      '--material-opacity': effective.value.opacity ?? 1,
+      '--material-metal': 0.2 + (effective.value.metallic ?? 0) * 0.4 }))
+    watch([() => props.slotEdit || nodeMaterial.value ? effective.value.mat?.maps?.albedo : '', () => store.project?.id, () => props.slotEdit ? importedMap('albedo')?.image?.src : ''], async ([id, projectId, importedUrl], _, onCleanup) => {
+      let valid = true
+      onCleanup(() => { valid = false })
+      texturePreview.value = ''
+      if (!id || !projectId) { if (typeof importedUrl === 'string') texturePreview.value = importedUrl; return }
+      try { const url = await assetUrl(id, projectId); if (valid) texturePreview.value = url || '' } catch { /* La esfera conserva el color si no se puede leer la imagen. */ }
+    }, { immediate: true })
+    const materialChoice = computed(() => props.slotOriginal ? '__original__' : resource.value?.id || '')
+    function selectMaterial(value) { if (value === '__original__') props.slotRestore?.(); else choose(value) }
+    async function focusMaterial() {
+      if (props.slotEdit && panel.value) panel.value.open = true
+      await nextTick()
+      materialSelect.value?.focus()
+      try { materialSelect.value?.showPicker?.() } catch { /* El selector sigue disponible mediante teclado. */ }
+    }
+    function openSlotMenu(event) {
+      const button = event.currentTarget
+      const r = button.getBoundingClientRect()
+      store.menu = { x:r.left, y:r.bottom+2, returnFocus:button, items:[
+        { label:'Asignar material…', icon:'sphere', run:focusMaterial },
+        { label:'Hacer local', icon:'copy', disabled:!props.slotOriginal && !shared.value, run:() => choose('') },
+        { label:'Guardar como recurso…', icon:'save', run:create },
+        { label:'Editar recurso…', icon:'sliders', disabled:!shared.value, run:() => { if (resource.value) openMaterialEditor(resource.value.id) } },
+        ...(props.slotEdit ? [{ sep:true },
+          { label:'Restaurar original', icon:'refresh', disabled:props.slotOriginal, run:() => props.slotRestore?.() }] : []),
+      ] }
+    }
+    
+    </script>
+    
+    <template>
+      <component :is="slotEdit ? 'details' : 'div'" ref="panel" :open="slotEdit ? true : undefined" class="mr" :class="{ 'mr-primitive': primitiveLayout, 'mr-model': slotEdit, 'mr-node': nodeMaterial }" data-testid="material-resource-panel">
+        <component :is="slotEdit ? 'summary' : 'div'" v-if="slotEdit || nodeMaterial" :class="slotEdit ? 'mr-slot-heading' : 'mr-node-heading'" :data-testid="slotEdit ? 'model-material-heading' : 'node-material-heading'">
+          <Icon v-if="slotEdit" name="chevron-right" :size="12" class="mr-slot-chevron" />
+          <span class="mr-sphere-stage" data-tooltip="Miniatura aproximada del material">
+            <span class="mr-sphere" :style="sphereStyle"><img v-if="texturePreview" :src="texturePreview" alt="" draggable="false" /></span>
+          </span>
+          <span class="mr-identity"><b :title="slotEdit ? slotName : title">{{ slotEdit ? slotName : title }}</b><small v-if="slotEdit || shared" :title="shared ? `${resource.name} · Los cambios afectan a todos sus usuarios` : ''">{{ shared ? 'Compartido' : slotOriginal ? 'Importado' : 'Local' }}</small></span>
+          <Icon v-if="slotEdit && !slotUv" name="help" :size="13" data-tooltip="Este slot no tiene coordenadas UV" />
+          <button type="button" class="mr-more" :data-testid="slotEdit ? 'model-material-menu' : 'node-material-menu'" aria-label="Acciones del material" aria-haspopup="menu" data-tooltip="Acciones del material" @click.stop.prevent="openSlotMenu"><Icon name="more" :size="16" /></button>
+        </component>
+        <div v-if="slotEdit" class="field mr-slot-picker"><label>Material</label>
+          <ResourceDropSlot :kinds="['material']" :accepted-ids="materials.map(m => m.id)" @assign="choose">
+            <select ref="materialSelect" aria-label="Material del slot" :value="materialChoice" @change="selectMaterial($event.target.value)">
+              <option value="__original__">{{ slotName }}</option><option value="">Local</option>
+              <option v-for="m in materials" :key="m.id" :value="m.id">{{ m.name }}</option>
+            </select>
+          </ResourceDropSlot>
+        </div>
+        <div v-if="!slotEdit && !nodeMaterial" class="mr-resource">
+          <div class="mr-preview" :style="{ background: effective.color || '#9aa4b5' }" aria-hidden="true"></div>
+          <div class="mr-identity"><b>{{ title }}</b><small>{{ shared ? 'Recurso compartido · Assets/Materials' : slotOriginal ? 'Material importado' : 'Material local' }}</small></div>
+        </div>
+        <div v-if="!resourceId && !slotEdit" class="field"><label>Recurso</label>
+          <ResourceDropSlot :kinds="['material']" :accepted-ids="materials.map(m => m.id)" @assign="choose">
+            <select ref="materialSelect" aria-label="Recurso de material" :value="resource?.id || ''" @change="choose($event.target.value)">
+              <option value="">{{ slotOriginal ? 'Original' : 'Local (sin recurso)' }}</option>
+              <option v-for="m in materials" :key="m.id" :value="m.id">{{ m.name }}</option>
+            </select>
+          </ResourceDropSlot>
+        </div>
+        <p v-if="shared && !slotEdit && !nodeMaterial" class="hint">Los cambios en este recurso se aplican a todos los nodos que lo comparten.</p>
+        <component :is="slotEdit ? 'div' : 'details'" class="mr-group mr-properties" :open="slotEdit ? undefined : true"><summary v-if="!slotEdit">Propiedades del material</summary>
+          <div class="field"><label>Albedo</label><ColorInput :value="effective.color" @input="setField('color',$event.target.value)" @change="commit('Color de material')" /><PropertyKey v-if="canKey('color')" label="Albedo" :available="true" :marked="marked('color')" @insert="emit('insert-key', keyId('color'))" /></div>
+          <div v-for="f in [{key:'roughness',label:'Rugosidad'},{key:'metallic',label:'Metálico'},{key:'opacity',label:'Opacidad'}]" :key="f.key" class="field">
+            <label>{{ f.label }}</label>
+            <NumberField :model-value="effective[f.key] ?? 1" :min="f.key === 'opacity' ? 0.05 : 0" :max="1" :step="0.01" @update:model-value="setField(f.key,$event)" @commit="commit('Propiedades del material')" />
+            <PropertyKey v-if="canKey(f.key)" :label="f.label" :available="true" :marked="marked(f.key)" @insert="emit('insert-key', keyId(f.key))" />
+          </div>
+        </component>
+        <details v-if="slotEdit || resourceId || effective.mat?.maps" class="mr-group" open><summary>{{ slotEdit ? 'Texturas' : 'Texturas UV' }}</summary>
+          <div v-for="map in MODEL_MAPS" :key="map.key" class="field"><label :title="map.label">{{ slotEdit ? compactMapLabels[map.key] : map.label }}</label>
+            <ResourceDropSlot :kinds="['texture']" :accepted-ids="textures.map(t => t.id)" @assign="setMap(map.key,$event)">
+              <select :aria-label="map.label" :value="slotEdit ? mapValue(map.key) : effective.mat?.maps?.[map.key] || ''" @change="setMap(map.key,$event.target.value)">
+                <option v-if="slotEdit && importedMap(map.key)" value="__imported__" disabled>Importada</option>
+                <option value="">{{ slotEdit ? 'Vacío' : 'Sin textura' }}</option><option v-for="t in textures" :key="t.id" :value="t.id">{{ t.name }}</option>
+              </select>
+            </ResourceDropSlot>
+          </div>
+        </details>
+        <details v-if="!slotEdit" class="mr-group" open><summary>Detalle de superficie</summary>
+          <MaterialSurfaceDetail :obj="effective" :edit="set" />
+        </details>
+        <details v-if="!slotEdit" class="mr-group"><summary>Escurrimiento de lluvia (agua física)</summary>
+          <p class="hint">Solo superficies estáticas sobre regiones físicas. No habilita lluvia en proyectos anteriores.</p>
+          <div class="field"><label>Participa</label><input type="checkbox" :checked="runoff.enabled" @change="setRunoff('enabled',$event.target.checked,true)" /></div>
+          <div class="field"><label>Retención (mm)</label><NumberField :model-value="runoff.retentionMm" :min="0" :max="1000" :step="1" @update:model-value="setRunoff('retentionMm',$event)" @commit="commit('Retención de lluvia')" /></div>
+          <div class="field"><label>Escurrimiento (m/s)</label><NumberField :model-value="runoff.runoffMps" :min="0" :max="20" :step="0.05" @update:model-value="setRunoff('runoffMps',$event)" @commit="commit('Velocidad de escurrimiento')" /></div>
+        </details>
+        <details class="mr-group"><summary>{{ slotEdit ? 'Propiedades avanzadas' : 'Propiedades físicas avanzadas' }}</summary>
+          <div class="field" v-for="f in fields" :key="f.key"><label>{{ f.label }}</label>
+            <NumberField :model-value="physical[f.key]" :min="f.min" :max="f.max" :step="f.step" @update:model-value="setPhysical(f.key,$event)" @commit="commit('Material físico')" />
+          </div>
+          <div class="field"><label>Color tela</label><ColorInput :value="physical.sheenColor" @input="setPhysical('sheenColor',$event.target.value)" @change="commit('Material físico')" /></div>
+        </details>
+        <details v-if="!slotEdit" class="mr-group"><summary>Shader personalizado</summary>
+          <MaterialShader :obj="effective" :edit="set" />
+          <button v-if="doc" class="mr-edit" type="button" @click="openShaderEditor(doc.id)">Abrir Shader Graph…</button>
+        </details>
+      </component>
+    </template>
+    
+    <style scoped>
+    .mr { display:flex; flex-direction:column; gap:10px; }
+    .mr-resource { display:flex; align-items:center; gap:10px; min-width:0; padding:8px; background:var(--g-850, #141414); border:1px solid var(--hair); border-radius:5px; }
+    .mr-preview { width:38px; height:38px; flex:none; border:1px solid #6667; border-radius:4px; }
+    .mr-identity { display:flex; flex-direction:column; min-width:0; gap:3px; }
+    .mr-identity b { font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .mr-identity small { font-size:10px; color:var(--text-3); }
+    .mr .field { display:flex; align-items:center; gap:8px; margin-top:7px; }
+    .mr .field label { flex:0 0 95px; font-size:11px; color:var(--text-2); }
+    .mr .field select,.mr .field :deep(input) { min-width:0; flex:1; }
+    .mr-group { border-top:1px solid var(--hair); padding-top:8px; }
+    .mr-group summary { cursor:pointer; font-size:12px; font-weight:600; }
+    .mr-group > :not(summary) { margin-top:6px; }
+    .mr-edit { margin-top:8px; }
+    /* S01: la variante solo afecta la presentación en el Inspector de primitivas. */
+    .mr.mr-primitive { gap: 8px; min-width: 0; }
+    .mr.mr-primitive .mr-resource { background: var(--g-700); border-color: var(--g-600); border-radius: 3px; padding: 8px; }
+    .mr.mr-primitive .mr-preview { width: 32px; height: 32px; }
+    .mr.mr-primitive .mr-identity { overflow: hidden; }
+    .mr.mr-primitive .mr-identity small { color: var(--text-2); line-height: 1.35; }
+    .mr.mr-primitive .mr-group { padding: 0; margin: 0; border: 1px solid var(--hair); border-radius: 3px; min-width: 0; }
+    .mr.mr-primitive .mr-group > summary { padding: 7px 9px; background: var(--g-700); color: var(--text); min-height: 27px; }
+    .mr.mr-primitive .mr-group[open] > summary { border-bottom: 1px solid var(--hair); }
+    .mr.mr-primitive .mr-group > :not(summary) { margin: 7px 9px; }
+    .mr.mr-primitive .mr-group summary:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: -2px; }
+    .mr.mr-primitive .mr-group summary:hover { background: var(--g-600); }
+    .mr.mr-primitive .mr-group .field { min-width: 0; }
+    .hint { color:var(--text-3); font-size:11px; line-height:1.5; margin:0; }
+    /* La variante de slots mantiene los controles del Inspector y un único encabezado. */
+    .mr.mr-model { display:block; min-width:0; margin:5px 0; border:1px solid var(--hair); border-radius:4px; overflow:hidden; }
+    .mr-model > :not(summary) { margin:0 8px 7px; }
+    .mr-model:not([open]) > :not(summary) { display:none; }
+    .mr-slot-heading { display:flex; align-items:center; gap:7px; min-width:0; padding:6px; cursor:pointer; list-style:none; }
+    .mr-slot-heading::-webkit-details-marker { display:none; }
+    .mr-slot-heading:hover { background:var(--g-700); }
+    .mr-model[open] .mr-slot-heading { border-bottom:1px solid var(--hair); }
+    .mr-model[open] .mr-slot-chevron { transform:rotate(90deg); }
+    .mr-slot-chevron { flex:none; color:var(--text-3); }
+    .mr-sphere-stage { width:42px; height:42px; flex:none; display:grid; place-items:center; background:var(--g-850,#171a20); border-radius:3px; }
+    .mr-sphere { position:relative; display:block; width:34px; height:34px; border-radius:50%; overflow:hidden; isolation:isolate; background:var(--material-color); opacity:var(--material-opacity); box-shadow:0 2px 3px #0008; }
+    .mr-sphere img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply; }
+    .mr-sphere::after { content:''; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 32% 24%,rgb(255 255 255 / var(--material-shine)),transparent 48%),radial-gradient(circle at 36% 32%,transparent 34%,rgb(0 0 0 / var(--material-metal)) 62%,#000d 100%); pointer-events:none; }
+    .mr-model .mr-identity { flex:1; gap:2px; }
+    .mr-model .mr-identity small { font-size:10px; color:var(--text-3); }
+    .mr-more { flex:none; display:grid; place-items:center; width:25px; height:25px; padding:0; background:transparent; border:1px solid transparent; color:var(--text-2); }
+    .mr-more:hover,.mr-more:focus-visible { background:var(--g-700); border-color:var(--hair); }
+    .mr-model .field { display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:6px; align-items:center; margin-top:5px; min-width:0; }
+    .mr-model .field > label { min-width:0; overflow-wrap:anywhere; }
+    .mr-model .field select { width:100%; min-width:0; }
+    .mr-model .mr-slot-picker { margin-top:7px; }
+    .mr-model .mr-properties { border:0; padding:0; }
+    .mr-model .mr-group:not(.mr-properties) { padding-top:6px; }
+    .mr-model .mr-group summary { font-size:11px; font-weight:600; }
+    .mr-model .mr-group > :not(summary) { margin-top:5px; }
+    .mr.mr-node { gap: 5px; }
+    .mr-node-heading { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 0 1px 3px; }
+    .mr-node-heading .mr-sphere-stage { width: 34px; height: 34px; background: transparent; }
+    .mr-node-heading .mr-sphere { width: 29px; height: 29px; }
+    .mr-node-heading .mr-identity { flex: 1; overflow: hidden; gap: 1px; }
+    .mr.mr-node .mr-group { border: 0; border-top: 1px solid var(--hair-soft); border-radius: 0; padding: 3px 0 0; margin: 0; min-width: 0; }
+    .mr.mr-node .mr-group > summary { padding: 5px 0; min-height: 23px; background: transparent; border: 0; font-size: 11px; }
+    .mr.mr-node .mr-group > :not(summary) { margin: 3px 0; }
+    .mr.mr-node .field { display: grid; grid-template-columns: minmax(0, var(--lf-property-label-width, 112px)) minmax(0, 1fr); gap: 5px; min-width: 0; }
+    .mr.mr-node .field:has(> .property-key) { grid-template-columns: minmax(0, var(--lf-property-label-width, 112px)) minmax(0, 1fr) 22px; }
+    .mr-node .field > label { overflow-wrap: anywhere; min-width: 0; }
+    @container insp (max-width: 260px) {
+      .mr.mr-node .field { grid-template-columns: minmax(0, 1fr); }
+      .mr.mr-node .field:has(> .property-key) { grid-template-columns: minmax(0, 1fr) 22px; }
+      .mr.mr-node .field:has(> .property-key) > label { grid-column: 1 / -1; }
+    }
+    </style>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce02/scripts/test-resource-inspector-g002.mjs:48:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI2-06 · abrir GameManager desde jerarquía conserva la referencia al recurso
+ok 15 - RI2-06 · abrir GameManager desde jerarquía conserva la referencia al recurso
+  ---
+  duration_ms: 0.180146
+  type: 'test'
+  ...
+# Subtest: RI2-07 · selección de Assets abre los tres recursos con un clic
+ok 16 - RI2-07 · selección de Assets abre los tres recursos con un clic
+  ---
+  duration_ms: 0.310959
+  type: 'test'
+  ...
+# Subtest: RI2-08 · doble clic y creación siguen el mismo punto de entrada de material
+ok 17 - RI2-08 · doble clic y creación siguen el mismo punto de entrada de material
+  ---
+  duration_ms: 0.259813
+  type: 'test'
+  ...
+# Subtest: RI2-09 · doble clic y creación siguen el mismo punto de entrada de GameManager
+ok 18 - RI2-09 · doble clic y creación siguen el mismo punto de entrada de GameManager
+  ---
+  duration_ms: 1.598961
+  type: 'test'
+  ...
+# Subtest: RI2-10 · nombre del material utiliza el renombrado original
+ok 19 - RI2-10 · nombre del material utiliza el renombrado original
+  ---
+  duration_ms: 0.554209
+  type: 'test'
+  ...
+# Subtest: RI2-11 · material compartido mantiene PBR, shader y sincronización de usuarios
+ok 20 - RI2-11 · material compartido mantiene PBR, shader y sincronización de usuarios
+  ---
+  duration_ms: 0.208568
+  type: 'test'
+  ...
+# Subtest: RI2-12 · el modelo de material compartido continúa dominando los valores locales
+ok 21 - RI2-12 · el modelo de material compartido continúa dominando los valores locales
+  ---
+  duration_ms: 0.472238
+  type: 'test'
+  ...
+# Subtest: RI2-13 · GameManager mantiene controles de Player, cámara y perfil
+ok 22 - RI2-13 · GameManager mantiene controles de Player, cámara y perfil
+  ---
+  duration_ms: 0.239043
+  type: 'test'
+  ...
+# Subtest: RI2-14 · navegar al perfil .post desde GameManager reutiliza el Inspector
+ok 23 - RI2-14 · navegar al perfil .post desde GameManager reutiliza el Inspector
+  ---
+  duration_ms: 0.131394
+  type: 'test'
+  ...
+# Subtest: RI2-15 · GameManager conserva la semántica de datos en escenas guardadas
+ok 24 - RI2-15 · GameManager conserva la semántica de datos en escenas guardadas
+  ---
+  duration_ms: 0.928812
+  type: 'test'
+  ...
+# Subtest: RI2-16 · selección de un objeto desmonta el inspector de recursos
+not ok 25 - RI2-16 · selección de un objeto desmonta el inspector de recursos
+  ---
+  duration_ms: 1.402221
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-resource-inspector-g002.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /\['profile', 'material', 'gamemanager', 'vfx'\]\.includes\(store\.projSel\?\.kind\)\) store\.projSel = null/. Input:
+    
+    '// Objetos de la escena: altas, bajas, duplicados y sprites\n' +
+      "import { finiteTuple } from '../../engine/runtime/numeric-integrity.js'\n" +
+      "import * as db from '../db.js'\n" +
+      "import * as THREE from 'three'\n" +
+      "import { uid } from '../../engine/runtime/util.js'\n" +
+      "import { analyzeScriptEditables, validEditableValue } from '../../engine/runtime/scene/script-editables.js'\n" +
+      "import { PRIMITIVES } from '../../engine/runtime/geometry/primitives.js'\n" +
+      "import { makeObject, getDef } from '../../engine/runtime/nodes/index.js'\n" +
+      "import { validateNodeTree } from '../../engine/runtime/nodes/hierarchy.js'\n" +
+      "import { addFolderChain, uniqueFileName, extOf, sanitizeName, remapSignalConnections } from '../project.js'\n" +
+      "import { hooks } from './hooks.js'\n" +
+      "import { store, setTreeNodeOpen, treeNodeOpen, filmBlocked, toast } from './state.js'\n" +
+      "import { markDirty, commit } from './history.js'\n" +
+      "import { dropUrl } from './assets.js'\n" +
+      "import { getObject, childrenOf, descendantsOf, selectionRoots, worldMatrix, setLocalFromWorld } from './tree.js'\n" +
+      "import { MIME, urlCache } from './files.js'\n" +
+      "import { makeCanvas } from '../../engine/runtime/platform.js'\n" +
+      "import { meshDataOf, linkMesh, unlinkMesh } from '../../engine/runtime/mesh/shared-mesh.js'\n" +
+      "import { hasBoxFitGeometry, fitCollisionBoxFromScene } from '../../engine/runtime/physics/box-fit-editor.js'\n" +
+      "import { isTriMeshSource, remapTriMeshSourceIds } from '../../engine/runtime/physics/trimesh-source.js'\n" +
+      "import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../../engine/runtime/mesh/mesh-subtract-source.js'\n" +
+      '\n' +
+      '// Portapapeles interno del Editor. No interviene en el portapapeles del sistema operativo.\n' +
+      'let sceneClipboard = null\n' +
+      '\n' +
+      '// ---------- altas, bajas y duplicados ----------\n' +
+      'export function uniqueName(base) {\n' +
+      '  const names = new Set(store.project.objects.map((o) => o.name))\n' +
+      '  if (!names.has(base)) return base\n' +
+      '  let i = 2\n' +
+      '  while (names.has(`${base} ${i}`)) i++\n' +
+      '  return `${base} ${i}`\n' +
+      '}\n' +
+      '\n' +
+      '/** Padre de los nodos nuevos: dentro del grupo seleccionado; junto al seleccionado si no es grupo; o la raíz. */\n' +
+      'export function addTargetParent() {\n' +
+      '  const sel = getObject(store.selectedId)\n' +
+      '  if (!sel) return null\n' +
+      "  if (['group', 'node', 'node3d', 'sceneInstance'].includes(sel.type) || store.prefs.addAsChild) return sel.id\n" +
+      '  return sel.parentId || null\n' +
+      '}\n' +
+      '\n' +
+      'export function addObject(partial, { select = true, label, parentId = null } = {}) {\n' +
+      '  if (store.filmMode) return filmBlocked()\n' +
+      "  if (partial?.type === 'terrain') { toast('Usa Naturaleza → Terreno para crear la pieza física', 'error'); return null }\n" +
+      "  if (parentId && ['sceneInstance'].includes(getObject(parentId)?.type) || getObject(parentId)?.sceneInstanceOwner) {\n" +
+      "    toast('Edita la escena fuente para agregar hijos vinculados', 'warn'); return null\n" +
+      '  }\n' +
+      '  const obj = makeObject(partial.type, partial.kind, partial)\n' +
+      '  obj.id = uid()\n' +
+      '  if (["position", "rotation", "scale"].some(key => obj[key] != null && !finiteTuple(obj[key], 3))) { toast("Transformación inválida del nodo nuevo", "error"); return null }\n' +
+      "  if (obj.type === 'sprite2d' || obj.type === 'sprite3d') parentId = prepareSprite(obj, parentId)\n" +
+      '  obj.parentId = parentId\n' +
+      '  if (shouldAlignMeshSubtractToParent(obj, store.project.objects, parentId)) obj.position = [0, 0, 0]\n' +
+      '  // Solo las cajas NUEVAS con geometría propia del cuerpo inician el autoajuste.\n' +
+      '  // Ausencia de autoFit en proyectos anteriores significa control manual.\n' +
+      "  if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&\n" +
+      '      obj.props.shape.autoFit === undefined && hasBoxFitGeometry(store.project.objects, obj)) {\n' +
+      '    obj.props.shape.autoFit = true\n' +
+      '  }\n' +
+      "  obj.name = uniqueName(partial.name || obj.name || getDef(obj.type)?.label || 'Nodo')\n" +
+      '  try { validateNodeTree([...store.project.objects, obj]) }\n' +
+      "  catch (e) { toast(e.message, 'error'); return null }\n" +
+      '  store.project.objects.push(obj)\n' +
+      '  if (parentId) { const p = getObject(parentId); if (p) setTreeNodeOpen(p, true) }\n' +
+      '  store.editor.syncObject(obj.id)\n' +
+      '  if (select) selectObject(obj.id)\n' +
+      '  commit(label || `Añadir ${obj.name}`)\n' +
+      '  return obj\n' +
+      '}\n' +
+      '\n' +
+      '// ---------- sprites ----------\n' +
+      '/**\n' +
+      ' * Al añadir un sprite: un «Lienzo de píxeles» recibe una imagen PNG en blanco (Assets/Textures) y un Sprite 2D vive dentro de un\n' +
+      ' * Canvas (el elegido, el padre que ya tenga o, si no hay ninguno, uno nuevo: como Unity con una Image). Devuelve el padre.\n' +
+      ' */\n' +
+      'function prepareSprite(obj, parentId) {\n' +
+      '  const p = obj.props || (obj.props = {})\n' +
+      '  if (p.newCanvas && !p.image) {\n' +
+      '    const w = Math.max(1, Math.min(2048, Math.round(+p.paintW || 64))), h = Math.max(1, Math.min(2048, Math.round(+p.paintH || 64)))\n' +
+      "    p.image = newBlankImage(`${obj.name || 'Lienzo'}.png`, w, h)\n" +
+      '  }\n' +
+      '  delete p.newCanvas\n' +
+      "  if (obj.type !== 'sprite2d') return parentId\n" +
+      "  const isCanvas = (id) => getObject(id)?.type === 'canvas'\n" +
+      '  if (parentId && isCanvas(parentId)) return parentId\n' +
+      '  const sel = getObject(store.selectedId)\n' +
+      "  let cv = sel?.type === 'canvas' ? sel : sel?.parentId && isCanvas(sel.parentId) ? getObject(sel.parentId) : null\n" +
+      '  if (!cv) {\n' +
+      "    cv = makeObject('canvas', 'ui')\n" +
+      "    cv.id = uid(); cv.name = uniqueName('Canvas'); cv.parentId = parentId || null\n" +
+      '    cv.position = obj.position ? [...obj.position] : [0, 0, 0]\n' +
+      '    store.project.objects.push(cv)\n' +
+      '    store.editor?.syncObject(cv.id)\n' +
+      '  }\n' +
+      '  // en el centro de la pantalla del Canvas (su origen está en el centro del borde inferior)\n' +
+      '  const refH = +cv.props?.refH || 1080\n' +
+      '  obj.position = [0, +(refH / 2 / 50).toFixed(3), 0.02]\n' +
+      '  obj.rotation = [0, 0, 0]\n' +
+      '  return cv.id\n' +
+      '}\n' +
+      '\n' +
+      '/** Crea una imagen PNG transparente de w×h en Assets/Textures y devuelve su id (se puede usar al momento). */\n' +
+      "export function newBlankImage(name, w, h, folder = 'Assets/Textures') {\n" +
+      '  const c = makeCanvas(); c.width = w; c.height = h\n' +
+      "  const bytes = dataUrlBytes(c.toDataURL('image/png'))\n" +
+      '  const p = store.project\n' +
+      "  const id = uid('a')\n" +
+      "  const fname = uniqueFileName(p, folder, sanitizeName(name, 'Lienzo.png'))\n" +
+      "  p.assets.push({ id, name: fname, folder, kind: 'texture', ext: 'png', bytes: bytes.byteLength })\n" +
+      '  addFolderChain(p, folder)\n' +
+      "  urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: 'image/png' }))) // disponible antes de que termine de guardarse\n" +
+      '  void db.putAsset(p.id, id, fname, bytes)\n' +
+      '  return id\n' +
+      '}\n' +
+      "const dataUrlBytes = (u) => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a }\n" +
+      '\n' +
+      '/** Sustituye los bytes de una imagen del proyecto (lo pintado en un sprite) y avisa a todo lo que la usa. */\n' +
+      'export async function replaceImageBytes(id, bytes) {\n' +
+      '  const a = store.project.assets.find((x) => x.id === id)\n' +
+      '  if (!a) return false\n' +
+      '  await db.putAsset(store.project.id, id, a.name, bytes)\n' +
+      '  a.bytes = bytes.byteLength\n' +
+      '  dropUrl(id)\n' +
+      "  urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: MIME[extOf(a.name)] || 'image/png' })))\n" +
+      '  store.assetRev = (store.assetRev || 0) + 1\n' +
+      '  store.editor?.forgetSpriteTexture(id)\n' +
+      '  store.editor?.forgetRoadTexture(id)\n' +
+      '  markDirty()\n' +
+      '  return true\n' +
+      '}\n' +
+      '\n' +
+      'export function enforceLink(obj, oldScale) {\n' +
+      "  const link = obj.type === 'primitive' ? PRIMITIVES[obj.kind]?.link : null\n" +
+      '  if (!link || !oldScale) return\n' +
+      '  const s = obj.scale\n' +
+      "  if (link === 'xz') {\n" +
+      '    if (s[0] !== oldScale[0]) s[2] = s[0]\n' +
+      '    else if (s[2] !== oldScale[2]) s[0] = s[2]\n' +
+      "  } else if (link === 'xyz') {\n" +
+      '    const changed = [0, 1, 2].find((i) => s[i] !== oldScale[i])\n' +
+      '    if (changed !== undefined) s[0] = s[1] = s[2] = s[changed]\n' +
+      '  }\n' +
+      '}\n' +
+      '\n' +
+      '/** Orden único de autoría; scriptId antiguo solo se lee hasta que la escena migra. */\n' +
+      'export function authoredNodeScriptIds(obj) {\n' +
+      '  return Array.isArray(obj?.scriptIds) ? obj.scriptIds : obj?.scriptId ? [obj.scriptId] : []\n' +
+      '}\n' +
+      '\n' +
+      '/** Aplica una operación del Inspector/Jerarquía con un solo punto de historial. */\n' +
+      "export function setNodeScriptIds(nodeId, ids, label = 'Editar Scripts de Nodo') {\n" +
+      '  const obj = getObject(nodeId)\n' +
+      "  if (!obj || obj.sceneInstanceOwner || !Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !id.trim() || id !== id.trim()) ||\n" +
+      '      new Set(ids).size !== ids.length) return false\n' +
+      '  if (JSON.stringify(authoredNodeScriptIds(obj)) === JSON.stringify(ids)) return false\n' +
+      '  // Nunca dejar dos fuentes editoriales después de la primera modificación.\n' +
+      '  delete obj.scriptId\n' +
+      '  return updateObject(nodeId, { scriptIds: ids }, { label }) !== false\n' +
+      '}\n' +
+      '\n' +
+      'export function addNodeScript(nodeId, scriptId) {\n' +
+      '  const obj = getObject(nodeId)\n' +
+      '  const script = store.project?.scripts?.find((s) => s.id === scriptId)\n' +
+      "  if (!obj || !script || script.execution !== 'node') { toast('Selecciona un Script de Nodo válido', 'error'); return false }\n" +
+      '  const ids = authoredNodeScriptIds(obj)\n' +
+      "  if (ids.includes(scriptId)) { toast('El script ya pertenece a este nodo', 'error'); return false }\n" +
+      "  return setNodeScriptIds(nodeId, [...ids, scriptId], 'Agregar Script de Nodo')\n" +
+      '}\n' +
+      '\n' +
+      'export function removeNodeScript(nodeId, scriptId) {\n' +
+      '  const obj = getObject(nodeId)\n' +
+      '  const ids = authoredNodeScriptIds(obj)\n' +
+      '  if (!ids.includes(scriptId)) return false\n' +
+      "  return setNodeScriptIds(nodeId, ids.filter((id) => id !== scriptId), 'Quitar Script de Nodo')\n" +
+      '}\n' +
+      '\n' +
+      'export function setNodeScriptEditableField(nodeId, scriptId, name, value) {\n' +
+      '  const node = getObject(nodeId)\n' +
+      "  const script = store.project?.scripts?.find(item => item.id === scriptId && item.execution === 'node')\n" +
+      '  if (!node || !script || node.sceneInstanceOwner || store.locked || store.play?.on || !authoredNodeScriptIds(node).includes(scriptId)) return false\n' +
+      '  const analysis = analyzeScriptEditables(script.code)\n' +
+      '  if (analysis.diagnostics.length) return false\n' +
+      '  const field = analysis.fields.find(item => item.name === name)\n' +
+      '  if (!field || !validEditableValue(value, field.type)) return false\n' +
+      '  const existing = node.scriptProperties?.[scriptId]\n' +
+      '  if ((existing && Object.hasOwn(existing, name) && Object.is(existing[name], value)) ||\n' +
+      '      ((!existing || !Object.hasOwn(existing, name)) && Object.is(field.defaultValue, value))) return false\n' +
+      '  const next = { ...(node.scri'... 25535 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Objetos de la escena: altas, bajas, duplicados y sprites
+    import { finiteTuple } from '../../engine/runtime/numeric-integrity.js'
+    import * as db from '../db.js'
+    import * as THREE from 'three'
+    import { uid } from '../../engine/runtime/util.js'
+    import { analyzeScriptEditables, validEditableValue } from '../../engine/runtime/scene/script-editables.js'
+    import { PRIMITIVES } from '../../engine/runtime/geometry/primitives.js'
+    import { makeObject, getDef } from '../../engine/runtime/nodes/index.js'
+    import { validateNodeTree } from '../../engine/runtime/nodes/hierarchy.js'
+    import { addFolderChain, uniqueFileName, extOf, sanitizeName, remapSignalConnections } from '../project.js'
+    import { hooks } from './hooks.js'
+    import { store, setTreeNodeOpen, treeNodeOpen, filmBlocked, toast } from './state.js'
+    import { markDirty, commit } from './history.js'
+    import { dropUrl } from './assets.js'
+    import { getObject, childrenOf, descendantsOf, selectionRoots, worldMatrix, setLocalFromWorld } from './tree.js'
+    import { MIME, urlCache } from './files.js'
+    import { makeCanvas } from '../../engine/runtime/platform.js'
+    import { meshDataOf, linkMesh, unlinkMesh } from '../../engine/runtime/mesh/shared-mesh.js'
+    import { hasBoxFitGeometry, fitCollisionBoxFromScene } from '../../engine/runtime/physics/box-fit-editor.js'
+    import { isTriMeshSource, remapTriMeshSourceIds } from '../../engine/runtime/physics/trimesh-source.js'
+    import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../../engine/runtime/mesh/mesh-subtract-source.js'
+    
+    // Portapapeles interno del Editor. No interviene en el portapapeles del sistema operativo.
+    let sceneClipboard = null
+    
+    // ---------- altas, bajas y duplicados ----------
+    export function uniqueName(base) {
+      const names = new Set(store.project.objects.map((o) => o.name))
+      if (!names.has(base)) return base
+      let i = 2
+      while (names.has(`${base} ${i}`)) i++
+      return `${base} ${i}`
+    }
+    
+    /** Padre de los nodos nuevos: dentro del grupo seleccionado; junto al seleccionado si no es grupo; o la raíz. */
+    export function addTargetParent() {
+      const sel = getObject(store.selectedId)
+      if (!sel) return null
+      if (['group', 'node', 'node3d', 'sceneInstance'].includes(sel.type) || store.prefs.addAsChild) return sel.id
+      return sel.parentId || null
+    }
+    
+    export function addObject(partial, { select = true, label, parentId = null } = {}) {
+      if (store.filmMode) return filmBlocked()
+      if (partial?.type === 'terrain') { toast('Usa Naturaleza → Terreno para crear la pieza física', 'error'); return null }
+      if (parentId && ['sceneInstance'].includes(getObject(parentId)?.type) || getObject(parentId)?.sceneInstanceOwner) {
+        toast('Edita la escena fuente para agregar hijos vinculados', 'warn'); return null
+      }
+      const obj = makeObject(partial.type, partial.kind, partial)
+      obj.id = uid()
+      if (["position", "rotation", "scale"].some(key => obj[key] != null && !finiteTuple(obj[key], 3))) { toast("Transformación inválida del nodo nuevo", "error"); return null }
+      if (obj.type === 'sprite2d' || obj.type === 'sprite3d') parentId = prepareSprite(obj, parentId)
+      obj.parentId = parentId
+      if (shouldAlignMeshSubtractToParent(obj, store.project.objects, parentId)) obj.position = [0, 0, 0]
+      // Solo las cajas NUEVAS con geometría propia del cuerpo inician el autoajuste.
+      // Ausencia de autoFit en proyectos anteriores significa control manual.
+      if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&
+          obj.props.shape.autoFit === undefined && hasBoxFitGeometry(store.project.objects, obj)) {
+        obj.props.shape.autoFit = true
+      }
+      obj.name = uniqueName(partial.name || obj.name || getDef(obj.type)?.label || 'Nodo')
+      try { validateNodeTree([...store.project.objects, obj]) }
+      catch (e) { toast(e.message, 'error'); return null }
+      store.project.objects.push(obj)
+      if (parentId) { const p = getObject(parentId); if (p) setTreeNodeOpen(p, true) }
+      store.editor.syncObject(obj.id)
+      if (select) selectObject(obj.id)
+      commit(label || `Añadir ${obj.name}`)
+      return obj
+    }
+    
+    // ---------- sprites ----------
+    /**
+     * Al añadir un sprite: un «Lienzo de píxeles» recibe una imagen PNG en blanco (Assets/Textures) y un Sprite 2D vive dentro de un
+     * Canvas (el elegido, el padre que ya tenga o, si no hay ninguno, uno nuevo: como Unity con una Image). Devuelve el padre.
+     */
+    function prepareSprite(obj, parentId) {
+      const p = obj.props || (obj.props = {})
+      if (p.newCanvas && !p.image) {
+        const w = Math.max(1, Math.min(2048, Math.round(+p.paintW || 64))), h = Math.max(1, Math.min(2048, Math.round(+p.paintH || 64)))
+        p.image = newBlankImage(`${obj.name || 'Lienzo'}.png`, w, h)
+      }
+      delete p.newCanvas
+      if (obj.type !== 'sprite2d') return parentId
+      const isCanvas = (id) => getObject(id)?.type === 'canvas'
+      if (parentId && isCanvas(parentId)) return parentId
+      const sel = getObject(store.selectedId)
+      let cv = sel?.type === 'canvas' ? sel : sel?.parentId && isCanvas(sel.parentId) ? getObject(sel.parentId) : null
+      if (!cv) {
+        cv = makeObject('canvas', 'ui')
+        cv.id = uid(); cv.name = uniqueName('Canvas'); cv.parentId = parentId || null
+        cv.position = obj.position ? [...obj.position] : [0, 0, 0]
+        store.project.objects.push(cv)
+        store.editor?.syncObject(cv.id)
+      }
+      // en el centro de la pantalla del Canvas (su origen está en el centro del borde inferior)
+      const refH = +cv.props?.refH || 1080
+      obj.position = [0, +(refH / 2 / 50).toFixed(3), 0.02]
+      obj.rotation = [0, 0, 0]
+      return cv.id
+    }
+    
+    /** Crea una imagen PNG transparente de w×h en Assets/Textures y devuelve su id (se puede usar al momento). */
+    export function newBlankImage(name, w, h, folder = 'Assets/Textures') {
+      const c = makeCanvas(); c.width = w; c.height = h
+      const bytes = dataUrlBytes(c.toDataURL('image/png'))
+      const p = store.project
+      const id = uid('a')
+      const fname = uniqueFileName(p, folder, sanitizeName(name, 'Lienzo.png'))
+      p.assets.push({ id, name: fname, folder, kind: 'texture', ext: 'png', bytes: bytes.byteLength })
+      addFolderChain(p, folder)
+      urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: 'image/png' }))) // disponible antes de que termine de guardarse
+      void db.putAsset(p.id, id, fname, bytes)
+      return id
+    }
+    const dataUrlBytes = (u) => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a }
+    
+    /** Sustituye los bytes de una imagen del proyecto (lo pintado en un sprite) y avisa a todo lo que la usa. */
+    export async function replaceImageBytes(id, bytes) {
+      const a = store.project.assets.find((x) => x.id === id)
+      if (!a) return false
+      await db.putAsset(store.project.id, id, a.name, bytes)
+      a.bytes = bytes.byteLength
+      dropUrl(id)
+      urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: MIME[extOf(a.name)] || 'image/png' })))
+      store.assetRev = (store.assetRev || 0) + 1
+      store.editor?.forgetSpriteTexture(id)
+      store.editor?.forgetRoadTexture(id)
+      markDirty()
+      return true
+    }
+    
+    export function enforceLink(obj, oldScale) {
+      const link = obj.type === 'primitive' ? PRIMITIVES[obj.kind]?.link : null
+      if (!link || !oldScale) return
+      const s = obj.scale
+      if (link === 'xz') {
+        if (s[0] !== oldScale[0]) s[2] = s[0]
+        else if (s[2] !== oldScale[2]) s[0] = s[2]
+      } else if (link === 'xyz') {
+        const changed = [0, 1, 2].find((i) => s[i] !== oldScale[i])
+        if (changed !== undefined) s[0] = s[1] = s[2] = s[changed]
+      }
+    }
+    
+    /** Orden único de autoría; scriptId antiguo solo se lee hasta que la escena migra. */
+    export function authoredNodeScriptIds(obj) {
+      return Array.isArray(obj?.scriptIds) ? obj.scriptIds : obj?.scriptId ? [obj.scriptId] : []
+    }
+    
+    /** Aplica una operación del Inspector/Jerarquía con un solo punto de historial. */
+    export function setNodeScriptIds(nodeId, ids, label = 'Editar Scripts de Nodo') {
+      const obj = getObject(nodeId)
+      if (!obj || obj.sceneInstanceOwner || !Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !id.trim() || id !== id.trim()) ||
+          new Set(ids).size !== ids.length) return false
+      if (JSON.stringify(authoredNodeScriptIds(obj)) === JSON.stringify(ids)) return false
+      // Nunca dejar dos fuentes editoriales después de la primera modificación.
+      delete obj.scriptId
+      return updateObject(nodeId, { scriptIds: ids }, { label }) !== false
+    }
+    
+    export function addNodeScript(nodeId, scriptId) {
+      const obj = getObject(nodeId)
+      const script = store.project?.scripts?.find((s) => s.id === scriptId)
+      if (!obj || !script || script.execution !== 'node') { toast('Selecciona un Script de Nodo válido', 'error'); return false }
+      const ids = authoredNodeScriptIds(obj)
+      if (ids.includes(scriptId)) { toast('El script ya pertenece a este nodo', 'error'); return false }
+      return setNodeScriptIds(nodeId, [...ids, scriptId], 'Agregar Script de Nodo')
+    }
+    
+    export function removeNodeScript(nodeId, scriptId) {
+      const obj = getObject(nodeId)
+      const ids = authoredNodeScriptIds(obj)
+      if (!ids.includes(scriptId)) return false
+      return setNodeScriptIds(nodeId, ids.filter((id) => id !== scriptId), 'Quitar Script de Nodo')
+    }
+    
+    export function setNodeScriptEditableField(nodeId, scriptId, name, value) {
+      const node = getObject(nodeId)
+      const script = store.project?.scripts?.find(item => item.id === scriptId && item.execution === 'node')
+      if (!node || !script || node.sceneInstanceOwner || store.locked || store.play?.on || !authoredNodeScriptIds(node).includes(scriptId)) return false
+      const analysis = analyzeScriptEditables(script.code)
+      if (analysis.diagnostics.length) return false
+      const field = analysis.fields.find(item => item.name === name)
+      if (!field || !validEditableValue(value, field.type)) return false
+      const existing = node.scriptProperties?.[scriptId]
+      if ((existing && Object.hasOwn(existing, name) && Object.is(existing[name], value)) ||
+          ((!existing || !Object.hasOwn(existing, name)) && Object.is(field.defaultValue, value))) return false
+      const next = { ...(node.scriptProperties || {}), [scriptId]: { ...(existing || {}), [name]: value } }
+      return updateObject(nodeId, { scriptProperties: next }, { label: `Editar ${name}` })
+    }
+    
+    export function moveNodeScript(nodeId, from, to) {
+      const ids = authoredNodeScriptIds(getObject(nodeId))
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || from >= ids.length ||
+          to < 0 || to >= ids.length || from === to) return false
+      const next = [...ids]
+      next.splice(to, 0, next.splice(from, 1)[0])
+      return setNodeScriptIds(nodeId, next, 'Ordenar Scripts de Nodo')
+    }
+    
+    /** Mezcla `patch` en el objeto. Los objetos anidados (light, props) se fusionan un nivel. */
+    export function updateObject(id, patch, { commit: doCommit = true, label } = {}) {
+      const obj = getObject(id)
+      if (!obj || obj.sceneInstanceOwner) return false
+      for (const key of ['position', 'rotation', 'scale']) if (key in patch && !finiteTuple(patch[key], 3)) {
+        toast(`Transformación inválida: ${obj.name} (${id}).${key}`, 'error'); return false
+      }
+      if (obj.type === 'node' && ['position', 'rotation', 'scale'].some((key) => key in patch)) {
+        toast('Node no tiene Transform; utiliza Node3D', 'error')
+        return false
+      }
+      if ((['collisionshape3d', 'staticbody3d', 'rigidbody3d', 'characterbody3d', 'area3d'].includes(obj.type) && ('scale' in patch || 'props' in patch)) ||
+          (['node3d', 'sceneInstance'].includes(obj.type) && 'scale' in patch && descendantsOf(id).some((d) => ['collisionshape3d', 'staticbody3d', 'rigidbody3d', 'characterbody3d', 'area3d'].includes(d.type)))) {
+        const next = { ...obj, ...patch, props: { ...obj.props, ...(patch.props || {}) } }
+        try { validateNodeTree(store.project.objects.map((n) => n.id === id ? next : n)) }
+        catch (e) { toast(e.message, 'error'); return false }
+      }
+      // Mover manualmente una forma ajustada deshabilita el seguimiento, sin perder la forma.
+      if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&
+          obj.props.shape.autoFit === true && patch.props?.shape?.autoFit !== true && ('position' in patch ||
+          (patch.props?.shape && patch.props.shape.size && JSON.stringify(patch.props.shape.size) !== JSON.stringify(obj.props.shape.size)))) {
+        patch = { ...patch, props: { ...patch.props, shape: { ...obj.props.shape, ...(patch.props?.shape || {}), autoFit: false } } }
+      }
+      const oldScale = obj.scale ? [...obj.scale] : null
+      for (const [k, v] of Object.entries(patch)) {
+        if (v && typeof v === 'object' && !Array.isArray(v) && obj[k] && typeof obj[k] === 'object') Object.assign(obj[k], v)
+        else obj[k] = Array.isArray(v) ? [...v] : v
+      }
+      if (patch.scale) enforceLink(obj, oldScale)
+      store.editor.syncObject(id)
+      if (doCommit) commit(label || `Editar ${obj.name}`)
+      return true
+    }
+    
+    
+    /** Congela una selección para escalar desde el estado inicial, también durante la vista previa. */
+    export function beginUniformScale(ids = selectionRoots()) {
+      const selected = new Set(ids)
+      const roots = ids.filter((id) => {
+        let parent = getObject(id)?.parentId
+        while (parent) { if (selected.has(parent)) return false; parent = getObject(parent)?.parentId }
+        return true
+      })
+      const entries = roots.map((id) => getObject(id))
+      if (!entries.length || entries.some((obj) => {
+        if (!obj || !getDef(obj.type)?.scalable || !Array.isArray(obj.scale) || obj.scale.length !== 3) return true
+        let current = obj
+        while (current) { if (current.locked) return true; current = getObject(current.parentId) }
+        return false
+      })) return null
+      const points = entries.map((obj) => new THREE.Vector3().setFromMatrixPosition(worldMatrix(obj.id)))
+      const center = new THREE.Vector3()
+      for (const point of points) center.add(point)
+      center.multiplyScalar(1 / points.length)
+      return { entries: entries.map((obj, i) => ({ id: obj.id, parentId: obj.parentId, position: [...obj.position], scale: [...obj.scale], worldPosition: points[i].clone() })), center, factor: 1 }
+    }
+    
+    /** Preview atómica; no altera el historial hasta que se confirme. */
+    export function applyUniformScale(draft, factor) {
+      if (!draft?.entries?.length || !Number.isFinite(factor) || factor <= 0) return false
+      if (factor === draft.factor) return true
+      const patches = []
+      try {
+        for (const base of draft.entries) {
+          const obj = getObject(base.id)
+          if (!obj || obj.parentId !== base.parentId || obj.locked || !getDef(obj.type)?.scalable) return false
+          const scale = base.scale.map((v) => v * factor)
+          if (scale.some((v) => !Number.isFinite(v) || v < 0.01 || v > 1e6)) return false
+          let position = base.position
+          if (draft.entries.length > 1) {
+            const world = base.worldPosition.clone().sub(draft.center).multiplyScalar(factor).add(draft.center)
+            const parent = worldMatrix(base.parentId)
+            if (Math.abs(parent.determinant()) < 1e-10) return false
+            position = world.applyMatrix4(parent.invert()).toArray()
+            if (position.some((v) => !Number.isFinite(v))) return false
+          }
+          const candidate = { ...obj, position, scale: [...scale] }
+          enforceLink(candidate, base.scale)
+          patches.push({ id: base.id, patch: { position: [...position], scale: [...candidate.scale] } })
+        }
+        // Comprobar toda la jerarquía antes de modificar el primer objeto.
+        const byId = new Map(patches.map((p) => [p.id, p.patch]))
+        validateNodeTree(store.project.objects.map((o) => byId.has(o.id) ? { ...o, ...byId.get(o.id) } : o))
+      } catch (error) { toast(error.message, 'error'); return false }
+      for (const { id, patch } of patches) updateObject(id, patch, { commit: false })
+      draft.factor = factor
+      return true
+    }
+    
+    /** El historial guarda el resultado confirmado una sola vez. */
+    export function finishUniformScale(draft) {
+      if (!draft?.entries?.length || draft.factor === 1) return false
+      const changed = draft.entries.some((base) => {
+        const obj = getObject(base.id)
+        return obj && [...base.scale.map((v, i) => v - obj.scale[i]), ...base.position.map((v, i) => v - obj.position[i])].some((v) => Math.abs(v) > 1e-9)
+      })
+      if (changed) commit(draft.entries.length === 1 ? 'Escalar nodo uniformemente' : `Escalar ${draft.entries.length} nodos uniformemente`)
+      return changed
+    }
+    
+    /** Cancelar no registra historial ni deja una escala previa en la escena. */
+    export function cancelUniformScale(draft) {
+      if (!draft?.entries) return
+      for (const base of draft.entries) {
+        if (getObject(base.id)) updateObject(base.id, { position: base.position, scale: base.scale }, { commit: false })
+      }
+    }
+    
+    /** Acción manual del Inspector. Se registra en un único punto de Undo/Redo.
+     * No transforma ni reescala el nodo fuente y no habilita seguimiento por sí sola. */
+    export function fitBoxShapeNow(id) {
+      const obj = getObject(id)
+      if (!obj || obj.type !== 'collisionshape3d' || obj.props?.shape?.type !== 'BoxShape3D') return false
+      try {
+        const result = fitCollisionBoxFromScene(store.project.objects, store.editor?.nodes || new Map(), id)
+        if (!result) { toast('BoxShape3D: no se encontró geometría válida en el cuerpo físico', 'error'); return false }
+        updateObject(id, {position:result.position, props:{shape:{...obj.props.shape,size:result.size, autoFit:obj.props.shape.autoFit===true}}}, {label:'Ajustar BoxShape3D a geometría'})
+        return true
+      } catch (e) { toast('Autoajuste BoxShape3D: '+e.message, 'error'); return false }
+    }
+    
+    export function renameObject(id, name) {
+      const obj = getObject(id)
+      const n = (name || '').trim()
+      if (!obj || obj.sceneInstanceOwner || !n || n === obj.name) return
+      obj.name = n
+      commit(`Renombrar ${n}`)
+    }
+    
+    export function toggleOpen(id) {
+      const o = getObject(id)
+      if (o) setTreeNodeOpen(o, !treeNodeOpen(o))
+    }
+    
+    function planNodeRemoval(ids) {
+      const doomed = new Set()
+      for (const id of ids) {
+        const obj = getObject(id)
+        if (!obj || obj.sceneInstanceOwner || obj.type === 'terrain') continue
+        doomed.add(id)
+        for (const child of descendantsOf(id)) doomed.add(child.id)
+      }
+      if (!doomed.size) return null
+      const remaining = store.project.objects.filter((obj) => !doomed.has(obj.id))
+      const blocker = remaining.find((obj) => obj.type === 'collisionshape3d' &&
+        obj.props?.shape?.type === 'TriMeshShape3D' && doomed.has(obj.props.shape.sourceId))
+      if (blocker) {
+        toast(`No se puede eliminar: «${blocker.name || 'TriMeshShape3D'}» utiliza una malla de esa selección. Cambia la referencia o elimina ambos nodos.`, 'error')
+        return null
+      }
+      try { validateNodeTree(remaining) }
+      catch (error) { toast(error.message, 'error'); return null }
+      return { doomed, remaining }
+    }
+    
+    export function canRemoveObjects(ids) {
+      return !!planNodeRemoval(ids)
+    }
+    
+    function removeObjects(ids, { commit: doCommit = true, label } = {}) {
+      const plan = planNodeRemoval(ids)
+      if (!plan) return false
+      const { doomed, remaining } = plan
+      store.project.objects = remaining
+      store.project.signalConnections = (store.project.signalConnections || []).filter((c) => !doomed.has(c.emitterId) && !doomed.has(c.receiverId))
+      for (const id of doomed) store.editor.removeObject(id)
+      store.selectedIds = store.selectedIds.filter((id) => !doomed.has(id))
+      if (doomed.has(store.selectedId)) store.selectedId = store.selectedIds.at(-1) ?? null
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      if (doCommit) commit(label || 'Eliminar nodos')
+      return true
+    }
+    
+    export function removeObject(id, { commit: doCommit = true } = {}) {
+      if (store.filmMode) return filmBlocked()
+      const obj = getObject(id)
+      if (!obj || obj.sceneInstanceOwner) return false
+      if (obj.type === 'terrain') return hooks.removeTerrain()
+      return removeObjects([id], { commit: doCommit, label: `Eliminar ${obj.name}` })
+    }
+    
+    export function removeRoadPoint() {
+      const o = getObject(store.selectedId)
+      if (!o || !(o.type === 'road' || (o.type === 'water' && o.props.shape === 'river')) || store.roadPoint == null || o.props.points.length <= 2) return false
+      const rm = store.roadPoint
+      const pts = o.props.points.filter((_, i) => i !== rm)
+      const patch = { points: pts }
+      if (Array.isArray(o.props.pw)) patch.pw = o.props.pw.filter((_, i) => i !== rm)
+      store.roadPoint = Math.min(rm, pts.length - 1)
+      updateObject(o.id, { props: patch }, { label: 'Quitar punto de carretera' })
+      return true
+    }
+    
+    export function removeSelected() {
+      if (store.filmMode) return filmBlocked()
+      if (store.terrainSel || getObject(store.selectedId)?.type === 'terrain') return hooks.removeTerrain()
+      if (store.roadPoint != null && removeRoadPoint()) return true
+      const roots = selectionRoots()
+      if (!roots.length) return false
+      const name = getObject(roots[0])?.name
+      return removeObjects(roots, { label: roots.length > 1 ? `Eliminar ${roots.length} nodos` : `Eliminar ${name}` })
+    }
+    
+    function cloneSubtree(id, newParentId, offset, linked = false, idMap = new Map()) {
+      const src = getObject(id)
+      const copy = JSON.parse(JSON.stringify(src))
+      // Ctrl+D siempre es independiente; Alt+D comparte solo los datos de malla.
+      if (copy.type === 'mesh' && !linked && copy.props?.meshRef) unlinkMesh(store.project, copy)
+      copy.id = uid()
+      idMap.set(src.id, copy.id)
+      copy.parentId = newParentId
+      if (offset && src.position) copy.position = translatedLocalPosition(src, offset)
+      copy.name = uniqueName(src.name.replace(/ \d+$/, ''))
+      store.project.objects.push(copy)
+      for (const c of childrenOf(id).filter((o) => o.id !== copy.id && !o.sceneInstanceOwner)) cloneSubtree(c.id, copy.id, null, linked, idMap)
+      return copy
+    }
+    
+    /** Convierte un vector mundial al espacio del padre sin descomponer el Transform. */
+    function translatedLocalPosition(src, offset) {
+      let local = offset
+      if (src.parentId) {
+        const parent = worldMatrix(src.parentId)
+        if (Math.abs(parent.determinant()) < 1e-10) throw new Error('Transform del padre no invertible')
+        const m = parent.invert().elements
+        local = [0, 1, 2].map(i => m[i] * offset[0] + m[i + 4] * offset[1] + m[i + 8] * offset[2])
+      }
+      const position = src.position.map((v, i) => v + local[i])
+      if (!position.every(Number.isFinite)) throw new Error('Transform local inválido')
+      return position
+    }
+    
+    export function duplicateSelected() {
+      if (store.filmMode) return filmBlocked()
+      const roots = selectionRoots()
+      if (!roots.length || roots.some(id => getObject(id)?.sceneInstanceOwner)) return false
+      const originalCount = store.project.objects.length
+      const ids = new Map()
+      let made
+      try {
+        const offset = store.editor?.duplicateWorldOffset?.()
+        if (!offset) return false
+        made = roots.map((id) => cloneSubtree(id, getObject(id).parentId || null, offset, false, ids))
+        const copies = store.project.objects.slice(originalCount)
+        remapTriMeshSourceIds(copies, ids)
+        remapMeshSubtractSourceIds(copies, ids)
+        validateNodeTree(store.project.objects)
+      } catch (error) {
+        store.project.objects.splice(originalCount)
+        toast(error.message, 'error')
+        return false
+      }
+      store.project.signalConnections ||= []
+      if (store.project.signalConnections.length) store.project.signalConnections.push(...remapSignalConnections(store.project.signalConnections, ids))
+      store.editor.syncAll()
+      store.selectedIds = made.map((m) => m.id)
+      store.selectedId = made.at(-1).id
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      commit(roots.length > 1 ? `Duplicar ${roots.length} nodos` : `Duplicar ${made[0].name}`)
+      return true
+    }
+    export const duplicateObject = (id) => { selectObject(id); duplicateSelected() }
+    
+    /** Alt+D: crea objetos distintos que comparten exclusivamente la geometría. */
+    export function linkedDuplicateSelected() {
+      if (store.filmMode || store.play?.on || store.editor?.edit) return false
+      const roots = selectionRoots()
+      if (!roots.length || roots.some(id => getObject(id)?.sceneInstanceOwner)) return false
+      const offset = store.editor?.duplicateWorldOffset?.()
+      if (!offset) return false
+      const sources = roots.flatMap((id) => [getObject(id), ...descendantsOf(id).filter(o => !o.sceneInstanceOwner)])
+      const eligible = sources.filter((o) => o?.type === 'mesh' || o?.type === 'primitive')
+      if (!eligible.length) return false
+      // Validar ANTES de modificar; si una primitiva no se puede convertir no se crea un vínculo parcial.
+      if (eligible.some((o) => o.type === 'mesh' && !meshDataOf(o, store.project.meshes))) return false
+      if (eligible.some((o) => o.type === 'primitive' && !store.editor?._convertToMesh)) return false
+      // Si falla la conversión de alguna primitiva, se restaura todo el grupo sin dejar medios vínculos.
+      const before = eligible.map((o) => ({ id: o.id, value: JSON.parse(JSON.stringify(o)) }))
+      const existingIds = new Set(store.project.objects.map((o) => o.id))
+      const meshCount = store.project.meshes?.length || 0
+      const oldSelection = [...store.selectedIds], oldActive = store.selectedId
+      const originalConnections = JSON.parse(JSON.stringify(store.project.signalConnections || []))
+      try {
+        for (const obj of eligible) {
+          if (obj.type === 'primitive') store.editor._convertToMesh(obj)
+          if (!linkMesh(store.project, obj, uid('mesh'))) throw new Error('Geometría inválida')
+        }
+        const ids = new Map()
+        const made = roots.map((id) => cloneSubtree(id, getObject(id).parentId || null, offset, true, ids))
+        const copyIds = new Set(ids.values())
+        remapTriMeshSourceIds(store.project.objects.filter((node) => copyIds.has(node.id)), ids)
+        remapMeshSubtractSourceIds(store.project.objects.filter((node) => copyIds.has(node.id)), ids)
+        validateNodeTree(store.project.objects)
+        store.project.signalConnections ||= []
+        if (store.project.signalConnections.length) store.project.signalConnections.push(...remapSignalConnections(store.project.signalConnections, ids))
+        store.editor.syncAll()
+        store.selectedIds = made.map((o) => o.id)
+        store.selectedId = made.at(-1).id
+        store.editor.setSelection(store.selectedId, store.selectedIds)
+        commit(roots.length === 1 ? 'Duplicar malla vinculada' : `Duplicar ${roots.length} nodos vinculados`)
+        return made
+      } catch (error) {
+        store.project.objects = store.project.objects.filter((o) => existingIds.has(o.id))
+        for (const { id, value } of before) {
+          const obj = getObject(id)
+          if (!obj) continue
+          for (const key of Object.keys(obj)) if (!(key in value)) delete obj[key]
+          Object.assign(obj, value)
+        }
+        if (store.project.meshes) store.project.meshes.length = meshCount
+        store.project.signalConnections = originalConnections
+        store.selectedIds = oldSelection; store.selectedId = oldActive
+        store.editor.syncAll()
+        store.editor.setSelection(store.selectedId, store.selectedIds)
+        toast(`No se pudo crear la instancia vinculada: ${error.message}`, 'error')
+        return false
+      }
+    }
+    
+    /** El objeto elegido deja de compartir la malla. No elimina el recurso de los demás. */
+    export function makeMeshIndependent() {
+      if (store.filmMode || store.play?.on || store.editor?.edit) return false
+      const selected = store.selectedIds.map(getObject).filter((o) => o?.type === 'mesh' && o.props?.meshRef)
+      if (!selected.length || selected.some((o) => !meshDataOf(o, store.project.meshes))) return false
+      for (const o of selected) unlinkMesh(store.project, o)
+      store.editor.syncAll()
+      commit(selected.length === 1 ? 'Hacer malla independiente' : `Hacer ${selected.length} mallas independientes`)
+      return true
+    }
+    
+    /** Guarda instantáneas independientes de las raíces elegidas y sus hijos; no modifica la escena. */
+    export function copySelected() {
+      if (!store.project || store.filmMode || store.editor?.edit) return false
+      const roots = selectionRoots().filter((id) => getObject(id) && !getObject(id).sceneInstanceOwner)
+      if (!roots.length) return false
+      const objects = []
+      const snapshots = []
+      for (const id of roots) {
+        const src = getObject(id)
+        const subtree = [src, ...descendantsOf(id).filter(o => !o.sceneInstanceOwner)]
+        objects.push(...subtree.map((o) => {
+          const snap = JSON.parse(JSON.stringify(o))
+          if (snap.type === 'mesh' && snap.props?.meshRef) unlinkMesh(store.project, snap)
+          return snap
+        }))
+        snapshots.push({ id, parentId: src.parentId || null, world: worldMatrix(id).toArray() })
+      }
+      const center = [0, 0, 0]
+      for (const root of snapshots) {
+        center[0] += root.world[12]; center[1] += root.world[13]; center[2] += root.world[14]
+      }
+      for (let i = 0; i < 3; i++) center[i] /= snapshots.length
+      const included = new Set(objects.map((o) => o.id))
+      const signalConnections = (store.project.signalConnections || []).filter((c) => included.has(c.emitterId) && included.has(c.receiverId))
+      sceneClipboard = { projectId: store.project.id, objects, roots: snapshots, center, signalConnections: JSON.parse(JSON.stringify(signalConnections)) }
+      return true
+    }
+    
+    /** Solo se pega dentro del proyecto que posee las referencias a modelos, materiales y Assets. */
+    export function canPasteSelected() {
+      return !!(sceneClipboard?.objects.length && store.project?.id === sceneClipboard.projectId && !store.filmMode && !store.play?.on && store.editor && !store.editor.edit)
+    }
+    
+    /** Copia independiente: IDs nuevos para nodos, mismos IDs para recursos compartidos. */
+    export function pasteSelected(worldPoint = null) {
+      if (!canPasteSelected()) return false
+      const clip = sceneClipboard
+      const target = Array.isArray(worldPoint) && worldPoint.length === 3 && worldPoint.every(Number.isFinite)
+        ? worldPoint : clip.center
+      const delta = target.map((v, i) => v - clip.center[i])
+      const map = new Map(clip.objects.map((o) => [o.id, uid()]))
+      const roots = new Map(clip.roots.map((r) => [r.id, r]))
+      const made = clip.objects.map((src) => {
+        const copy = JSON.parse(JSON.stringify(src))
+        copy.id = map.get(src.id)
+        if (map.has(src.parentId)) copy.parentId = map.get(src.parentId)
+        else if (roots.has(src.id)) {
+          // Conservar padre externo únicamente si continúa existiendo y no es una instancia de prefab.
+          let parent = src.parentId ? getObject(src.parentId) : null
+          let inPrefab = false
+          for (let p = parent; p; p = p.parentId ? getObject(p.parentId) : null) {
+            if (p.prefabId) { inPrefab = true; break }
+          }
+          copy.parentId = parent && !inPrefab ? parent.id : null
+        } else copy.parentId = null
+        // Referencias internas a nodos de la selección se redirigen; recursos/Assets no se remapean.
+        if (copy.type === 'decal' && map.has(copy.props?.targetId)) copy.props.targetId = map.get(copy.props.targetId)
+        if (copy.type === 'collisionshape3d') remapTriMeshSourceIds([copy], map)
+        if (copy.type === 'meshSubtract') remapMeshSubtractSourceIds([copy], map)
+        copy.name = uniqueName(copy.name)
+        store.project.objects.push(copy)
+        return copy
+      })
+      const parentsToOpen = new Set()
+      try {
+        for (const [oldId, root] of roots) {
+          const copy = made.find((o) => o.id === map.get(oldId))
+          if (!copy) continue
+          const world = worldMatrixFromClipboard(root.world, delta)
+          if (copy.type !== 'node') {
+            const current = worldMatrix(copy.id)
+            const sameBasis = [0, 1, 2, 4, 5, 6, 8, 9, 10].every(i => Math.abs(current.elements[i] - world.elements[i]) <= 1e-10)
+            if (sameBasis) {
+              const translation = [12, 13, 14].map(i => world.elements[i] - current.elements[i])
+              copy.position = translatedLocalPosition(copy, translation)
+            } else setLocalFromWorld(copy, copy.parentId, world)
+          }
+          if (copy.parentId) parentsToOpen.add(copy.parentId)
+        }
+        const byId = new Map(store.project.objects.map((node) => [node.id, node]))
+        const invalid = made.find((node) => node.type === 'collisionshape3d' &&
+          node.props?.shape?.type === 'TriMeshShape3D' && node.props.shape.sourceId &&
+          !isTriMeshSource(byId, node, byId.get(node.props.shape.sourceId)))
+        if (invalid) throw new Error('TriMeshShape3D: origen fuera de StaticBody3D o inexistente')
+        store.project.signalConnections ||= []
+        if (clip.signalConnections?.length) store.project.signalConnections.push(...remapSignalConnections(clip.signalConnections, map))
+      } catch (error) {
+        const newIds = new Set(map.values())
+        store.project.objects = store.project.objects.filter((node) => !newIds.has(node.id))
+        toast(error.message, 'error')
+        return false
+      }
+      for (const parentId of parentsToOpen) {
+        const parent = getObject(parentId)
+        if (parent) setTreeNodeOpen(parent, true)
+      }
+      store.editor.syncAll()
+      const selectedIds = clip.roots.map((r) => map.get(r.id))
+      store.selectedIds = selectedIds
+      store.selectedId = selectedIds.at(-1) || null
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      commit(selectedIds.length === 1 ? `Pegar ${getObject(selectedIds[0])?.name || 'nodo'}` : `Pegar ${selectedIds.length} nodos`)
+      return made
+    }
+    
+    /** Traslada una matriz mundial guardada; respeta la orientación de la raíz y su jerarquía. */
+    function worldMatrixFromClipboard(elements, delta) {
+      const m = worldMatrix(null).fromArray(elements)
+      m.elements[12] += delta[0]; m.elements[13] += delta[1]; m.elements[14] += delta[2]
+      return m
+    }
+    
+    /**
+     * Selección. additive: añade al conjunto (Shift); toggle: alterna (Ctrl/Cmd).
+     * range: lista de ids ya calculada (selección por rango en el árbol).
+     */
+    export function selectObject(id, { additive = false, toggle = false, range = null } = {}) {
+      if (id) id = getObject(id)?.sceneInstanceOwner || id
+      if (range) range = [...new Set(range.map(key => getObject(key)?.sceneInstanceOwner || key))]
+      store.chunkSelection = null
+      const fromResource = !!(store.audioInspector || store.temporalSelection || store.projSel)
+      store.audioInspector = null
+      store.temporalSelection = null
+      store.projSel = null
+      if ((id || range?.length) && fromResource) store.prefs.rightTab = 'object'
+      store.terrainSel = false
+      store.sceneSel = false // solo selectScene() activa explícitamente el contexto de escena
+      // Compatibilidad: preferencias antiguas usan una pestaña Terreno que ya no existe.
+      if ((id || range?.length) && store.prefs.rightTab === 'terrain') store.prefs.rightTab = 'object'
+      if (range) {
+        store.selectedIds = [...range]
+        store.selectedId = range.at(-1) ?? null
+      } else if (!id) {
+        store.selectedIds = []
+        store.selectedId = null
+      } else if (toggle) {
+        if (store.selectedIds.includes(id)) {
+          store.selectedIds = store.selectedIds.filter((s) => s !== id)
+          store.selectedId = store.selectedIds.at(-1) ?? null
+        } else {
+          store.selectedIds = [...store.selectedIds, id]
+          store.selectedId = id
+        }
+      } else if (additive) {
+        if (!store.selectedIds.includes(id)) store.selectedIds = [...store.selectedIds, id]
+        store.selectedId = id
+      } else {
+        store.selectedIds = [id]
+        store.selectedId = id
+      }
+      const terrain = store.selectedIds.length === 1 && getObject(store.selectedId)?.type === 'terrain'
+      store.terrainSel = !!terrain
+      if (terrain) {
+        store.activePieceId = store.selectedId
+        store.editor?.setActivePiece(store.selectedId)
+        // La pieza física utiliza su gizmo específico, no la transformación del nodo espejo.
+        store.editor?.setSelection(null, [])
+        store.editor?._syncTerrainGizmo?.()
+      } else store.editor?.setSelection(store.selectedId, store.selectedIds)
+    }
+    
+    /** Selecciona la escena abierta: quita la selección de nodos y el Inspector muestra los ajustes de la escena. */
+    export function selectScene() {
+      selectObject(null)
+      store.sceneSel = true
+      store.prefs.rightTab = 'object'
+      if (store.ui?.mode === 'desktop') store.prefs.rightOpen = true
+    }
+    
+    export const isSelected = (id) => store.selectedIds.includes(id)
+    
+    
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce02/scripts/test-resource-inspector-g002.mjs:108:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI2-17 · cambio de pestaña no deja un recurso abierto en segundo plano
+ok 26 - RI2-17 · cambio de pestaña no deja un recurso abierto en segundo plano
+  ---
+  duration_ms: 0.164093
+  type: 'test'
+  ...
+# Subtest: RI2-18 · eliminación del recurso limpia únicamente su selección activa
+ok 27 - RI2-18 · eliminación del recurso limpia únicamente su selección activa
+  ---
+  duration_ms: 0.112556
+  type: 'test'
+  ...
+# Subtest: RI2-19 · interfaces de ancho reducido conservan formularios verticales
+ok 28 - RI2-19 · interfaces de ancho reducido conservan formularios verticales
+  ---
+  duration_ms: 0.11548
+  type: 'test'
+  ...
+# Subtest: RI2-20 · selección de .post conserva preview y la prueba del Gate anterior
+not ok 29 - RI2-20 · selección de .post conserva preview y la prueba del Gate anterior
+  ---
+  duration_ms: 1.031974
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-resource-inspector-g002.mjs:129:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /<ProfileEditor v-if=/. Input:
+    
+    '<script setup>\n' +
+      '// Dock derecho: Inspector contextual / Señales (+ Malla o Pintura según el modo).\n' +
+      "import { computed, ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'\n" +
+      "import { activeScene, getObject, store } from '../core/store.js'\n" +
+      "import Inspector from './Inspector.vue'\n" +
+      "import ChunkInspector from './ChunkInspector.vue'\n" +
+      "import SignalConnectionsPanel from './SignalConnectionsPanel.vue'\n" +
+      "import ProfileEditor from './ProfileEditor.vue'\n" +
+      "import MaterialResourceEditor from './MaterialResourceEditor.vue'\n" +
+      "import LiquidResourceEditor from './LiquidResourceEditor.vue'\n" +
+      "import VfxEditor from './VfxEditor.vue'\n" +
+      "import CinematicResourceInspector from './CinematicResourceInspector.vue'\n" +
+      "import { isFilmMakerTimeline } from '../core/timeline/model.js'\n" +
+      "import GameManagerEditor from './GameManagerEditor.vue'\n" +
+      "import MeshPanel from './MeshPanel.vue'\n" +
+      "import PaintPanel from './PaintPanel.vue'\n" +
+      "import Icon from './Icon.vue'\n" +
+      "import { filterSceneInspector, sceneFoldPreferred } from './scene-inspector-search.js'\n" +
+      "import Splitter from './Splitter.vue'\n" +
+      "import searchIcon from '../assets/icons/icn_search.png'\n" +
+      "import settingsIcon from '../assets/icons/icn_settings.png'\n" +
+      '\n' +
+      "const props = defineProps({ pane: { type: String, default: '' } })\n" +
+      'const tabs = computed(() => {\n' +
+      "  const t = [['object', 'Inspector', 'sliders'], ['signals', 'Señales', 'network']]\n" +
+      "  if (store.edit.on) t.unshift(['mesh', 'Malla', 'mesh'])\n" +
+      "  if (store.paint.on) t.unshift(['paint', 'Pintura', 'brush'])\n" +
+      '  return t\n' +
+      '})\n' +
+      "const tab = computed(() => (props.pane || (tabs.value.some((t) => t[0] === store.prefs.rightTab) ? store.prefs.rightTab : 'object')))\n" +
+      "const isDetails = computed(() => tab.value === 'object' || tab.value === 'mesh')\n" +
+      'const detailTitle = computed(() => {\n' +
+      "  if (tab.value === 'mesh') return getObject(store.edit.id)?.name || 'Malla'\n" +
+      "  if (store.audioInspector?.groupId || store.projSel?.kind) return ''\n" +
+      '  if (store.selectedIds.length > 1) return `${store.selectedIds.length} nodos`\n' +
+      '  if (store.chunkSelection) {\n' +
+      '    const chunk = store.streamingPreviewRows.find(row => row.index === store.chunkSelection.index)\n' +
+      "    return chunk?.nodes.find(node => node.id === store.chunkSelection.nodeId)?.name || chunk?.name || ''\n" +
+      '  }\n' +
+      "  if (store.sceneSel) return activeScene()?.name || 'Escena'\n" +
+      "  return getObject(store.selectedId)?.name || 'Ningún nodo seleccionado'\n" +
+      '})\n' +
+      'const root = ref(null)\n' +
+      'const dock = ref(null)\n' +
+      'const settings = ref(null)\n' +
+      "const query = ref('')\n" +
+      'const searchMiss = ref(false)\n' +
+      'const dockW = ref(296)\n' +
+      'const compact = computed(() => dockW.value <= 260)\n' +
+      'const maxLabelW = computed(() => Math.min(240, Math.max(90, dockW.value - 124)))\n' +
+      'const labelW = computed(() => Math.round(Math.max(72, Math.min(maxLabelW.value, Number(store.prefs.inspLabelWidth) || 112))))\n' +
+      'function setLabelWidth(v) { if (Number.isFinite(v)) store.prefs.inspLabelWidth = Math.max(72, Math.min(maxLabelW.value, Math.round(v))) }\n' +
+      'let sizeObserver = null\n' +
+      '// Reutiliza inspFold con identidad semántica: el texto visible solo sirve para leer preferencias antiguas.\n' +
+      'const hasFold = (folds, key) => Object.prototype.hasOwnProperty.call(folds, key)\n' +
+      'function foldContext(header) {\n' +
+      "  if (tab.value !== 'object') return `pane:${tab.value}`\n" +
+      "  if (store.audioInspector?.groupId) return 'resource:audio-mixer'\n" +
+      '  const resourceKind = store.projSel?.kind\n' +
+      "  if (resourceKind && resourceKind !== 'timeline') return `resource:${resourceKind}`\n" +
+      "  const nodeType = header.closest('.insp')?.dataset.nodeType\n" +
+      "  if (nodeType && nodeType !== 'scene') return `node:${nodeType}`\n" +
+      "  return store.sceneSel ? 'scene' : 'node:scene'\n" +
+      '}\n' +
+      'function foldId(header) {\n' +
+      '  const section = header.parentElement\n' +
+      '  const explicit = section.dataset.foldId || section.dataset.primitiveSection || section.dataset.testid\n' +
+      '  if (explicit) return explicit\n' +
+      '  // Compatibilidad temporal para inspectores especializados sin identificadores explícitos.\n' +
+      '  // Cada familia se estabilizará en su propio Gate antes de cambiar el orden de sus secciones.\n' +
+      "  const siblings = [...section.parentElement.children].filter(el => el.classList.contains('sect'))\n" +
+      '  return `section-${siblings.indexOf(section) + 1}`\n' +
+      '}\n' +
+      'function keyOf(header) { return `fold:${foldContext(header)}:${foldId(header)}` }\n' +
+      'function legacyKeyOf(header) {\n' +
+      "  const context = header.closest('.insp')?.dataset.nodeType || 'resource'\n" +
+      '  const label = [...header.childNodes].find((node) => node.nodeType === 3 && node.textContent.trim())?.textContent.trim()\n' +
+      '    || header.textContent.trim().slice(0, 40)\n' +
+      '  return `${context}:${label}`\n' +
+      '}\n' +
+      "function sectionScope() { return tab.value === 'mesh' ? root.value?.querySelector('[data-mesh-inspector]') : root.value }\n" +
+      "function forcedOpen(section) { return tab.value === 'mesh' && section.dataset.foldForceOpen === 'true' }\n" +
+      'function applyFolds() {\n' +
+      '  const folds = store.prefs.inspFold || {}\n' +
+      '  const migrated = {}\n' +
+      "  sectionScope()?.querySelectorAll('.sect > header').forEach((header) => {\n" +
+      '    const key = keyOf(header)\n' +
+      "    let closed = hasFold(folds, key) ? !!folds[key] : !!migrated[key] || header.parentElement.dataset.foldDefault === 'closed'\n" +
+      "    if (tab.value !== 'mesh' && !hasFold(folds, key) && !hasFold(migrated, key)) {\n" +
+      '      const legacy = legacyKeyOf(header)\n' +
+      '      if (hasFold(folds, legacy)) {\n' +
+      '        const context = foldContext(header)\n' +
+      '        // La antigua clave «resource» era ambigua: se adjudica solo al primer contexto\n' +
+      '        // montado, sin borrar la preferencia anterior ni contaminar otras familias.\n' +
+      '        const claim = `fold:legacy-owner:${legacy}`\n' +
+      "        if (context.startsWith('node:') || !hasFold(folds, claim) && !hasFold(migrated, claim)\n" +
+      '          || folds[claim] === context || migrated[claim] === context) {\n' +
+      '          closed = !!folds[legacy]\n' +
+      '          migrated[key] = closed\n' +
+      "          if (!context.startsWith('node:')) migrated[claim] = context\n" +
+      '        }\n' +
+      '      }\n' +
+      '    }\n' +
+      '    if (forcedOpen(header.parentElement)) closed = false\n' +
+      "    header.parentElement.classList.toggle('closed', closed)\n" +
+      "    header.setAttribute('role', 'button')\n" +
+      "    header.setAttribute('tabindex', '0')\n" +
+      "    header.setAttribute('aria-expanded', String(!closed))\n" +
+      "    if (tab.value === 'mesh') header.setAttribute('aria-disabled', String(forcedOpen(header.parentElement)))\n" +
+      '  })\n' +
+      '  if (Object.keys(migrated).length) store.prefs.inspFold = { ...folds, ...migrated }\n' +
+      '}\n' +
+      "const searchText = (value) => value.normalize('NFD').replace(/\\p{M}/gu, '').toLowerCase()\n" +
+      'function sceneScope() {\n' +
+      "  return tab.value === 'object' && store.sceneSel && !store.projSel && !store.audioInspector?.groupId && !store.chunkSelection\n" +
+      "    ? root.value?.querySelector('[data-scene-inspector]') : null\n" +
+      '}\n' +
+      'function filterSections() {\n' +
+      '  const scene = sceneScope()\n' +
+      '  if (scene) {\n' +
+      '    const result = filterSceneInspector(scene, query.value, store.prefs.inspFold || {})\n' +
+      '    searchMiss.value = !!query.value.trim() && !result.found\n' +
+      '    return\n' +
+      '  }\n' +
+      '  const term = searchText(query.value.trim())\n' +
+      "  const sections = sectionScope()?.querySelectorAll('.sect') || []\n" +
+      '  let found = false\n' +
+      '  for (const section of sections) {\n' +
+      "    const header = section.querySelector(':scope > header')\n" +
+      '    if (!header) continue\n' +
+      '    const matches = !term || searchText(header.textContent).includes(term) ||\n' +
+      "      [...section.querySelectorAll(tab.value === 'mesh' ? 'label, button, .row > span, .numeric-title, [aria-label], [data-tooltip]' : 'label')].some(label => searchText([label.textContent, tab.value === 'mesh' ? label.getAttribute('aria-label') : '', tab.value === 'mesh' ? label.getAttribute('data-tooltip') : ''].filter(Boolean).join(' ')).includes(term))\n" +
+      "    section.classList.toggle('details-filtered', !matches && !forcedOpen(section))\n" +
+      "    section.classList.toggle('details-search-open', !!term && matches)\n" +
+      "    header.setAttribute('aria-expanded', String(!!term && matches || !section.classList.contains('closed')))\n" +
+      '    found ||= matches\n' +
+      '  }\n' +
+      '  searchMiss.value = !!term && sections.length > 0 && !found\n' +
+      '}\n' +
+      'function updateSections() {\n' +
+      '  applyFolds()\n' +
+      '  filterSections()\n' +
+      '}\n' +
+      'function closeSettings() {\n' +
+      '  settings.value.open = false\n' +
+      "  settings.value.querySelector('summary').focus()\n" +
+      '}\n' +
+      'function setAllFolds(closed) {\n' +
+      '  const scene = sceneScope()\n' +
+      '  if (scene) {\n' +
+      '    const folds = { ...store.prefs.inspFold }\n' +
+      "    const sections = [...scene.querySelectorAll('details[data-scene-fold]:not([hidden])')]\n" +
+      '    for (const el of sections) folds[`fold:scene:${el.dataset.sceneFold}`] = closed\n' +
+      '    store.prefs.inspFold = folds\n' +
+      '    if (!query.value.trim()) for (const el of sections) el.open = sceneFoldPreferred(el, folds)\n' +
+      '    closeSettings()\n' +
+      '    return\n' +
+      '  }\n' +
+      "  const headers = sectionScope()?.querySelectorAll('.sect:not(.details-filtered) > header') || []\n" +
+      '  const folds = { ...store.prefs.inspFold }\n' +
+      '  for (const header of headers) if (!forcedOpen(header.parentElement)) folds[keyOf(header)] = closed\n' +
+      '  store.prefs.inspFold = folds\n' +
+      '  applyFolds()\n' +
+      '  closeSettings()\n' +
+      '}\n' +
+      'function toggleFold(header) {\n' +
+      '  if (forcedOpen(header.parentElement)) return\n' +
+      '  const key = keyOf(header)\n' +
+      '  const folds = store.prefs.inspFold || {}\n' +
+      "  store.prefs.inspFold = { ...folds, [key]: !header.parentElement.classList.contains('closed') }\n" +
+      '  applyFolds()\n' +
+      '}\n' +
+      'function onFold(e) {\n' +
+      "  if (e.target.closest?.('summary')?.parentElement?.dataset.sceneSearch === 'true') { e.preventDefault(); return }\n" +
+      "  const header = e.target.closest?.('.sect > header')\n" +
+      `  const interactive = e.target.closest?.('button, input, select, a, textarea, summary, [contenteditable], [role="button"]')\n` +
+      '  if (header && (!interactive || interactive === header)) toggleFold(header)\n' +
+      '}\n' +
+      'function onFoldKey(e) {\n' +
+      "  if (e.key !== 'Enter' && e.key !== ' ') return\n" +
+      "  if (e.target.closest?.('summary')?.parentElement?.dataset.sceneSearch === 'true') { e.preventDefault(); return }\n" +
+      "  const header = e.target.closest?.('.sect > header')\n" +
+      '  if (header && e.target === header) {\n' +
+      '    e.preventDefault()\n' +
+      "    if (tab.value === 'mesh') e.stopPropagation?.()\n" +
+      '    toggleFold(header)\n' +
+      "  } else if (tab.value === 'mesh' && e.target.closest?.('button, summary')) {\n" +
+      '    e.stopPropagation?.()\n' +
+      '  }\n' +
+      '}\n' +
+      '// Las cabeceras que Vue reutiliza también cambian de contexto al cambiar de no'... 10007 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <script setup>
+    // Dock derecho: Inspector contextual / Señales (+ Malla o Pintura según el modo).
+    import { computed, ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
+    import { activeScene, getObject, store } from '../core/store.js'
+    import Inspector from './Inspector.vue'
+    import ChunkInspector from './ChunkInspector.vue'
+    import SignalConnectionsPanel from './SignalConnectionsPanel.vue'
+    import ProfileEditor from './ProfileEditor.vue'
+    import MaterialResourceEditor from './MaterialResourceEditor.vue'
+    import LiquidResourceEditor from './LiquidResourceEditor.vue'
+    import VfxEditor from './VfxEditor.vue'
+    import CinematicResourceInspector from './CinematicResourceInspector.vue'
+    import { isFilmMakerTimeline } from '../core/timeline/model.js'
+    import GameManagerEditor from './GameManagerEditor.vue'
+    import MeshPanel from './MeshPanel.vue'
+    import PaintPanel from './PaintPanel.vue'
+    import Icon from './Icon.vue'
+    import { filterSceneInspector, sceneFoldPreferred } from './scene-inspector-search.js'
+    import Splitter from './Splitter.vue'
+    import searchIcon from '../assets/icons/icn_search.png'
+    import settingsIcon from '../assets/icons/icn_settings.png'
+    
+    const props = defineProps({ pane: { type: String, default: '' } })
+    const tabs = computed(() => {
+      const t = [['object', 'Inspector', 'sliders'], ['signals', 'Señales', 'network']]
+      if (store.edit.on) t.unshift(['mesh', 'Malla', 'mesh'])
+      if (store.paint.on) t.unshift(['paint', 'Pintura', 'brush'])
+      return t
+    })
+    const tab = computed(() => (props.pane || (tabs.value.some((t) => t[0] === store.prefs.rightTab) ? store.prefs.rightTab : 'object')))
+    const isDetails = computed(() => tab.value === 'object' || tab.value === 'mesh')
+    const detailTitle = computed(() => {
+      if (tab.value === 'mesh') return getObject(store.edit.id)?.name || 'Malla'
+      if (store.audioInspector?.groupId || store.projSel?.kind) return ''
+      if (store.selectedIds.length > 1) return `${store.selectedIds.length} nodos`
+      if (store.chunkSelection) {
+        const chunk = store.streamingPreviewRows.find(row => row.index === store.chunkSelection.index)
+        return chunk?.nodes.find(node => node.id === store.chunkSelection.nodeId)?.name || chunk?.name || ''
+      }
+      if (store.sceneSel) return activeScene()?.name || 'Escena'
+      return getObject(store.selectedId)?.name || 'Ningún nodo seleccionado'
+    })
+    const root = ref(null)
+    const dock = ref(null)
+    const settings = ref(null)
+    const query = ref('')
+    const searchMiss = ref(false)
+    const dockW = ref(296)
+    const compact = computed(() => dockW.value <= 260)
+    const maxLabelW = computed(() => Math.min(240, Math.max(90, dockW.value - 124)))
+    const labelW = computed(() => Math.round(Math.max(72, Math.min(maxLabelW.value, Number(store.prefs.inspLabelWidth) || 112))))
+    function setLabelWidth(v) { if (Number.isFinite(v)) store.prefs.inspLabelWidth = Math.max(72, Math.min(maxLabelW.value, Math.round(v))) }
+    let sizeObserver = null
+    // Reutiliza inspFold con identidad semántica: el texto visible solo sirve para leer preferencias antiguas.
+    const hasFold = (folds, key) => Object.prototype.hasOwnProperty.call(folds, key)
+    function foldContext(header) {
+      if (tab.value !== 'object') return `pane:${tab.value}`
+      if (store.audioInspector?.groupId) return 'resource:audio-mixer'
+      const resourceKind = store.projSel?.kind
+      if (resourceKind && resourceKind !== 'timeline') return `resource:${resourceKind}`
+      const nodeType = header.closest('.insp')?.dataset.nodeType
+      if (nodeType && nodeType !== 'scene') return `node:${nodeType}`
+      return store.sceneSel ? 'scene' : 'node:scene'
+    }
+    function foldId(header) {
+      const section = header.parentElement
+      const explicit = section.dataset.foldId || section.dataset.primitiveSection || section.dataset.testid
+      if (explicit) return explicit
+      // Compatibilidad temporal para inspectores especializados sin identificadores explícitos.
+      // Cada familia se estabilizará en su propio Gate antes de cambiar el orden de sus secciones.
+      const siblings = [...section.parentElement.children].filter(el => el.classList.contains('sect'))
+      return `section-${siblings.indexOf(section) + 1}`
+    }
+    function keyOf(header) { return `fold:${foldContext(header)}:${foldId(header)}` }
+    function legacyKeyOf(header) {
+      const context = header.closest('.insp')?.dataset.nodeType || 'resource'
+      const label = [...header.childNodes].find((node) => node.nodeType === 3 && node.textContent.trim())?.textContent.trim()
+        || header.textContent.trim().slice(0, 40)
+      return `${context}:${label}`
+    }
+    function sectionScope() { return tab.value === 'mesh' ? root.value?.querySelector('[data-mesh-inspector]') : root.value }
+    function forcedOpen(section) { return tab.value === 'mesh' && section.dataset.foldForceOpen === 'true' }
+    function applyFolds() {
+      const folds = store.prefs.inspFold || {}
+      const migrated = {}
+      sectionScope()?.querySelectorAll('.sect > header').forEach((header) => {
+        const key = keyOf(header)
+        let closed = hasFold(folds, key) ? !!folds[key] : !!migrated[key] || header.parentElement.dataset.foldDefault === 'closed'
+        if (tab.value !== 'mesh' && !hasFold(folds, key) && !hasFold(migrated, key)) {
+          const legacy = legacyKeyOf(header)
+          if (hasFold(folds, legacy)) {
+            const context = foldContext(header)
+            // La antigua clave «resource» era ambigua: se adjudica solo al primer contexto
+            // montado, sin borrar la preferencia anterior ni contaminar otras familias.
+            const claim = `fold:legacy-owner:${legacy}`
+            if (context.startsWith('node:') || !hasFold(folds, claim) && !hasFold(migrated, claim)
+              || folds[claim] === context || migrated[claim] === context) {
+              closed = !!folds[legacy]
+              migrated[key] = closed
+              if (!context.startsWith('node:')) migrated[claim] = context
+            }
+          }
+        }
+        if (forcedOpen(header.parentElement)) closed = false
+        header.parentElement.classList.toggle('closed', closed)
+        header.setAttribute('role', 'button')
+        header.setAttribute('tabindex', '0')
+        header.setAttribute('aria-expanded', String(!closed))
+        if (tab.value === 'mesh') header.setAttribute('aria-disabled', String(forcedOpen(header.parentElement)))
+      })
+      if (Object.keys(migrated).length) store.prefs.inspFold = { ...folds, ...migrated }
+    }
+    const searchText = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    function sceneScope() {
+      return tab.value === 'object' && store.sceneSel && !store.projSel && !store.audioInspector?.groupId && !store.chunkSelection
+        ? root.value?.querySelector('[data-scene-inspector]') : null
+    }
+    function filterSections() {
+      const scene = sceneScope()
+      if (scene) {
+        const result = filterSceneInspector(scene, query.value, store.prefs.inspFold || {})
+        searchMiss.value = !!query.value.trim() && !result.found
+        return
+      }
+      const term = searchText(query.value.trim())
+      const sections = sectionScope()?.querySelectorAll('.sect') || []
+      let found = false
+      for (const section of sections) {
+        const header = section.querySelector(':scope > header')
+        if (!header) continue
+        const matches = !term || searchText(header.textContent).includes(term) ||
+          [...section.querySelectorAll(tab.value === 'mesh' ? 'label, button, .row > span, .numeric-title, [aria-label], [data-tooltip]' : 'label')].some(label => searchText([label.textContent, tab.value === 'mesh' ? label.getAttribute('aria-label') : '', tab.value === 'mesh' ? label.getAttribute('data-tooltip') : ''].filter(Boolean).join(' ')).includes(term))
+        section.classList.toggle('details-filtered', !matches && !forcedOpen(section))
+        section.classList.toggle('details-search-open', !!term && matches)
+        header.setAttribute('aria-expanded', String(!!term && matches || !section.classList.contains('closed')))
+        found ||= matches
+      }
+      searchMiss.value = !!term && sections.length > 0 && !found
+    }
+    function updateSections() {
+      applyFolds()
+      filterSections()
+    }
+    function closeSettings() {
+      settings.value.open = false
+      settings.value.querySelector('summary').focus()
+    }
+    function setAllFolds(closed) {
+      const scene = sceneScope()
+      if (scene) {
+        const folds = { ...store.prefs.inspFold }
+        const sections = [...scene.querySelectorAll('details[data-scene-fold]:not([hidden])')]
+        for (const el of sections) folds[`fold:scene:${el.dataset.sceneFold}`] = closed
+        store.prefs.inspFold = folds
+        if (!query.value.trim()) for (const el of sections) el.open = sceneFoldPreferred(el, folds)
+        closeSettings()
+        return
+      }
+      const headers = sectionScope()?.querySelectorAll('.sect:not(.details-filtered) > header') || []
+      const folds = { ...store.prefs.inspFold }
+      for (const header of headers) if (!forcedOpen(header.parentElement)) folds[keyOf(header)] = closed
+      store.prefs.inspFold = folds
+      applyFolds()
+      closeSettings()
+    }
+    function toggleFold(header) {
+      if (forcedOpen(header.parentElement)) return
+      const key = keyOf(header)
+      const folds = store.prefs.inspFold || {}
+      store.prefs.inspFold = { ...folds, [key]: !header.parentElement.classList.contains('closed') }
+      applyFolds()
+    }
+    function onFold(e) {
+      if (e.target.closest?.('summary')?.parentElement?.dataset.sceneSearch === 'true') { e.preventDefault(); return }
+      const header = e.target.closest?.('.sect > header')
+      const interactive = e.target.closest?.('button, input, select, a, textarea, summary, [contenteditable], [role="button"]')
+      if (header && (!interactive || interactive === header)) toggleFold(header)
+    }
+    function onFoldKey(e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      if (e.target.closest?.('summary')?.parentElement?.dataset.sceneSearch === 'true') { e.preventDefault(); return }
+      const header = e.target.closest?.('.sect > header')
+      if (header && e.target === header) {
+        e.preventDefault()
+        if (tab.value === 'mesh') e.stopPropagation?.()
+        toggleFold(header)
+      } else if (tab.value === 'mesh' && e.target.closest?.('button, summary')) {
+        e.stopPropagation?.()
+      }
+    }
+    // Las cabeceras que Vue reutiliza también cambian de contexto al cambiar de nodo.
+    watch(() => [store.selectedId, store.projSel?.kind, store.projSel?.id, store.temporalSelection?.kind, store.temporalSelection?.resourceId, store.temporalSelection?.itemId, store.audioInspector?.groupId, store.audioInspector?.effectId, store.prefs.rightTab, store.sceneSel, store.chunkSelection, store.project?.activeSceneId, tab.value], async () => {
+      await nextTick()
+      updateSections()
+    })
+    watch(tab, (value, previous) => { if (value === 'mesh' || previous === 'mesh') query.value = '' })
+    watch(query, filterSections, { flush: 'post' })
+    watch(() => store.prefs.inspFold, () => { if (sceneScope() && query.value.trim()) filterSections() }, { flush: 'post' })
+    watch(() => store.edit.modalControl?.inspecting, async () => { if (tab.value === 'mesh') { await nextTick(); updateSections() } })
+    watch(() => store.edit.modalControl?.kind, async () => { if (tab.value === 'mesh') { await nextTick(); updateSections() } })
+    let mo = null, tick = 0
+    function observeSections() {
+      mo?.disconnect()
+      if (root.value) mo?.observe(root.value, { childList: true, subtree: true, characterData: true })
+      updateSections()
+    }
+    watch(root, observeSections, { flush: 'post' })
+    onMounted(() => {
+      sizeObserver = new ResizeObserver((entries) => { dockW.value = entries[0]?.contentRect.width || 296 })
+      if (dock.value) sizeObserver.observe(dock.value)
+      mo = new MutationObserver(() => { cancelAnimationFrame(tick); tick = requestAnimationFrame(updateSections) })
+      observeSections()
+    })
+    onBeforeUnmount(() => { sizeObserver?.disconnect(); mo?.disconnect(); cancelAnimationFrame(tick) })
+    // Migración no destructiva de preferencias guardadas con la pestaña Terreno separada.
+    watch(() => store.prefs.rightTab, (tab) => { if (tab === 'terrain') store.prefs.rightTab = 'object' }, { immediate: true })
+    </script>
+    
+    <template>
+      <div ref="dock" class="idock" :class="{ details: isDetails, 'with-tabs': !pane }" :style="{ '--lf-property-label-width': labelW + 'px' }">
+        <Splitter v-if="!compact && tab === 'object'" class="property-divider" dir="x" :model-value="labelW" :min="84" :max="maxLabelW" label="Ajustar ancho entre nombre de propiedad y valor" @update:model-value="setLabelWidth" />
+        <nav v-if="!pane" class="tabs" role="tablist">
+          <button v-for="[id, label, ic] in tabs" :key="id" role="tab" :aria-selected="tab === id" :class="{ on: tab === id }" @click="store.prefs.rightTab = id">
+            <Icon :name="ic" :size="13" /><span>{{ label }}</span>
+          </button>
+        </nav>
+        <template v-if="isDetails">
+          <h2 class="details-title" :title="detailTitle">{{ tab === 'mesh' ? 'Edit Mesh' : store.sceneSel && !store.projSel && !store.audioInspector?.groupId && !store.chunkSelection ? 'Escena' : 'Detalles' }}<span v-if="detailTitle">: {{ detailTitle }}</span></h2>
+          <div class="details-tools">
+            <label class="details-search">
+              <img :src="searchIcon" alt="" />
+              <input v-model="query" type="search" :aria-label="tab === 'mesh' ? 'Buscar herramientas de malla' : 'Buscar propiedades'" :placeholder="tab === 'mesh' ? 'Buscar herramienta…' : 'Buscar…'" spellcheck="false" />
+            </label>
+            <details ref="settings" class="details-settings"
+              @focusout="!$event.currentTarget.contains($event.relatedTarget) && ($event.currentTarget.open = false)"
+              @keydown.escape.stop="closeSettings">
+              <summary aria-label="Ajustes del inspector" title="Ajustes del inspector"><img :src="settingsIcon" alt="" /></summary>
+              <div class="details-menu">
+                <button type="button" @click="setAllFolds(false)">Expandir secciones</button>
+                <button type="button" @click="setAllFolds(true)">Contraer secciones</button>
+                <button v-if="tab === 'object'" type="button" @click="setLabelWidth(112); closeSettings()">Restablecer ancho de etiquetas</button>
+              </div>
+            </details>
+          </div>
+        </template>
+        <div ref="root" class="scroll" :key="store.project.id" @click="onFold" @keydown="onFoldKey">
+          <MeshPanel v-if="tab === 'mesh'" :search="query" />
+          <PaintPanel v-if="tab === 'paint'" />
+          <CinematicResourceInspector v-if="tab === 'object' && store.projSel?.kind === 'cinematic' && (store.project?.cinematics?.some(c => c.id === store.projSel.id) || store.project?.timelines?.some(t => t.id === store.projSel.id && isFilmMakerTimeline(t)))" :resource-id="store.projSel.id" />
+          <ProfileEditor v-else-if="tab === 'object' && store.projSel?.kind === 'profile' && store.project?.profiles?.some((p) => p.id === store.projSel.id)" :key="store.projSel.id" :profile-id="store.projSel.id" />
+          <MaterialResourceEditor v-else-if="tab === 'object' && store.projSel?.kind === 'material' && store.project?.materials?.some((m) => m.id === store.projSel.id)" :key="store.projSel.id" :material-id="store.projSel.id" />
+          <LiquidResourceEditor v-else-if="tab === 'object' && store.projSel?.kind === 'liquid' && store.project?.liquids?.some((l) => l.id === store.projSel.id)" :key="store.projSel.id" :liquid-id="store.projSel.id" />
+          <GameManagerEditor v-else-if="tab === 'object' && store.projSel?.kind === 'gamemanager' && store.project?.gameManagers?.some((g) => g.id === store.projSel.id)" :key="store.projSel.id" :manager-id="store.projSel.id" />
+          <VfxEditor v-else-if="tab === 'object' && store.projSel?.kind === 'vfx' && store.project?.vfx?.some((r) => r.id === store.projSel.id)" :key="store.projSel.id" :vfx-id="store.projSel.id" />
+          <ChunkInspector v-else-if="tab === 'object' && store.chunkSelection" />
+          <Inspector v-else v-show="tab === 'object'" />
+          <SignalConnectionsPanel v-if="tab === 'signals'" />
+          <p v-if="isDetails && searchMiss" class="details-empty" role="status">{{ tab === 'mesh' ? 'No se encontraron herramientas.' : 'No se encontraron propiedades.' }}</p>
+        </div>
+      </div>
+    </template>
+    
+    <style scoped>
+    .idock { display: flex; flex-direction: column; height: 100%; min-height: 0; position: relative; }
+    .idock :deep(.property-divider) { position: absolute; left: calc(var(--lf-property-label-width) + 12px); top: 58px; bottom: 0; height: auto; z-index: 7; }
+    .idock.with-tabs :deep(.property-divider) { top: 89px; }
+    .idock :deep(.property-divider:hover), .idock :deep(.property-divider:focus-visible) { background: var(--blue-wash); }
+    .tabs { display: flex; border-bottom: 1px solid var(--hair); flex: none; background: var(--g-900); }
+    .tabs button { flex: 1; height: 30px; border: none; border-radius: 0; background: transparent; color: var(--text-3); border-bottom: 2px solid transparent; padding: 0 6px; min-width: 0; }
+    .tabs button span { overflow: hidden; text-overflow: ellipsis; }
+    .tabs button:hover { background: var(--g-800); color: var(--text); }
+    .tabs button.on { color: var(--text); border-bottom-color: var(--blue); background: var(--g-850); }
+    .scroll { overflow-y: auto; overflow-x: hidden; flex: 1; min-height: 0; }
+    .details { --details-chrome: #101318; --details-group: #272b32; --details-field: #0d1015; background: #171a21; }
+    .details-title {
+      flex: none; height: 26px; line-height: 26px; padding: 0 8px; margin: 0;
+      font-size: 12px; font-weight: 400; text-transform: uppercase; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; background: var(--details-chrome); color: var(--text);
+    }
+    .details-title span { text-transform: none; }
+    .details-tools { display: flex; flex: none; align-items: center; gap: 5px; height: 32px; padding: 3px 5px; background: var(--g-800); }
+    .details-search {
+      display: flex; flex: 1; align-items: center; gap: 5px; min-width: 0; height: 23px; padding: 0 6px;
+      border: 1px solid transparent; border-radius: 4px; background: var(--details-field);
+    }
+    .details-search:focus-within { border-color: var(--blue-hi); }
+    .details-search img, .details-settings img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+    .details-search input { flex: 1; width: 100%; height: 100%; border: 0; outline: 0; padding: 0; background: transparent; }
+    .details-settings { position: relative; }
+    .details-settings summary {
+      list-style: none; width: 25px; height: 25px; display: grid; place-items: center; cursor: pointer; border-radius: 4px;
+    }
+    .details-settings summary::-webkit-details-marker { display: none; }
+    .details-settings summary:hover, .details-settings[open] summary { background: var(--g-700); }
+    .details-menu {
+      position: absolute; right: 0; top: calc(100% + 3px); z-index: 32; min-width: 180px;
+      display: grid; gap: 2px; padding: 4px; background: var(--g-800); border: 1px solid var(--hair); border-radius: 4px;
+    }
+    .details-menu button { justify-content: flex-start; background: transparent; border: 0; }
+    .details-menu button:hover { background: var(--g-700); }
+    .details-menu button:focus-visible, .details-settings summary:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: -2px; }
+    .details .scroll { padding: 2px 4px 0; }
+    .details .scroll::-webkit-scrollbar { width: 6px; }
+    .details .scroll::-webkit-scrollbar-thumb { border-width: 1px; }
+    .details .scroll :deep(.sect.details-filtered) { display: none; }
+    .details .scroll :deep(.sect.closed.details-search-open > :not(header)) { display: block !important; }
+    .details .scroll :deep(:is(.insp, .mp) > .sect.closed.details-search-open > header::before) { background-image: url('../assets/icons/icn_expand_down.png'); }
+    .details .scroll :deep(:is(.insp, .mp) > .sect > header) {
+      min-height: 28px; border: 0; border-radius: 4px; background: var(--details-group); padding-left: 24px;
+    }
+    .details .scroll :deep(:is(.insp, .mp) > .sect > header:hover) { background: var(--g-700); }
+    .details .scroll :deep(:is(.insp, .mp) > .sect > header::before) {
+      width: 11px; height: 11px; left: 7px; margin-top: -5px; border: 0; transform: none;
+      background: url('../assets/icons/icn_expand_down.png') center / contain no-repeat;
+    }
+    .details .scroll :deep(:is(.insp, .mp) > .sect.closed > header::before) { background-image: url('../assets/icons/icn_expand_right.png'); }
+    .details-empty { margin: 8px; color: var(--text-3); }
+    </style>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce02/scripts/test-resource-inspector-g002.mjs:130:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI3-01 · navegar .post → material → GameManager conserva una sola selección de recurso
+ok 30 - RI3-01 · navegar .post → material → GameManager conserva una sola selección de recurso
+  ---
+  duration_ms: 6.187048
+  type: 'test'
+  ...
+# Subtest: RI3-02 · navegación interna GameManager → .post respeta ID sin duplicar datos
+ok 31 - RI3-02 · navegación interna GameManager → .post respeta ID sin duplicar datos
+  ---
+  duration_ms: 5.66614
+  type: 'test'
+  ...
+# Subtest: RI3-03 · los accesos desde Assets, ScenePanel y materiales llegan al dock existente
+ok 32 - RI3-03 · los accesos desde Assets, ScenePanel y materiales llegan al dock existente
+  ---
+  duration_ms: 0.323528
+  type: 'test'
+  ...
+# Subtest: RI3-04 · referencias inválidas no sustituyen la selección activa
+ok 33 - RI3-04 · referencias inválidas no sustituyen la selección activa
+  ---
+  duration_ms: 4.624871
+  type: 'test'
+  ...
+# Subtest: RI3-05 · editar material compartido sincroniza a todos sus consumidores sin cambiar IDs
+ok 34 - RI3-05 · editar material compartido sincroniza a todos sus consumidores sin cambiar IDs
+  ---
+  duration_ms: 2.192469
+  type: 'test'
+  ...
+# Subtest: RI3-06 · eliminar material libera instancias y conserva apariencia heredada
+ok 35 - RI3-06 · eliminar material libera instancias y conserva apariencia heredada
+  ---
+  duration_ms: 1.872796
+  type: 'test'
+  ...
+# Subtest: RI3-07 · actualizar GameManager afecta a la escena sin crear otro Player
+ok 36 - RI3-07 · actualizar GameManager afecta a la escena sin crear otro Player
+  ---
+  duration_ms: 3.213997
+  type: 'test'
+  ...
+# Subtest: RI3-08 · GameManager con perfil borrado usa render del proyecto
+ok 37 - RI3-08 · GameManager con perfil borrado usa render del proyecto
+  ---
+  duration_ms: 2.064679
+  type: 'test'
+  ...
+# Subtest: RI3-09 · eliminar GameManager libera la referencia de escena y limpia selección
+ok 38 - RI3-09 · eliminar GameManager libera la referencia de escena y limpia selección
+  ---
+  duration_ms: 5.208664
+  type: 'test'
+  ...
+# Subtest: RI3-10 · cambios de selección de objeto y pestaña no dejan recurso en segundo plano
+not ok 39 - RI3-10 · cambios de selección de objeto y pestaña no dejan recurso en segundo plano
+  ---
+  duration_ms: 2.103297
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-resource-inspector-g003.mjs:159:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /\['profile', 'material', 'gamemanager', 'vfx'\]\.includes\(store\.projSel\?\.kind\)\) store\.projSel = null/. Input:
+    
+    '// Objetos de la escena: altas, bajas, duplicados y sprites\n' +
+      "import { finiteTuple } from '../../engine/runtime/numeric-integrity.js'\n" +
+      "import * as db from '../db.js'\n" +
+      "import * as THREE from 'three'\n" +
+      "import { uid } from '../../engine/runtime/util.js'\n" +
+      "import { analyzeScriptEditables, validEditableValue } from '../../engine/runtime/scene/script-editables.js'\n" +
+      "import { PRIMITIVES } from '../../engine/runtime/geometry/primitives.js'\n" +
+      "import { makeObject, getDef } from '../../engine/runtime/nodes/index.js'\n" +
+      "import { validateNodeTree } from '../../engine/runtime/nodes/hierarchy.js'\n" +
+      "import { addFolderChain, uniqueFileName, extOf, sanitizeName, remapSignalConnections } from '../project.js'\n" +
+      "import { hooks } from './hooks.js'\n" +
+      "import { store, setTreeNodeOpen, treeNodeOpen, filmBlocked, toast } from './state.js'\n" +
+      "import { markDirty, commit } from './history.js'\n" +
+      "import { dropUrl } from './assets.js'\n" +
+      "import { getObject, childrenOf, descendantsOf, selectionRoots, worldMatrix, setLocalFromWorld } from './tree.js'\n" +
+      "import { MIME, urlCache } from './files.js'\n" +
+      "import { makeCanvas } from '../../engine/runtime/platform.js'\n" +
+      "import { meshDataOf, linkMesh, unlinkMesh } from '../../engine/runtime/mesh/shared-mesh.js'\n" +
+      "import { hasBoxFitGeometry, fitCollisionBoxFromScene } from '../../engine/runtime/physics/box-fit-editor.js'\n" +
+      "import { isTriMeshSource, remapTriMeshSourceIds } from '../../engine/runtime/physics/trimesh-source.js'\n" +
+      "import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../../engine/runtime/mesh/mesh-subtract-source.js'\n" +
+      '\n' +
+      '// Portapapeles interno del Editor. No interviene en el portapapeles del sistema operativo.\n' +
+      'let sceneClipboard = null\n' +
+      '\n' +
+      '// ---------- altas, bajas y duplicados ----------\n' +
+      'export function uniqueName(base) {\n' +
+      '  const names = new Set(store.project.objects.map((o) => o.name))\n' +
+      '  if (!names.has(base)) return base\n' +
+      '  let i = 2\n' +
+      '  while (names.has(`${base} ${i}`)) i++\n' +
+      '  return `${base} ${i}`\n' +
+      '}\n' +
+      '\n' +
+      '/** Padre de los nodos nuevos: dentro del grupo seleccionado; junto al seleccionado si no es grupo; o la raíz. */\n' +
+      'export function addTargetParent() {\n' +
+      '  const sel = getObject(store.selectedId)\n' +
+      '  if (!sel) return null\n' +
+      "  if (['group', 'node', 'node3d', 'sceneInstance'].includes(sel.type) || store.prefs.addAsChild) return sel.id\n" +
+      '  return sel.parentId || null\n' +
+      '}\n' +
+      '\n' +
+      'export function addObject(partial, { select = true, label, parentId = null } = {}) {\n' +
+      '  if (store.filmMode) return filmBlocked()\n' +
+      "  if (partial?.type === 'terrain') { toast('Usa Naturaleza → Terreno para crear la pieza física', 'error'); return null }\n" +
+      "  if (parentId && ['sceneInstance'].includes(getObject(parentId)?.type) || getObject(parentId)?.sceneInstanceOwner) {\n" +
+      "    toast('Edita la escena fuente para agregar hijos vinculados', 'warn'); return null\n" +
+      '  }\n' +
+      '  const obj = makeObject(partial.type, partial.kind, partial)\n' +
+      '  obj.id = uid()\n' +
+      '  if (["position", "rotation", "scale"].some(key => obj[key] != null && !finiteTuple(obj[key], 3))) { toast("Transformación inválida del nodo nuevo", "error"); return null }\n' +
+      "  if (obj.type === 'sprite2d' || obj.type === 'sprite3d') parentId = prepareSprite(obj, parentId)\n" +
+      '  obj.parentId = parentId\n' +
+      '  if (shouldAlignMeshSubtractToParent(obj, store.project.objects, parentId)) obj.position = [0, 0, 0]\n' +
+      '  // Solo las cajas NUEVAS con geometría propia del cuerpo inician el autoajuste.\n' +
+      '  // Ausencia de autoFit en proyectos anteriores significa control manual.\n' +
+      "  if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&\n" +
+      '      obj.props.shape.autoFit === undefined && hasBoxFitGeometry(store.project.objects, obj)) {\n' +
+      '    obj.props.shape.autoFit = true\n' +
+      '  }\n' +
+      "  obj.name = uniqueName(partial.name || obj.name || getDef(obj.type)?.label || 'Nodo')\n" +
+      '  try { validateNodeTree([...store.project.objects, obj]) }\n' +
+      "  catch (e) { toast(e.message, 'error'); return null }\n" +
+      '  store.project.objects.push(obj)\n' +
+      '  if (parentId) { const p = getObject(parentId); if (p) setTreeNodeOpen(p, true) }\n' +
+      '  store.editor.syncObject(obj.id)\n' +
+      '  if (select) selectObject(obj.id)\n' +
+      '  commit(label || `Añadir ${obj.name}`)\n' +
+      '  return obj\n' +
+      '}\n' +
+      '\n' +
+      '// ---------- sprites ----------\n' +
+      '/**\n' +
+      ' * Al añadir un sprite: un «Lienzo de píxeles» recibe una imagen PNG en blanco (Assets/Textures) y un Sprite 2D vive dentro de un\n' +
+      ' * Canvas (el elegido, el padre que ya tenga o, si no hay ninguno, uno nuevo: como Unity con una Image). Devuelve el padre.\n' +
+      ' */\n' +
+      'function prepareSprite(obj, parentId) {\n' +
+      '  const p = obj.props || (obj.props = {})\n' +
+      '  if (p.newCanvas && !p.image) {\n' +
+      '    const w = Math.max(1, Math.min(2048, Math.round(+p.paintW || 64))), h = Math.max(1, Math.min(2048, Math.round(+p.paintH || 64)))\n' +
+      "    p.image = newBlankImage(`${obj.name || 'Lienzo'}.png`, w, h)\n" +
+      '  }\n' +
+      '  delete p.newCanvas\n' +
+      "  if (obj.type !== 'sprite2d') return parentId\n" +
+      "  const isCanvas = (id) => getObject(id)?.type === 'canvas'\n" +
+      '  if (parentId && isCanvas(parentId)) return parentId\n' +
+      '  const sel = getObject(store.selectedId)\n' +
+      "  let cv = sel?.type === 'canvas' ? sel : sel?.parentId && isCanvas(sel.parentId) ? getObject(sel.parentId) : null\n" +
+      '  if (!cv) {\n' +
+      "    cv = makeObject('canvas', 'ui')\n" +
+      "    cv.id = uid(); cv.name = uniqueName('Canvas'); cv.parentId = parentId || null\n" +
+      '    cv.position = obj.position ? [...obj.position] : [0, 0, 0]\n' +
+      '    store.project.objects.push(cv)\n' +
+      '    store.editor?.syncObject(cv.id)\n' +
+      '  }\n' +
+      '  // en el centro de la pantalla del Canvas (su origen está en el centro del borde inferior)\n' +
+      '  const refH = +cv.props?.refH || 1080\n' +
+      '  obj.position = [0, +(refH / 2 / 50).toFixed(3), 0.02]\n' +
+      '  obj.rotation = [0, 0, 0]\n' +
+      '  return cv.id\n' +
+      '}\n' +
+      '\n' +
+      '/** Crea una imagen PNG transparente de w×h en Assets/Textures y devuelve su id (se puede usar al momento). */\n' +
+      "export function newBlankImage(name, w, h, folder = 'Assets/Textures') {\n" +
+      '  const c = makeCanvas(); c.width = w; c.height = h\n' +
+      "  const bytes = dataUrlBytes(c.toDataURL('image/png'))\n" +
+      '  const p = store.project\n' +
+      "  const id = uid('a')\n" +
+      "  const fname = uniqueFileName(p, folder, sanitizeName(name, 'Lienzo.png'))\n" +
+      "  p.assets.push({ id, name: fname, folder, kind: 'texture', ext: 'png', bytes: bytes.byteLength })\n" +
+      '  addFolderChain(p, folder)\n' +
+      "  urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: 'image/png' }))) // disponible antes de que termine de guardarse\n" +
+      '  void db.putAsset(p.id, id, fname, bytes)\n' +
+      '  return id\n' +
+      '}\n' +
+      "const dataUrlBytes = (u) => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a }\n" +
+      '\n' +
+      '/** Sustituye los bytes de una imagen del proyecto (lo pintado en un sprite) y avisa a todo lo que la usa. */\n' +
+      'export async function replaceImageBytes(id, bytes) {\n' +
+      '  const a = store.project.assets.find((x) => x.id === id)\n' +
+      '  if (!a) return false\n' +
+      '  await db.putAsset(store.project.id, id, a.name, bytes)\n' +
+      '  a.bytes = bytes.byteLength\n' +
+      '  dropUrl(id)\n' +
+      "  urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: MIME[extOf(a.name)] || 'image/png' })))\n" +
+      '  store.assetRev = (store.assetRev || 0) + 1\n' +
+      '  store.editor?.forgetSpriteTexture(id)\n' +
+      '  store.editor?.forgetRoadTexture(id)\n' +
+      '  markDirty()\n' +
+      '  return true\n' +
+      '}\n' +
+      '\n' +
+      'export function enforceLink(obj, oldScale) {\n' +
+      "  const link = obj.type === 'primitive' ? PRIMITIVES[obj.kind]?.link : null\n" +
+      '  if (!link || !oldScale) return\n' +
+      '  const s = obj.scale\n' +
+      "  if (link === 'xz') {\n" +
+      '    if (s[0] !== oldScale[0]) s[2] = s[0]\n' +
+      '    else if (s[2] !== oldScale[2]) s[0] = s[2]\n' +
+      "  } else if (link === 'xyz') {\n" +
+      '    const changed = [0, 1, 2].find((i) => s[i] !== oldScale[i])\n' +
+      '    if (changed !== undefined) s[0] = s[1] = s[2] = s[changed]\n' +
+      '  }\n' +
+      '}\n' +
+      '\n' +
+      '/** Orden único de autoría; scriptId antiguo solo se lee hasta que la escena migra. */\n' +
+      'export function authoredNodeScriptIds(obj) {\n' +
+      '  return Array.isArray(obj?.scriptIds) ? obj.scriptIds : obj?.scriptId ? [obj.scriptId] : []\n' +
+      '}\n' +
+      '\n' +
+      '/** Aplica una operación del Inspector/Jerarquía con un solo punto de historial. */\n' +
+      "export function setNodeScriptIds(nodeId, ids, label = 'Editar Scripts de Nodo') {\n" +
+      '  const obj = getObject(nodeId)\n' +
+      "  if (!obj || obj.sceneInstanceOwner || !Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !id.trim() || id !== id.trim()) ||\n" +
+      '      new Set(ids).size !== ids.length) return false\n' +
+      '  if (JSON.stringify(authoredNodeScriptIds(obj)) === JSON.stringify(ids)) return false\n' +
+      '  // Nunca dejar dos fuentes editoriales después de la primera modificación.\n' +
+      '  delete obj.scriptId\n' +
+      '  return updateObject(nodeId, { scriptIds: ids }, { label }) !== false\n' +
+      '}\n' +
+      '\n' +
+      'export function addNodeScript(nodeId, scriptId) {\n' +
+      '  const obj = getObject(nodeId)\n' +
+      '  const script = store.project?.scripts?.find((s) => s.id === scriptId)\n' +
+      "  if (!obj || !script || script.execution !== 'node') { toast('Selecciona un Script de Nodo válido', 'error'); return false }\n" +
+      '  const ids = authoredNodeScriptIds(obj)\n' +
+      "  if (ids.includes(scriptId)) { toast('El script ya pertenece a este nodo', 'error'); return false }\n" +
+      "  return setNodeScriptIds(nodeId, [...ids, scriptId], 'Agregar Script de Nodo')\n" +
+      '}\n' +
+      '\n' +
+      'export function removeNodeScript(nodeId, scriptId) {\n' +
+      '  const obj = getObject(nodeId)\n' +
+      '  const ids = authoredNodeScriptIds(obj)\n' +
+      '  if (!ids.includes(scriptId)) return false\n' +
+      "  return setNodeScriptIds(nodeId, ids.filter((id) => id !== scriptId), 'Quitar Script de Nodo')\n" +
+      '}\n' +
+      '\n' +
+      'export function setNodeScriptEditableField(nodeId, scriptId, name, value) {\n' +
+      '  const node = getObject(nodeId)\n' +
+      "  const script = store.project?.scripts?.find(item => item.id === scriptId && item.execution === 'node')\n" +
+      '  if (!node || !script || node.sceneInstanceOwner || store.locked || store.play?.on || !authoredNodeScriptIds(node).includes(scriptId)) return false\n' +
+      '  const analysis = analyzeScriptEditables(script.code)\n' +
+      '  if (analysis.diagnostics.length) return false\n' +
+      '  const field = analysis.fields.find(item => item.name === name)\n' +
+      '  if (!field || !validEditableValue(value, field.type)) return false\n' +
+      '  const existing = node.scriptProperties?.[scriptId]\n' +
+      '  if ((existing && Object.hasOwn(existing, name) && Object.is(existing[name], value)) ||\n' +
+      '      ((!existing || !Object.hasOwn(existing, name)) && Object.is(field.defaultValue, value))) return false\n' +
+      '  const next = { ...(node.scri'... 25535 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Objetos de la escena: altas, bajas, duplicados y sprites
+    import { finiteTuple } from '../../engine/runtime/numeric-integrity.js'
+    import * as db from '../db.js'
+    import * as THREE from 'three'
+    import { uid } from '../../engine/runtime/util.js'
+    import { analyzeScriptEditables, validEditableValue } from '../../engine/runtime/scene/script-editables.js'
+    import { PRIMITIVES } from '../../engine/runtime/geometry/primitives.js'
+    import { makeObject, getDef } from '../../engine/runtime/nodes/index.js'
+    import { validateNodeTree } from '../../engine/runtime/nodes/hierarchy.js'
+    import { addFolderChain, uniqueFileName, extOf, sanitizeName, remapSignalConnections } from '../project.js'
+    import { hooks } from './hooks.js'
+    import { store, setTreeNodeOpen, treeNodeOpen, filmBlocked, toast } from './state.js'
+    import { markDirty, commit } from './history.js'
+    import { dropUrl } from './assets.js'
+    import { getObject, childrenOf, descendantsOf, selectionRoots, worldMatrix, setLocalFromWorld } from './tree.js'
+    import { MIME, urlCache } from './files.js'
+    import { makeCanvas } from '../../engine/runtime/platform.js'
+    import { meshDataOf, linkMesh, unlinkMesh } from '../../engine/runtime/mesh/shared-mesh.js'
+    import { hasBoxFitGeometry, fitCollisionBoxFromScene } from '../../engine/runtime/physics/box-fit-editor.js'
+    import { isTriMeshSource, remapTriMeshSourceIds } from '../../engine/runtime/physics/trimesh-source.js'
+    import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../../engine/runtime/mesh/mesh-subtract-source.js'
+    
+    // Portapapeles interno del Editor. No interviene en el portapapeles del sistema operativo.
+    let sceneClipboard = null
+    
+    // ---------- altas, bajas y duplicados ----------
+    export function uniqueName(base) {
+      const names = new Set(store.project.objects.map((o) => o.name))
+      if (!names.has(base)) return base
+      let i = 2
+      while (names.has(`${base} ${i}`)) i++
+      return `${base} ${i}`
+    }
+    
+    /** Padre de los nodos nuevos: dentro del grupo seleccionado; junto al seleccionado si no es grupo; o la raíz. */
+    export function addTargetParent() {
+      const sel = getObject(store.selectedId)
+      if (!sel) return null
+      if (['group', 'node', 'node3d', 'sceneInstance'].includes(sel.type) || store.prefs.addAsChild) return sel.id
+      return sel.parentId || null
+    }
+    
+    export function addObject(partial, { select = true, label, parentId = null } = {}) {
+      if (store.filmMode) return filmBlocked()
+      if (partial?.type === 'terrain') { toast('Usa Naturaleza → Terreno para crear la pieza física', 'error'); return null }
+      if (parentId && ['sceneInstance'].includes(getObject(parentId)?.type) || getObject(parentId)?.sceneInstanceOwner) {
+        toast('Edita la escena fuente para agregar hijos vinculados', 'warn'); return null
+      }
+      const obj = makeObject(partial.type, partial.kind, partial)
+      obj.id = uid()
+      if (["position", "rotation", "scale"].some(key => obj[key] != null && !finiteTuple(obj[key], 3))) { toast("Transformación inválida del nodo nuevo", "error"); return null }
+      if (obj.type === 'sprite2d' || obj.type === 'sprite3d') parentId = prepareSprite(obj, parentId)
+      obj.parentId = parentId
+      if (shouldAlignMeshSubtractToParent(obj, store.project.objects, parentId)) obj.position = [0, 0, 0]
+      // Solo las cajas NUEVAS con geometría propia del cuerpo inician el autoajuste.
+      // Ausencia de autoFit en proyectos anteriores significa control manual.
+      if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&
+          obj.props.shape.autoFit === undefined && hasBoxFitGeometry(store.project.objects, obj)) {
+        obj.props.shape.autoFit = true
+      }
+      obj.name = uniqueName(partial.name || obj.name || getDef(obj.type)?.label || 'Nodo')
+      try { validateNodeTree([...store.project.objects, obj]) }
+      catch (e) { toast(e.message, 'error'); return null }
+      store.project.objects.push(obj)
+      if (parentId) { const p = getObject(parentId); if (p) setTreeNodeOpen(p, true) }
+      store.editor.syncObject(obj.id)
+      if (select) selectObject(obj.id)
+      commit(label || `Añadir ${obj.name}`)
+      return obj
+    }
+    
+    // ---------- sprites ----------
+    /**
+     * Al añadir un sprite: un «Lienzo de píxeles» recibe una imagen PNG en blanco (Assets/Textures) y un Sprite 2D vive dentro de un
+     * Canvas (el elegido, el padre que ya tenga o, si no hay ninguno, uno nuevo: como Unity con una Image). Devuelve el padre.
+     */
+    function prepareSprite(obj, parentId) {
+      const p = obj.props || (obj.props = {})
+      if (p.newCanvas && !p.image) {
+        const w = Math.max(1, Math.min(2048, Math.round(+p.paintW || 64))), h = Math.max(1, Math.min(2048, Math.round(+p.paintH || 64)))
+        p.image = newBlankImage(`${obj.name || 'Lienzo'}.png`, w, h)
+      }
+      delete p.newCanvas
+      if (obj.type !== 'sprite2d') return parentId
+      const isCanvas = (id) => getObject(id)?.type === 'canvas'
+      if (parentId && isCanvas(parentId)) return parentId
+      const sel = getObject(store.selectedId)
+      let cv = sel?.type === 'canvas' ? sel : sel?.parentId && isCanvas(sel.parentId) ? getObject(sel.parentId) : null
+      if (!cv) {
+        cv = makeObject('canvas', 'ui')
+        cv.id = uid(); cv.name = uniqueName('Canvas'); cv.parentId = parentId || null
+        cv.position = obj.position ? [...obj.position] : [0, 0, 0]
+        store.project.objects.push(cv)
+        store.editor?.syncObject(cv.id)
+      }
+      // en el centro de la pantalla del Canvas (su origen está en el centro del borde inferior)
+      const refH = +cv.props?.refH || 1080
+      obj.position = [0, +(refH / 2 / 50).toFixed(3), 0.02]
+      obj.rotation = [0, 0, 0]
+      return cv.id
+    }
+    
+    /** Crea una imagen PNG transparente de w×h en Assets/Textures y devuelve su id (se puede usar al momento). */
+    export function newBlankImage(name, w, h, folder = 'Assets/Textures') {
+      const c = makeCanvas(); c.width = w; c.height = h
+      const bytes = dataUrlBytes(c.toDataURL('image/png'))
+      const p = store.project
+      const id = uid('a')
+      const fname = uniqueFileName(p, folder, sanitizeName(name, 'Lienzo.png'))
+      p.assets.push({ id, name: fname, folder, kind: 'texture', ext: 'png', bytes: bytes.byteLength })
+      addFolderChain(p, folder)
+      urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: 'image/png' }))) // disponible antes de que termine de guardarse
+      void db.putAsset(p.id, id, fname, bytes)
+      return id
+    }
+    const dataUrlBytes = (u) => { const b = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a }
+    
+    /** Sustituye los bytes de una imagen del proyecto (lo pintado en un sprite) y avisa a todo lo que la usa. */
+    export async function replaceImageBytes(id, bytes) {
+      const a = store.project.assets.find((x) => x.id === id)
+      if (!a) return false
+      await db.putAsset(store.project.id, id, a.name, bytes)
+      a.bytes = bytes.byteLength
+      dropUrl(id)
+      urlCache.set(id, URL.createObjectURL(new Blob([bytes], { type: MIME[extOf(a.name)] || 'image/png' })))
+      store.assetRev = (store.assetRev || 0) + 1
+      store.editor?.forgetSpriteTexture(id)
+      store.editor?.forgetRoadTexture(id)
+      markDirty()
+      return true
+    }
+    
+    export function enforceLink(obj, oldScale) {
+      const link = obj.type === 'primitive' ? PRIMITIVES[obj.kind]?.link : null
+      if (!link || !oldScale) return
+      const s = obj.scale
+      if (link === 'xz') {
+        if (s[0] !== oldScale[0]) s[2] = s[0]
+        else if (s[2] !== oldScale[2]) s[0] = s[2]
+      } else if (link === 'xyz') {
+        const changed = [0, 1, 2].find((i) => s[i] !== oldScale[i])
+        if (changed !== undefined) s[0] = s[1] = s[2] = s[changed]
+      }
+    }
+    
+    /** Orden único de autoría; scriptId antiguo solo se lee hasta que la escena migra. */
+    export function authoredNodeScriptIds(obj) {
+      return Array.isArray(obj?.scriptIds) ? obj.scriptIds : obj?.scriptId ? [obj.scriptId] : []
+    }
+    
+    /** Aplica una operación del Inspector/Jerarquía con un solo punto de historial. */
+    export function setNodeScriptIds(nodeId, ids, label = 'Editar Scripts de Nodo') {
+      const obj = getObject(nodeId)
+      if (!obj || obj.sceneInstanceOwner || !Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !id.trim() || id !== id.trim()) ||
+          new Set(ids).size !== ids.length) return false
+      if (JSON.stringify(authoredNodeScriptIds(obj)) === JSON.stringify(ids)) return false
+      // Nunca dejar dos fuentes editoriales después de la primera modificación.
+      delete obj.scriptId
+      return updateObject(nodeId, { scriptIds: ids }, { label }) !== false
+    }
+    
+    export function addNodeScript(nodeId, scriptId) {
+      const obj = getObject(nodeId)
+      const script = store.project?.scripts?.find((s) => s.id === scriptId)
+      if (!obj || !script || script.execution !== 'node') { toast('Selecciona un Script de Nodo válido', 'error'); return false }
+      const ids = authoredNodeScriptIds(obj)
+      if (ids.includes(scriptId)) { toast('El script ya pertenece a este nodo', 'error'); return false }
+      return setNodeScriptIds(nodeId, [...ids, scriptId], 'Agregar Script de Nodo')
+    }
+    
+    export function removeNodeScript(nodeId, scriptId) {
+      const obj = getObject(nodeId)
+      const ids = authoredNodeScriptIds(obj)
+      if (!ids.includes(scriptId)) return false
+      return setNodeScriptIds(nodeId, ids.filter((id) => id !== scriptId), 'Quitar Script de Nodo')
+    }
+    
+    export function setNodeScriptEditableField(nodeId, scriptId, name, value) {
+      const node = getObject(nodeId)
+      const script = store.project?.scripts?.find(item => item.id === scriptId && item.execution === 'node')
+      if (!node || !script || node.sceneInstanceOwner || store.locked || store.play?.on || !authoredNodeScriptIds(node).includes(scriptId)) return false
+      const analysis = analyzeScriptEditables(script.code)
+      if (analysis.diagnostics.length) return false
+      const field = analysis.fields.find(item => item.name === name)
+      if (!field || !validEditableValue(value, field.type)) return false
+      const existing = node.scriptProperties?.[scriptId]
+      if ((existing && Object.hasOwn(existing, name) && Object.is(existing[name], value)) ||
+          ((!existing || !Object.hasOwn(existing, name)) && Object.is(field.defaultValue, value))) return false
+      const next = { ...(node.scriptProperties || {}), [scriptId]: { ...(existing || {}), [name]: value } }
+      return updateObject(nodeId, { scriptProperties: next }, { label: `Editar ${name}` })
+    }
+    
+    export function moveNodeScript(nodeId, from, to) {
+      const ids = authoredNodeScriptIds(getObject(nodeId))
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || from >= ids.length ||
+          to < 0 || to >= ids.length || from === to) return false
+      const next = [...ids]
+      next.splice(to, 0, next.splice(from, 1)[0])
+      return setNodeScriptIds(nodeId, next, 'Ordenar Scripts de Nodo')
+    }
+    
+    /** Mezcla `patch` en el objeto. Los objetos anidados (light, props) se fusionan un nivel. */
+    export function updateObject(id, patch, { commit: doCommit = true, label } = {}) {
+      const obj = getObject(id)
+      if (!obj || obj.sceneInstanceOwner) return false
+      for (const key of ['position', 'rotation', 'scale']) if (key in patch && !finiteTuple(patch[key], 3)) {
+        toast(`Transformación inválida: ${obj.name} (${id}).${key}`, 'error'); return false
+      }
+      if (obj.type === 'node' && ['position', 'rotation', 'scale'].some((key) => key in patch)) {
+        toast('Node no tiene Transform; utiliza Node3D', 'error')
+        return false
+      }
+      if ((['collisionshape3d', 'staticbody3d', 'rigidbody3d', 'characterbody3d', 'area3d'].includes(obj.type) && ('scale' in patch || 'props' in patch)) ||
+          (['node3d', 'sceneInstance'].includes(obj.type) && 'scale' in patch && descendantsOf(id).some((d) => ['collisionshape3d', 'staticbody3d', 'rigidbody3d', 'characterbody3d', 'area3d'].includes(d.type)))) {
+        const next = { ...obj, ...patch, props: { ...obj.props, ...(patch.props || {}) } }
+        try { validateNodeTree(store.project.objects.map((n) => n.id === id ? next : n)) }
+        catch (e) { toast(e.message, 'error'); return false }
+      }
+      // Mover manualmente una forma ajustada deshabilita el seguimiento, sin perder la forma.
+      if (obj.type === 'collisionshape3d' && obj.props?.shape?.type === 'BoxShape3D' &&
+          obj.props.shape.autoFit === true && patch.props?.shape?.autoFit !== true && ('position' in patch ||
+          (patch.props?.shape && patch.props.shape.size && JSON.stringify(patch.props.shape.size) !== JSON.stringify(obj.props.shape.size)))) {
+        patch = { ...patch, props: { ...patch.props, shape: { ...obj.props.shape, ...(patch.props?.shape || {}), autoFit: false } } }
+      }
+      const oldScale = obj.scale ? [...obj.scale] : null
+      for (const [k, v] of Object.entries(patch)) {
+        if (v && typeof v === 'object' && !Array.isArray(v) && obj[k] && typeof obj[k] === 'object') Object.assign(obj[k], v)
+        else obj[k] = Array.isArray(v) ? [...v] : v
+      }
+      if (patch.scale) enforceLink(obj, oldScale)
+      store.editor.syncObject(id)
+      if (doCommit) commit(label || `Editar ${obj.name}`)
+      return true
+    }
+    
+    
+    /** Congela una selección para escalar desde el estado inicial, también durante la vista previa. */
+    export function beginUniformScale(ids = selectionRoots()) {
+      const selected = new Set(ids)
+      const roots = ids.filter((id) => {
+        let parent = getObject(id)?.parentId
+        while (parent) { if (selected.has(parent)) return false; parent = getObject(parent)?.parentId }
+        return true
+      })
+      const entries = roots.map((id) => getObject(id))
+      if (!entries.length || entries.some((obj) => {
+        if (!obj || !getDef(obj.type)?.scalable || !Array.isArray(obj.scale) || obj.scale.length !== 3) return true
+        let current = obj
+        while (current) { if (current.locked) return true; current = getObject(current.parentId) }
+        return false
+      })) return null
+      const points = entries.map((obj) => new THREE.Vector3().setFromMatrixPosition(worldMatrix(obj.id)))
+      const center = new THREE.Vector3()
+      for (const point of points) center.add(point)
+      center.multiplyScalar(1 / points.length)
+      return { entries: entries.map((obj, i) => ({ id: obj.id, parentId: obj.parentId, position: [...obj.position], scale: [...obj.scale], worldPosition: points[i].clone() })), center, factor: 1 }
+    }
+    
+    /** Preview atómica; no altera el historial hasta que se confirme. */
+    export function applyUniformScale(draft, factor) {
+      if (!draft?.entries?.length || !Number.isFinite(factor) || factor <= 0) return false
+      if (factor === draft.factor) return true
+      const patches = []
+      try {
+        for (const base of draft.entries) {
+          const obj = getObject(base.id)
+          if (!obj || obj.parentId !== base.parentId || obj.locked || !getDef(obj.type)?.scalable) return false
+          const scale = base.scale.map((v) => v * factor)
+          if (scale.some((v) => !Number.isFinite(v) || v < 0.01 || v > 1e6)) return false
+          let position = base.position
+          if (draft.entries.length > 1) {
+            const world = base.worldPosition.clone().sub(draft.center).multiplyScalar(factor).add(draft.center)
+            const parent = worldMatrix(base.parentId)
+            if (Math.abs(parent.determinant()) < 1e-10) return false
+            position = world.applyMatrix4(parent.invert()).toArray()
+            if (position.some((v) => !Number.isFinite(v))) return false
+          }
+          const candidate = { ...obj, position, scale: [...scale] }
+          enforceLink(candidate, base.scale)
+          patches.push({ id: base.id, patch: { position: [...position], scale: [...candidate.scale] } })
+        }
+        // Comprobar toda la jerarquía antes de modificar el primer objeto.
+        const byId = new Map(patches.map((p) => [p.id, p.patch]))
+        validateNodeTree(store.project.objects.map((o) => byId.has(o.id) ? { ...o, ...byId.get(o.id) } : o))
+      } catch (error) { toast(error.message, 'error'); return false }
+      for (const { id, patch } of patches) updateObject(id, patch, { commit: false })
+      draft.factor = factor
+      return true
+    }
+    
+    /** El historial guarda el resultado confirmado una sola vez. */
+    export function finishUniformScale(draft) {
+      if (!draft?.entries?.length || draft.factor === 1) return false
+      const changed = draft.entries.some((base) => {
+        const obj = getObject(base.id)
+        return obj && [...base.scale.map((v, i) => v - obj.scale[i]), ...base.position.map((v, i) => v - obj.position[i])].some((v) => Math.abs(v) > 1e-9)
+      })
+      if (changed) commit(draft.entries.length === 1 ? 'Escalar nodo uniformemente' : `Escalar ${draft.entries.length} nodos uniformemente`)
+      return changed
+    }
+    
+    /** Cancelar no registra historial ni deja una escala previa en la escena. */
+    export function cancelUniformScale(draft) {
+      if (!draft?.entries) return
+      for (const base of draft.entries) {
+        if (getObject(base.id)) updateObject(base.id, { position: base.position, scale: base.scale }, { commit: false })
+      }
+    }
+    
+    /** Acción manual del Inspector. Se registra en un único punto de Undo/Redo.
+     * No transforma ni reescala el nodo fuente y no habilita seguimiento por sí sola. */
+    export function fitBoxShapeNow(id) {
+      const obj = getObject(id)
+      if (!obj || obj.type !== 'collisionshape3d' || obj.props?.shape?.type !== 'BoxShape3D') return false
+      try {
+        const result = fitCollisionBoxFromScene(store.project.objects, store.editor?.nodes || new Map(), id)
+        if (!result) { toast('BoxShape3D: no se encontró geometría válida en el cuerpo físico', 'error'); return false }
+        updateObject(id, {position:result.position, props:{shape:{...obj.props.shape,size:result.size, autoFit:obj.props.shape.autoFit===true}}}, {label:'Ajustar BoxShape3D a geometría'})
+        return true
+      } catch (e) { toast('Autoajuste BoxShape3D: '+e.message, 'error'); return false }
+    }
+    
+    export function renameObject(id, name) {
+      const obj = getObject(id)
+      const n = (name || '').trim()
+      if (!obj || obj.sceneInstanceOwner || !n || n === obj.name) return
+      obj.name = n
+      commit(`Renombrar ${n}`)
+    }
+    
+    export function toggleOpen(id) {
+      const o = getObject(id)
+      if (o) setTreeNodeOpen(o, !treeNodeOpen(o))
+    }
+    
+    function planNodeRemoval(ids) {
+      const doomed = new Set()
+      for (const id of ids) {
+        const obj = getObject(id)
+        if (!obj || obj.sceneInstanceOwner || obj.type === 'terrain') continue
+        doomed.add(id)
+        for (const child of descendantsOf(id)) doomed.add(child.id)
+      }
+      if (!doomed.size) return null
+      const remaining = store.project.objects.filter((obj) => !doomed.has(obj.id))
+      const blocker = remaining.find((obj) => obj.type === 'collisionshape3d' &&
+        obj.props?.shape?.type === 'TriMeshShape3D' && doomed.has(obj.props.shape.sourceId))
+      if (blocker) {
+        toast(`No se puede eliminar: «${blocker.name || 'TriMeshShape3D'}» utiliza una malla de esa selección. Cambia la referencia o elimina ambos nodos.`, 'error')
+        return null
+      }
+      try { validateNodeTree(remaining) }
+      catch (error) { toast(error.message, 'error'); return null }
+      return { doomed, remaining }
+    }
+    
+    export function canRemoveObjects(ids) {
+      return !!planNodeRemoval(ids)
+    }
+    
+    function removeObjects(ids, { commit: doCommit = true, label } = {}) {
+      const plan = planNodeRemoval(ids)
+      if (!plan) return false
+      const { doomed, remaining } = plan
+      store.project.objects = remaining
+      store.project.signalConnections = (store.project.signalConnections || []).filter((c) => !doomed.has(c.emitterId) && !doomed.has(c.receiverId))
+      for (const id of doomed) store.editor.removeObject(id)
+      store.selectedIds = store.selectedIds.filter((id) => !doomed.has(id))
+      if (doomed.has(store.selectedId)) store.selectedId = store.selectedIds.at(-1) ?? null
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      if (doCommit) commit(label || 'Eliminar nodos')
+      return true
+    }
+    
+    export function removeObject(id, { commit: doCommit = true } = {}) {
+      if (store.filmMode) return filmBlocked()
+      const obj = getObject(id)
+      if (!obj || obj.sceneInstanceOwner) return false
+      if (obj.type === 'terrain') return hooks.removeTerrain()
+      return removeObjects([id], { commit: doCommit, label: `Eliminar ${obj.name}` })
+    }
+    
+    export function removeRoadPoint() {
+      const o = getObject(store.selectedId)
+      if (!o || !(o.type === 'road' || (o.type === 'water' && o.props.shape === 'river')) || store.roadPoint == null || o.props.points.length <= 2) return false
+      const rm = store.roadPoint
+      const pts = o.props.points.filter((_, i) => i !== rm)
+      const patch = { points: pts }
+      if (Array.isArray(o.props.pw)) patch.pw = o.props.pw.filter((_, i) => i !== rm)
+      store.roadPoint = Math.min(rm, pts.length - 1)
+      updateObject(o.id, { props: patch }, { label: 'Quitar punto de carretera' })
+      return true
+    }
+    
+    export function removeSelected() {
+      if (store.filmMode) return filmBlocked()
+      if (store.terrainSel || getObject(store.selectedId)?.type === 'terrain') return hooks.removeTerrain()
+      if (store.roadPoint != null && removeRoadPoint()) return true
+      const roots = selectionRoots()
+      if (!roots.length) return false
+      const name = getObject(roots[0])?.name
+      return removeObjects(roots, { label: roots.length > 1 ? `Eliminar ${roots.length} nodos` : `Eliminar ${name}` })
+    }
+    
+    function cloneSubtree(id, newParentId, offset, linked = false, idMap = new Map()) {
+      const src = getObject(id)
+      const copy = JSON.parse(JSON.stringify(src))
+      // Ctrl+D siempre es independiente; Alt+D comparte solo los datos de malla.
+      if (copy.type === 'mesh' && !linked && copy.props?.meshRef) unlinkMesh(store.project, copy)
+      copy.id = uid()
+      idMap.set(src.id, copy.id)
+      copy.parentId = newParentId
+      if (offset && src.position) copy.position = translatedLocalPosition(src, offset)
+      copy.name = uniqueName(src.name.replace(/ \d+$/, ''))
+      store.project.objects.push(copy)
+      for (const c of childrenOf(id).filter((o) => o.id !== copy.id && !o.sceneInstanceOwner)) cloneSubtree(c.id, copy.id, null, linked, idMap)
+      return copy
+    }
+    
+    /** Convierte un vector mundial al espacio del padre sin descomponer el Transform. */
+    function translatedLocalPosition(src, offset) {
+      let local = offset
+      if (src.parentId) {
+        const parent = worldMatrix(src.parentId)
+        if (Math.abs(parent.determinant()) < 1e-10) throw new Error('Transform del padre no invertible')
+        const m = parent.invert().elements
+        local = [0, 1, 2].map(i => m[i] * offset[0] + m[i + 4] * offset[1] + m[i + 8] * offset[2])
+      }
+      const position = src.position.map((v, i) => v + local[i])
+      if (!position.every(Number.isFinite)) throw new Error('Transform local inválido')
+      return position
+    }
+    
+    export function duplicateSelected() {
+      if (store.filmMode) return filmBlocked()
+      const roots = selectionRoots()
+      if (!roots.length || roots.some(id => getObject(id)?.sceneInstanceOwner)) return false
+      const originalCount = store.project.objects.length
+      const ids = new Map()
+      let made
+      try {
+        const offset = store.editor?.duplicateWorldOffset?.()
+        if (!offset) return false
+        made = roots.map((id) => cloneSubtree(id, getObject(id).parentId || null, offset, false, ids))
+        const copies = store.project.objects.slice(originalCount)
+        remapTriMeshSourceIds(copies, ids)
+        remapMeshSubtractSourceIds(copies, ids)
+        validateNodeTree(store.project.objects)
+      } catch (error) {
+        store.project.objects.splice(originalCount)
+        toast(error.message, 'error')
+        return false
+      }
+      store.project.signalConnections ||= []
+      if (store.project.signalConnections.length) store.project.signalConnections.push(...remapSignalConnections(store.project.signalConnections, ids))
+      store.editor.syncAll()
+      store.selectedIds = made.map((m) => m.id)
+      store.selectedId = made.at(-1).id
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      commit(roots.length > 1 ? `Duplicar ${roots.length} nodos` : `Duplicar ${made[0].name}`)
+      return true
+    }
+    export const duplicateObject = (id) => { selectObject(id); duplicateSelected() }
+    
+    /** Alt+D: crea objetos distintos que comparten exclusivamente la geometría. */
+    export function linkedDuplicateSelected() {
+      if (store.filmMode || store.play?.on || store.editor?.edit) return false
+      const roots = selectionRoots()
+      if (!roots.length || roots.some(id => getObject(id)?.sceneInstanceOwner)) return false
+      const offset = store.editor?.duplicateWorldOffset?.()
+      if (!offset) return false
+      const sources = roots.flatMap((id) => [getObject(id), ...descendantsOf(id).filter(o => !o.sceneInstanceOwner)])
+      const eligible = sources.filter((o) => o?.type === 'mesh' || o?.type === 'primitive')
+      if (!eligible.length) return false
+      // Validar ANTES de modificar; si una primitiva no se puede convertir no se crea un vínculo parcial.
+      if (eligible.some((o) => o.type === 'mesh' && !meshDataOf(o, store.project.meshes))) return false
+      if (eligible.some((o) => o.type === 'primitive' && !store.editor?._convertToMesh)) return false
+      // Si falla la conversión de alguna primitiva, se restaura todo el grupo sin dejar medios vínculos.
+      const before = eligible.map((o) => ({ id: o.id, value: JSON.parse(JSON.stringify(o)) }))
+      const existingIds = new Set(store.project.objects.map((o) => o.id))
+      const meshCount = store.project.meshes?.length || 0
+      const oldSelection = [...store.selectedIds], oldActive = store.selectedId
+      const originalConnections = JSON.parse(JSON.stringify(store.project.signalConnections || []))
+      try {
+        for (const obj of eligible) {
+          if (obj.type === 'primitive') store.editor._convertToMesh(obj)
+          if (!linkMesh(store.project, obj, uid('mesh'))) throw new Error('Geometría inválida')
+        }
+        const ids = new Map()
+        const made = roots.map((id) => cloneSubtree(id, getObject(id).parentId || null, offset, true, ids))
+        const copyIds = new Set(ids.values())
+        remapTriMeshSourceIds(store.project.objects.filter((node) => copyIds.has(node.id)), ids)
+        remapMeshSubtractSourceIds(store.project.objects.filter((node) => copyIds.has(node.id)), ids)
+        validateNodeTree(store.project.objects)
+        store.project.signalConnections ||= []
+        if (store.project.signalConnections.length) store.project.signalConnections.push(...remapSignalConnections(store.project.signalConnections, ids))
+        store.editor.syncAll()
+        store.selectedIds = made.map((o) => o.id)
+        store.selectedId = made.at(-1).id
+        store.editor.setSelection(store.selectedId, store.selectedIds)
+        commit(roots.length === 1 ? 'Duplicar malla vinculada' : `Duplicar ${roots.length} nodos vinculados`)
+        return made
+      } catch (error) {
+        store.project.objects = store.project.objects.filter((o) => existingIds.has(o.id))
+        for (const { id, value } of before) {
+          const obj = getObject(id)
+          if (!obj) continue
+          for (const key of Object.keys(obj)) if (!(key in value)) delete obj[key]
+          Object.assign(obj, value)
+        }
+        if (store.project.meshes) store.project.meshes.length = meshCount
+        store.project.signalConnections = originalConnections
+        store.selectedIds = oldSelection; store.selectedId = oldActive
+        store.editor.syncAll()
+        store.editor.setSelection(store.selectedId, store.selectedIds)
+        toast(`No se pudo crear la instancia vinculada: ${error.message}`, 'error')
+        return false
+      }
+    }
+    
+    /** El objeto elegido deja de compartir la malla. No elimina el recurso de los demás. */
+    export function makeMeshIndependent() {
+      if (store.filmMode || store.play?.on || store.editor?.edit) return false
+      const selected = store.selectedIds.map(getObject).filter((o) => o?.type === 'mesh' && o.props?.meshRef)
+      if (!selected.length || selected.some((o) => !meshDataOf(o, store.project.meshes))) return false
+      for (const o of selected) unlinkMesh(store.project, o)
+      store.editor.syncAll()
+      commit(selected.length === 1 ? 'Hacer malla independiente' : `Hacer ${selected.length} mallas independientes`)
+      return true
+    }
+    
+    /** Guarda instantáneas independientes de las raíces elegidas y sus hijos; no modifica la escena. */
+    export function copySelected() {
+      if (!store.project || store.filmMode || store.editor?.edit) return false
+      const roots = selectionRoots().filter((id) => getObject(id) && !getObject(id).sceneInstanceOwner)
+      if (!roots.length) return false
+      const objects = []
+      const snapshots = []
+      for (const id of roots) {
+        const src = getObject(id)
+        const subtree = [src, ...descendantsOf(id).filter(o => !o.sceneInstanceOwner)]
+        objects.push(...subtree.map((o) => {
+          const snap = JSON.parse(JSON.stringify(o))
+          if (snap.type === 'mesh' && snap.props?.meshRef) unlinkMesh(store.project, snap)
+          return snap
+        }))
+        snapshots.push({ id, parentId: src.parentId || null, world: worldMatrix(id).toArray() })
+      }
+      const center = [0, 0, 0]
+      for (const root of snapshots) {
+        center[0] += root.world[12]; center[1] += root.world[13]; center[2] += root.world[14]
+      }
+      for (let i = 0; i < 3; i++) center[i] /= snapshots.length
+      const included = new Set(objects.map((o) => o.id))
+      const signalConnections = (store.project.signalConnections || []).filter((c) => included.has(c.emitterId) && included.has(c.receiverId))
+      sceneClipboard = { projectId: store.project.id, objects, roots: snapshots, center, signalConnections: JSON.parse(JSON.stringify(signalConnections)) }
+      return true
+    }
+    
+    /** Solo se pega dentro del proyecto que posee las referencias a modelos, materiales y Assets. */
+    export function canPasteSelected() {
+      return !!(sceneClipboard?.objects.length && store.project?.id === sceneClipboard.projectId && !store.filmMode && !store.play?.on && store.editor && !store.editor.edit)
+    }
+    
+    /** Copia independiente: IDs nuevos para nodos, mismos IDs para recursos compartidos. */
+    export function pasteSelected(worldPoint = null) {
+      if (!canPasteSelected()) return false
+      const clip = sceneClipboard
+      const target = Array.isArray(worldPoint) && worldPoint.length === 3 && worldPoint.every(Number.isFinite)
+        ? worldPoint : clip.center
+      const delta = target.map((v, i) => v - clip.center[i])
+      const map = new Map(clip.objects.map((o) => [o.id, uid()]))
+      const roots = new Map(clip.roots.map((r) => [r.id, r]))
+      const made = clip.objects.map((src) => {
+        const copy = JSON.parse(JSON.stringify(src))
+        copy.id = map.get(src.id)
+        if (map.has(src.parentId)) copy.parentId = map.get(src.parentId)
+        else if (roots.has(src.id)) {
+          // Conservar padre externo únicamente si continúa existiendo y no es una instancia de prefab.
+          let parent = src.parentId ? getObject(src.parentId) : null
+          let inPrefab = false
+          for (let p = parent; p; p = p.parentId ? getObject(p.parentId) : null) {
+            if (p.prefabId) { inPrefab = true; break }
+          }
+          copy.parentId = parent && !inPrefab ? parent.id : null
+        } else copy.parentId = null
+        // Referencias internas a nodos de la selección se redirigen; recursos/Assets no se remapean.
+        if (copy.type === 'decal' && map.has(copy.props?.targetId)) copy.props.targetId = map.get(copy.props.targetId)
+        if (copy.type === 'collisionshape3d') remapTriMeshSourceIds([copy], map)
+        if (copy.type === 'meshSubtract') remapMeshSubtractSourceIds([copy], map)
+        copy.name = uniqueName(copy.name)
+        store.project.objects.push(copy)
+        return copy
+      })
+      const parentsToOpen = new Set()
+      try {
+        for (const [oldId, root] of roots) {
+          const copy = made.find((o) => o.id === map.get(oldId))
+          if (!copy) continue
+          const world = worldMatrixFromClipboard(root.world, delta)
+          if (copy.type !== 'node') {
+            const current = worldMatrix(copy.id)
+            const sameBasis = [0, 1, 2, 4, 5, 6, 8, 9, 10].every(i => Math.abs(current.elements[i] - world.elements[i]) <= 1e-10)
+            if (sameBasis) {
+              const translation = [12, 13, 14].map(i => world.elements[i] - current.elements[i])
+              copy.position = translatedLocalPosition(copy, translation)
+            } else setLocalFromWorld(copy, copy.parentId, world)
+          }
+          if (copy.parentId) parentsToOpen.add(copy.parentId)
+        }
+        const byId = new Map(store.project.objects.map((node) => [node.id, node]))
+        const invalid = made.find((node) => node.type === 'collisionshape3d' &&
+          node.props?.shape?.type === 'TriMeshShape3D' && node.props.shape.sourceId &&
+          !isTriMeshSource(byId, node, byId.get(node.props.shape.sourceId)))
+        if (invalid) throw new Error('TriMeshShape3D: origen fuera de StaticBody3D o inexistente')
+        store.project.signalConnections ||= []
+        if (clip.signalConnections?.length) store.project.signalConnections.push(...remapSignalConnections(clip.signalConnections, map))
+      } catch (error) {
+        const newIds = new Set(map.values())
+        store.project.objects = store.project.objects.filter((node) => !newIds.has(node.id))
+        toast(error.message, 'error')
+        return false
+      }
+      for (const parentId of parentsToOpen) {
+        const parent = getObject(parentId)
+        if (parent) setTreeNodeOpen(parent, true)
+      }
+      store.editor.syncAll()
+      const selectedIds = clip.roots.map((r) => map.get(r.id))
+      store.selectedIds = selectedIds
+      store.selectedId = selectedIds.at(-1) || null
+      store.editor.setSelection(store.selectedId, store.selectedIds)
+      commit(selectedIds.length === 1 ? `Pegar ${getObject(selectedIds[0])?.name || 'nodo'}` : `Pegar ${selectedIds.length} nodos`)
+      return made
+    }
+    
+    /** Traslada una matriz mundial guardada; respeta la orientación de la raíz y su jerarquía. */
+    function worldMatrixFromClipboard(elements, delta) {
+      const m = worldMatrix(null).fromArray(elements)
+      m.elements[12] += delta[0]; m.elements[13] += delta[1]; m.elements[14] += delta[2]
+      return m
+    }
+    
+    /**
+     * Selección. additive: añade al conjunto (Shift); toggle: alterna (Ctrl/Cmd).
+     * range: lista de ids ya calculada (selección por rango en el árbol).
+     */
+    export function selectObject(id, { additive = false, toggle = false, range = null } = {}) {
+      if (id) id = getObject(id)?.sceneInstanceOwner || id
+      if (range) range = [...new Set(range.map(key => getObject(key)?.sceneInstanceOwner || key))]
+      store.chunkSelection = null
+      const fromResource = !!(store.audioInspector || store.temporalSelection || store.projSel)
+      store.audioInspector = null
+      store.temporalSelection = null
+      store.projSel = null
+      if ((id || range?.length) && fromResource) store.prefs.rightTab = 'object'
+      store.terrainSel = false
+      store.sceneSel = false // solo selectScene() activa explícitamente el contexto de escena
+      // Compatibilidad: preferencias antiguas usan una pestaña Terreno que ya no existe.
+      if ((id || range?.length) && store.prefs.rightTab === 'terrain') store.prefs.rightTab = 'object'
+      if (range) {
+        store.selectedIds = [...range]
+        store.selectedId = range.at(-1) ?? null
+      } else if (!id) {
+        store.selectedIds = []
+        store.selectedId = null
+      } else if (toggle) {
+        if (store.selectedIds.includes(id)) {
+          store.selectedIds = store.selectedIds.filter((s) => s !== id)
+          store.selectedId = store.selectedIds.at(-1) ?? null
+        } else {
+          store.selectedIds = [...store.selectedIds, id]
+          store.selectedId = id
+        }
+      } else if (additive) {
+        if (!store.selectedIds.includes(id)) store.selectedIds = [...store.selectedIds, id]
+        store.selectedId = id
+      } else {
+        store.selectedIds = [id]
+        store.selectedId = id
+      }
+      const terrain = store.selectedIds.length === 1 && getObject(store.selectedId)?.type === 'terrain'
+      store.terrainSel = !!terrain
+      if (terrain) {
+        store.activePieceId = store.selectedId
+        store.editor?.setActivePiece(store.selectedId)
+        // La pieza física utiliza su gizmo específico, no la transformación del nodo espejo.
+        store.editor?.setSelection(null, [])
+        store.editor?._syncTerrainGizmo?.()
+      } else store.editor?.setSelection(store.selectedId, store.selectedIds)
+    }
+    
+    /** Selecciona la escena abierta: quita la selección de nodos y el Inspector muestra los ajustes de la escena. */
+    export function selectScene() {
+      selectObject(null)
+      store.sceneSel = true
+      store.prefs.rightTab = 'object'
+      if (store.ui?.mode === 'desktop') store.prefs.rightOpen = true
+    }
+    
+    export const isSelected = (id) => store.selectedIds.includes(id)
+    
+    
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce02/scripts/test-resource-inspector-g003.mjs:160:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI3-11 · la previsualización se desactiva al desmontar el perfil
+ok 40 - RI3-11 · la previsualización se desactiva al desmontar el perfil
+  ---
+  duration_ms: 0.236129
+  type: 'test'
+  ...
+# Subtest: RI3-12 · recursos guardados preservan ID y propiedades al serializar y restaurar
+ok 41 - RI3-12 · recursos guardados preservan ID y propiedades al serializar y restaurar
+  ---
+  duration_ms: 2.335169
+  type: 'test'
+  ...
+# Subtest: RI3-13 · navegación funciona en el drawer móvil sin abrir ventanas
+ok 42 - RI3-13 · navegación funciona en el drawer móvil sin abrir ventanas
+  ---
+  duration_ms: 2.096697
+  type: 'test'
+  ...
+# Subtest: RI3-14 · Shader Graph continúa abriéndose desde controles del material y post
+ok 43 - RI3-14 · Shader Graph continúa abriéndose desde controles del material y post
+  ---
+  duration_ms: 0.385279
+  type: 'test'
+  ...
+# Subtest: RI3-15 · historial existente guarda y restaura materiales compartidos
+not ok 44 - RI3-15 · historial existente guarda y restaura materiales compartidos
+  ---
+  duration_ms: 4.290428
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-resource-inspector-g003.mjs:202:1'
+  failureType: 'testCodeFailure'
+  error: 'authoredSceneTree is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    captureEntry (src/core/state/history.js:22:16)
+    Object.resetHistory (src/core/state/history.js:45:21)
+    historyFixture (file:///tmp/ce02/scripts/test-resource-inspector-g003.mjs:78:11)
+    TestContext.<anonymous> (file:///tmp/ce02/scripts/test-resource-inspector-g003.mjs:203:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI3-16 · Undo/Redo de GameManager restaura la configuración editada
+not ok 45 - RI3-16 · Undo/Redo de GameManager restaura la configuración editada
+  ---
+  duration_ms: 3.761076
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-resource-inspector-g003.mjs:212:1'
+  failureType: 'testCodeFailure'
+  error: 'authoredSceneTree is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    captureEntry (src/core/state/history.js:22:16)
+    Object.resetHistory (src/core/state/history.js:45:21)
+    historyFixture (file:///tmp/ce02/scripts/test-resource-inspector-g003.mjs:78:11)
+    TestContext.<anonymous> (file:///tmp/ce02/scripts/test-resource-inspector-g003.mjs:213:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RI3-17 · Undo/Redo de .post restaura las propiedades editadas
+not ok 46 - RI3-17 · Undo/Redo de .post restaura las propiedades editadas
+  ---
+  duration_ms: 3.949543
+  type: 'test'
+  location: '/tmp/ce02/scripts/test-resource-inspector-g003.mjs:220:1'
+  failureType: 'testCodeFailure'
+  error: 'authoredSceneTree is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    captureEntry (src/core/state/history.js:22:16)
+    Object.resetHistory (src/core/state/history.js:45:21)
+    historyFixture (file:///tmp/ce02/scripts/test-resource-inspector-g003.mjs:78:11)
+    TestContext.<anonymous> (file:///tmp/ce02/scripts/test-resource-inspector-g003.mjs:221:30)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 36
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.107244

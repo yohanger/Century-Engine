@@ -1,0 +1,454 @@
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>npm run build
+
+> century@0.26.13 build
+> vite build && vite build --mode runtime
+
+vite v6.4.4 building for production...
+✓ 946 modules transformed.
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.data             0.00 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.data           0.00 kB
+dist/build-started-at.txt                                        0.01 kB │ gzip:     0.03 kB
+dist/build-source-manifest.json                                  0.15 kB │ gzip:     0.14 kB
+dist/mediapipe/hands/hands.binarypb                              0.55 kB
+dist/mediapipe/pose/pose_web.binarypb                            1.01 kB
+dist/filmmaker.html                                              1.22 kB │ gzip:     0.46 kB
+dist/index.html                                                  2.39 kB │ gzip:     0.67 kB
+dist/mediapipe/pose/pose_solution_packed_assets_loader.js        8.00 kB
+dist/mediapipe/hands/hands_solution_packed_assets_loader.js      8.33 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff        22.10 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2       22.59 kB
+dist/assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff        23.88 kB
+dist/assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff        23.92 kB
+dist/assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2       24.18 kB
+dist/assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2       24.25 kB
+dist/assets/RadianceWorker-_o3VgS6b.js                          37.36 kB
+dist/assets/selawksb-D2uE_0oe.ttf                               44.19 kB
+dist/assets/selawk-C-v0f3OO.ttf                                 44.22 kB
+dist/mediapipe/hands/hands.js                                   45.58 kB
+dist/mediapipe/pose/pose.js                                     47.09 kB
+dist/assets/basis_transcoder-o4Hde_L7.js                        57.53 kB
+dist/three-decoders/basis/basis_transcoder.js                   57.53 kB
+dist/assets/draco_wasm_wrapper-fZCQGLGb.js                      58.46 kB
+dist/three-decoders/draco/draco_wasm_wrapper.js                 58.46 kB
+dist/assets/draco_wasm_wrapper-DxJM36Ib.js                      58.76 kB
+dist/assets/levelforge-splash-D7WzRX03.webp                     95.61 kB
+dist/assets/draco_decoder-Z1_iN-Ht.wasm                        192.42 kB │ gzip:    63.46 kB
+dist/three-decoders/draco/draco_decoder.wasm                   192.42 kB │ gzip:    63.46 kB
+dist/assets/JetBrainsMono-Regular-Dh36KTnx.ttf                 273.90 kB
+dist/mediapipe/pose/pose_solution_wasm_bin.js                  276.47 kB
+dist/mediapipe/hands/hands_solution_wasm_bin.js                276.47 kB
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.js             276.48 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.js           276.48 kB
+dist/assets/draco_decoder-C32yEggz.wasm                        285.75 kB │ gzip:    88.64 kB
+dist/three-decoders/draco/draco_decoder.js                     512.47 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm                     527.33 kB │ gzip:   247.62 kB
+dist/three-decoders/basis/basis_transcoder.wasm                527.33 kB │ gzip:   247.62 kB
+dist/assets/draco_decoder-fzg4nYZr.js                          719.41 kB
+dist/assets/jolt-physics.wasm-CvlHROwB.wasm                  2,021.57 kB │ gzip:   748.49 kB
+dist/mediapipe/hands/hand_landmark_lite.tflite               2,071.41 kB
+dist/mediapipe/pose/pose_landmark_lite.tflite                2,819.82 kB
+dist/mediapipe/pose/pose_solution_packed_assets.data         2,962.29 kB
+dist/mediapipe/hands/hands_solution_packed_assets.data       4,326.73 kB
+dist/mediapipe/hands/hand_landmark_full.tflite               5,478.69 kB
+dist/mediapipe/hands/hands_solution_wasm_bin.wasm            5,917.21 kB │ gzip: 1,821.46 kB
+dist/mediapipe/pose/pose_solution_wasm_bin.wasm              5,994.57 kB │ gzip: 1,843.60 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.wasm       6,026.26 kB │ gzip: 1,823.32 kB
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.wasm         6,104.37 kB │ gzip: 1,844.97 kB
+dist/mediapipe/pose/pose_landmark_full.tflite                6,440.51 kB
+dist/assets/ShaderPreview-DNB9fraL.css                           0.86 kB │ gzip:     0.40 kB
+dist/assets/RtInventoryGrid-u2JAvt9g.css                         1.20 kB │ gzip:     0.55 kB
+dist/assets/film-CZ9y1kQa.css                                    1.28 kB │ gzip:     0.61 kB
+dist/assets/ColorGradePanel-D_bQF5W4.css                         1.87 kB │ gzip:     0.74 kB
+dist/assets/EngineSettingsModal-DyQL_mK1.css                     2.35 kB │ gzip:     0.82 kB
+dist/assets/ColorInput-DB6a6IPX.css                              2.66 kB │ gzip:     1.03 kB
+dist/assets/MobileCapabilities-D39Et5hP.css                      3.09 kB │ gzip:     1.15 kB
+dist/assets/EXRLoader-CqWmesK4.css                               7.87 kB │ gzip:     2.54 kB
+dist/assets/EventEditor-s5KHN47-.css                             8.46 kB │ gzip:     2.16 kB
+dist/assets/filmmaker-C2yNSK3t.css                              15.41 kB │ gzip:     4.11 kB
+dist/assets/ScriptEditor-DtzhE4Od.css                           18.31 kB │ gzip:     3.81 kB
+dist/assets/UiEditor-BMWJKasG.css                               22.96 kB │ gzip:     4.65 kB
+dist/assets/FilmApp-BetG0FgV.css                                23.81 kB │ gzip:     4.96 kB
+dist/assets/ShaderGraphEditor-B6J8UZ11.css                      30.61 kB │ gzip:     6.25 kB
+dist/assets/AskWindows-Cd7zHVL8.css                             88.77 kB │ gzip:    15.67 kB
+dist/assets/index-COvu8_1E.css                                 231.52 kB │ gzip:    44.49 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                0.09 kB │ gzip:     0.10 kB
+dist/assets/jolt-physics.wasm-IG-a1VFR.js                        0.10 kB │ gzip:     0.11 kB
+dist/assets/web-RWEuxXVB.js                                      0.36 kB │ gzip:     0.25 kB
+dist/assets/editorBake-CdabV9xm.js                               0.37 kB │ gzip:     0.26 kB
+dist/assets/index-BJcJg8Dh.js                                    0.59 kB │ gzip:     0.37 kB
+dist/assets/files-CJCVaueM.js                                    1.42 kB │ gzip:     0.78 kB
+dist/assets/index-Dpfe6X9n.js                                    1.87 kB │ gzip:     0.90 kB
+dist/assets/filmmaker-B0kCJXt3.js                                2.38 kB │ gzip:     1.09 kB
+dist/assets/tooltips-KzF_fdle.js                                 3.04 kB │ gzip:     1.24 kB
+dist/assets/tools-CZUcjVDs.js                                    4.09 kB │ gzip:     2.00 kB
+dist/assets/ColorGradePanel-DGHlKm3v.js                          4.35 kB │ gzip:     2.09 kB
+dist/assets/ColorInput-DYwHjeGL.js                               6.83 kB │ gzip:     3.00 kB
+dist/assets/occlusion-bake-C-diQpkZ.js                           7.54 kB │ gzip:     3.28 kB
+dist/assets/vscode-uzAgBzDY.js                                   8.17 kB │ gzip:     3.50 kB
+dist/assets/index-Cm4UvZWK.js                                    8.29 kB │ gzip:     3.39 kB
+dist/assets/web-tEu_F1Ss.js                                      9.04 kB │ gzip:     3.13 kB
+dist/assets/ShaderPreview-MT2SYu-S.js                           10.15 kB │ gzip:     4.51 kB
+dist/assets/session-DBHQnHFF.js                                 10.62 kB │ gzip:     3.89 kB
+dist/assets/components-wm42Wbwe.js                              15.12 kB │ gzip:     5.70 kB
+dist/assets/worker-client-FlP4dMiE.js                           15.66 kB │ gzip:     6.07 kB
+dist/assets/EngineSettingsModal-nxndnDUl.js                     16.14 kB │ gzip:     6.36 kB
+dist/assets/ScriptEditor-Bt9RdSME.js                            22.97 kB │ gzip:     8.22 kB
+dist/assets/MobileCapabilities-DhnF1Qbl.js                      27.86 kB │ gzip:    10.55 kB
+dist/assets/EventEditor-5wN3plMH.js                             28.45 kB │ gzip:    10.72 kB
+dist/assets/EXRLoader-DRbHkz-a.js                               37.71 kB │ gzip:    13.85 kB
+dist/assets/ShaderGraphEditor-Bj1DU9ph.js                       45.37 kB │ gzip:    15.57 kB
+dist/assets/standalone-BazYaFez.js                              77.82 kB │ gzip:    26.04 kB
+dist/assets/node-reference-l13uFG7y.js                          83.43 kB │ gzip:    26.29 kB
+dist/assets/jszip.min-FRb2G0DQ.js                               97.87 kB │ gzip:    30.42 kB
+dist/assets/UiEditor-DSvMyQ2q.js                               123.12 kB │ gzip:    47.97 kB
+dist/assets/tools-register-DgnqL92H.js                         133.34 kB │ gzip:    45.25 kB
+dist/assets/html-B-qLsy26.js                                   144.92 kB │ gzip:    46.64 kB
+dist/assets/editor-M715mjOW.js                                 145.75 kB │ gzip:    44.89 kB
+dist/assets/postcss-_X8MqbBc.js                                150.41 kB │ gzip:    43.25 kB
+dist/assets/century-radiance-Em-siuSk.js                       169.13 kB │ gzip:    51.59 kB
+dist/assets/vue-DMHeCWcm.js                                    179.84 kB │ gzip:    67.15 kB
+dist/assets/FilmApp-DfvxU5Si.js                                182.35 kB │ gzip:    60.21 kB
+dist/assets/estree-B2JyRpo9.js                                 200.14 kB │ gzip:    57.42 kB
+dist/assets/three-ltc-8jrr1WiW.js                              247.12 kB │ gzip:   101.08 kB
+dist/assets/three-core-j1oXHNB_.js                             318.82 kB │ gzip:    87.53 kB
+dist/assets/babel-q9-XJZEE.js                                  322.51 kB │ gzip:    85.05 kB
+dist/assets/film-CL47i78z.js                                   325.83 kB │ gzip:   107.40 kB
+dist/assets/three-webgl-B4N_AEVc.js                            367.44 kB │ gzip:    91.29 kB
+dist/assets/engine-geometry-693t7ymN.js                        424.48 kB │ gzip:   148.27 kB
+dist/assets/engine-play-B8cBCdMo.js                            703.68 kB │ gzip:   229.58 kB
+dist/assets/index-X3RKBfID.js                                  775.36 kB │ gzip:   254.58 kB
+dist/assets/jolt-physics.wasm-BEhqE0Nq.js                      930.94 kB │ gzip:   134.78 kB
+dist/assets/engine-scene-DZegXpLG.js                         1,070.92 kB │ gzip:   363.36 kB
+dist/assets/AskWindows-At5GZ1aT.js                           1,120.39 kB │ gzip:   370.02 kB
+✓ built in 1m 34s
+vite v6.4.4 building for runtime...
+✓ 440 modules transformed.
+dist-runtime/runtime.html                                    1.68 kB │ gzip:   0.59 kB
+dist-runtime/assets/ngm-engine-emblem-oqbgL822.webp         34.90 kB
+dist-runtime/assets/RadianceWorker-_o3VgS6b.js              37.36 kB
+dist-runtime/assets/selawksb-D2uE_0oe.ttf                   44.19 kB
+dist-runtime/assets/selawk-C-v0f3OO.ttf                     44.22 kB
+dist-runtime/assets/basis_transcoder-o4Hde_L7.js            57.53 kB
+dist-runtime/three-decoders/basis/basis_transcoder.js       57.53 kB
+dist-runtime/assets/draco_wasm_wrapper-fZCQGLGb.js          58.46 kB
+dist-runtime/three-decoders/draco/draco_wasm_wrapper.js     58.46 kB
+dist-runtime/assets/draco_wasm_wrapper-DxJM36Ib.js          58.76 kB
+dist-runtime/assets/levelforge-splash-D7WzRX03.webp         95.61 kB
+dist-runtime/assets/draco_decoder-Z1_iN-Ht.wasm            192.42 kB │ gzip:  63.46 kB
+dist-runtime/three-decoders/draco/draco_decoder.wasm       192.42 kB │ gzip:  63.46 kB
+dist-runtime/assets/JetBrainsMono-Regular-Dh36KTnx.ttf     273.90 kB
+dist-runtime/assets/draco_decoder-C32yEggz.wasm            285.75 kB │ gzip:  88.64 kB
+dist-runtime/three-decoders/draco/draco_decoder.js         512.47 kB
+dist-runtime/assets/basis_transcoder-VXdx5NbI.wasm         527.33 kB │ gzip: 247.62 kB
+dist-runtime/three-decoders/basis/basis_transcoder.wasm    527.33 kB │ gzip: 247.62 kB
+dist-runtime/assets/draco_decoder-fzg4nYZr.js              719.41 kB
+dist-runtime/assets/jolt-physics.wasm-CvlHROwB.wasm      2,021.57 kB │ gzip: 748.49 kB
+dist-runtime/assets/runtime-D1GMwhN8.css                    15.95 kB │ gzip:   4.44 kB
+dist-runtime/assets/jolt-physics.wasm-IG-a1VFR.js            0.10 kB │ gzip:   0.11 kB
+dist-runtime/assets/worker-client-Kh7pIbZs.js               15.66 kB │ gzip:   6.07 kB
+dist-runtime/assets/EXRLoader-CsQlpTZB.js                   36.99 kB │ gzip:  13.51 kB
+dist-runtime/assets/runtime-DGYa9Vtr.js                     45.75 kB │ gzip:  16.69 kB
+dist-runtime/assets/jszip.min-D6lIi_ay.js                   97.86 kB │ gzip:  30.42 kB
+dist-runtime/assets/century-radiance-DZbKrmJr.js           169.14 kB │ gzip:  51.59 kB
+dist-runtime/assets/vue-CVIspzqI.js                        179.69 kB │ gzip:  67.07 kB
+dist-runtime/assets/three-ltc-NsMo3Vlt.js                  247.13 kB │ gzip: 101.09 kB
+dist-runtime/assets/three-core-D8G6oe3D.js                 307.25 kB │ gzip:  84.74 kB
+dist-runtime/assets/three-webgl-DAXv3HiF.js                367.08 kB │ gzip:  91.14 kB
+dist-runtime/assets/engine-geometry-DxUN9kbf.js            416.21 kB │ gzip: 145.11 kB
+dist-runtime/assets/engine-play-D0nAsbEn.js                630.49 kB │ gzip: 204.31 kB
+dist-runtime/assets/jolt-physics.wasm-BbL9jxvS.js          930.94 kB │ gzip: 134.78 kB
+dist-runtime/assets/engine-scene-DWjeScNf.js             1,022.73 kB │ gzip: 346.81 kB
+✓ built in 31.40s
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>set "LF_QA_VISIBLE_WINDOW=1"
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>set "LF_RADIANCE_HOST_GPU=intel"
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>npm run test:suite -- architecture-realignment-viewport-world-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs architecture-realignment-viewport-world-electron
+
+[QA] architecture-realignment-viewport-world-electron: scripts/test-architecture-realignment-viewport-world-electron.mjs
+[QA] play-world-resource-result: verificando dependencias
+[QA] Iniciando Vite; esperando identidad HTTP
+[QA] Vite disponible; preparando Electron
+[QA] Electron: startup
+[QA] prepare
+[QA] fixture navigation
+[QA] Electron: fixture navigation; 10 s transcurridos
+[QA] Electron: fixture navigation; 20 s transcurridos
+[QA] Electron: fixture navigation; 30 s transcurridos
+[QA] Electron: fixture navigation; 40 s transcurridos
+[QA] execute
+[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (node:electron/js2c/sandbox_bundle:2)
+[QA] fixture-result
+[QA] Electron: fixture-result; 50 s transcurridos
+[QA] validate
+[QA] validating fixture result
+[QA] Liberando procesos y perfil temporal
+Electron WebGL: activo; verificaciones: 29
+✔ PlayWorld y Renderer: montaje, mutaciones, restauración y liberación reales (61247.8442ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61261.8849
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>npm run test:suite -- radiance-integration-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs radiance-integration-electron
+
+[QA] radiance-integration-electron: scripts/test-radiance-integration-electron.mjs
+[QA] radiance-integration-result: verificando dependencias
+[QA] Iniciando Vite; esperando identidad HTTP
+[QA] Vite disponible; preparando Electron
+[QA] Electron: startup
+[QA] prepare
+[QA] fixture navigation
+[QA] Electron: fixture navigation; 10 s transcurridos
+[QA] Electron: fixture navigation; 20 s transcurridos
+[QA] Electron: fixture navigation; 30 s transcurridos
+[QA] lazy session initially idle
+[QA] PASS — lazy session initially idle
+[QA] execute
+[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (node:electron/js2c/sandbox_bundle:2)
+[QA] native baseline stable without Radiance
+[QA] PASS — native baseline stable without Radiance
+[QA] native baseline GL clean
+[QA] PASS — native baseline GL clean
+[QA] Electron: native baseline GL clean; 40 s transcurridos
+[QA] fixture-result
+[QA] native baseline GL clean
+[QA] same session and context
+[QA] PASS — same session and context
+[QA] point registered from native node
+[QA] PASS — point registered from native node
+[QA] native attenuation preserved and area classified
+[QA] PASS — native attenuation preserved and area classified
+[QA] real browser worker published spatial geometry
+[QA] PASS — real browser worker published spatial geometry
+[QA] same native objects and no additional light
+[QA] PASS — same native objects and no additional light
+[QA] native image unchanged
+[QA] PASS — native image unchanged
+[QA] GL clean
+[QA] PASS — GL clean
+[QA] production AO excludes real rectangular helper without replacing its materials
+[QA] PASS — production AO excludes real rectangular helper without replacing its materials
+[QA] production renderer uses Radiance for mounted emitters
+[QA] PASS — production renderer uses Radiance for mounted emitters
+[QA] Radiance view policy changes drawn pixels with native state preserved
+[QA] PASS — Radiance view policy changes drawn pixels with native state preserved
+[QA] restoring direct light restores the production image
+[QA] PASS — restoring direct light restores the production image
+[QA] editor Build publishes a real Lightmaps asset
+[QA] PASS — editor Build publishes a real Lightmaps asset
+[QA] Lightmass consumes the quality selected in World Settings
+[QA] PASS — Lightmass consumes the quality selected in World Settings
+[QA] production PBR binds the published atlas with static diffuse replacement
+[QA] PASS — production PBR binds the published atlas with static diffuse replacement
+[QA] the same Build publishes indirect probes for the movable receiver
+[QA] PASS — the same Build publishes indirect probes for the movable receiver
+[QA] a movable receiver outside the volume loses SH without rebuilding
+[QA] PASS — a movable receiver outside the volume loses SH without rebuilding
+[QA] returning to coverage restores SH without rebuilding
+[QA] PASS — returning to coverage restores SH without rebuilding
+[QA] baked static energy changes real PBR pixels
+[QA] PASS — baked static energy changes real PBR pixels
+[QA] restoring the published atlas restores the baked image
+[QA] PASS — restoring the published atlas restores the baked image
+[QA] baked draw keeps the editable geometry and material
+[QA] PASS — baked draw keeps the editable geometry and material
+[QA] cancelling the worker preserves the last published assets
+[QA] PASS — cancelling the worker preserves the last published assets
+[QA] Electron: cancelling the worker preserves the last published assets; 50 s transcurridos
+[QA] packaged host owns independent session
+[QA] PASS — packaged host owns independent session
+[QA] packaged light identity and mobility
+[QA] PASS — packaged light identity and mobility
+[QA] packaged runtime renderer activates direct Radiance
+[QA] PASS — packaged runtime renderer activates direct Radiance
+[QA] runtime reopens the published atlas without rebuilding
+[QA] PASS — runtime reopens the published atlas without rebuilding
+[QA] runtime reopens the indirect volume without rebuilding
+[QA] PASS — runtime reopens the indirect volume without rebuilding
+[QA] reset releases module and keeps host
+[QA] PASS — reset releases module and keeps host
+[QA] Play mounts its own Radiance session
+[QA] PASS — Play mounts its own Radiance session
+[QA] Play consumes published Lightmaps and SH without rebuilding
+[QA] PASS — Play consumes published Lightmaps and SH without rebuilding
+[QA] stopping Play restores authoring and releases the Play session
+[QA] PASS — stopping Play restores authoring and releases the Play session
+[QA] runtime disposal releases its module
+[QA] PASS — runtime disposal releases its module
+[QA] native SkyMap changes actual pixels without registering Sky Light
+[QA] PASS — native SkyMap changes actual pixels without registering Sky Light
+[QA] visual LDR sky keeps 128px faces independent of 64px optical budget
+[QA] PASS — visual LDR sky keeps 128px faces independent of 64px optical budget
+[QA] full resolution LDR background contributes actual pixels
+[QA] PASS — full resolution LDR background contributes actual pixels
+[QA] spatial revision keeps configured background during draw
+[QA] PASS — spatial revision keeps configured background during draw
+[QA] Electron: spatial revision keeps configured background during draw; 60 s transcurridos
+[WebGL] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+
+
+ (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-6Y2LU2OA.js?v=e35146be:302)
+[QA] native Sky Light and two reflection nodes register actual descriptors
+[QA] PASS — native Sky Light and two reflection nodes register actual descriptors
+[WebGL] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+
+
+ (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-6Y2LU2OA.js?v=e35146be:302)
+[QA] Build All publishes environment visibility, captures, atlas and ILC
+[QA] PASS — Build All publishes environment visibility, captures, atlas and ILC
+[QA] Lightmass consumes native importance bounds
+[QA] PASS — Lightmass consumes native importance bounds
+[QA] Electron: Lightmass consumes native importance bounds; 70 s transcurridos
+[QA] native environment has real resident HDR and valid captures
+[QA] PASS — native environment has real resident HDR and valid captures
+[QA] WebGL exposes real context loss testing
+[QA] PASS — WebGL exposes real context loss testing
+[QA] waiting webglcontextlost
+[QA] WebGL exposes real context loss testing
+[QA] real WebGL loss pauses host drawing and releases optical adapters
+[QA] PASS — real WebGL loss pauses host drawing and releases optical adapters
+[QA] loss preserves authored resources and built archives
+[QA] PASS — loss preserves authored resources and built archives
+[QA] waiting webglcontextrestored
+[QA] loss preserves authored resources and built archives
+[QA] real context restoration reuses Renderer and Radiance module
+[QA] PASS — real context restoration reuses Renderer and Radiance module
+[WebGL] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+
+
+ (http://127.0.0.1:44379/node_modules/.vite/deps/chunk-6Y2LU2OA.js?v=e35146be:302)
+[QA] restored generation reconstructs built environment, atlas and probes
+[QA] PASS — restored generation reconstructs built environment, atlas and probes
+[QA] recovered draw preserves authored resources, archives and pixels
+[QA] PASS — recovered draw preserves authored resources, archives and pixels
+[QA] production HDR uses Radiance auto exposure and borrowed buffers
+[QA] PASS — production HDR uses Radiance auto exposure and borrowed buffers
+[QA] production HDR bloom owns only quarter resolution targets
+[QA] PASS — production HDR bloom owns only quarter resolution targets
+[QA] disabling optical effects releases Radiance HDR targets
+[QA] PASS — disabling optical effects releases Radiance HDR targets
+[QA] shadow-prepare-session
+[QA] production Shadow Manager assigns one map
+[QA] PASS — production Shadow Manager assigns one map
+[QA] production Shadow Manager assigns requested point light
+[QA] PASS — production Shadow Manager assigns requested point light
+[QA] production Shadow Manager respects point resolution
+[QA] PASS — production Shadow Manager respects point resolution
+[QA] production Shadow Manager submits map
+[QA] PASS — production Shadow Manager submits map
+[QA] production Shadow Manager owns one shadow target
+[QA] PASS — production Shadow Manager owns one shadow target
+[QA] production Shadow Manager GL clean
+[QA] PASS — production Shadow Manager GL clean
+[QA] production shadow changes actual receiver pixels without changing authored light
+[QA] PASS — production shadow changes actual receiver pixels without changing authored light
+[QA] stable production shadow reuses submitted map
+[QA] PASS — stable production shadow reuses submitted map
+[QA] moving native caster invalidates and resubmits its map
+[QA] PASS — moving native caster invalidates and resubmits its map
+[QA] disabling Shadow Manager releases native map with no equivalent provider
+[QA] PASS — disabling Shadow Manager releases native map with no equivalent provider
+[QA] Electron: disabling Shadow Manager releases native map with no equivalent provider; 80 s transcurridos
+[QA] production ambient occlusion uses Radiance depth and PBR receivers
+[QA] PASS — production ambient occlusion uses Radiance depth and PBR receivers
+[QA] disabling production ambient occlusion releases its depth target
+[QA] PASS — disabling production ambient occlusion releases its depth target
+[QA] production directional descriptor overrides inherited raster settings
+[QA] PASS — production directional descriptor overrides inherited raster settings
+[QA] production directional map changes actual pixels within budget
+[QA] PASS — production directional map changes actual pixels within budget
+[QA] intersecting caster invalidates directional map and changes pixels
+[QA] PASS — intersecting caster invalidates directional map and changes pixels
+[QA] intersecting directional shadow is stable across identical frames
+[QA] PASS — intersecting directional shadow is stable across identical frames
+[QA] returning geometry from intersection restores directional image
+[QA] PASS — returning geometry from intersection restores directional image
+[QA] observed GPU deletions belong to current generation
+[QA] PASS — observed GPU deletions belong to current generation
+[QA] cleanup
+[QA] PASS — cleanup completes without GL errors
+[QA] PASS — all GPU deletions including cleanup belong to current generation
+[QA] validate
+[QA] validating fixture result
+[QA] Liberando procesos y perfil temporal
+Electron WebGL: WebGL 2.0 (OpenGL ES 3.0 Chromium); verificaciones: 71
+Renderizador acreditado: ANGLE (Intel, Intel(R) UHD Graphics 605 (0x00003184) Direct3D11 vs_5_0 ps_5_0, D3D11)
+✔ Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime (97015.1895ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97035.7631
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>set "LF_QA_VISIBLE_WINDOW="
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>set "LF_RADIANCE_HOST_GPU="
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>npm run electron
+
+> century@0.26.13 electron
+> node scripts/electron-start.mjs
+
+
+[Century/Docking] window-position {
+  window: 2,
+  requested: [ 980, 320 ],
+  actual: [ 980, 320 ],
+  requestedBackend: null,
+  sessionType: null,
+  status: 'observed'
+}
+[Century/Docking] window-position {
+  window: 3,
+  requested: [ 834, 280 ],
+  actual: [ 834, 280 ],
+  requestedBackend: null,
+  sessionType: null,
+  status: 'observed'
+}
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_RENDER_STABILITY_S01_G001_CORR001_PARTIAL_SOURCE_BASELINE>

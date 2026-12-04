@@ -1,0 +1,55 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "results": [
+    {
+      "instances": 1,
+      "bonesPerInstance": 32,
+      "frames": 240,
+      "initMs": 2.523174999999995,
+      "medianFrameMs": 0.008292999999994777,
+      "p95FrameMs": 0.021072000000003754,
+      "disposeMs": 0.3915140000000008,
+      "heapLiveDelta": 349872,
+      "heapAfterDelta": 330744,
+      "rssLiveDelta": 7864320
+    },
+    {
+      "instances": 16,
+      "bonesPerInstance": 32,
+      "frames": 240,
+      "initMs": 5.513326000000006,
+      "medianFrameMs": 0.07370000000000232,
+      "p95FrameMs": 0.1478000000000037,
+      "disposeMs": 0.6492379999999969,
+      "heapLiveDelta": 1659296,
+      "heapAfterDelta": 1107592,
+      "rssLiveDelta": 10616832
+    },
+    {
+      "instances": 64,
+      "bonesPerInstance": 32,
+      "frames": 240,
+      "initMs": 22.92515499999999,
+      "medianFrameMs": 0.20707899999999313,
+      "p95FrameMs": 0.3394270000000006,
+      "disposeMs": 1.7024210000000153,
+      "heapLiveDelta": 5114880,
+      "heapAfterDelta": 3127480,
+      "rssLiveDelta": 17170432
+    },
+    {
+      "instances": 128,
+      "bonesPerInstance": 32,
+      "frames": 240,
+      "initMs": 29.949584000000016,
+      "medianFrameMs": 0.44671699999997827,
+      "p95FrameMs": 0.6838600000000383,
+      "disposeMs": 2.129065999999966,
+      "heapLiveDelta": 8183568,
+      "heapAfterDelta": 4284104,
+      "rssLiveDelta": 26607616
+    }
+  ]
+}

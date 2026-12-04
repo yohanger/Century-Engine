@@ -1,0 +1,5 @@
+
+> @century/radiance@0.0.7-s06-corr.6.2 build:playground
+> vite build
+
+sh: 1: vite: not found

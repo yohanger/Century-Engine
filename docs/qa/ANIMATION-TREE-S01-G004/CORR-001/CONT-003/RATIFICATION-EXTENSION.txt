@@ -1,0 +1,64 @@
+153. Se amplían las disposiciones 29 y 73 para sustituir la limitación exclusiva de AND por un sistema integral de expresiones lógicas.
+154. Se incorporarán los operadores lógicos AND, OR, NOT, XOR, NAND, NOR y XNOR.
+155. AND continuará siendo la modalidad predeterminada de evaluación conjunta.
+156. OR deberá producir un resultado verdadero cuando al menos una de sus condiciones sea verdadera.
+157. XOR deberá utilizar semántica de paridad impar, produciendo un resultado verdadero cuando una cantidad impar de sus operandos sea verdadera.
+158. NOT deberá permitir invertir el resultado de una condición individual o grupo completo.
+159. NAND, NOR y XNOR deberán reutilizar las autoridades de evaluación y negación correspondientes, evitando duplicar mecanismos productivos.
+160. Se permitirá agrupar condiciones y crear grupos lógicos anidados.
+161. Cada grupo deberá disponer de su propio operador lógico.
+162. Los grupos deberán admitir condiciones individuales y otros grupos compatibles.
+163. La agrupación deberá establecer explícitamente la precedencia de evaluación.
+164. No se dependerá de interpretaciones ambiguas del orden visual de las condiciones.
+165. Se utilizará una estructura de árbol de expresiones o mecanismo equivalente compatible con las autoridades productivas existentes.
+166. Se conservará la semántica de las condiciones AND existentes, sin migraciones históricas injustificadas.
+167. Se reutilizará la autoridad productiva de comparaciones escalares, vectoriales, booleanas, textuales y referencias de nodos.
+168. Se permitirá combinar cualquier tipo de condición compatible dentro de una misma expresión.
+169. Se validarán grupos vacíos, referencias inexistentes, estructuras inválidas, operadores incompatibles y valores incorrectos.
+170. Los grupos inválidos no deberán activar transiciones accidentalmente.
+171. Se conservará la semántica productiva de prioridades y selección determinista de transiciones.
+172. Se garantizará que los triggers se consuman únicamente conforme a la evaluación de la transición efectivamente seleccionada.
+173. La evaluación de condiciones, ramas descartadas y transiciones no seleccionadas no deberá consumir triggers involuntariamente.
+174. Se establecerán reglas deterministas de consumo de triggers en expresiones con OR, XOR y negaciones.
+175. Ratifico la propuesta visual ampliada del Inspector de transiciones con operadores lógicos y grupos anidados.
+176. El Inspector deberá permitir seleccionar el operador lógico principal.
+177. Se incorporarán las operaciones Añadir condición y Añadir grupo.
+178. Cada grupo deberá permitir seleccionar su operador lógico y activar o desactivar su negación.
+179. Se permitirá negar condiciones individuales.
+180. Se permitirá reordenar condiciones y grupos.
+181. Se permitirá trasladar condiciones entre grupos compatibles.
+182. Se permitirá duplicar, copiar, pegar y eliminar condiciones y grupos.
+183. Los grupos deberán admitir plegado y despliegue.
+184. Se representará visualmente la jerarquía y agrupación de las expresiones mediante niveles de anidamiento claramente identificables.
+185. Se conservará el diseño compacto y los controles especializados correspondientes a cada tipo de dato.
+186. Se proporcionará una representación legible de la expresión lógica resultante.
+187. La previsualización deberá permitir identificar el resultado de condiciones individuales, grupos y expresión completa utilizando el evaluador productivo.
+188. Las operaciones editoriales deberán integrarse con Undo/Redo y la persistencia del recurso BlendTree.
+189. Se conservarán las expresiones completas durante la duplicación y reconexión de transiciones.
+190. La propuesta visual ampliada tendrá carácter obligatorio.
+191. Se utilizará una única autoridad de evaluación de expresiones para Preview, Editor Play y Runtime exportado.
+192. Se aplicará evaluación de cortocircuito en los operadores que lo permitan, respetando la semántica de triggers.
+193. No se utilizará eval(), Function() ni ejecución dinámica de código para interpretar expresiones lógicas.
+194. Se evitará reconstruir las expresiones durante cada ciclo de animación.
+195. Se evitarán asignaciones y evaluaciones redundantes durante el procesamiento de condiciones.
+196. Se establecerán límites estructurales justificados para profundidad y cantidad de condiciones, evitando restricciones arbitrarias.
+197. Se evaluarán los costes de procesamiento y memoria correspondientes a expresiones complejas.
+198. No se introducirán evaluadores, almacenes de parámetros ni sistemas de expresiones paralelos.
+199. Se incorporarán pruebas de tablas de verdad para todos los operadores lógicos declarados.
+200. Se verificarán expresiones anidadas, negaciones y combinaciones de operadores.
+201. Se verificarán expresiones que combinen condiciones numéricas, vectoriales, booleanas y triggers.
+202. Se comprobará el comportamiento de grupos vacíos e inválidos.
+203. Se verificará la semántica de cortocircuito y consumo de triggers.
+204. Se comprobará la conservación de prioridades cuando varias transiciones resulten válidas.
+205. Se verificará la creación, modificación, agrupación, reordenamiento y eliminación de expresiones mediante Electron.
+206. Se comprobará la persistencia, reapertura, duplicación, reconexión y Undo/Redo de expresiones completas.
+207. Se verificará la paridad entre Preview, Play Mode y Runtime exportado.
+208. Se preservarán las evidencias vigentes y se ejecutarán las regresiones afectadas.
+209. Se actualizarán los contratos, requisitos, documentación, API cuando corresponda y Ledger operativo.
+210. Se conservarán la totalidad de las disposiciones anteriores que no entren en conflicto con esta ampliación.
+211. Se ejecutarán las 211 disposiciones acumuladas mediante el mismo Gate CONT-003, sin subdivisiones adicionales.
+
+Ratifico la incorporación integral de operadores lógicos, negaciones y grupos de condiciones anidados como capacidades nativas de AnimationTree.
+Ratifico la propuesta visual ampliada del Inspector de transiciones.
+Ratifico la ampliación de CA-009 y la totalidad del alcance acumulado de CONT-003.
+Listo. CENTURY-ANIMATION-TREE-S01-G004-CORR-001-CONT-003-GRAPH-INPUT-TYPED-VECTOR-CONDITIONS-AND-QA-SERIALIZATION autoriza comenzar

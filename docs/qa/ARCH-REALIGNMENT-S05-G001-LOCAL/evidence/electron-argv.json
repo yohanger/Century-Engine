@@ -1,0 +1,28 @@
+[
+  {
+    "args": [
+      "C:\\Users\\Ariel GameDev\\Documents\\Codex\\2026-11-29\\continuaremos-el-desarrollo-de-century-engine-2\\work\\electron-entry.cjs",
+      "http://127.0.0.1:44379/",
+      "qa-result"
+    ],
+    "output": "",
+    "exit": -1
+  },
+  {
+    "args": [
+      "C:\\Users\\Ariel GameDev\\Documents\\Codex\\2026-11-29\\continuaremos-el-desarrollo-de-century-engine-2\\work\\electron-entry.cjs",
+      "qa-result",
+      "http://127.0.0.1:44379/"
+    ],
+    "output": "\r\n[\"qa-result\",\"http://127.0.0.1:44379/\"]\r\n",
+    "exit": 0
+  },
+  {
+    "args": [
+      "C:\\Users\\Ariel GameDev\\Documents\\Codex\\2026-11-29\\continuaremos-el-desarrollo-de-century-engine-2\\work\\electron-entry.cjs",
+      "qa-result"
+    ],
+    "output": "\r\n[\"qa-result\"]\r\n",
+    "exit": 0
+  }
+]

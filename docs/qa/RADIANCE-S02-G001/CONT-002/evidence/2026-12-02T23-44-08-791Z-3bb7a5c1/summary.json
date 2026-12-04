@@ -1,0 +1,33 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "8f390b8b9c554385fdfc51589bda548df05125809fcda732b532807c719b45d2",
+  "sourceFiles": 1825,
+  "profile": "radiance-parity",
+  "startedAt": "2026-12-02T23:44:08.858Z",
+  "selection": [
+    "radiance-volume-edit-electron",
+    "mesh-local-view",
+    "mesh-modal-pointer-authority",
+    "mesh-modal-pointer-authority-electron"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "reason": null,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "radiance-build",
+      "objective": "Compilación de la biblioteca",
+      "backend": null,
+      "durationMs": 2198
+    }
+  ],
+  "coverageGaps": []
+}

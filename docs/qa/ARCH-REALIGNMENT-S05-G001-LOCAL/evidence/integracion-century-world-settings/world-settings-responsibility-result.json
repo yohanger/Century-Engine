@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "data": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "World Settings: selección directa, sin jugador ni agua",
+        "pass": true
+      },
+      {
+        "name": "World Settings publica el preset de Lightmass de la escena",
+        "pass": true
+      },
+      {
+        "name": "Creación real y selección del recurso",
+        "pass": true
+      },
+      {
+        "name": "Reglas visibles sin activar sobrescritura",
+        "pass": true
+      },
+      {
+        "name": "Editar permiso modifica solo GameManager",
+        "pass": true
+      },
+      {
+        "name": "Agua tiene sus propios ajustes de mapa",
+        "pass": true
+      },
+      {
+        "name": "Agua conserva autoridad independiente",
+        "pass": true
+      },
+      {
+        "name": "No hay configuración global alternativa",
+        "pass": true
+      },
+      {
+        "name": "Sin asignar no resuelve reglas ni recurso",
+        "pass": true
+      },
+      {
+        "name": "Play bloqueado antes del ciclo de vida",
+        "pass": true
+      },
+      {
+        "name": "Paquete real conserva selección, reglas y calidad de Lightmass",
+        "pass": true
+      },
+      {
+        "name": "Paquete conserva agua independiente",
+        "pass": true
+      },
+      {
+        "name": "Contexto WebGL sin error",
+        "pass": true
+      }
+    ]
+  },
+  "diagnostics": {
+    "exitCode": 0,
+    "stdout": "\r\n",
+    "stderr": "[WebGL] THREE.WebGLProgram: Program Info Log: (662,1): warning X4000: use of potentially uninitialized variable (f_rtTexAt)\n\n\n\u0000 (http://127.0.0.1:44419/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] THREE.WebGLProgram: Program Info Log: (662,1): warning X4000: use of potentially uninitialized variable (f_rtTexAt)\n\n\n\u0000 (http://127.0.0.1:44419/node_modules/.vite/deps/chunk-HDEMVUAG.js?v=3d162394:302)\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+  },
+  "fixture": "scripts/fixtures/editor/world-settings-responsibility-integrity.html",
+  "vite": "\n  VITE v6.4.4  ready in 1838 ms\n\n  ➜  Local:   http://127.0.0.1:44419/\n4:47:28 PM [vite] (client) page reload src/engine/runtime/radiance/session.js\n"
+}

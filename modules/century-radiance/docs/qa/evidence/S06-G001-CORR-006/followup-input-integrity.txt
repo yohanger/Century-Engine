@@ -1,0 +1,2 @@
+Input ZIP SHA-256 9cfcfc567fef82a8737340d01eddd1033bde74ae490ab27c3cea30491f1f30de; CRC PASS; 329/329 manifest PASS before edits.
+UE 4.1 reference accepted by titular; consulted ReflectionEnvironment.cpp for separation of capture allocation and shader consumption; no proprietary code incorporated.

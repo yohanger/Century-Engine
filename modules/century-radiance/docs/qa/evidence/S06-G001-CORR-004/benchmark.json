@@ -1,0 +1,103 @@
+{
+  "scope": "CPU selection, real SceneRegistry journal and ShadowManager; excludes rasterization, materials and GPU",
+  "node": "v22.16.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "results": [
+    {
+      "receivers": 8,
+      "movers": 1,
+      "frames": 120,
+      "fullMs": 6.038937000000033,
+      "incrementalMs": 2.3448909999999614,
+      "fullQueries": 960,
+      "localQueries": 120,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 120,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 8,
+      "movers": 4,
+      "frames": 120,
+      "fullMs": 1.2291719999999344,
+      "incrementalMs": 1.2362979999999766,
+      "fullQueries": 960,
+      "localQueries": 480,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 480,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 128,
+      "movers": 1,
+      "frames": 120,
+      "fullMs": 8.648975000000007,
+      "incrementalMs": 0.18195499999997367,
+      "fullQueries": 15360,
+      "localQueries": 120,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 120,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 128,
+      "movers": 4,
+      "frames": 120,
+      "fullMs": 7.3484720000001005,
+      "incrementalMs": 0.7374420000000868,
+      "fullQueries": 15360,
+      "localQueries": 480,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 480,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 1024,
+      "movers": 1,
+      "frames": 120,
+      "fullMs": 60.975405999999964,
+      "incrementalMs": 0.8136799999999482,
+      "fullQueries": 122880,
+      "localQueries": 120,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 120,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 1024,
+      "movers": 4,
+      "frames": 120,
+      "fullMs": 44.79833999999988,
+      "incrementalMs": 0.8006290000000718,
+      "fullQueries": 122880,
+      "localQueries": 480,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 480,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 4096,
+      "movers": 1,
+      "frames": 120,
+      "fullMs": 196.4347699999999,
+      "incrementalMs": 0.8926920000001246,
+      "fullQueries": 491520,
+      "localQueries": 120,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 120,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 4096,
+      "movers": 4,
+      "frames": 120,
+      "fullMs": 217.19102800000007,
+      "incrementalMs": 2.189210999999659,
+      "fullQueries": 491520,
+      "localQueries": 480,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 480,
+      "shadowSubmissions": 120
+    }
+  ]
+}

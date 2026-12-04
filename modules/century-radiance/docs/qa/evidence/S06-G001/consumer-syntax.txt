@@ -1,0 +1,9 @@
+adapters/three/ThreeEnvironmentAdapter.ts 0
+adapters/three/EnvironmentComposition.ts 0
+adapters/three/ThreeIndirectAdapter.ts 0
+examples/playground/EnvironmentPreview.ts 0
+examples/playground/main.ts 0
+examples/playground/LightingPreview.ts 0
+examples/playground/IndirectPreview.ts 0
+tests/browser/Environment.browser.ts 0
+tests/browser/WebGL2.browser.ts 0

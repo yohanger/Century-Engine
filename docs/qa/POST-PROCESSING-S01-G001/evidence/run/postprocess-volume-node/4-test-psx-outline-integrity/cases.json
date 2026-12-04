@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "tests": 7,
+    "failed": 0,
+    "passed": 7,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 7,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 33.470435,
+  "cases": [
+    {
+      "name": "La limpieza de pantalla se vuelve lineal después de enlazar un target",
+      "file": "/tmp/century/scripts/test-psx-outline-integrity.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.142554,
+      "error": null
+    },
+    {
+      "name": "El destino de pantalla recupera la codificación sRGB y conserva alpha",
+      "file": "/tmp/century/scripts/test-psx-outline-integrity.mjs",
+      "line": 37,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.691682,
+      "error": null
+    },
+    {
+      "name": "Un destino ya enlazado refresca el color sin volver a enlazar",
+      "file": "/tmp/century/scripts/test-psx-outline-integrity.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.225475,
+      "error": null
+    },
+    {
+      "name": "La envoltura de RenderPass prepara el destino y el color antes de limpiar",
+      "file": "/tmp/century/scripts/test-psx-outline-integrity.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.979189,
+      "error": null
+    },
+    {
+      "name": "La ruta PSX directa prepara el destino antes de clear y conserva OutputPass",
+      "file": "/tmp/century/scripts/test-psx-outline-integrity.mjs",
+      "line": 60,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.797623,
+      "error": null
+    },
+    {
+      "name": "El perfil de calidad normalizado conserva gradación solo en Medio y Alto",
+      "file": "/tmp/century/scripts/test-psx-outline-integrity.mjs",
+      "line": 69,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.136628,
+      "error": null
+    },
+    {
+      "name": "La construcción real de gradación respeta calidad y efectos deshabilitados",
+      "file": "/tmp/century/scripts/test-psx-outline-integrity.mjs",
+      "line": 77,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.865099,
+      "error": null
+    }
+  ]
+}

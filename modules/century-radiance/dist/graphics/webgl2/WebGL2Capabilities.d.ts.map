@@ -1,0 +1,1 @@
+{"version":3,"file":"WebGL2Capabilities.d.ts","sourceRoot":"","sources":["../../../src/graphics/webgl2/WebGL2Capabilities.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,kBAAkB,EAAE,MAAM,oCAAoC,CAAC;AAC7E,OAAO,KAAK,EAAE,uBAAuB,EAAE,MAAM,sBAAsB,CAAC;AAEpE,wBAAgB,wBAAwB,CACtC,EAAE,EAAE,sBAAsB,EAC1B,OAAO,EAAE,uBAAuB,GAC/B,kBAAkB,CAmBpB"}

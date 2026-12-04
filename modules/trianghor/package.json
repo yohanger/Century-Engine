@@ -1,0 +1,29 @@
+{
+  "name": "trianghor",
+  "version": "0.0.2",
+  "private": true,
+  "description": "Núcleo independiente de simplificación de mallas trianguladas y terrenos",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./browser": "./src/browser.js",
+    "./worker": "./src/trianghor/bake.worker.js",
+    "./node-worker": "./src/worker/node-worker.mjs"
+  },
+  "scripts": {
+    "test": "node scripts/qa-suite.mjs node",
+    "benchmark": "node --expose-gc benchmarks/bench.mjs",
+    "benchmark:incremental": "node --expose-gc benchmarks/terrain-reference.mjs",
+    "compare:century": "node scripts/compare-century.mjs",
+    "benchmark:spatial": "node benchmarks/spatial-index.mjs",
+    "benchmark:assembly": "node --expose-gc benchmarks/terrain-reference.mjs",
+    "benchmark:global": "node --expose-gc benchmarks/terrain-reference.mjs",
+    "benchmark:worker": "node benchmarks/worker-stability.mjs",
+    "test:suite": "node scripts/qa-suite.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

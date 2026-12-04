@@ -1,0 +1,53 @@
+.animation-graph-viewport {
+  position:relative; width:100%; height:100%; overflow:hidden; outline:none; touch-action:none; cursor:grab;
+  background-color:var(--g-950);
+  background-image:linear-gradient(to right, color-mix(in srgb, var(--text-3) 17%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text-3) 17%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--text-3) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text-3) 18%, transparent) 1px, transparent 1px);
+  background-size:var(--graph-grid) var(--graph-grid), var(--graph-grid) var(--graph-grid),
+    calc(var(--graph-grid) * 5) calc(var(--graph-grid) * 5), calc(var(--graph-grid) * 5) calc(var(--graph-grid) * 5);
+  background-position:var(--graph-x) var(--graph-y);
+}
+.animation-graph-viewport.is-panning { cursor:grabbing; }
+.animation-graph-surface { position:absolute; top:0; left:0; width:1px; height:1px; transform-origin:0 0; cursor:default; }
+.animation-graph-surface > svg { overflow:visible; }
+.animation-graph-toolbar { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+.animation-graph-toolbar button { display:inline-flex; align-items:center; gap:5px; }
+.animation-graph-toolbar [aria-expanded=true],.animation-graph-toolbar [aria-pressed=true] {
+  border-color:var(--blue); background:var(--blue-wash); color:var(--blue-hi);
+}
+.animation-graph-tray {
+  position:absolute; z-index:9; top:0; left:9px; display:flex; flex-wrap:wrap; gap:6px;
+  max-width:calc(100% - 18px); padding:8px; background:var(--g-850); border:1px solid var(--hair);
+  border-radius:0 0 6px 6px; box-shadow:0 7px 22px #0006;
+}
+.animation-tray-enter-active,.animation-tray-leave-active { transition:transform .16s ease-out, opacity .16s; }
+.animation-tray-enter-from,.animation-tray-leave-to { transform:translateY(-12px); opacity:0; }
+@media (prefers-reduced-motion:reduce) {
+  .animation-tray-enter-active,.animation-tray-leave-active { transition:none; }
+}
+
+.animation-graph-viewport:not(.is-panning) { cursor:default; }
+.animation-graph-surface > svg { position:absolute; inset:auto; pointer-events:none; }
+.animation-cable-line { fill:none; stroke:var(--wire-color,var(--edge-color,var(--text-3))); stroke-width:2; vector-effect:non-scaling-stroke; }
+.animation-cable.is-selected .animation-cable-line { stroke:var(--blue-hi); stroke-width:3; }
+.animation-cable.is-active .animation-cable-line { stroke:var(--blue-hi); stroke-width:3; stroke-dasharray:5 3; }
+.animation-cable-hit { fill:none; stroke:transparent; stroke-width:16; vector-effect:non-scaling-stroke; pointer-events:stroke; cursor:pointer; }
+.animation-cable-label { pointer-events:all; fill:var(--text-2); font-size:10px; text-anchor:middle; paint-order:stroke; stroke:var(--g-950); stroke-width:4; cursor:pointer; }
+.cable-end-handle,.cable-point-handle,.cable-segment-handle { pointer-events:all; fill:var(--g-800); stroke:var(--blue-hi); stroke-width:1.5; vector-effect:non-scaling-stroke; cursor:crosshair; }
+.cable-segment-handle { stroke:var(--amber); }
+.cable-point-handle { cursor:move; }
+.graph-selection-rect { position:absolute; z-index:8; pointer-events:none; border:1px solid var(--blue-hi); background:var(--blue-wash); }
+.graph-status { position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-between; padding:4px 9px; background:var(--g-900); color:var(--text-3); pointer-events:none; z-index:7; }
+.animation-context-menu { position:absolute; z-index:15; width:260px; max-width:100%; max-height:min(320px,100%); display:flex; flex-direction:column; gap:6px; padding:8px; background:var(--g-850); border:1px solid var(--hair); border-radius:5px; box-shadow:0 8px 24px #0007; }
+.animation-context-menu header { display:flex; align-items:center; justify-content:space-between; }
+.animation-context-menu input { width:100%; }
+.animation-context-results { min-height:0; overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:2px; }
+.animation-context-results small { padding:4px; color:var(--text-3); }
+.animation-context-results button { flex:0 0 auto; text-align:left; border-color:transparent; }
+.animation-context-results button[data-current=true]:not(:disabled) { background:var(--blue-wash); color:var(--blue-hi); }
+.animation-context-menu footer { font-size:10px; color:var(--text-3); }
+.animation-graph-tray { position:relative; inset:auto; flex:0 0 auto; width:260px; min-width:180px; max-width:40%; height:100%; resize:horizontal; overflow:auto; flex-direction:column; flex-wrap:nowrap; border-radius:0; box-shadow:none; }
+
+.animation-graph-tray,.states-pane,.blend-properties { overscroll-behavior:contain; }

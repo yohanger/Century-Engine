@@ -1,0 +1,3 @@
+# Cierre excepcional independiente ratificado
+
+El usuario ratificó el SOURCE_BASELINE de TriangHor S08 (99 archivos, 0.0.2, SHA-256 fbd17b7e0258056a41c4e027961609c5a53b3af055d1b4b28eec82111cb92d81), su QA y su cierre excepcional. Se conservan las obligaciones residuales: optimización conservadora de regiones planas, ausencia de soporte animado, reconstrucción completa al cambiar la geometría de malla, costes de asignación no medidos exactamente y licencia original no recuperada. El ZIP independiente permanece intacto. La presente acta registra la ratificación, no reconstruye historial ni declara cumplidas obligaciones pendientes. La integración Century se autoriza por CE-TH-CA-002 y no modifica algoritmos internos.

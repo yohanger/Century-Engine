@@ -1,0 +1,66 @@
+{
+  "counts": {
+    "tests": 5,
+    "failed": 0,
+    "passed": 5,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 5,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 11.107685,
+  "cases": [
+    {
+      "name": "Default metadata preserves consumer sampling policy",
+      "file": "/tmp/ce_integral_runner/scripts/test-texture-import-settings.mjs",
+      "line": 7,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.10857,
+      "error": null
+    },
+    {
+      "name": "Normal maps force linear interpretation",
+      "file": "/tmp/ce_integral_runner/scripts/test-texture-import-settings.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.202384,
+      "error": null
+    },
+    {
+      "name": "Explicit texture sampling settings survive serialization",
+      "file": "/tmp/ce_integral_runner/scripts/test-texture-import-settings.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.231699,
+      "error": null
+    },
+    {
+      "name": "Color setting cannot convert data consumers to sRGB",
+      "file": "/tmp/ce_integral_runner/scripts/test-texture-import-settings.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.105379,
+      "error": null
+    },
+    {
+      "name": "Unsupported import types and invalid sampling values are rejected",
+      "file": "/tmp/ce_integral_runner/scripts/test-texture-import-settings.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.275845,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+[]
+PASS syntax tests/browser/Visual.browser.ts

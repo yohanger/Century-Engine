@@ -1,0 +1,3 @@
+# S04-G001 partial change manifest
+
+Input S03 exact SOURCE_BASELINE SHA-256 `4742a7dfb36576fce38c0731acb7eae6e87187285335a6b42063cbae65218b08`. Apply relative to independent module root. S03 original manifest and change record preserved. No deletions; no new dependency versions. CPU atlas, explicit texel transport, import/export, consumer indirect-only PBR and benchmark retention implemented in source; native Static diffuse replacement and browser QA pending. S04 remains open. No integration or repository operations. See Gate, architecture and QA report; full hashes in ledger/SOURCE-MANIFEST.json.

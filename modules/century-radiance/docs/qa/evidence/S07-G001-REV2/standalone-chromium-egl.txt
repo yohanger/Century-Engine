@@ -1,0 +1,111 @@
+[10329:10357:1128/190130.132023:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[10329:10357:1128/190130.147821:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10329:10357:1128/190130.147846:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[10329:10357:1128/190130.147856:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[10371:10371:1128/190130.177562:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10371:10371:1128/190130.177789:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10371:10371:1128/190130.177885:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10371:10371:1128/190130.177945:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10371:10371:1128/190130.178003:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10371:10371:1128/190130.178070:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10371:10371:1128/190130.178874:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10371:10371:1128/190130.178938:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10371:10371:1128/190130.178968:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10371:10371:1128/190130.178993:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10371:10371:1128/190130.179016:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10371:10371:1128/190130.179037:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10371:10371:1128/190130.181030:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+[10329:10357:1128/190130.183946:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10329:10357:1128/190130.216413:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10329:10329:1128/190130.250877:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10329:10357:1128/190130.251072:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10329:10329:1128/190130.252700:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10329:10329:1128/190130.257253:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10401:10401:1128/190130.280527:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10401:10401:1128/190130.280684:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10401:10401:1128/190130.280764:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10401:10401:1128/190130.280826:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10401:10401:1128/190130.280868:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10401:10401:1128/190130.280904:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10401:10401:1128/190130.282292:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10401:10401:1128/190130.282347:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10401:10401:1128/190130.282448:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10401:10401:1128/190130.282479:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10401:10401:1128/190130.282505:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10401:10401:1128/190130.282531:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10401:10401:1128/190130.284260:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+[10329:10357:1128/190130.296241:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10329:10329:1128/190130.403532:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10329:10357:1128/190130.404716:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[10329:10357:1128/190130.404737:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[10329:10329:1128/190130.409648:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10329:10357:1128/190130.409815:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10428:10428:1128/190130.430997:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10428:10428:1128/190130.431261:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10428:10428:1128/190130.431338:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10428:10428:1128/190130.431373:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10428:10428:1128/190130.431409:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10428:10428:1128/190130.431516:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10428:10428:1128/190130.432302:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10428:10428:1128/190130.432405:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10428:10428:1128/190130.432444:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10428:10428:1128/190130.432473:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10428:10428:1128/190130.432500:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10428:10428:1128/190130.432610:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10428:10428:1128/190130.442030:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+[10329:10329:1128/190130.444148:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+[10329:10329:1128/190130.447746:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10329:10357:1128/190130.447880:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10329:10329:1128/190130.452969:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10329:10357:1128/190130.453059:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10329:10329:1128/190130.454361:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10329:10357:1128/190130.454437:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory
+[10329:10329:1128/190130.455452:ERROR:dbus/object_proxy.cc:573] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[10441:10441:1128/190130.468227:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10441:10441:1128/190130.468366:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10441:10441:1128/190130.468472:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10441:10441:1128/190130.468516:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10441:10441:1128/190130.468546:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10441:10441:1128/190130.468573:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10441:10441:1128/190130.469857:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10441:10441:1128/190130.470081:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10441:10441:1128/190130.470182:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10441:10441:1128/190130.470215:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10441:10441:1128/190130.470243:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10441:10441:1128/190130.470274:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10441:10441:1128/190130.474897:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+[10449:10449:1128/190130.491345:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10449:10449:1128/190130.491469:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10449:10449:1128/190130.491526:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10449:10449:1128/190130.491563:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10449:10449:1128/190130.491592:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10449:10449:1128/190130.491617:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10449:10449:1128/190130.492523:ERROR:ui/gl/angle_platform_impl.cc:42] DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+ERR: DisplayVkXcb.cpp:62 (initialize): xcb_connect() failed, error 1
+[10449:10449:1128/190130.492585:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+ERR: Display.cpp:1097 (initialize): ANGLE Display::initialize error 0: Not initialized.
+[10449:10449:1128/190130.492621:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Not initialized.
+[10449:10449:1128/190130.492723:ERROR:ui/gl/gl_display.cc:639] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
+[10449:10449:1128/190130.492759:ERROR:ui/gl/gl_display.cc:674] Initialization of all EGL display types failed.
+[10449:10449:1128/190130.492781:ERROR:ui/ozone/common/gl_ozone_egl.cc:26] GLDisplayEGL::Initialize failed.
+[10449:10449:1128/190130.493949:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+[10329:10329:1128/190159.045325:ERROR:content/common/zygote/zygote_communication_linux.cc:293] Failed to send GetTerminationStatus message to zygote
+[10329:10329:1128/190159.045952:ERROR:content/common/zygote/zygote_communication_linux.cc:293] Failed to send GetTerminationStatus message to zygote

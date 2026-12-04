@@ -1,0 +1,5 @@
+# CR-CA-018 · Excepción de cierre S07 y traslado de regresión
+
+Estado: RATIFICADO por titular el 28/11/2026. Identificador documental asignado para registrar la ratificación literal, no una ampliación de su alcance. Autoridad: CR-PA-001, CR-CA-017 y ratificación en `docs/history/S07-CLOSURE-RATIFICATION.md`.
+
+La excepción modifica únicamente la condición de cierre de R09 de S07 relativa al benchmark de regresión de gameplay de seis fases: se transfiere como obligación de S08, con estado NO VERIFICADO. S07 queda aprobado y cerrado por el titular; se conservan los criterios y evidencias anteriores, incluida la falta de evidencia independiente de la transición manual entre dos volúmenes (aprobación funcional del titular y pruebas CPU de mezcla, no PASS manual detallado). No se declara PASS del benchmark ausente. S08 queda desbloqueado para preparación y no autorizado para implementación; requiere autorización literal propia. S09 y S10 permanecen bloqueados. No cambia el contrato arquitectónico, la versión, las dependencias ni la fuente funcional.

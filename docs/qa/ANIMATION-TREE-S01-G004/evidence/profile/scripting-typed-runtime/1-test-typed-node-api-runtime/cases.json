@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "tests": 3,
+    "failed": 3,
+    "passed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 3,
+    "suites": 0
+  },
+  "success": false,
+  "durationMs": 178.908357,
+  "cases": [
+    {
+      "name": "Registro productivo: todos los tipos tienen declaraciones",
+      "file": "/tmp/ce5/scripts/test-typed-node-api-runtime.mjs",
+      "line": 7,
+      "status": "ENVIRONMENT",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 75.468457,
+      "error": "[Error [ERR_TEST_FAILURE]: Cannot find package '/tmp/ce5/node_modules/three/index.js' imported from /tmp/ce5/src/engine/runtime/nodes/physics.js] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: Error: Cannot find package '/tmp/ce5/node_modules/three/index.js' imported from /tmp/ce5/src/engine/runtime/nodes/physics.js\n      at legacyMainResolve (node:internal/modules/esm/resolve:204:26)\n      at packageResolve (node:internal/modules/esm/resolve:778:12)\n      at moduleResolve (node:internal/modules/esm/resolve:854:18)\n      at defaultResolve (node:internal/modules/esm/resolve:984:11)\n      at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)\n      at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)\n      at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)\n      at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)\n      at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {\n    code: 'ERR_MODULE_NOT_FOUND'\n  }\n}"
+    },
+    {
+      "name": "Handles productivos: cámara, shake, sensor y ciclo de vida de instancias",
+      "file": "/tmp/ce5/scripts/test-typed-node-api-runtime.mjs",
+      "line": 13,
+      "status": "ENVIRONMENT",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.077556,
+      "error": "[Error [ERR_TEST_FAILURE]: Cannot find package '/tmp/ce5/node_modules/three/index.js' imported from /tmp/ce5/scripts/test-typed-node-api-runtime.mjs] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: Error: Cannot find package '/tmp/ce5/node_modules/three/index.js' imported from /tmp/ce5/scripts/test-typed-node-api-runtime.mjs\n      at legacyMainResolve (node:internal/modules/esm/resolve:204:26)\n      at packageResolve (node:internal/modules/esm/resolve:778:12)\n      at moduleResolve (node:internal/modules/esm/resolve:854:18)\n      at defaultResolve (node:internal/modules/esm/resolve:984:11)\n      at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)\n      at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)\n      at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)\n      at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)\n      at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:643:36)\n      at TracingChannel.tracePromise (node:diagnostics_channel:344:14) {\n    code: 'ERR_MODULE_NOT_FOUND'\n  }\n}"
+    },
+    {
+      "name": "Capacidades publicadas reutilizan consumidores visuales y material ambiental",
+      "file": "/tmp/ce5/scripts/test-typed-node-api-runtime.mjs",
+      "line": 71,
+      "status": "ENVIRONMENT",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.562734,
+      "error": "[Error [ERR_TEST_FAILURE]: Cannot find package '/tmp/ce5/node_modules/three/index.js' imported from /tmp/ce5/scripts/test-typed-node-api-runtime.mjs] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: Error: Cannot find package '/tmp/ce5/node_modules/three/index.js' imported from /tmp/ce5/scripts/test-typed-node-api-runtime.mjs\n      at legacyMainResolve (node:internal/modules/esm/resolve:204:26)\n      at packageResolve (node:internal/modules/esm/resolve:778:12)\n      at moduleResolve (node:internal/modules/esm/resolve:854:18)\n      at defaultResolve (node:internal/modules/esm/resolve:984:11)\n      at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)\n      at #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)\n      at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)\n      at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)\n      at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:643:36)\n      at TracingChannel.tracePromise (node:diagnostics_channel:344:14) {\n    code: 'ERR_MODULE_NOT_FOUND'\n  }\n}"
+    }
+  ]
+}

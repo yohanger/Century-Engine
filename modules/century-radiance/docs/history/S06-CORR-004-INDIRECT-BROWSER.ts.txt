@@ -1,0 +1,30 @@
+import * as THREE from 'three';
+import { ThreeIndirectAdapter } from '../../adapters/three/ThreeIndirectAdapter.js';
+import { CenturyRadiance, WebGL2Backend, bakeSettings, type WorkerEndpoint } from '../../src/index.js';
+type Check=(name:string,pass:boolean,detail:string)=>void;
+export async function indirectQA(check:Check):Promise<void>{
+  const renderer=new THREE.WebGLRenderer({antialias:false});renderer.setSize(32,32,false);renderer.toneMapping=THREE.NoToneMapping;
+  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-.5,.5,.5,-.5,.01,10),target=new THREE.WebGLRenderTarget(32,32);
+  camera.position.set(0,0,.4);camera.lookAt(0,0,1);camera.updateMatrixWorld(true);
+  const g=new THREE.PlaneGeometry(.6,.6),m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0}),mesh=new THREE.Mesh(g,m);mesh.position.z=1;mesh.rotation.y=Math.PI;scene.add(mesh);
+  const native=new THREE.DirectionalLight(0x00ff00,.5);native.position.set(0,0,-2);scene.add(native);scene.updateMatrixWorld(true);
+  const radiance=new CenturyRadiance(new WebGL2Backend(renderer.getContext() as WebGL2RenderingContext),{workerFactory:()=>new Worker(new URL('../../src/workers/RadianceWorker.ts',import.meta.url),{type:'module'}) as unknown as WorkerEndpoint});
+  const adapter=new ThreeIndirectAdapter(radiance.indirect,[mesh]),bytes=new Uint8Array(4);
+  const draw=(enabled:boolean)=>{adapter.sync(enabled,radiance.getDiagnostics().generation);renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.readRenderTargetPixels(target,16,16,1,1,bytes);renderer.setRenderTarget(null);return [...bytes.slice(0,3)];};
+  try{
+    await radiance.initialize();const pos=g.getAttribute('position'),positions=new Float32Array(pos.count*3);for(let i=0;i<pos.count;i++)positions.set([pos.getX(i),pos.getY(i),pos.getZ(i)],i*3);
+    const s=radiance.scene;s.setGeometry('mobile',{positions,...(g.index?{indices:g.index.array}:{})});s.setGeometry('emitter',{positions:[-4,-4,0,4,-4,0,4,4,0,-4,4,0],indices:[0,1,2,0,2,3]});s.setMaterial('emitter',{color:[0,0,0],emissive:[.7,0,0],roughness:1,metalness:0});s.setMaterial('mobile',{color:[1,1,1],roughness:1,metalness:0});
+    s.setPrimitive({id:'emitter',geometryId:'emitter',materialId:'emitter',mobility:'Static',transform:new THREE.Matrix4().elements});s.setPrimitive({id:mesh.uuid,geometryId:'mobile',materialId:'mobile',mobility:'Movable',transform:mesh.matrixWorld.elements});
+    const config={bounds:[-1,-1,.5,1,1,1.5] as const,spacing:1,maxProbes:128,maxBytes:65536},settings=bakeSettings('Preview',{rays:64,bounces:1});
+    const r=await radiance.indirect.build(settings,config);check('ilc-browser-worker',radiance.indirect.diagnostics().valid&&r.coefficients.some(v=>v>0),'real SH bake');
+    const off=draw(false),on=draw(true);check('ilc-pixel-transfer',on[0]!>off[0]!+10&&adapter.diagnostics().boundMeshes===1&&adapter.diagnostics().lastError===null,JSON.stringify({off,on}));
+    check('ilc-native-direct-retained',off[1]!>0&&Math.abs(off[1]!-on[1]!)<=2&&Math.abs(off[2]!-on[2]!)<=2,JSON.stringify({off,on}));
+    draw(false);check('ilc-material-restored',mesh.material===m&&adapter.diagnostics().boundMeshes===0,'OFF restores exact material');
+    mesh.position.x=3;mesh.updateMatrixWorld(true);s.updateTransform(mesh.uuid,mesh.matrixWorld.elements);draw(true);check('ilc-outside-fallback',mesh.material===m&&radiance.indirect.diagnostics().valid&&radiance.indirect.diagnostics().builds===1,'no bake, no extrapolation');
+    mesh.position.x=0;mesh.updateMatrixWorld(true);s.updateTransform(mesh.uuid,mesh.matrixWorld.elements);const returned=draw(true);check('ilc-movement-rebind',returned.every((v,i)=>Math.abs(v-on[i]!)<=2)&&radiance.indirect.diagnostics().builds===1,'same lighting on return without rebuild');
+    const before=s.diagnostics().rays;draw(true);draw(true);check('ilc-runtime-cache',s.diagnostics().rays===before&&radiance.indirect.diagnostics().hits>0,'no runtime raycasts');
+    await radiance.indirect.importResult(JSON.stringify(r));check('ilc-import',radiance.indirect.diagnostics().valid&&radiance.indirect.diagnostics().published===2,'validated volume import');
+    s.setMaterial('emitter',{color:[0,0,0],emissive:[0,0,0],roughness:1,metalness:0});const stale=draw(true);check('ilc-stale-fallback',mesh.material===m&&!radiance.indirect.diagnostics().valid&&stale.every((v,i)=>Math.abs(v-off[i]!)<=2),'static edit restores native');
+    check('ilc-no-gl-error',renderer.getContext().getError()===renderer.getContext().NO_ERROR,'GL error state clear');
+  }finally{adapter.dispose();radiance.dispose();target.dispose();g.dispose();m.dispose();renderer.dispose();}
+}

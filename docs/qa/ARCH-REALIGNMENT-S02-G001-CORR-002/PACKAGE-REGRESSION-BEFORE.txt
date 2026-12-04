@@ -1,0 +1,214 @@
+TAP version 13
+# <anonymous_script>:10
+# const cameraScale = new THREE.Vector3()
+#                     ^
+# TypeError: THREE.Vector3 is not a constructor
+#     at eval (eval at <anonymous> (file:///tmp/corr2base/scripts/test-camera-orchestration-s15-g006.mjs:15:20), <anonymous>:10:21)
+#     at file:///tmp/corr2base/scripts/test-camera-orchestration-s15-g006.mjs:16:86
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.16.0
+# Subtest: scripts/test-camera-orchestration-s15-g006.mjs
+not ok 1 - scripts/test-camera-orchestration-s15-g006.mjs
+  ---
+  duration_ms: 46.571558
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-camera-orchestration-s15-g006.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'jszip' imported from /tmp/corr2base/scripts/test-timeline-animation-resources-s01-g001.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-timeline-animation-resources-s01-g001.mjs
+not ok 2 - scripts/test-timeline-animation-resources-s01-g001.mjs
+  ---
+  duration_ms: 45.796068
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-timeline-animation-resources-s01-g001.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G006-01 · ID existente con binario permite exportar
+ok 3 - G006-01 · ID existente con binario permite exportar
+  ---
+  duration_ms: 2.081479
+  type: 'test'
+  ...
+# Subtest: G006-02 · nombre antiguo con extensión resuelve el ID sin cambiar la clave
+ok 4 - G006-02 · nombre antiguo con extensión resuelve el ID sin cambiar la clave
+  ---
+  duration_ms: 0.376694
+  type: 'test'
+  ...
+# Subtest: G006-03 · nombre antiguo sin extensión es compatible
+ok 5 - G006-03 · nombre antiguo sin extensión es compatible
+  ---
+  duration_ms: 0.538751
+  type: 'test'
+  ...
+# Subtest: G006-04 · el binario ausente bloquea el empaquetado con contexto e ID
+ok 6 - G006-04 · el binario ausente bloquea el empaquetado con contexto e ID
+  ---
+  duration_ms: 0.487049
+  type: 'test'
+  ...
+# Subtest: G006-05 · Asset de audio inexistente se diagnostica sin borrar referencias
+ok 7 - G006-05 · Asset de audio inexistente se diagnostica sin borrar referencias
+  ---
+  duration_ms: 0.374602
+  type: 'test'
+  ...
+# Subtest: G006-06 · Play sin asignación no exporta silencio accidental
+ok 8 - G006-06 · Play sin asignación no exporta silencio accidental
+  ---
+  duration_ms: 0.322008
+  type: 'test'
+  ...
+# Subtest: G006-07 · Stop sin clip no necesita binario
+ok 9 - G006-07 · Stop sin clip no necesita binario
+  ---
+  duration_ms: 0.227887
+  type: 'test'
+  ...
+# Subtest: G006-08 · una pista Audio silenciada no impide exportar
+ok 10 - G006-08 · una pista Audio silenciada no impide exportar
+  ---
+  duration_ms: 0.161655
+  type: 'test'
+  ...
+# Subtest: G006-09 · el validador no altera clave, efectos ni configuración Mixer
+ok 11 - G006-09 · el validador no altera clave, efectos ni configuración Mixer
+  ---
+  duration_ms: 1.112009
+  type: 'test'
+  ...
+# Subtest: G006-10 · los errores en otro Timeline incluyen el nombre correcto
+ok 12 - G006-10 · los errores en otro Timeline incluyen el nombre correcto
+  ---
+  duration_ms: 0.551548
+  type: 'test'
+  ...
+# Subtest: G006-11 · un proyecto antiguo sin Timeline conserva la exportación existente
+ok 13 - G006-11 · un proyecto antiguo sin Timeline conserva la exportación existente
+  ---
+  duration_ms: 0.283345
+  type: 'test'
+  ...
+# Subtest: G006-12 · el audio de FilmMaker no se mezcla con las claves de gameplay
+ok 14 - G006-12 · el audio de FilmMaker no se mezcla con las claves de gameplay
+  ---
+  duration_ms: 0.177797
+  type: 'test'
+  ...
+# Subtest: G006-13 · los tipos de pista distintos de Audio no se validan como clips
+ok 15 - G006-13 · los tipos de pista distintos de Audio no se validan como clips
+  ---
+  duration_ms: 0.17929
+  type: 'test'
+  ...
+# Subtest: G006-14 · no se acepta un recurso no audio aunque exista el binario
+ok 16 - G006-14 · no se acepta un recurso no audio aunque exista el binario
+  ---
+  duration_ms: 0.183756
+  type: 'test'
+  ...
+# Subtest: G006-15 · normalización y JSON conservan ID, grupo, FX y duración
+ok 17 - G006-15 · normalización y JSON conservan ID, grupo, FX y duración
+  ---
+  duration_ms: 1.753051
+  type: 'test'
+  ...
+# Subtest: G006-16 · clave legacy sin FX sigue sin recibir la propiedad al reabrir
+ok 18 - G006-16 · clave legacy sin FX sigue sin recibir la propiedad al reabrir
+  ---
+  duration_ms: 0.194931
+  type: 'test'
+  ...
+# Subtest: G006-17 · exportación utiliza el preflight existente y no otro empaquetador
+ok 19 - G006-17 · exportación utiliza el preflight existente y no otro empaquetador
+  ---
+  duration_ms: 0.371607
+  type: 'test'
+  ...
+# Subtest: G006-18 · Player continúa usando archivo del paquete y no datos IndexedDB
+ok 20 - G006-18 · Player continúa usando archivo del paquete y no datos IndexedDB
+  ---
+  duration_ms: 0.147035
+  type: 'test'
+  ...
+# Subtest: G006-19 · el validador de escenas previo conserva el contrato existente
+ok 21 - G006-19 · el validador de escenas previo conserva el contrato existente
+  ---
+  duration_ms: 0.170478
+  type: 'test'
+  ...
+# Subtest: G006-20 · el paquete real conserva metadata, FX y binario de Audio
+ok 22 - G006-20 · el paquete real conserva metadata, FX y binario de Audio # SKIP jszip no instalado en este entorno
+  ---
+  duration_ms: 14.434149
+  type: 'test'
+  ...
+# Subtest: G006-21 · el host exportado resuelve el mismo binario sin Editor
+ok 23 - G006-21 · el host exportado resuelve el mismo binario sin Editor # SKIP Dependencias de Player no instaladas
+  ---
+  duration_ms: 3.485634
+  type: 'test'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/corr2base/scripts/test-world-streaming.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-world-streaming.mjs
+not ok 4 - scripts/test-world-streaming.mjs
+  ---
+  duration_ms: 50.237433
+  type: 'test'
+  location: '/tmp/corr2base/scripts/test-world-streaming.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 19
+# fail 3
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 181.309312

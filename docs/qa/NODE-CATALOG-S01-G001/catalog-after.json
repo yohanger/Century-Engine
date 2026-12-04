@@ -1,0 +1,438 @@
+[
+  {
+    "type": "node",
+    "label": "Node",
+    "icon": "network",
+    "category": "Estructura",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "node3d",
+    "label": "Node3D",
+    "icon": "move-3d",
+    "category": "Estructura",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "sceneInstance",
+    "label": "Instancia de escena",
+    "icon": "scene",
+    "category": "Estructura",
+    "subcategory": null,
+    "creatable": false,
+    "kinds": []
+  },
+  {
+    "type": "staticbody3d",
+    "label": "StaticBody3D",
+    "icon": "static-body",
+    "category": "Física",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "rigidbody3d",
+    "label": "RigidBody3D",
+    "icon": "rigid-body",
+    "category": "Física",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "characterbody3d",
+    "label": "CharacterBody3D",
+    "icon": "character-body",
+    "category": "Física",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "area3d",
+    "label": "Area3D",
+    "icon": "area3d",
+    "category": "Física",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "collisionshape3d",
+    "label": "CollisionShape3D",
+    "icon": "shape-box",
+    "category": "Física",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "box",
+      "sphere",
+      "capsule",
+      "mesh"
+    ]
+  },
+  {
+    "type": "group",
+    "label": "Grupo",
+    "icon": "group",
+    "category": "Estructura",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "primitive",
+    "label": "Primitiva",
+    "icon": "box",
+    "category": "Primitivas",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "box",
+      "ramp",
+      "stairs",
+      "cylinder",
+      "cone",
+      "sphere",
+      "plane"
+    ]
+  },
+  {
+    "type": "mesh",
+    "label": "Malla editable",
+    "icon": "mesh",
+    "category": "Herramientas de modelado",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "vertex",
+      "cube",
+      "plane",
+      "grid",
+      "circle",
+      "cylinder",
+      "cone",
+      "sphere",
+      "torus"
+    ]
+  },
+  {
+    "type": "subtract",
+    "label": "Substract",
+    "icon": "subtract",
+    "category": "Herramientas de modelado",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "meshSubtract",
+    "label": "Mesh Substract",
+    "icon": "subtract",
+    "category": "Herramientas de modelado",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "light",
+    "label": "Luz",
+    "icon": "light",
+    "category": "Iluminación",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "omni",
+      "spot",
+      "directional",
+      "area",
+      "candle",
+      "torch",
+      "phosphor",
+      "neon",
+      "strobe",
+      "lamp",
+      "moon"
+    ]
+  },
+  {
+    "type": "skyMap",
+    "label": "SkyMap",
+    "icon": "sun",
+    "category": "Ambiente",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "skyLight",
+    "label": "Sky Light",
+    "icon": "light",
+    "category": "Iluminación",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "sphereReflectionCapture",
+    "label": "Sphere Reflection Capture",
+    "icon": "sphere",
+    "category": "Reflexiones",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "boxReflectionCapture",
+    "label": "Box Reflection Capture",
+    "icon": "box",
+    "category": "Reflexiones",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "lightmassImportanceVolume",
+    "label": "Lightmass Importance Volume",
+    "icon": "postvolume",
+    "category": "Iluminación",
+    "subcategory": "Bake",
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "spawn",
+    "label": "Spawn",
+    "icon": "spawn",
+    "category": "Gameplay",
+    "subcategory": null,
+    "creatable": false,
+    "kinds": []
+  },
+  {
+    "type": "camera",
+    "label": "Cámara",
+    "icon": "camera",
+    "category": "Gameplay",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "cameraShake",
+    "label": "Camera Shake Base",
+    "icon": "camera-shake",
+    "category": "Gameplay",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "trigger",
+    "label": "Trigger",
+    "icon": "trigger",
+    "category": "Gameplay",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "postvolume",
+    "label": "PostProcessVolume",
+    "icon": "postvolume",
+    "category": "Ambiente",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "navigation",
+    "label": "Navegación",
+    "icon": "navigation",
+    "category": "Gameplay",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "canvas",
+    "label": "Canvas (interfaz)",
+    "icon": "ui",
+    "category": "Interfaz",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "ui"
+    ]
+  },
+  {
+    "type": "sprite3d",
+    "label": "Sprite 3D",
+    "icon": "sprite3d",
+    "category": "Visuales",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "sprite3d",
+      "paint"
+    ]
+  },
+  {
+    "type": "sprite2d",
+    "label": "Sprite 2D",
+    "icon": "sprite2d",
+    "category": "Interfaz",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "sprite2d",
+      "paint"
+    ]
+  },
+  {
+    "type": "event",
+    "label": "Event",
+    "icon": "event",
+    "category": "Gameplay",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "gameplayObject",
+    "label": "Objeto interactuable",
+    "icon": "gameplay-object",
+    "category": "Gameplay",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "model",
+    "label": "Modelo 3D",
+    "icon": "model",
+    "category": "Recursos",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "decal",
+    "label": "Calcomanía",
+    "icon": "decal",
+    "category": "Efectos",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "text",
+    "label": "Texto 3D",
+    "icon": "text",
+    "category": "Visuales",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "text"
+    ]
+  },
+  {
+    "type": "road",
+    "label": "Carretera",
+    "icon": "road",
+    "category": "Herramientas de modelado",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "road"
+    ]
+  },
+  {
+    "type": "water",
+    "label": "Agua",
+    "icon": "water",
+    "category": "Ambiente",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "ocean",
+      "rect",
+      "circle",
+      "river"
+    ]
+  },
+  {
+    "type": "fluidcontainer3d",
+    "label": "Recipiente de fluido",
+    "icon": "water",
+    "category": "Utilería",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "cup",
+      "bottle",
+      "tank"
+    ]
+  },
+  {
+    "type": "terrain",
+    "label": "Terreno",
+    "icon": "terrain",
+    "category": "Naturaleza",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "nature",
+    "label": "Naturaleza",
+    "icon": "tree",
+    "category": "Naturaleza",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "grass",
+      "tallgrass",
+      "flowers",
+      "bush",
+      "pine",
+      "tree",
+      "rock"
+    ]
+  },
+  {
+    "type": "audio",
+    "label": "Fuente de audio",
+    "icon": "audio",
+    "category": "Audio",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": [
+      "audio3d",
+      "audioui"
+    ]
+  },
+  {
+    "type": "critters",
+    "label": "Cluster de animales",
+    "icon": "critters",
+    "category": "Gameplay",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  },
+  {
+    "type": "vfx",
+    "label": "VFX 3D",
+    "icon": "vfx",
+    "category": "Efectos",
+    "subcategory": null,
+    "creatable": true,
+    "kinds": []
+  }
+]

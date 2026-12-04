@@ -1,0 +1,6 @@
+# AnimationTree S01-G004
+Gate único ratificado. Baseline (5), SHA-256 db8f28a67e8df692d1b1796f090a89343733e5ca5cfc33ffdeb95ba170768be9; 8318 archivos, CRC correcto.
+
+Autoridad: CE-ANIMATION-CA-007 prevalece sobre la configuración de páginas de CA-002 y la referencia singular de CA-004/005. Se conserva el ID principal existente `blendTreeId` y se añade `blendTreeIds` como colección ordenada. La lectura de referencias singulares de los datos productivos de entrada es necesaria para no perder asignaciones al abrir proyectos; no se añade migrador de versiones. Los valores de instancia previos corresponden únicamente al recurso principal; el cambio explícito de árbol reinicia los valores a los del recurso. Los ajustes de preview del grafo no se convierten en estado persistente del runtime. Las vinculaciones de locomoción se definen en el recurso; los datos antiguos de páginas no se aplican ni se eliminan silenciosamente de archivos existentes.
+
+QA: perfil animation-tree; pruebas unitarias de colección, integración de jugador/poses, rutas, API, catálogo, exportación, Electron y build. Registrar fallos de entorno separadamente. No acreditar rendimiento ni fidelidad visual con inspección estática. Preservar los cambios de Post Processing.

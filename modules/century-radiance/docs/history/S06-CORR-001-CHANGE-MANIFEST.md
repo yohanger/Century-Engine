@@ -1,0 +1,3 @@
+# CHANGE — S06-G001-CORR-001
+
+Entrada 0.0.7-s06; salida 0.0.7-s06-corr.1. Gate correctivo autorizado. Extiende autoridad ambiental, importación, rotación, visibilidad, captura/persistencia, composición PBR y benchmark. Añade pruebas CPU y fixtures gráficos no ejecutados. Conserva fuentes y documentos previos; versión de dependencias fijada intacta. Ledger seis hojas y evidencias locales anteriores incluidas. Sin archivos eliminados. El manifiesto de fuente contiene inventario y SHA-256, el CHANGE contiene solo archivos nuevos o modificados respecto de la entrada. Sin builds, caches o node_modules. S06 abierto, QA parcial y alcance no completamente acreditado; consultar Gate y QA.

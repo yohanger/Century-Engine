@@ -1,0 +1,266 @@
+{
+  "counts": {
+    "tests": 25,
+    "failed": 0,
+    "passed": 25,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 25,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 199.805679,
+  "cases": [
+    {
+      "name": "MATCH-01 · registró comando en Flujo y bloque inicial y Default",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.360326,
+      "error": null
+    },
+    {
+      "name": "MATCH-02 · usa una variable y ejecuta una sola rama",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 34,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 14.523099,
+      "error": null
+    },
+    {
+      "name": "MATCH-03 · si varios casos coinciden gana el primero",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 23.984056,
+      "error": null
+    },
+    {
+      "name": "MATCH-04 · evalúa Default cuando no coincide ningún caso",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.939854,
+      "error": null
+    },
+    {
+      "name": "MATCH-05 · desactivar Default no ejecuta ramas y continúa",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 53,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 81.352265,
+      "error": null
+    },
+    {
+      "name": "MATCH-06 · la comparación es estricta: número 1 != texto \"1\"",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 61,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.086217,
+      "error": null
+    },
+    {
+      "name": "MATCH-07 · texto no coincide con booleano",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 68,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.133558,
+      "error": null
+    },
+    {
+      "name": "MATCH-08 · booleano True/False funciona con origen booleano",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 74,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.247774,
+      "error": null
+    },
+    {
+      "name": "MATCH-09 · un origen texto reconoce su case equivalente",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 80,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.675027,
+      "error": null
+    },
+    {
+      "name": "MATCH-10 · un origen numérico constante se compara con número",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 86,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.120396,
+      "error": null
+    },
+    {
+      "name": "MATCH-11 · puede comparar con otra variable",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 92,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.070504,
+      "error": null
+    },
+    {
+      "name": "MATCH-12 · lee dato contextual de una señal (sin crear variables globales)",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 99,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.171956,
+      "error": null
+    },
+    {
+      "name": "MATCH-13 · lectura contextual inválida no coincide ni accede al prototipo",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 105,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.994843,
+      "error": null
+    },
+    {
+      "name": "MATCH-14 · expresión JS existente genera valor comparable",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 111,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.998844,
+      "error": null
+    },
+    {
+      "name": "MATCH-15 · al reordenar casos conservan su contenido por ID",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 117,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.589524,
+      "error": null
+    },
+    {
+      "name": "MATCH-16 · quitar un caso retira solo la rama correspondiente",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 127,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.242494,
+      "error": null
+    },
+    {
+      "name": "MATCH-17 · añadir un caso crea un bloque nuevo sin tocar los anteriores",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 134,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.135474,
+      "error": null
+    },
+    {
+      "name": "MATCH-18 · Match anidado ejecuta solo la rama interior",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 141,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.81194,
+      "error": null
+    },
+    {
+      "name": "MATCH-19 · Romper bucle pasa por Match hasta el bucle sin ejecutar lo posterior",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 148,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.509909,
+      "error": null
+    },
+    {
+      "name": "MATCH-20 · Salir del evento pasa por Match hasta la lista exterior",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 155,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.606296,
+      "error": null
+    },
+    {
+      "name": "MATCH-21 · copiar y serializar no pierde orden, IDs ni comandos internos",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 161,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.772375,
+      "error": null
+    },
+    {
+      "name": "MATCH-22 · IDs independientes por comando y límites de movimiento",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 171,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.259839,
+      "error": null
+    },
+    {
+      "name": "MATCH-23 · Case sin Default y sin casos: no bloquea ejecución",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 178,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.813446,
+      "error": null
+    },
+    {
+      "name": "MATCH-24 · interfaz ofrece añadir/quitar/reordenar y selector de variable",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 184,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.853887,
+      "error": null
+    },
+    {
+      "name": "MATCH-25 · ramas de otros comandos siguen intactas",
+      "file": "/tmp/cecorr/scripts/test-event-match.mjs",
+      "line": 193,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.40696,
+      "error": null
+    }
+  ]
+}

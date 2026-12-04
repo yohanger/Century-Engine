@@ -1,0 +1,146 @@
+{
+  "counts": {
+    "tests": 13,
+    "failed": 0,
+    "passed": 13,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 13,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 96.781193,
+  "cases": [
+    {
+      "name": "PB-01 · ausencia de configuración conserva peso constante",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 8,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.769664,
+      "error": null
+    },
+    {
+      "name": "PB · steady respeta rango y es reproducible",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.105546,
+      "error": null
+    },
+    {
+      "name": "PB · pulse respeta rango y es reproducible",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 10.060794,
+      "error": null
+    },
+    {
+      "name": "PB · breathing respeta rango y es reproducible",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 14.926619,
+      "error": null
+    },
+    {
+      "name": "PB · flicker respeta rango y es reproducible",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.438947,
+      "error": null
+    },
+    {
+      "name": "PB · intermittent respeta rango y es reproducible",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.650963,
+      "error": null
+    },
+    {
+      "name": "PB · disturbance respeta rango y es reproducible",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.332388,
+      "error": null
+    },
+    {
+      "name": "PB · custom respeta rango y es reproducible",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.585186,
+      "error": null
+    },
+    {
+      "name": "PB-09 · pulso e intermitente en tiempos conocidos",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.764187,
+      "error": null
+    },
+    {
+      "name": "PB-10 · límites invertidos, valores no finitos y semillas enteras",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.83889,
+      "error": null
+    },
+    {
+      "name": "PB-11 · Random genera únicamente parámetros válidos y conserva la configuración",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.040498,
+      "error": null
+    },
+    {
+      "name": "PB-12 · semilla modifica la señal sin estado global",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.702015,
+      "error": null
+    },
+    {
+      "name": "PB-13 · cero velocidad y evaluación independiente de muestreo",
+      "file": "/tmp/century/scripts/test-post-volume-behavior.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.342288,
+      "error": null
+    }
+  ]
+}

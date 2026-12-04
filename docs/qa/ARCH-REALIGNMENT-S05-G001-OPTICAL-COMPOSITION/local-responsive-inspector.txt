@@ -1,0 +1,1267 @@
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>set LF_QA_REPORT_DIR=%CD%\qa-reports
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- node-inspector-professional-ux-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs node-inspector-professional-ux-electron
+
+✖ Inspector de nodos real: ejes, materiales, scripts, historial y responsividad (32938.7213ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33164.7603
+
+✖ failing tests:
+
+test at scripts\test-node-inspector-professional-ux-electron.mjs:3:1
+✖ Inspector de nodos real: ejes, materiales, scripts, historial y responsividad (32938.7213ms)
+  Error: [ENVIRONMENT] {
+    "status": "ENVIRONMENT",
+    "stage": "validate",
+    "reloads": null,
+    "stages": [
+      {
+        "phase": "startup",
+        "atMs": 0
+      },
+      {
+        "phase": "prepare",
+        "atMs": 776
+      },
+      {
+        "phase": "execute",
+        "atMs": 10776
+      },
+      {
+        "phase": "validate",
+        "atMs": 28714
+      }
+    ],
+    "progress": null,
+    "result": {
+      "pass": true,
+      "stage": "check:19:Campos XYZ estrechos conservados",
+      "checks": [
+        {
+          "name": "Identidad editable sin icono genérico",
+          "pass": true
+        },
+        {
+          "name": "Estado, grupos y capas accesibles sin bloqueo ni propiedades retiradas",
+          "pass": true
+        },
+        {
+          "name": "Posición, rotación y tamaño XYZ coloreados",
+          "pass": true
+        },
+        {
+          "name": "Foco efectivo y selección nativa",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "value": "0",
+            "active": true,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              }
+            ],
+            "undo": false
+          }
+        },
+        {
+          "name": "Transformación X usa valor y commit existentes",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "value": "2.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Undo transformación",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "value": "0",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              }
+            ],
+            "undo": false
+          }
+        },
+        {
+          "name": "Redo transformación",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "value": "2.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Enter confirma una segunda edición sin alterar YZ",
+          "pass": true,
+          "detail": {
+            "expected": 3.5,
+            "position": [
+              3.5,
+              0,
+              0
+            ],
+            "value": "3.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "3",
+                "value": "2.5"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "3"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "3."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "value": "3.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "3.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Enter registra una sola operación de historial",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "value": "2.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "3",
+                "value": "2.5"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "3"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "3."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "value": "3.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "3.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Secuencia nativa completada",
+          "pass": true,
+          "detail": {
+            "expected": 2.5,
+            "position": [
+              2.5,
+              0,
+              0
+            ],
+            "value": "2.5",
+            "active": false,
+            "documentFocused": true,
+            "events": [
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "0"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "2",
+                "value": "0"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "2"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "2."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Tab",
+                "value": "2.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "focus",
+                "trusted": true,
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "a",
+                "value": "2.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "3",
+                "value": "2.5"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": ".",
+                "value": "3"
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3."
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "5",
+                "value": "3."
+              },
+              {
+                "type": "input",
+                "trusted": true,
+                "value": "3.5"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "value": "3.5"
+              },
+              {
+                "type": "blur",
+                "trusted": true,
+                "value": "3.5"
+              }
+            ],
+            "undo": true
+          }
+        },
+        {
+          "name": "Material local esférico sin tarjeta redundante",
+          "pass": true
+        },
+        {
+          "name": "Menú nativo conserva acciones",
+          "pass": true
+        },
+        {
+          "name": "Un selector de script sin botón duplicado",
+          "pass": true
+        },
+        {
+          "name": "Asociación de script real",
+          "pass": true
+        },
+        {
+          "name": "Plegado nativo persistente",
+          "pass": true
+        },
+        {
+          "name": "Node3D comparte paleta",
+          "pass": true
+        },
+        {
+          "name": "Multiselección comparte paleta y Mobility sin propiedades retiradas",
+          "pass": true
+        },
+        {
+          "name": "Inspector estrecho sin desbordar",
+          "pass": true,
+          "detail": {
+            "single": {
+              "dockWidth": 240,
+              "clientWidth": 226,
+              "scrollWidth": 226,
+              "bounds": {
+                "left": 4,
+                "right": 230
+              },
+              "actions": [
+                {
+                  "tag": "BUTTON",
+                  "className": null,
+                  "fold": null,
+                  "text": "Enfocar",
+                  "left": 14,
+                  "right": 220,
+                  "width": 206,
+                  "clientWidth": 204,
+                  "scrollWidth": 204
+                },
+                {
+                  "tag": "BUTTON",
+                  "className": null,
+                  "fold": null,
+                  "text": "Duplicar",
+                  "left": 14,
+                  "right": 184,
+                  "width": 170,
+                  "clientWidth": 168,
+                  "scrollWidth": 168
+                },
+                {
+                  "tag": "BUTTON",
+                  "className": "danger",
+                  "fold": null,
+                  "text": "",
+                  "left": 190,
+                  "right": 220,
+                  "width": 30,
+                  "clientWidth": 28,
+                  "scrollWidth": 28
+                }
+              ],
+              "axes": [
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 28.34375,
+                  "right": 80.328125,
+                  "width": 51.984375,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 96.671875,
+                  "right": 148.671875,
+                  "width": 52,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 165.015625,
+                  "right": 217,
+                  "width": 51.984375,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 28.34375,
+                  "right": 80.328125,
+                  "width": 51.984375,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 96.671875,
+                  "right": 148.671875,
+                  "width": 52,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 165.015625,
+                  "right": 217,
+                  "width": 51.984375,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 28.34375,
+                  "right": 80.328125,
+                  "width": 51.984375,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 96.671875,
+                  "right": 148.671875,
+                  "width": 52,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "transform",
+                  "text": "",
+                  "left": 165.015625,
+                  "right": 217,
+                  "width": 51.984375,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                }
+              ],
+              "overflowing": [
+                {
+                  "tag": "SELECT",
+                  "className": null,
+                  "fold": "materials",
+                  "text": "Heredar de RenderBlockout (cuadrícula 1 m) (incluido)Realista (PBR) (incluido)Hú",
+                  "left": 17,
+                  "right": 310,
+                  "width": 293,
+                  "clientWidth": 291,
+                  "scrollWidth": 291
+                }
+              ]
+            },
+            "multi": {
+              "dockWidth": 240,
+              "clientWidth": 226,
+              "scrollWidth": 226,
+              "bounds": {
+                "left": 4,
+                "right": 230
+              },
+              "actions": [
+                {
+                  "tag": "BUTTON",
+                  "className": null,
+                  "fold": null,
+                  "text": "Agrupar Ctrl G",
+                  "left": 16,
+                  "right": 218,
+                  "width": 202,
+                  "clientWidth": 200,
+                  "scrollWidth": 200
+                },
+                {
+                  "tag": "BUTTON",
+                  "className": null,
+                  "fold": null,
+                  "text": "Duplicar",
+                  "left": 16,
+                  "right": 218,
+                  "width": 202,
+                  "clientWidth": 200,
+                  "scrollWidth": 200
+                },
+                {
+                  "tag": "BUTTON",
+                  "className": "danger multi-delete",
+                  "fold": null,
+                  "text": "Eliminar",
+                  "left": 16,
+                  "right": 218,
+                  "width": 202,
+                  "clientWidth": 200,
+                  "scrollWidth": 200
+                }
+              ],
+              "axes": [
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 25.609375,
+                  "right": 80,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 94.609375,
+                  "right": 149,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 163.609375,
+                  "right": 218,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 25.609375,
+                  "right": 80,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 94.609375,
+                  "right": 149,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 163.609375,
+                  "right": 218,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 25.609375,
+                  "right": 80,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 94.609375,
+                  "right": 149,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                },
+                {
+                  "tag": "INPUT",
+                  "className": null,
+                  "fold": "multi-transform",
+                  "text": "",
+                  "left": 163.609375,
+                  "right": 218,
+                  "width": 54.390625,
+                  "clientWidth": 52,
+                  "scrollWidth": 52
+                }
+              ],
+              "overflowing": []
+            }
+          }
+        },
+        {
+          "name": "Campos XYZ estrechos conservados",
+          "pass": true,
+          "detail": {
+            "single": [
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 28.34375,
+                "right": 80.328125,
+                "width": 51.984375,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 96.671875,
+                "right": 148.671875,
+                "width": 52,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 165.015625,
+                "right": 217,
+                "width": 51.984375,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 28.34375,
+                "right": 80.328125,
+                "width": 51.984375,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 96.671875,
+                "right": 148.671875,
+                "width": 52,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 165.015625,
+                "right": 217,
+                "width": 51.984375,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 28.34375,
+                "right": 80.328125,
+                "width": 51.984375,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 96.671875,
+                "right": 148.671875,
+                "width": 52,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "transform",
+                "text": "",
+                "left": 165.015625,
+                "right": 217,
+                "width": 51.984375,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              }
+            ],
+            "multi": [
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 25.609375,
+                "right": 80,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 94.609375,
+                "right": 149,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 163.609375,
+                "right": 218,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 25.609375,
+                "right": 80,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 94.609375,
+                "right": 149,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 163.609375,
+                "right": 218,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 25.609375,
+                "right": 80,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 94.609375,
+                "right": 149,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              },
+              {
+                "tag": "INPUT",
+                "className": null,
+                "fold": "multi-transform",
+                "text": "",
+                "left": 163.609375,
+                "right": 218,
+                "width": 54.390625,
+                "clientWidth": 52,
+                "scrollWidth": 52
+              }
+            ]
+          }
+        }
+      ],
+      "gl": "Inspector Vue / DOM"
+    },
+    "error": {
+      "message": "Fuentes modificadas o servidor terminado durante QA",
+      "previous": null
+    },
+    "diagnostics": {
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "\\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"5\\\",\\n            \\\"value\\\": \\\"2.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"Tab\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"blur\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"focus\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"a\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"3\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\".\\\",\\n            \\\"value\\\": \\\"3\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"5\\\",\\n            \\\"value\\\": \\\"3.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"Enter\\\",\\n            \\\"value\\\": \\\"3.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"blur\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.5\\\"\\n          }\\n        ],\\n        \\\"undo\\\": true\\n      }\\n    },\\n    {\\n      \\\"name\\\": \\\"Secuencia nativa completada\\\",\\n      \\\"pass\\\": true,\\n      \\\"detail\\\": {\\n        \\\"expected\\\": 2.5,\\n        \\\"position\\\": [\\n          2.5,\\n          0,\\n          0\\n        ],\\n        \\\"value\\\": \\\"2.5\\\",\\n        \\\"active\\\": false,\\n        \\\"documentFocused\\\": true,\\n        \\\"events\\\": [\\n          {\\n            \\\"type\\\": \\\"focus\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"0\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"a\\\",\\n            \\\"value\\\": \\\"0\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"2\\\",\\n            \\\"value\\\": \\\"0\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\".\\\",\\n            \\\"value\\\": \\\"2\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"5\\\",\\n            \\\"value\\\": \\\"2.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"Tab\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"blur\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"focus\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"a\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"3\\\",\\n            \\\"value\\\": \\\"2.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\".\\\",\\n            \\\"value\\\": \\\"3\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"5\\\",\\n            \\\"value\\\": \\\"3.\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"input\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"keydown\\\",\\n            \\\"trusted\\\": true,\\n            \\\"key\\\": \\\"Enter\\\",\\n            \\\"value\\\": \\\"3.5\\\"\\n          },\\n          {\\n            \\\"type\\\": \\\"blur\\\",\\n            \\\"trusted\\\": true,\\n            \\\"value\\\": \\\"3.5\\\"\\n          }\\n        ],\\n        \\\"undo\\\": true\\n      }\\n    },\\n    {\\n      \\\"name\\\": \\\"Material local esférico sin tarjeta redundante\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Menú nativo conserva acciones\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Un selector de script sin botón duplicado\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Asociación de script real\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Plegado nativo persistente\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Node3D comparte paleta\\\",\\n      \\\"pass\\\": true\\n    },\\n    {\\n      \\\"name\\\": \\\"Multiselección comparte paleta y Mobility sin propiedades retiradas\\\",\\n      \\\"pass\\\": true\\n    }\\n  ]\\n}\"}}\nLF_WEBGL_QA_STAGE:validate\n",
+      "stderr": "[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+    },
+    "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m1365\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44336\u001b[22m/\u001b[39m\nLF_QA_SOURCE_CHANGED: change src/core/project.js\nLF_QA_SOURCE_CHANGED: change src/core/state/history.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/nodes/index.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/scene/world-settings.js\nLF_QA_SOURCE_CHANGED: change src/core/levelpackage.js\nLF_QA_SOURCE_CHANGED: change src/core/state/objects.js\nLF_QA_SOURCE_CHANGED: change src/core/state/multi-inspector.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/nodes/mobility.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/nodes/lighting-environment.js\nLF_QA_SOURCE_CHANGED: change src/core/templates/renderParams.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/scene-graph.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/events/play-nodes.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/streaming/scene.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/radiance/session.js\nLF_QA_SOURCE_CHANGED: change src/core/events/game-api.d.ts\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/clusters/cluster-mesh.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/render/static-batch.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/radiance/light-snapshot.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/radiance/spatial-snapshot.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/radiance/environment-session.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/radiance/environment-snapshot.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/render/occlusion-static.js\nLF_QA_SOURCE_CHANGED: change src/engine/runtime/render/camera-occlusion.js\n"
+  }
+      at qaError (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-http-ready.mjs:10:24)
+      at run (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:167:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async verifyWebGL (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:170:69)
+      at async TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/test-node-inspector-professional-ux-electron.mjs:4:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    status: 'ENVIRONMENT',
+    evidence: { result: { ok: false, data: [Object], status: 'ENVIRONMENT', diagnostics: [Object], stage: 'validate', stages: [Array], error: [Object] } },
+    [cause]: null
+  }
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>

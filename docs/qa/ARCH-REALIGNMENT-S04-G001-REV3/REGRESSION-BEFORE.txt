@@ -1,0 +1,1109 @@
+TAP version 13
+# Subtest: Material resource removes rain audio without changing maps, roughness or independent physical data
+ok 1 - Material resource removes rain audio without changing maps, roughness or independent physical data
+  ---
+  duration_ms: 2.328164
+  type: 'test'
+  ...
+# Subtest: Render normalization preserves independent settings and removes retired provider settings
+ok 2 - Render normalization preserves independent settings and removes retired provider settings
+  ---
+  duration_ms: 1.395716
+  type: 'test'
+  ...
+# Subtest: Retired event commands have neither authoring nor execution; sound remains
+ok 3 - Retired event commands have neither authoring nor execution; sound remains
+  ---
+  duration_ms: 0.726567
+  type: 'test'
+  ...
+# Subtest: World has no active source modules; previous optical providers and bake state are absent
+ok 4 - World has no active source modules; previous optical providers and bake state are absent
+  ---
+  duration_ms: 1.330798
+  type: 'test'
+  ...
+# Subtest: Native lights, PBR, Three renderer and suspended Radiance boundary are retained
+ok 5 - Native lights, PBR, Three renderer and suspended Radiance boundary are retained
+  ---
+  duration_ms: 1.309216
+  type: 'test'
+  ...
+# Subtest: Independent audio, physics and hydraulic effects retain their native execution paths
+ok 6 - Independent audio, physics and hydraulic effects retain their native execution paths
+  ---
+  duration_ms: 2.657911
+  type: 'test'
+  ...
+# Subtest: Unassigned, missing and duplicate references cannot resolve a manager or player rules
+ok 7 - Unassigned, missing and duplicate references cannot resolve a manager or player rules
+  ---
+  duration_ms: 2.181643
+  type: 'test'
+  ...
+# Subtest: Resource decoding preserves identity and concretizes inherited data only once; never assigns a scene
+ok 8 - Resource decoding preserves identity and concretizes inherited data only once; never assigns a scene
+  ---
+  duration_ms: 0.486574
+  type: 'test'
+  ...
+# Subtest: Unassigned legacy level data cannot create a GameMode or assign an existing one
+ok 9 - Unassigned legacy level data cannot create a GameMode or assign an existing one
+  ---
+  duration_ms: 0.406754
+  type: 'test'
+  ...
+# Subtest: Actual PlayMode start denies invalid maps before session, on flag or progress changes
+ok 10 - Actual PlayMode start denies invalid maps before session, on flag or progress changes
+  ---
+  duration_ms: 1.787478
+  type: 'test'
+  ...
+# Subtest: Actual scene transition rejects unassigned target before fade or teardown
+ok 11 - Actual scene transition rejects unassigned target before fade or teardown
+  ---
+  duration_ms: 0.809372
+  type: 'test'
+  ...
+# Subtest: Actual manager initialization publishes a private rules copy and resets on valid scene change
+ok 12 - Actual manager initialization publishes a private rules copy and resets on valid scene change
+  ---
+  duration_ms: 1.476167
+  type: 'test'
+  ...
+# Subtest: Save restoration validates target before changing gameplay and package refuses unassigned entry
+ok 13 - Save restoration validates target before changing gameplay and package refuses unassigned entry
+  ---
+  duration_ms: 1.254704
+  type: 'test'
+  ...
+# Subtest: Script API cannot fabricate rules without a selected GameMode
+ok 14 - Script API cannot fabricate rules without a selected GameMode
+  ---
+  duration_ms: 3.130734
+  type: 'test'
+  ...
+# Subtest: No editor controls or stored history reintroduce project GameMode inheritance
+ok 15 - No editor controls or stored history reintroduce project GameMode inheritance
+  ---
+  duration_ms: 2.290377
+  type: 'test'
+  ...
+# Subtest: GM3-01: resource shared by maps, private runtime rules and explicit selection
+ok 16 - GM3-01: resource shared by maps, private runtime rules and explicit selection
+  ---
+  duration_ms: 2.177136
+  type: 'test'
+  ...
+# Subtest: GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled
+ok 17 - GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled
+  ---
+  duration_ms: 1.135294
+  type: 'test'
+  ...
+# Subtest: GM3-03: controller confirms only validated physical character and releases it
+ok 18 - GM3-03: controller confirms only validated physical character and releases it
+  ---
+  duration_ms: 0.415828
+  type: 'test'
+  ...
+# Subtest: GM3-04: live scripting rules modify only current GameMode and reject missing authority
+ok 19 - GM3-04: live scripting rules modify only current GameMode and reject missing authority
+  ---
+  duration_ms: 0.443329
+  type: 'test'
+  ...
+# Subtest: GM3-05: authored FPS locomotion consumes run, jump and speed rules
+ok 20 - GM3-05: authored FPS locomotion consumes run, jump and speed rules
+  ---
+  duration_ms: 3.000909
+  type: 'test'
+  ...
+# Subtest: GM3-06: native crouch obeys GameMode and physical shape boundary
+ok 21 - GM3-06: native crouch obeys GameMode and physical shape boundary
+  ---
+  duration_ms: 0.625785
+  type: 'test'
+  ...
+# Subtest: GM3-07: scene exit precedes physical teardown and new scripts start after setup
+ok 22 - GM3-07: scene exit precedes physical teardown and new scripts start after setup
+  ---
+  duration_ms: 1.500445
+  type: 'test'
+  ...
+# Subtest: GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose
+ok 23 - GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose
+  ---
+  duration_ms: 1.296356
+  type: 'test'
+  ...
+# Subtest: GM3-09: one physical authority and no legacy player factory
+ok 24 - GM3-09: one physical authority and no legacy player factory
+  ---
+  duration_ms: 1.270417
+  type: 'test'
+  ...
+# Subtest: GM3-10: save prevalidation preserves native identity and API prefab revision
+ok 25 - GM3-10: save prevalidation preserves native identity and API prefab revision
+  ---
+  duration_ms: 1.246711
+  type: 'test'
+  ...
+# Subtest: Los recursos de modelos y cachés se liberan una vez por identidad
+ok 26 - Los recursos de modelos y cachés se liberan una vez por identidad
+  ---
+  duration_ms: 2.171867
+  type: 'test'
+  ...
+# Subtest: Texturas auxiliares independientes y perezosas por contexto
+ok 27 - Texturas auxiliares independientes y perezosas por contexto
+  ---
+  duration_ms: 0.716632
+  type: 'test'
+  ...
+# Subtest: Un error de dispose no impide liberar los demás recursos
+ok 28 - Un error de dispose no impide liberar los demás recursos
+  ---
+  duration_ms: 0.259602
+  type: 'test'
+  ...
+# Subtest: Play no adquiere autoridad mientras existen operaciones editoriales iniciadas
+ok 29 - Play no adquiere autoridad mientras existen operaciones editoriales iniciadas
+  ---
+  duration_ms: 4.799904
+  type: 'test'
+  ...
+# Subtest: Road y Sprite no publican una carga después de cerrar su contexto
+ok 30 - Road y Sprite no publican una carga después de cerrar su contexto
+  ---
+  duration_ms: 1.347874
+  type: 'test'
+  ...
+# Subtest: Una carga del editor suspendido queda en su propia caché sin actualizar Play
+ok 31 - Una carga del editor suspendido queda en su propia caché sin actualizar Play
+  ---
+  duration_ms: 0.789
+  type: 'test'
+  ...
+# Subtest: Fallo de preparación no expone autoría ni desmonta el mundo editorial
+ok 32 - Fallo de preparación no expone autoría ni desmonta el mundo editorial
+  ---
+  duration_ms: 1.26539
+  type: 'test'
+  ...
+# Subtest: Los contextos gráficos restauran identidad y comparten únicamente el pipeline
+ok 33 - Los contextos gráficos restauran identidad y comparten únicamente el pipeline
+  ---
+  duration_ms: 0.512824
+  type: 'test'
+  ...
+# Subtest: Copia mutable y referencias originales separadas
+ok 34 - Copia mutable y referencias originales separadas
+  ---
+  duration_ms: 1.17988
+  type: 'test'
+  ...
+# Subtest: Las escenas temporales preservan datos sin modificar el origen de lectura
+ok 35 - Las escenas temporales preservan datos sin modificar el origen de lectura
+  ---
+  duration_ms: 0.267273
+  type: 'test'
+  ...
+# Subtest: Una lectura pendiente no puede publicar después de cerrar
+ok 36 - Una lectura pendiente no puede publicar después de cerrar
+  ---
+  duration_ms: 0.498613
+  type: 'test'
+  ...
+# Subtest: Escrituras y apertura de otro contexto rechazadas mientras se ejecuta
+ok 37 - Escrituras y apertura de otro contexto rechazadas mientras se ejecuta
+  ---
+  duration_ms: 0.267895
+  type: 'test'
+  ...
+# Subtest: Un proyecto con valores no finitos se rechaza antes de adquirir el contexto
+ok 38 - Un proyecto con valores no finitos se rechaza antes de adquirir el contexto
+  ---
+  duration_ms: 0.800538
+  type: 'test'
+  ...
+# Subtest: Show Flags desactivan contribuciones individuales sin mutar configuración del juego
+ok 39 - Show Flags desactivan contribuciones individuales sin mutar configuración del juego
+  ---
+  duration_ms: 1.170907
+  type: 'test'
+  ...
+# Subtest: Play/Runtime consumen el mismo render sin preset editorial ni flags
+ok 40 - Play/Runtime consumen el mismo render sin preset editorial ni flags
+  ---
+  duration_ms: 0.556219
+  type: 'test'
+  ...
+# Subtest: Show Flags persisten en workspace y no se introducen en project.render
+ok 41 - Show Flags persisten en workspace y no se introducen en project.render
+  ---
+  duration_ms: 0.438242
+  type: 'test'
+  ...
+# Subtest: Renderer posee el contexto y compositor; Viewport solicita dibujo
+ok 42 - Renderer posee el contexto y compositor; Viewport solicita dibujo
+  ---
+  duration_ms: 0.621618
+  type: 'test'
+  ...
+# Subtest: El contrato de host distingue transición temporal y autoría
+ok 43 - El contrato de host distingue transición temporal y autoría
+  ---
+  duration_ms: 2.026989
+  type: 'test'
+  ...
+# Subtest: No hay ruta WebGPU activa en las entradas auditadas
+ok 44 - No hay ruta WebGPU activa en las entradas auditadas
+  ---
+  duration_ms: 0.771394
+  type: 'test'
+  ...
+# Subtest: Fallo al montar Play devuelve identidad y datos de autoría y libera la frontera
+ok 45 - Fallo al montar Play devuelve identidad y datos de autoría y libera la frontera
+  ---
+  duration_ms: 1.571963
+  type: 'test'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/ce-s04-rev2/scripts/test-camera-occlusion-s17-g002.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-camera-occlusion-s17-g002.mjs
+not ok 6 - scripts/test-camera-occlusion-s17-g002.mjs
+  ---
+  duration_ms: 45.679061
+  type: 'test'
+  location: '/tmp/ce-s04-rev2/scripts/test-camera-occlusion-s17-g002.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G004-01: snapshot previo conserva vista ortográfica y ambas cámaras
+ok 47 - G004-01: snapshot previo conserva vista ortográfica y ambas cámaras
+  ---
+  duration_ms: 2.422226
+  type: 'test'
+  ...
+# Subtest: G004-02: al restaurar se recuperan proyección, objetivo, zoom y suscriptores
+ok 48 - G004-02: al restaurar se recuperan proyección, objetivo, zoom y suscriptores
+  ---
+  duration_ms: 0.311981
+  type: 'test'
+  ...
+# Subtest: G004-03: la restauración de perspectiva mantiene el quaternion
+ok 49 - G004-03: la restauración de perspectiva mantiene el quaternion
+  ---
+  duration_ms: 0.179992
+  type: 'test'
+  ...
+# Subtest: G004-04: begin conserva cámara ortográfica y stop restaura ambas cámaras
+ok 50 - G004-04: begin conserva cámara ortográfica y stop restaura ambas cámaras
+  ---
+  duration_ms: 0.917084
+  type: 'test'
+  ...
+# Subtest: G004-05: restaurar autoría tras visitar una escena de ejecución
+ok 51 - G004-05: restaurar autoría tras visitar una escena de ejecución
+  ---
+  duration_ms: 0.199071
+  type: 'test'
+  ...
+# Subtest: G004-06: orbital seleccionada no se prepara cuando está desactivada o en Play
+ok 52 - G004-06: orbital seleccionada no se prepara cuando está desactivada o en Play
+  ---
+  duration_ms: 0.149816
+  type: 'test'
+  ...
+# Subtest: G004-07: preparar órbita utiliza centro seleccionado y evita actualizaciones redundantes
+not ok 53 - G004-07: preparar órbita utiliza centro seleccionado y evita actualizaciones redundantes
+  ---
+  duration_ms: 0.216657
+  type: 'test'
+  location: '/tmp/ce-s04-rev2/scripts/test-editor-ux-s01-g004.mjs:79:1'
+  failureType: 'testCodeFailure'
+  error: 'finiteVector is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object._prepareSelectionOrbit (eval at <anonymous> (file:///tmp/ce-s04-rev2/scripts/test-editor-ux-s01-g004.mjs:40:13), <anonymous>:11:5)
+    TestContext.<anonymous> (file:///tmp/ce-s04-rev2/scripts/test-editor-ux-s01-g004.mjs:81:29)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: G004-08: cambio de selección no dispara encuadre instantáneo
+ok 54 - G004-08: cambio de selección no dispara encuadre instantáneo
+  ---
+  duration_ms: 0.215135
+  type: 'test'
+  ...
+# Subtest: G004-09: Enfocar conserva orientación y reúne selección múltiple
+ok 55 - G004-09: Enfocar conserva orientación y reúne selección múltiple
+  ---
+  duration_ms: 0.289497
+  type: 'test'
+  ...
+# Subtest: G004-10: atajos numéricos y navegación fly siguen presentes
+ok 56 - G004-10: atajos numéricos y navegación fly siguen presentes
+  ---
+  duration_ms: 0.409618
+  type: 'test'
+  ...
+# Subtest: G004-11: las acciones tienen permisos diferenciados por tipo de nodo
+ok 57 - G004-11: las acciones tienen permisos diferenciados por tipo de nodo
+  ---
+  duration_ms: 0.228695
+  type: 'test'
+  ...
+# Subtest: G004-12: Spawn usa altura de ojos y orientación horizontal antes de convertir a local
+ok 58 - G004-12: Spawn usa altura de ojos y orientación horizontal antes de convertir a local
+  ---
+  duration_ms: 0.149295
+  type: 'test'
+  ...
+# Subtest: G004-13: pilotaje utiliza un listener reutilizado y una sola entrada de historial
+ok 59 - G004-13: pilotaje utiliza un listener reutilizado y una sola entrada de historial
+  ---
+  duration_ms: 0.117187
+  type: 'test'
+  ...
+# Subtest: G004-14: pilotaje cesa al cambiar selección, escena, entrar a Play o disponer del editor
+ok 60 - G004-14: pilotaje cesa al cambiar selección, escena, entrar a Play o disponer del editor
+  ---
+  duration_ms: 0.209957
+  type: 'test'
+  ...
+# Subtest: G004-15: barra del viewport y menú Ver exponen las mismas acciones; Shift+F5 no muta Spawn
+not ok 61 - G004-15: barra del viewport y menú Ver exponen las mismas acciones; Shift+F5 no muta Spawn
+  ---
+  duration_ms: 1.279682
+  type: 'test'
+  location: '/tmp/ce-s04-rev2/scripts/test-editor-ux-s01-g004.mjs:118:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Orbitar alrededor de la selección/. Input:
+    
+    '<script setup>\n' +
+      '// Aspecto y escala se comparten entre la vista previa y la partida.\n' +
+      "import { computed, watch } from 'vue'\n" +
+      "import { store } from '../core/store.js'\n" +
+      "import { command, run } from '../core/commands.js'\n" +
+      "import { SHOW_FLAGS } from '../engine/runtime/viewport/view-settings.js'\n" +
+      "import { RENDERERS } from '../engine/runtime/render/config.js'\n" +
+      "import { VIEW_MODES } from '../engine/runtime/viewport/view-diagnostics-contract.js'\n" +
+      "import { GIZMO_CATEGORIES } from '../core/editor/gizmo-visibility.js'\n" +
+      "import { getAudio } from '../engine/runtime/audio/engine.js'\n" +
+      "import Icon from './Icon.vue'\n" +
+      '\n' +
+      "const ASPECTS = [['free', 'Libre'], ['16:9', '16:9'], ['16:10', '16:10'], ['21:9', '21:9'], ['4:3', '4:3'], ['3:2', '3:2'], ['1:1', '1:1'], ['9:16', '9:16 (vertical)']]\n" +
+      "const tab = computed(() => store.ui.mode === 'desktop' ? store.ui.viewTab : (store.play.on ? 'game' : store.gameView.on ? 'game' : 'scene'))\n" +
+      'const p = store.prefs\n' +
+      '\n' +
+      "const toggles = [['view.grid', 'Rejilla'], ['view.wire', 'Malla'], ['view.lights', 'Luces del proyecto'], ['view.terrain', 'Terreno']]\n" +
+      "const views = [['view.persp', 'Perspectiva'], ['view.top', 'Superior'], ['view.front', 'Frontal'], ['view.right', 'Lateral']]\n" +
+      '\n' +
+      'watch(() => p.gameMute, (m) => getAudio().setMuted(m))\n' +
+      'const modeStatus = computed(() => {\n' +
+      "  const mode = store.view.mode || 'lit'\n" +
+      "  if (mode === 'lit') return ''\n" +
+      "  return store.editor?.vp?.viewDiagnostics?.capability(mode)?.reason || ''\n" +
+      '})\n' +
+      'function selectViewMode(e) {\n' +
+      '  store.view.wireframe = false // el interruptor legacy no bloquea la selección de LOD real\n' +
+      '  store.view.mode = e.target.value\n' +
+      '}\n' +
+      "const scaleLabel = computed(() => (+p.gameScale).toFixed(2).replace(/\\.?0+$/, '') + '×')\n" +
+      '\n' +
+      '// Reutiliza el menú contextual único de Century: no hay segundo popover ni estado paralelo.\n' +
+      'function gizmoItems() {\n' +
+      '  return [\n' +
+      "    { heading: 'Gizmos de escena' },\n" +
+      "    { label: 'Mostrar gizmos', icon: 'eye', checked: p.showGizmos !== false,\n" +
+      '      keep: true, run: () => { p.showGizmos = p.showGizmos === false } },\n' +
+      '    { sep: true },\n' +
+      "    { heading: 'Visibilidad por tipo' },\n" +
+      '    ...GIZMO_CATEGORIES.map(({ id, label, icon }) => ({\n' +
+      '      label, icon, checked: p.gizmoCategories?.[id] !== false, keep: true,\n' +
+      '      run: () => { (p.gizmoCategories ??= {})[id] = p.gizmoCategories[id] === false },\n' +
+      '    })),\n' +
+      '  ]\n' +
+      '}\n' +
+      'function showItems() {\n' +
+      '  return [\n' +
+      "    { label: 'Postprocesamiento', checked: store.view.fx !== false, keep: true, run: () => { store.view.fx = store.view.fx === false } },\n" +
+      '    { sep: true },\n' +
+      '    ...SHOW_FLAGS.map(([key, label]) => ({ label, checked: store.view[key] !== false, keep: true, run: () => { store.view[key] = store.view[key] === false } })),\n' +
+      "    { sep: true }, { heading: 'Método de visualización' },\n" +
+      "    { label: 'Usar configuración del juego', checked: !store.view.renderMethod, run: () => { store.view.renderMethod = '' } },\n" +
+      '    ...RENDERERS.map(({ id, name }) => ({ label: name, checked: store.view.renderMethod === id, run: () => { store.view.renderMethod = id } })),\n' +
+      '  ]\n' +
+      '}\n' +
+      'function openShow(e) {\n' +
+      '  if (store.menu?.showFlags) { store.menu = null; return }\n' +
+      '  const rect = e.currentTarget.getBoundingClientRect()\n' +
+      '  store.addModal = null\n' +
+      '  store.menu = { showFlags: true, x: rect.left, y: rect.bottom + 2, items: showItems(), rebuild: showItems, returnFocus: e.currentTarget }\n' +
+      '}\n' +
+      'function openGizmos(e) {\n' +
+      '  if (store.menu?.gizmos) { store.menu = null; return }\n' +
+      '  const rect = e.currentTarget.getBoundingClientRect()\n' +
+      '  store.addModal = null\n' +
+      '  store.menu = { gizmos: true, x: rect.left, y: rect.bottom + 2,\n' +
+      '    items: gizmoItems(), rebuild: gizmoItems, returnFocus: e.currentTarget }\n' +
+      '}\n' +
+      '</script>\n' +
+      '\n' +
+      '<template>\n' +
+      `  <div class="vb" role="toolbar" :aria-label="tab === 'scene' ? 'Herramientas de la vista de edición' : 'Herramientas de la vista de juego'">\n` +
+      '\n' +
+      `    <template v-if="tab === 'scene'">\n` +
+      '      <div class="grp">\n' +
+      '        <button v-for="[id, t] in toggles" :key="id" class="ib" :class="{ on: command(id).checked() }" :data-tooltip="t" :aria-label="t" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>\n' +
+      '      </div>\n' +
+      '      <div class="grp">\n' +
+      '        <button v-for="[id, t] in views" :key="id" class="ib" :data-tooltip="`Vista ${t.toLowerCase()}`" :aria-label="`Vista ${t.toLowerCase()}`" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>\n' +
+      `        <button class="ib" data-tooltip="Encuadrar todo (F)" aria-label="Encuadrar todo" @click="run('view.frame')"><Icon name="frame" :size="14" /></button>\n` +
+      '      </div>\n' +
+      `      <label class="sel mode-sel" :data-tooltip="VIEW_MODES.find(m => m.id === (store.view.mode || 'lit'))?.label">\n` +
+      '        <span class="lb">Vista</span>\n' +
+      `        <select :value="store.view.mode || 'lit'" @change="selectViewMode" aria-label="Modo de visualización del renderer">\n` +
+      '          <option v-for="mode in VIEW_MODES" :key="mode.id" :value="mode.id">{{ mode.label }}</option>\n' +
+      '        </select>\n' +
+      '      </label>\n' +
+      '      <span v-if="modeStatus" class="mode-unavailable" :title="modeStatus">No disponible</span>\n' +
+      '      <button class="ib" :class="{ on: store.view.perf }" data-tooltip="GPU Profiler · F3 (mediciones reales por pasada)" aria-label="GPU Profiler" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="14" /></button>\n' +
+      '      <span class="grow"></span>\n' +
+      '      <div class="grp" aria-label="Opciones de visualización">\n' +
+      '        <button class="gizmo-trigger" :class="{ on: store.menu?.showFlags }" aria-label="Mostrar" aria-haspopup="menu" :aria-expanded="!!store.menu?.showFlags" @click="openShow"><Icon name="eye" :size="14" /><span>Mostrar</span><Icon name="chevd" :size="12" /></button>\n' +
+      '      </div>\n' +
+      '      <div class="grp" aria-label="Opciones de gizmos">\n' +
+      '        <button class="gizmo-trigger" :class="{ on: store.menu?.gizmos, muted: p.showGizmos === false }"\n' +
+      '          aria-label="Configurar gizmos" aria-haspopup="menu" :aria-expanded="!!store.menu?.gizmos"\n' +
+      '          data-tooltip="Mostrar y configurar gizmos de escena" @click="openGizmos">\n' +
+      '          <Icon name="eye" :size="14" /><span>Gizmos</span><Icon name="chevd" :size="12" />\n' +
+      '        </button>\n' +
+      '      </div>\n' +
+      '      <div class="grp" aria-label="Dispositivo de navegación">\n' +
+      `        <button class="ib" :class="{ on: p.navigation === 'trackpad' }"\n` +
+      '          :aria-label="`Navegación: ${p.navigation === \'trackpad\' ? \'trackpad\' : \'ratón\'}. Cambiar a ${p.navigation === \'trackpad\' ? \'ratón\' : \'trackpad\'}`"\n' +
+      `          :aria-pressed="p.navigation === 'trackpad'"\n` +
+      '          :data-tooltip="`Navegación: ${p.navigation === \'trackpad\' ? \'trackpad\' : \'ratón\'}. Pulsar para alternar`"\n' +
+      `          @click="run(p.navigation === 'trackpad' ? 'nav.mouse' : 'nav.trackpad')">\n` +
+      `          <Icon :name="p.navigation === 'trackpad' ? 'trackpad' : 'mouse'" :size="14" />\n` +
+      '        </button>\n' +
+      '      </div>\n' +
+      '    </template>\n' +
+      '\n' +
+      '    <template v-else>\n' +
+      '      <label class="sel" data-tooltip="Relación de aspecto de la pantalla del juego">\n' +
+      '        <span class="lb">Aspecto</span>\n' +
+      '        <select v-model="p.gameAspect" aria-label="Relación de aspecto">\n' +
+      '          <option v-for="[v, l] in ASPECTS" :key="v" :value="v">{{ l }}</option>\n' +
+      '        </select>\n' +
+      '      </label>\n' +
+      '      <label class="sel scale" data-tooltip="Escala de la pantalla del juego dentro de la vista">\n' +
+      '        <span class="lb">Escala</span>\n' +
+      '        <input v-model.number="p.gameScale" type="range" min="0.25" max="1" step="0.05" aria-label="Escala" />\n' +
+      '        <span class="val">{{ scaleLabel }}</span>\n' +
+      '      </label>\n' +
+      '      <button v-if="store.play.on" class="tg" :class="{ on: p.gameMaximize }" :aria-pressed="p.gameMaximize" data-tooltip="Oculta los paneles mientras juegas" @click="p.gameMaximize = !p.gameMaximize">Maximizar al jugar</button>\n' +
+      `      <button v-if="store.play.on" class="tg" :class="{ on: p.gameMute }" :aria-pressed="p.gameMute" data-tooltip="Silencia el audio del editor mientras juegas (no cambia el mezclador del proyecto)" @click="p.gameMute = !p.gameMute"><Icon :name="p.gameMute ? 'mute' : 'volume'" :size="13" />Silenciar</button>\n` +
+      '      <button class="tg" :class="{ on: store.view.perf }" :aria-pressed="store.view.perf" data-tooltip="Estadísticas de rendimiento" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="13" />Stats</button>\n' +
+      '      <span class="grow"></span>\n' +
+      '      <span v-if="store.play.on && store.play.paused" class="chip warn">En pausa</span>\n' +
+      '      <span v-if="store.play.on && !store.play.player" class="chip" data-tooltip="La escena no tiene un CharacterBody3D controlado">Sin jugador</span>\n' +
+      '    </template>\n' +
+      '  </div>\n' +
+      '</template>\n' +
+      '\n' +
+      '<style scoped>\n' +
+      '.vb { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; background: var(--g-850); border-bottom: 1px solid var(--hair); flex: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }\n' +
+      '.vb::-webkit-scrollbar { display: none; }\n' +
+      '.grp { display: flex; gap: 1px; padding: 1px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; flex: none; }\n' +
+      '.ib { width: 24px; height: 20px; padding: 0; border-color: transparent; background: transparent; color: var(--text-3); }\n' +
+      '.ib:hover { color: var(--text); background: var(--g-700); }\n' +
+      '.ib.on { color: var(--blue-hi); background: var(--blue-wash); }\n' +
+      '.gizmo-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 20px; padding: 0 6px; border: 0; background: transparent; color: var(--text-2); white-space: nowrap; font-size: 11px; }\n' +
+      '.gizmo-trigger:hover, .gizmo-trigger.on { background: var(--g-700); color: var(--text); }\n' +
+      '.gizmo-trigger.muted { color: var(--text-3); }\n' +
+      '.gizmo-trigger:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: -2px; }\n' +
+      '.grow { flex: 1; }\n' +
+      '.sel { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; color: var(--text-2); flex: none; }\n' +
+      '.sel.on { color: var(--amber); }\n' +
+      '.mode-sel select { max-width: 190px; }\n' +
+      '.mode-unavailable { font-size: 10px; color: var(--warn); white-space: nowrap; }\n' +
+      '.sel select { background: transparent; border: 0; height: 20px; padding: 0 '... 504 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <script setup>
+    // Aspecto y escala se comparten entre la vista previa y la partida.
+    import { computed, watch } from 'vue'
+    import { store } from '../core/store.js'
+    import { command, run } from '../core/commands.js'
+    import { SHOW_FLAGS } from '../engine/runtime/viewport/view-settings.js'
+    import { RENDERERS } from '../engine/runtime/render/config.js'
+    import { VIEW_MODES } from '../engine/runtime/viewport/view-diagnostics-contract.js'
+    import { GIZMO_CATEGORIES } from '../core/editor/gizmo-visibility.js'
+    import { getAudio } from '../engine/runtime/audio/engine.js'
+    import Icon from './Icon.vue'
+    
+    const ASPECTS = [['free', 'Libre'], ['16:9', '16:9'], ['16:10', '16:10'], ['21:9', '21:9'], ['4:3', '4:3'], ['3:2', '3:2'], ['1:1', '1:1'], ['9:16', '9:16 (vertical)']]
+    const tab = computed(() => store.ui.mode === 'desktop' ? store.ui.viewTab : (store.play.on ? 'game' : store.gameView.on ? 'game' : 'scene'))
+    const p = store.prefs
+    
+    const toggles = [['view.grid', 'Rejilla'], ['view.wire', 'Malla'], ['view.lights', 'Luces del proyecto'], ['view.terrain', 'Terreno']]
+    const views = [['view.persp', 'Perspectiva'], ['view.top', 'Superior'], ['view.front', 'Frontal'], ['view.right', 'Lateral']]
+    
+    watch(() => p.gameMute, (m) => getAudio().setMuted(m))
+    const modeStatus = computed(() => {
+      const mode = store.view.mode || 'lit'
+      if (mode === 'lit') return ''
+      return store.editor?.vp?.viewDiagnostics?.capability(mode)?.reason || ''
+    })
+    function selectViewMode(e) {
+      store.view.wireframe = false // el interruptor legacy no bloquea la selección de LOD real
+      store.view.mode = e.target.value
+    }
+    const scaleLabel = computed(() => (+p.gameScale).toFixed(2).replace(/\.?0+$/, '') + '×')
+    
+    // Reutiliza el menú contextual único de Century: no hay segundo popover ni estado paralelo.
+    function gizmoItems() {
+      return [
+        { heading: 'Gizmos de escena' },
+        { label: 'Mostrar gizmos', icon: 'eye', checked: p.showGizmos !== false,
+          keep: true, run: () => { p.showGizmos = p.showGizmos === false } },
+        { sep: true },
+        { heading: 'Visibilidad por tipo' },
+        ...GIZMO_CATEGORIES.map(({ id, label, icon }) => ({
+          label, icon, checked: p.gizmoCategories?.[id] !== false, keep: true,
+          run: () => { (p.gizmoCategories ??= {})[id] = p.gizmoCategories[id] === false },
+        })),
+      ]
+    }
+    function showItems() {
+      return [
+        { label: 'Postprocesamiento', checked: store.view.fx !== false, keep: true, run: () => { store.view.fx = store.view.fx === false } },
+        { sep: true },
+        ...SHOW_FLAGS.map(([key, label]) => ({ label, checked: store.view[key] !== false, keep: true, run: () => { store.view[key] = store.view[key] === false } })),
+        { sep: true }, { heading: 'Método de visualización' },
+        { label: 'Usar configuración del juego', checked: !store.view.renderMethod, run: () => { store.view.renderMethod = '' } },
+        ...RENDERERS.map(({ id, name }) => ({ label: name, checked: store.view.renderMethod === id, run: () => { store.view.renderMethod = id } })),
+      ]
+    }
+    function openShow(e) {
+      if (store.menu?.showFlags) { store.menu = null; return }
+      const rect = e.currentTarget.getBoundingClientRect()
+      store.addModal = null
+      store.menu = { showFlags: true, x: rect.left, y: rect.bottom + 2, items: showItems(), rebuild: showItems, returnFocus: e.currentTarget }
+    }
+    function openGizmos(e) {
+      if (store.menu?.gizmos) { store.menu = null; return }
+      const rect = e.currentTarget.getBoundingClientRect()
+      store.addModal = null
+      store.menu = { gizmos: true, x: rect.left, y: rect.bottom + 2,
+        items: gizmoItems(), rebuild: gizmoItems, returnFocus: e.currentTarget }
+    }
+    </script>
+    
+    <template>
+      <div class="vb" role="toolbar" :aria-label="tab === 'scene' ? 'Herramientas de la vista de edición' : 'Herramientas de la vista de juego'">
+    
+        <template v-if="tab === 'scene'">
+          <div class="grp">
+            <button v-for="[id, t] in toggles" :key="id" class="ib" :class="{ on: command(id).checked() }" :data-tooltip="t" :aria-label="t" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>
+          </div>
+          <div class="grp">
+            <button v-for="[id, t] in views" :key="id" class="ib" :data-tooltip="`Vista ${t.toLowerCase()}`" :aria-label="`Vista ${t.toLowerCase()}`" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>
+            <button class="ib" data-tooltip="Encuadrar todo (F)" aria-label="Encuadrar todo" @click="run('view.frame')"><Icon name="frame" :size="14" /></button>
+          </div>
+          <label class="sel mode-sel" :data-tooltip="VIEW_MODES.find(m => m.id === (store.view.mode || 'lit'))?.label">
+            <span class="lb">Vista</span>
+            <select :value="store.view.mode || 'lit'" @change="selectViewMode" aria-label="Modo de visualización del renderer">
+              <option v-for="mode in VIEW_MODES" :key="mode.id" :value="mode.id">{{ mode.label }}</option>
+            </select>
+          </label>
+          <span v-if="modeStatus" class="mode-unavailable" :title="modeStatus">No disponible</span>
+          <button class="ib" :class="{ on: store.view.perf }" data-tooltip="GPU Profiler · F3 (mediciones reales por pasada)" aria-label="GPU Profiler" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="14" /></button>
+          <span class="grow"></span>
+          <div class="grp" aria-label="Opciones de visualización">
+            <button class="gizmo-trigger" :class="{ on: store.menu?.showFlags }" aria-label="Mostrar" aria-haspopup="menu" :aria-expanded="!!store.menu?.showFlags" @click="openShow"><Icon name="eye" :size="14" /><span>Mostrar</span><Icon name="chevd" :size="12" /></button>
+          </div>
+          <div class="grp" aria-label="Opciones de gizmos">
+            <button class="gizmo-trigger" :class="{ on: store.menu?.gizmos, muted: p.showGizmos === false }"
+              aria-label="Configurar gizmos" aria-haspopup="menu" :aria-expanded="!!store.menu?.gizmos"
+              data-tooltip="Mostrar y configurar gizmos de escena" @click="openGizmos">
+              <Icon name="eye" :size="14" /><span>Gizmos</span><Icon name="chevd" :size="12" />
+            </button>
+          </div>
+          <div class="grp" aria-label="Dispositivo de navegación">
+            <button class="ib" :class="{ on: p.navigation === 'trackpad' }"
+              :aria-label="`Navegación: ${p.navigation === 'trackpad' ? 'trackpad' : 'ratón'}. Cambiar a ${p.navigation === 'trackpad' ? 'ratón' : 'trackpad'}`"
+              :aria-pressed="p.navigation === 'trackpad'"
+              :data-tooltip="`Navegación: ${p.navigation === 'trackpad' ? 'trackpad' : 'ratón'}. Pulsar para alternar`"
+              @click="run(p.navigation === 'trackpad' ? 'nav.mouse' : 'nav.trackpad')">
+              <Icon :name="p.navigation === 'trackpad' ? 'trackpad' : 'mouse'" :size="14" />
+            </button>
+          </div>
+        </template>
+    
+        <template v-else>
+          <label class="sel" data-tooltip="Relación de aspecto de la pantalla del juego">
+            <span class="lb">Aspecto</span>
+            <select v-model="p.gameAspect" aria-label="Relación de aspecto">
+              <option v-for="[v, l] in ASPECTS" :key="v" :value="v">{{ l }}</option>
+            </select>
+          </label>
+          <label class="sel scale" data-tooltip="Escala de la pantalla del juego dentro de la vista">
+            <span class="lb">Escala</span>
+            <input v-model.number="p.gameScale" type="range" min="0.25" max="1" step="0.05" aria-label="Escala" />
+            <span class="val">{{ scaleLabel }}</span>
+          </label>
+          <button v-if="store.play.on" class="tg" :class="{ on: p.gameMaximize }" :aria-pressed="p.gameMaximize" data-tooltip="Oculta los paneles mientras juegas" @click="p.gameMaximize = !p.gameMaximize">Maximizar al jugar</button>
+          <button v-if="store.play.on" class="tg" :class="{ on: p.gameMute }" :aria-pressed="p.gameMute" data-tooltip="Silencia el audio del editor mientras juegas (no cambia el mezclador del proyecto)" @click="p.gameMute = !p.gameMute"><Icon :name="p.gameMute ? 'mute' : 'volume'" :size="13" />Silenciar</button>
+          <button class="tg" :class="{ on: store.view.perf }" :aria-pressed="store.view.perf" data-tooltip="Estadísticas de rendimiento" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="13" />Stats</button>
+          <span class="grow"></span>
+          <span v-if="store.play.on && store.play.paused" class="chip warn">En pausa</span>
+          <span v-if="store.play.on && !store.play.player" class="chip" data-tooltip="La escena no tiene un CharacterBody3D controlado">Sin jugador</span>
+        </template>
+      </div>
+    </template>
+    
+    <style scoped>
+    .vb { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; background: var(--g-850); border-bottom: 1px solid var(--hair); flex: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+    .vb::-webkit-scrollbar { display: none; }
+    .grp { display: flex; gap: 1px; padding: 1px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; flex: none; }
+    .ib { width: 24px; height: 20px; padding: 0; border-color: transparent; background: transparent; color: var(--text-3); }
+    .ib:hover { color: var(--text); background: var(--g-700); }
+    .ib.on { color: var(--blue-hi); background: var(--blue-wash); }
+    .gizmo-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 20px; padding: 0 6px; border: 0; background: transparent; color: var(--text-2); white-space: nowrap; font-size: 11px; }
+    .gizmo-trigger:hover, .gizmo-trigger.on { background: var(--g-700); color: var(--text); }
+    .gizmo-trigger.muted { color: var(--text-3); }
+    .gizmo-trigger:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: -2px; }
+    .grow { flex: 1; }
+    .sel { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; color: var(--text-2); flex: none; }
+    .sel.on { color: var(--amber); }
+    .mode-sel select { max-width: 190px; }
+    .mode-unavailable { font-size: 10px; color: var(--warn); white-space: nowrap; }
+    .sel select { background: transparent; border: 0; height: 20px; padding: 0 2px; color: var(--text); font-size: 12px; cursor: pointer; }
+    .sel .lb { color: var(--text-3); }
+    .sel .val { min-width: 34px; color: var(--text-2); }
+    .scale input[type='range'] { width: 90px; }
+    .tg { height: 22px; padding: 0 9px; background: var(--g-900); flex: none; color: var(--text-2); }
+    .chip { font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--hair); color: var(--text-3); flex: none; }
+    .chip.warn { color: var(--warn); border-color: rgba(227, 179, 65, .5); }
+    </style>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/ce-s04-rev2/scripts/test-editor-ux-s01-g004.mjs:120:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: G004-16: Player exportado no depende de la selección del Editor
+ok 62 - G004-16: Player exportado no depende de la selección del Editor
+  ---
+  duration_ms: 0.823913
+  type: 'test'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/ce-s04-rev2/src/engine/runtime/geometry/terrain.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-performance-controller.mjs
+not ok 8 - scripts/test-performance-controller.mjs
+  ---
+  duration_ms: 65.215409
+  type: 'test'
+  location: '/tmp/ce-s04-rev2/scripts/test-performance-controller.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: PV-01 · interior de una caja aplica el peso completo
+ok 64 - PV-01 · interior de una caja aplica el peso completo
+  ---
+  duration_ms: 1.415596
+  type: 'test'
+  ...
+# Subtest: PV-02 · fuera de caja sin margen = cero
+ok 65 - PV-02 · fuera de caja sin margen = cero
+  ---
+  duration_ms: 0.148164
+  type: 'test'
+  ...
+# Subtest: PV-03 · punto a mitad del margen tiene mezcla 0.5
+ok 66 - PV-03 · punto a mitad del margen tiene mezcla 0.5
+  ---
+  duration_ms: 0.204969
+  type: 'test'
+  ...
+# Subtest: PV-04 · borde exterior termina en cero
+ok 67 - PV-04 · borde exterior termina en cero
+  ---
+  duration_ms: 0.101813
+  type: 'test'
+  ...
+# Subtest: PV-05 · peso se limita al intervalo 0..1
+ok 68 - PV-05 · peso se limita al intervalo 0..1
+  ---
+  duration_ms: 0.147943
+  type: 'test'
+  ...
+# Subtest: PV-06 · peso cero desactiva influencia
+ok 69 - PV-06 · peso cero desactiva influencia
+  ---
+  duration_ms: 0.162085
+  type: 'test'
+  ...
+# Subtest: PV-07 · esfera interior por escala mayor
+ok 70 - PV-07 · esfera interior por escala mayor
+  ---
+  duration_ms: 0.143467
+  type: 'test'
+  ...
+# Subtest: PV-08 · esfera exterior aplica distancia de mezcla
+ok 71 - PV-08 · esfera exterior aplica distancia de mezcla
+  ---
+  duration_ms: 0.093691
+  type: 'test'
+  ...
+# Subtest: PV-09 · rotación de caja respeta la dirección del eje
+ok 72 - PV-09 · rotación de caja respeta la dirección del eje
+  ---
+  duration_ms: 0.505984
+  type: 'test'
+  ...
+# Subtest: PV-10 · volumen desplazado mide desde su centro
+ok 73 - PV-10 · volumen desplazado mide desde su centro
+  ---
+  duration_ms: 0.393965
+  type: 'test'
+  ...
+# Subtest: PV-11 · no hay objetos: no se altera render
+ok 74 - PV-11 · no hay objetos: no se altera render
+  ---
+  duration_ms: 0.404361
+  type: 'test'
+  ...
+# Subtest: PV-12 · sin cámara activa no crea influencia
+ok 75 - PV-12 · sin cámara activa no crea influencia
+  ---
+  duration_ms: 0.114172
+  type: 'test'
+  ...
+# Subtest: PV-13 · perfil inexistente no sustituye render
+ok 76 - PV-13 · perfil inexistente no sustituye render
+  ---
+  duration_ms: 0.373784
+  type: 'test'
+  ...
+# Subtest: PV-14 · volumen desactivado se ignora
+ok 77 - PV-14 · volumen desactivado se ignora
+  ---
+  duration_ms: 0.106921
+  type: 'test'
+  ...
+# Subtest: PV-15 · volumen oculto se ignora
+ok 78 - PV-15 · volumen oculto se ignora
+  ---
+  duration_ms: 0.092299
+  type: 'test'
+  ...
+# Subtest: PV-16 · volumen fuera de escena se ignora
+ok 79 - PV-16 · volumen fuera de escena se ignora
+  ---
+  duration_ms: 0.087272
+  type: 'test'
+  ...
+# Subtest: PV-17 · se aplica efecto existente de un .post
+ok 80 - PV-17 · se aplica efecto existente de un .post
+  ---
+  duration_ms: 0.840799
+  type: 'test'
+  ...
+# Subtest: PV-18 · la mitad del peso mezcla contra Render
+ok 81 - PV-18 · la mitad del peso mezcla contra Render
+  ---
+  duration_ms: 0.613315
+  type: 'test'
+  ...
+# Subtest: PV-19 · mayor prioridad domina en superposición
+ok 82 - PV-19 · mayor prioridad domina en superposición
+  ---
+  duration_ms: 0.223147
+  type: 'test'
+  ...
+# Subtest: PV-20 · la prioridad no depende del orden de nodos
+ok 83 - PV-20 · la prioridad no depende del orden de nodos
+  ---
+  duration_ms: 0.8483
+  type: 'test'
+  ...
+# Subtest: PV-21 · empate se decide por id, no por orden de los datos
+ok 84 - PV-21 · empate se decide por id, no por orden de los datos
+  ---
+  duration_ms: 7.247438
+  type: 'test'
+  ...
+# Subtest: PV-22 · .profile anterior funciona en volumen
+ok 85 - PV-22 · .profile anterior funciona en volumen
+  ---
+  duration_ms: 0.210347
+  type: 'test'
+  ...
+# Subtest: PV-23 · tiempo del volumen más prioritario
+ok 86 - PV-23 · tiempo del volumen más prioritario
+  ---
+  duration_ms: 0.144778
+  type: 'test'
+  ...
+# Subtest: PV-24 · renderChanged evita repetir los ajustes idénticos
+ok 87 - PV-24 · renderChanged evita repetir los ajustes idénticos
+  ---
+  duration_ms: 0.197749
+  type: 'test'
+  ...
+# Subtest: PV-25 · sin objeto físico no se consultan colisiones Jolt
+ok 88 - PV-25 · sin objeto físico no se consultan colisiones Jolt
+  ---
+  duration_ms: 0.696061
+  type: 'test'
+  ...
+# Subtest: PV-26 · nodo inscrito en menú Añadir e Inspector
+ok 89 - PV-26 · nodo inscrito en menú Añadir e Inspector
+  ---
+  duration_ms: 1.430368
+  type: 'test'
+  ...
+# Subtest: PV-27 · el Inspector permite todos los parámetros de mezcla
+ok 90 - PV-27 · el Inspector permite todos los parámetros de mezcla
+  ---
+  duration_ms: 0.758405
+  type: 'test'
+  ...
+# Subtest: PV-28 · runtime consulta volúmenes después de resolver la cámara efectiva
+ok 91 - PV-28 · runtime consulta volúmenes después de resolver la cámara efectiva
+  ---
+  duration_ms: 0.315556
+  type: 'test'
+  ...
+# Subtest: PV-29 · Play esconde el gizmo sin ocultar el volumen
+ok 92 - PV-29 · Play esconde el gizmo sin ocultar el volumen
+  ---
+  duration_ms: 0.191569
+  type: 'test'
+  ...
+# Subtest: PV-30 · editor comparte exactamente el resolvedor de volumen
+ok 93 - PV-30 · editor comparte exactamente el resolvedor de volumen
+  ---
+  duration_ms: 0.383809
+  type: 'test'
+  ...
+# Subtest: PV-31 · script explícito prevalece sobre volúmenes
+ok 94 - PV-31 · script explícito prevalece sobre volúmenes
+  ---
+  duration_ms: 0.420444
+  type: 'test'
+  ...
+# Subtest: PV-32 · clear vuelve a la mezcla espacial
+ok 95 - PV-32 · clear vuelve a la mezcla espacial
+  ---
+  duration_ms: 0.246843
+  type: 'test'
+  ...
+# Subtest: PV-33 · se conserva el render original sin mutaciones
+ok 96 - PV-33 · se conserva el render original sin mutaciones
+  ---
+  duration_ms: 0.13257
+  type: 'test'
+  ...
+# Subtest: PV-34 · los nodos no participan en horneado ni prefab graphic
+ok 97 - PV-34 · los nodos no participan en horneado ni prefab graphic
+  ---
+  duration_ms: 0.27226
+  type: 'test'
+  ...
+# Subtest: PV-35 · sin volúmenes el runtime no interpola ni reconstruye passes extras
+ok 98 - PV-35 · sin volúmenes el runtime no interpola ni reconstruye passes extras
+  ---
+  duration_ms: 0.118689
+  type: 'test'
+  ...
+# Subtest: PV-36 · un padre oculto anula el volumen
+ok 99 - PV-36 · un padre oculto anula el volumen
+  ---
+  duration_ms: 0.090216
+  type: 'test'
+  ...
+# Subtest: PV-37 · entrada temporal interpolada sin saltar al destino
+ok 100 - PV-37 · entrada temporal interpolada sin saltar al destino
+  ---
+  duration_ms: 0.231529
+  type: 'test'
+  ...
+# Subtest: PV-38 · salida temporal continúa varios fotogramas
+ok 101 - PV-38 · salida temporal continúa varios fotogramas
+  ---
+  duration_ms: 0.254934
+  type: 'test'
+  ...
+# Subtest: PV-39 · cambio de cámara cambia la influencia espacial
+ok 102 - PV-39 · cambio de cámara cambia la influencia espacial
+  ---
+  duration_ms: 0.133862
+  type: 'test'
+  ...
+# Subtest: TERR-01 · un solo descriptor sobre el nodo Terrain original, sin segundo editor de terrenos
+ok 103 - TERR-01 · un solo descriptor sobre el nodo Terrain original, sin segundo editor de terrenos
+  ---
+  duration_ms: 1.487525
+  type: 'test'
+  ...
+# Subtest: TERR-02 · el propietario no ofrece llave cuando falta la pieza real
+ok 104 - TERR-02 · el propietario no ofrece llave cuando falta la pieza real
+  ---
+  duration_ms: 0.183416
+  type: 'test'
+  ...
+# Subtest: TERR-03 · la lectura de clave sale de Terrain.ox/oy/oz, no de duplicados en props
+ok 105 - TERR-03 · la lectura de clave sale de Terrain.ox/oy/oz, no de duplicados en props
+  ---
+  duration_ms: 0.780868
+  type: 'test'
+  ...
+# Subtest: TERR-04 · persiste una clave vectorial con identidad de nodo y escena
+ok 106 - TERR-04 · persiste una clave vectorial con identidad de nodo y escena
+  ---
+  duration_ms: 1.382706
+  type: 'test'
+  ...
+# Subtest: TERR-05 · la aplicación mueve una pieza y su vegetación y actualiza el mismo BodyID nativo
+ok 107 - TERR-05 · la aplicación mueve una pieza y su vegetación y actualiza el mismo BodyID nativo
+  ---
+  duration_ms: 0.488257
+  type: 'test'
+  ...
+# Subtest: TERR-06 · dos piezas no comparten posición ni snapshots
+ok 108 - TERR-06 · dos piezas no comparten posición ni snapshots
+  ---
+  duration_ms: 0.234484
+  type: 'test'
+  ...
+# Subtest: TERR-07 · la malla, alturas y pintura no se recrean ni se modifican durante la animación
+ok 109 - TERR-07 · la malla, alturas y pintura no se recrean ni se modifican durante la animación
+  ---
+  duration_ms: 0.240683
+  type: 'test'
+  ...
+# Subtest: TERR-08 · si Jolt rechaza el movimiento, la pieza sigue en su posición anterior
+ok 110 - TERR-08 · si Jolt rechaza el movimiento, la pieza sigue en su posición anterior
+  ---
+  duration_ms: 0.385802
+  type: 'test'
+  ...
+# Subtest: TERR-09 · no se acepta una pieza sustituida por otra escena ni coordenadas inválidas
+ok 111 - TERR-09 · no se acepta una pieza sustituida por otra escena ni coordenadas inválidas
+  ---
+  duration_ms: 0.39088
+  type: 'test'
+  ...
+# Subtest: TERR-10 · editor sin Jolt mueve previsualización y restaura a las mismas instancias
+ok 112 - TERR-10 · editor sin Jolt mueve previsualización y restaura a las mismas instancias
+  ---
+  duration_ms: 0.399402
+  type: 'test'
+  ...
+# Subtest: TERR-11 · JoltWorld dispone de método de traslado sin crear otra forma ni BodyID
+ok 113 - TERR-11 · JoltWorld dispone de método de traslado sin crear otra forma ni BodyID
+  ---
+  duration_ms: 0.713847
+  type: 'test'
+  ...
+# Subtest: TERR-12 · la llave pertenece al nodo Terrain seleccionado; no se usa la pieza activa global como destino
+ok 114 - TERR-12 · la llave pertenece al nodo Terrain seleccionado; no se usa la pieza activa global como destino
+  ---
+  duration_ms: 1.052489
+  type: 'test'
+  ...
+# Subtest: TERR-13 · SceneGraph enlaza la pieza por ID no serializable y la libera al desmontar escena
+ok 115 - TERR-13 · SceneGraph enlaza la pieza por ID no serializable y la libera al desmontar escena
+  ---
+  duration_ms: 0.471943
+  type: 'test'
+  ...
+# Subtest: TERR-14 · el autoguardado no serializa coordenadas temporales de la pieza
+ok 116 - TERR-14 · el autoguardado no serializa coordenadas temporales de la pieza
+  ---
+  duration_ms: 0.67569
+  type: 'test'
+  ...
+# Subtest: TERR-15 · una misma muestra no envía movimientos redundantes a Jolt
+ok 117 - TERR-15 · una misma muestra no envía movimientos redundantes a Jolt
+  ---
+  duration_ms: 0.130467
+  type: 'test'
+  ...
+# Subtest: TERR-16 · un cierre abrupto de Play restaura mediante el mismo descriptor
+ok 118 - TERR-16 · un cierre abrupto de Play restaura mediante el mismo descriptor
+  ---
+  duration_ms: 0.255916
+  type: 'test'
+  ...
+# Subtest: TERR-17 · seleccionando Terrain por Jerarquía el panel sincroniza la pieza activa
+ok 119 - TERR-17 · seleccionando Terrain por Jerarquía el panel sincroniza la pieza activa
+  ---
+  duration_ms: 0.295867
+  type: 'test'
+  ...
+1..119
+# tests 119
+# suites 0
+# pass 115
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 314.423273

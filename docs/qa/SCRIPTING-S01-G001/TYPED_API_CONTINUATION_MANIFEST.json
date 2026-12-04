@@ -1,0 +1,1017 @@
+{
+  "date": "01/12/2026",
+  "status": "IMPLEMENTACIÓN PARCIAL / QA FAIL",
+  "cumulativeBase": {
+    "name": "CENTURY_ENGINE_GAMEPLAY_S01_G001_CONSUMERS_PARTIAL_SOURCE_BASELINE.zip",
+    "sha256": "44d1ed052eb6a44641ba1264ebebf098d1ea7f239477c83a4b06d0bf455387a2",
+    "files": 6150
+  },
+  "incrementalBase": {
+    "name": "CENTURY_SCRIPTING_S01_G001_TYPED_API_PARTIAL_SOURCE_BASELINE.zip",
+    "sha256": "79dcd5fd6d10ceb4fbd07fa7c84dfb5ecf74d7eaf5f4223dee379ad3412db357",
+    "files": 6185
+  },
+  "sourceFilesExcludingThisManifest": 6251,
+  "addedFromCumulativeBase": 101,
+  "modifiedFromCumulativeBase": 17,
+  "deleted": 0,
+  "deltaCumulativeExcludingThisManifest": [
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_CONTINUATION.xlsx",
+      "before": null,
+      "after": "9ed424997efb644f8ba65f5775c4e64cc15103b9cd6ee4f20e848875a630ce3e"
+    },
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_CONTINUITY.xlsx",
+      "before": null,
+      "after": "1ecd74d9748eecab4aeac7d377c31b8191335950e33aecb78b425915c4989cf0"
+    },
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_TYPED_API_PARTIAL.xlsx",
+      "before": null,
+      "after": "1a6f8b1c324c78839e6c161be4dd9a750aa4d7d651ff13101ef3a1536659fa0f"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-004/EXCEPTIONAL_CLOSURE_TRACEABILITY_332.csv",
+      "before": "c6bda150e1b572285ca33b9c578a05090f23d7f0e2bea20c2f5e0faf2d46a833",
+      "after": "6a8d853b0e816848fc40c1af4723a8045f746b548740787fbcdef7a88ab39acf"
+    },
+    {
+      "path": "docs/qa/MATERIALS-S02-G001-CORR-004/windows-final-consolidation-summary.json",
+      "before": null,
+      "after": "d84dc1345bb8cea2fdc5bb8374bc48872ec626833664edff02850428583df2c3"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CONTINUATION_IMPLEMENTATION.md",
+      "before": null,
+      "after": "804c73efd6a49b54da7b7f9cfabac60222b8165be9605b2c97c9d371ca4b41e6"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CONTINUITY_DOCUMENTARY_MANIFEST.json",
+      "before": null,
+      "after": "bddbb54a798ddb0cbe81a1719f711e22abd71dd44e0c0a3d2f802d5e09be4454"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CONTINUITY_RECONCILIATION.md",
+      "before": null,
+      "after": "0d3844685d33eacdea326e12e61aef97ca47ac127a38831e1f733ffe097fb308"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/IMPLEMENTATION_PROGRESS.md",
+      "before": null,
+      "after": "5d4c5899cbaa8f15d60a9c9c2285c27b3b5fa024c97da11f64acb58eed65c9ab"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/PUBLIC_CAPABILITIES_AUDIT.csv",
+      "before": null,
+      "after": "7706882c9f488a5f5784f971554a83fb1ac2f51d9eefd932851a7e79de094c19"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/TYPED_API_PARTIAL_MANIFEST.json",
+      "before": null,
+      "after": "de87886c09c1c6df7a226bea1462bc21c1840b52ff0061300d3f99acac81624f"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab.log",
+      "before": null,
+      "after": "1d419e29c90dd7da446905b80d6cd8999e2a1ef3ccea90a1225f1ebfc53e52f7"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-area-signal-bridge-s05-g001.log",
+      "before": null,
+      "after": "66bfdb54615398e938b2ca4170d1fc9a741de508179ee3ae8de4665c9e83e9b4"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-custom-signals-s04-g001.log",
+      "before": null,
+      "after": "b4a2829902b818a63baa3507b0cd083205c9af15e422b6f802fa86b6ce14105b"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-signals-audio-s02-g001.log",
+      "before": null,
+      "after": "fd75b42b149fffe09b17d46ec72b0f18ff2f2af2ba749d6542493215452e511e"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-signals-native-catalog-s01-g001.log",
+      "before": null,
+      "after": "5bd2dbf4ec6b714090f11afcb16034f3f92b0e76a9f2d1f473abcb3cd8dbbdc7"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-script-intellisense-jsdoc-s06-corr001.log",
+      "before": null,
+      "after": "e6b850a37f609e9f9183adefae7fa8e2229fc3801405e523a36d14bffeecbb34"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/docs-web.log",
+      "before": null,
+      "after": "b9df6ac125e0c091e287a17119a82c51c5d1040c40b44d358b1602ca04eee3fe"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/projection-benchmark.json",
+      "before": null,
+      "after": "2f5d65fdcb067173523b65171c657773ffc30487da8e9f1fbbcf5e86103ecaac"
+    },
+    {
+      "path": "docs/referencia/api.md",
+      "before": "c07ee544967b11fb2f51a3d52e1f9a6f7cadc120aec95b4e05edb2a52cf6cc78",
+      "after": "d96ae9133dc523c42c20f7ad9fddb248197d8d41fdaa9f93b294afcd8c56d798"
+    },
+    {
+      "path": "scripts/qa-suites.json",
+      "before": "eaff4da82757c313a12097bfb268da3cb5a3ba7e746361c5b513e9ac8e801be5",
+      "after": "4a8f475cbfaded5513597d024a92525a7d61acac29ef26ca08eea175ff1a4fdc"
+    },
+    {
+      "path": "scripts/sync-extension.mjs",
+      "before": "bde1b07e60093f92840d6f2a7a0f51aaf438066d33723420fec1adcbad722b73",
+      "after": "aeb6227c4deb0bf440d6113ed5856e0138ebf579b6b33931af1926fc56f85f47"
+    },
+    {
+      "path": "scripts/test-fps-native-player-s16-g003-corr001-node-owner-types.mjs",
+      "before": "808508ef242e9561c8f6f70caebb9a5b1853127e37dbb1c9f4678209e1439add",
+      "after": "a3b1c210f728692246cc137c8796e3a54692ddc0bd1c0dfd2252261b4a083bf3"
+    },
+    {
+      "path": "scripts/test-script-intellisense-jsdoc-s06-corr001.mjs",
+      "before": "90a85012c077a2c03c351405c2ed6b3c015ad11ee42532cd64d6f5972906ac77",
+      "after": "0769a9b1a704d6247daf5f79d7d4324c8e4849b58804c6e842a6a737565cbb3b"
+    },
+    {
+      "path": "scripts/test-typed-node-api-context.mjs",
+      "before": null,
+      "after": "ea75a96ef5917ee918f0a07ed99262bb4b5a8647ca398dd82d47bd7e77e91ed6"
+    },
+    {
+      "path": "scripts/test-typed-node-api-runtime.mjs",
+      "before": null,
+      "after": "892211b812413e153cd39646ec24756488d8ae967310a124f2bca41d223f7b60"
+    },
+    {
+      "path": "scripts/test-typed-node-api-scripting.mjs",
+      "before": null,
+      "after": "a8933a11f4335655835f3480b9ff9a7a59329aba4ca5d6721490a8a361941390"
+    },
+    {
+      "path": "scripts/test-typed-node-api-typescript.mjs",
+      "before": null,
+      "after": "57558230d090d3ae2e496bde525362e899b349caff362f1f5e274a49d4b80229"
+    },
+    {
+      "path": "src/components/ScriptEditor.vue",
+      "before": "f98b61cc5c33639011c44d1014c78dcb9c8d2a957c90c5bf451886c4f227d137",
+      "after": "9260f7fba633adc46c2d10c9c3e73cdabe6197ea3122999a3a12fd42586b26da"
+    },
+    {
+      "path": "src/core/editor/analysis.js",
+      "before": "4940077e25615ab23caeadd1dfe9adf72d6bdd43efc57875f177a80678a37be1",
+      "after": "6e6e6969865211cdbaea2686db0edfc1118529c833917ea7a2e8e6e145e61c07"
+    },
+    {
+      "path": "src/core/editor/jsintel.js",
+      "before": "8805a9d9338eae2673e506d59762b67a2049aec0482a29dda277ffaf6fe159de",
+      "after": "f2387d863036dec3e5059c4bd0332f8ce78791331f682e0590b046f8e67f0809"
+    },
+    {
+      "path": "src/core/editor/types-dts.js",
+      "before": "beb853df39384dcb509b62c96fc9517053ea52e6d5227ff926d62b2da628fa0f",
+      "after": "e9274e2ea8710e9879ab47fee5b002561aedefc34bc2ca57ff307139dd3e83c0"
+    },
+    {
+      "path": "src/core/editor/types.js",
+      "before": "b090dccad1445514285eadc1622d39723915d1ec93a654270b43a52170ba2488",
+      "after": "8b07b520870f4b10ce87078f6123f85e017d06ef712d44b0b805f3c6b68226a6"
+    },
+    {
+      "path": "src/core/events/game-api.d.ts",
+      "before": "e05e8f98f307dfb1e6bfed31cecfa053588ec9b455f0958cfd22c5756e089e46",
+      "after": "0bd30fd106aa7d0462f3c67789edce19d704f16a3696ca23f9bb29c554b16d1f"
+    },
+    {
+      "path": "src/core/events/node-handle-types.js",
+      "before": null,
+      "after": "260b54b2b797da7c248bf0ae03a7a83af6d326c85abb0a1dee678a2de4bbd4ea"
+    },
+    {
+      "path": "src/core/state/vscode.js",
+      "before": "280b1246003395e4684d36217040008da51d5fc2c5c210d610baf4ec7f6239c1",
+      "after": "cf9a17a154a10a7ec3567fe92b7b03176ed9c5d617d7464b3cfb931e8993dacd"
+    },
+    {
+      "path": "src/core/vscode/files.js",
+      "before": "16fb71f0021ee4d6c4dc1156c2e5b5ce4bee9414ff54ccfc07572344ee59014f",
+      "after": "51f57e4e538fa3cfbb0ed02067864dc4d6b978b745db2517e9a4513e8b9670c1"
+    },
+    {
+      "path": "src/engine/runtime/events/play-nodes.js",
+      "before": "6e338a95d065225059c95dd5408774d70f6a5cbcd4f3411f0dae315b17bdad2d",
+      "after": "ed63298a48fc33c2429ecacbaa0e705cc2c73303bcb94ed3f8a4a3c9f1dd1de9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/baseline-regressions.log",
+      "before": null,
+      "after": "5979a4f328561979692816fcc147a84c31ed1e627f07842db40336450121c6f2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/docs-generation.log",
+      "before": null,
+      "after": "7b54e64057baac074f933590c8bea37116f83eb6fecdce9d885687100eb1a1e7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/docs-web-environment.log",
+      "before": null,
+      "after": "b9df6ac125e0c091e287a17119a82c51c5d1040c40b44d358b1602ca04eee3fe"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/profile-list.log",
+      "before": null,
+      "after": "58462c8bdbc81e0ff0ee5ca9defa8efea024e390390875148e5a670ddf136fd2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/run.log",
+      "before": null,
+      "after": "854d3a051a0775e47191bcb48e67615de12c0980dc7d40907f79afbf33024c8e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "36f52f57e29d364dbfa0b9b52995a5de206e3cd4dff36dd2908480f922cf6522"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "3d527ce054b6ecee2896c6468d9de30c2fc955f89a0bdeeba316fe998f837527"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "6ac84cb188534a82dd164232aa1a331fe64e59358dc9cb053b08a09fdc7e426c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "1cba4ab33b0ce6ad336ccb78d5b9b54b1b6f66b2be4571b991ed7741e99945cc"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "dd89b5804b7ba1344e2aafb1bef6cf3cb449311aa3fadce5609dd9f00caafe5e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "ca0c6263a476e308d76031789041cb606369b911e41d3a6a1d35b93dcbf06b6b"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "d36779827b2f07418c74812b926002f21de3a7382cebbab686fab25edf08bc6f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "76d499b80967c796f999a28aaf2a4b327e55354c4c9570fadc6a64930d8aedf1"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "4c431b317ba287728dffb6412d80f587f2c277a932813294e6b1202c29132624"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "1bea5b304f04ca9bba35b17d72136b56a985c25252b18de50b6b5435cbce63be"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "e7cf24a2e7cd3cddf93a75e54b8f8c8c75201b09382b26d934d7f165a9994227"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "4b38f0202e36ea512f91f9fc43e2d3fc14a79820fe63b66bc5865f687e456e51"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "14edc1ea8401196e4d3272d06b04432640f09adb35b3bd85bb4a3743551069ea"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "4ce01b3d02f7afd56fd3d0634b0e8eb10b4b4f70857f4634fed128a0b6319e62"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/summary.json",
+      "before": null,
+      "after": "e6b3b7f02db5379f4270f079257a91be814b2195c45d86c338550ba4665c5510"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/typescript-declarations.log",
+      "before": null,
+      "after": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-11-06-127Z-7ea6303f/typescript-version.log",
+      "before": null,
+      "after": "9265ac58ff367868abd52fc852ecff28622facad715e3c3a0fcf92c4ca2d86e2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/run.log",
+      "before": null,
+      "after": "d7e05987abf26c204629d662aafbb3fa9e3fa9bcc05150ff338433ca7d3ed3eb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "397faa5f634dcc37a9958977670ee60cf1d7234ca6db773d658840cf7ab0b8d8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "3b7c13ffe5db952be78520329d3f678ef48cba11fa11e7d48907a1b7fb39e16e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "faf36b4799b9597a430a93f1b8b91fd25359a5c9a04fa13734bb3b4e0fe31663"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "0f8d972fc9ece6f11e8931b5537761c5f0eb41e08e3f338fad831d2b117ef7f3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "96500f0488d09e94c47d55bcfc562639d4fe996ff7da55e4e44f71a9e2ab8911"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "beecef2f4481389a018489760c7f0e240b22955c14529a39608818830bd9bf24"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "4e8f897dec3ada807c7c9026735feaa2ac89c8a055f6a8dcee387a18e4844535"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "a43f912132959668b3dfe88994e1fac01c8f6bc9a97cc866ef9e9aa45f8eea2e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "0fc08638de260b9e1baa0800ead7e20b15587cd262c331450a48da891775e7b7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "698a225ff568a75d65debd0cbfd9af4e28889722ab9add484cd8281c8cb109f9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "7aa347a600d4b7e461d9ac09d5e8798242ea19ac2a96b5bd455864696b4230d2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "4fdeb5ab9e57cc6033847f074e35eff108a11567dbd716d9c6042c25fb57c268"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "631478f1cbc840a80beb7ec556ede49caa5f9e8a5d0b0a776480ec2b11d2663d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "6b4e508534290589591b8e6d724c4d2bcebd51842e41df750bedb4aa6105e4fd"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "9726aa9aadb7277c6b889a429f8f2f02d0b3d2263067bfb9d5cfa8da3dd190b3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "cfb4b5875b1f01b982a7dba21a1019f0edc8fb39f7e91f3cae3d96705333d2a6"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "2b0e02e08153156dd60618f8f4f6bff575c8ad96eb22f768881d7c2c85ff4afa"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "cef9857f48f97d0d8c9a1aa715d84291dbbce6c3320370f7281dbc05fd84be76"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "bd12fc20fe81d675b99c2b2eb69a9cd9b8b76cbb010cc8f9cf5ef29fcd207e06"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "4fca26387b6ee9b9d9d0b276017b0dc68ec1337c28caa67c5ca44a7062e1f9b2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "e7853a46bd4e490c7a40150b53a4a340cf48fb3b0db6a91fb22f216f52017274"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "8564a49de862553a3a1b8963d3a0318f33c4a82fc4f8a18359576002f5f91f5f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "207936d4d7a4db86ff74d3f70d4dea2c947ed6eefc3b469edb571d031e171e66"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/summary.json",
+      "before": null,
+      "after": "71d09466538953b33b221e20a42374aa1b713edd18441ef7ebe9b88546eca5bb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/run.log",
+      "before": null,
+      "after": "b416898e1307a0f15a62a7a7c6e299a6831978360dd31fb05f70cc44244a5b86"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "fd4fce329150800c1c0dcbfc4709d1dcc62ad6a472d7e1976b5601b26b3e1ab0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "ea33fe343fa3901a2db00dfbbbddb5f94fa283a39a8da60766c215dbe3ff7a20"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "899ef8979319f4eacc5426a1590ce6fa28dc4c255c95f3c8d5f468795d3b35ad"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "8b8df679c41f9593b0ad7f5e74883d13ac73ddf220cf19771de7549e47a41951"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "2b488b6a3001211c1f9c1cfea65ddc596a49780820cad46ac7052f7cb83d2e3d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "dc67471f15fd5325322e017f0d838fc206ca2975bc6ef117b4c4ae4abc785f04"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "f7e8bad41fbd12a8c8c6ea76c507a79d1c230177c72fdbc44f6f8dfa5a146510"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "12d346de9413ac7c4ed517497515636b5a7b8559a7991092d5409f9b7ec0c586"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "ddb508acbf12cf250c4d0fcd83b2394c99e4b22506dd82307845e129f88e2aa2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "059d21be39f4e0b38edb8787da1676e1290d9d89ff91d74d90b4c6cab87b9915"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "538bc56fb763fbe36e0d4b0daa3ff9d73e0df7ec17600c18638c5cf9b8ede588"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "6f250b002cf232e67f8a3f5f3171b993db5765062b8d1dad1173b1b244bbaa65"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "dad4b996519467e0f6543de28880f5bbdfba2f9a91c674545e5589fa65115ca0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "cfccbe5862e818eb855ad7a371c1adb5dd6b6bc845954adb8a69973aed57c784"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "ec0fe9230110bb0db28b9ea4d1b1d1a645d9ad4308cb7557632260f8212334d9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "96989e1ac910c47646e27f3250647472f81d84633dea56ab8226224c23298228"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "c7d6b9aa5777a169013f24f366df773d591a01a76f8e0b5718a87386439c469a"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "5bb53800b448fb168e47f9ff5487393b654e53c74898f1c2873edde3757336f4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "8c1a9166381072905501797de273ef7a198004935bd3e92f240a5a31a88e45c7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "74e937e94f92610edb2dd34e856932adeb460802622a990e17c43996b98520e9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "8b5e5c2363f58070be4df1537937963c482e5a70ec02caa8506e50573d0e56a2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "93288262ad9e170f969f09a3c883d45f2e871b7a81f0295c87453be1732a4304"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "3cc963b528ee1eb00410df9d35900b12fd96adb8cc42d26b99a89afe8102eafb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/summary.json",
+      "before": null,
+      "after": "f4980af06cec93bd8739e297ed0d9092a0fc3f0d3be8cda2ea825cd2ac8c9870"
+    },
+    {
+      "path": "vscode-extension/lib/node-owner-types/index.js",
+      "before": "0587c7c82b00852276dca747da761e22066d2b7ca2af448e2e911c64416aa662",
+      "after": "b4b90b544e5a397cf480f166ac2f699ec2f3177169758bb1f0289e65780d8442"
+    },
+    {
+      "path": "vscode-extension/media/game-api.d.ts",
+      "before": "e05e8f98f307dfb1e6bfed31cecfa053588ec9b455f0958cfd22c5756e089e46",
+      "after": "0bd30fd106aa7d0462f3c67789edce19d704f16a3696ca23f9bb29c554b16d1f"
+    }
+  ],
+  "deltaIncrementalExcludingThisManifest": [
+    {
+      "path": "CENTURY_ENGINE_LEDGER_OPERATIVO_01_SCRIPTING_CONTINUATION.xlsx",
+      "before": null,
+      "after": "9ed424997efb644f8ba65f5775c4e64cc15103b9cd6ee4f20e848875a630ce3e"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/CONTINUATION_IMPLEMENTATION.md",
+      "before": null,
+      "after": "804c73efd6a49b54da7b7f9cfabac60222b8165be9605b2c97c9d371ca4b41e6"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/PUBLIC_CAPABILITIES_AUDIT.csv",
+      "before": null,
+      "after": "7706882c9f488a5f5784f971554a83fb1ac2f51d9eefd932851a7e79de094c19"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab.log",
+      "before": null,
+      "after": "1d419e29c90dd7da446905b80d6cd8999e2a1ef3ccea90a1225f1ebfc53e52f7"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-area-signal-bridge-s05-g001.log",
+      "before": null,
+      "after": "66bfdb54615398e938b2ca4170d1fc9a741de508179ee3ae8de4665c9e83e9b4"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-custom-signals-s04-g001.log",
+      "before": null,
+      "after": "b4a2829902b818a63baa3507b0cd083205c9af15e422b6f802fa86b6ce14105b"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-signals-audio-s02-g001.log",
+      "before": null,
+      "after": "fd75b42b149fffe09b17d46ec72b0f18ff2f2af2ba749d6542493215452e511e"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-node-signals-native-catalog-s01-g001.log",
+      "before": null,
+      "after": "5bd2dbf4ec6b714090f11afcb16034f3f92b0e76a9f2d1f473abcb3cd8dbbdc7"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/baseline-test-script-intellisense-jsdoc-s06-corr001.log",
+      "before": null,
+      "after": "e6b850a37f609e9f9183adefae7fa8e2229fc3801405e523a36d14bffeecbb34"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/docs-web.log",
+      "before": null,
+      "after": "b9df6ac125e0c091e287a17119a82c51c5d1040c40b44d358b1602ca04eee3fe"
+    },
+    {
+      "path": "docs/qa/SCRIPTING-S01-G001/continuation-evidence/projection-benchmark.json",
+      "before": null,
+      "after": "2f5d65fdcb067173523b65171c657773ffc30487da8e9f1fbbcf5e86103ecaac"
+    },
+    {
+      "path": "docs/referencia/api.md",
+      "before": "692dd75282123ed4169389d3df1a6722166d669e8808e4ccbd83342cf6cbddaf",
+      "after": "d96ae9133dc523c42c20f7ad9fddb248197d8d41fdaa9f93b294afcd8c56d798"
+    },
+    {
+      "path": "scripts/qa-suites.json",
+      "before": "2f23720445626eb6cdad4440a19cb7694b8c99bd831ea14a38d49b874e729969",
+      "after": "4a8f475cbfaded5513597d024a92525a7d61acac29ef26ca08eea175ff1a4fdc"
+    },
+    {
+      "path": "scripts/test-fps-native-player-s16-g003-corr001-node-owner-types.mjs",
+      "before": "808508ef242e9561c8f6f70caebb9a5b1853127e37dbb1c9f4678209e1439add",
+      "after": "a3b1c210f728692246cc137c8796e3a54692ddc0bd1c0dfd2252261b4a083bf3"
+    },
+    {
+      "path": "scripts/test-script-intellisense-jsdoc-s06-corr001.mjs",
+      "before": "90a85012c077a2c03c351405c2ed6b3c015ad11ee42532cd64d6f5972906ac77",
+      "after": "0769a9b1a704d6247daf5f79d7d4324c8e4849b58804c6e842a6a737565cbb3b"
+    },
+    {
+      "path": "scripts/test-typed-node-api-context.mjs",
+      "before": null,
+      "after": "ea75a96ef5917ee918f0a07ed99262bb4b5a8647ca398dd82d47bd7e77e91ed6"
+    },
+    {
+      "path": "scripts/test-typed-node-api-runtime.mjs",
+      "before": "e1681b90553bfd79fb4159549dd8648e86583865541e810b3cf213fbe02041b1",
+      "after": "892211b812413e153cd39646ec24756488d8ae967310a124f2bca41d223f7b60"
+    },
+    {
+      "path": "scripts/test-typed-node-api-typescript.mjs",
+      "before": "413b522883fd3760297eb401f4ef982bba6b6a8c62a47edd9e6b958b60adaba6",
+      "after": "57558230d090d3ae2e496bde525362e899b349caff362f1f5e274a49d4b80229"
+    },
+    {
+      "path": "src/components/ScriptEditor.vue",
+      "before": "bc9333db80cefbb5855cd5c58f9b7c50802e8f86e3e94016b70f9bd55c5643e1",
+      "after": "9260f7fba633adc46c2d10c9c3e73cdabe6197ea3122999a3a12fd42586b26da"
+    },
+    {
+      "path": "src/core/editor/analysis.js",
+      "before": "e3afc6dd2d78e8fe23f4e889f56b86d3093503ef9360d2304e10c9de965e88eb",
+      "after": "6e6e6969865211cdbaea2686db0edfc1118529c833917ea7a2e8e6e145e61c07"
+    },
+    {
+      "path": "src/core/editor/types.js",
+      "before": "f3a0a60dc45058d711170b88753f532ca0d8cb7ef13e49614c7b50affbf974cd",
+      "after": "8b07b520870f4b10ce87078f6123f85e017d06ef712d44b0b805f3c6b68226a6"
+    },
+    {
+      "path": "src/core/events/game-api.d.ts",
+      "before": "d5345e759602edf092d7d3d1dd3978e5c56116d6a4c689e7f69e10c62877975a",
+      "after": "0bd30fd106aa7d0462f3c67789edce19d704f16a3696ca23f9bb29c554b16d1f"
+    },
+    {
+      "path": "src/core/state/vscode.js",
+      "before": "280b1246003395e4684d36217040008da51d5fc2c5c210d610baf4ec7f6239c1",
+      "after": "cf9a17a154a10a7ec3567fe92b7b03176ed9c5d617d7464b3cfb931e8993dacd"
+    },
+    {
+      "path": "src/core/vscode/files.js",
+      "before": "9538b798e42b9cd2639bf198f78fb514c29fd6717aca8924387af1fd4308b4a2",
+      "after": "51f57e4e538fa3cfbb0ed02067864dc4d6b978b745db2517e9a4513e8b9670c1"
+    },
+    {
+      "path": "src/engine/runtime/events/play-nodes.js",
+      "before": "6e338a95d065225059c95dd5408774d70f6a5cbcd4f3411f0dae315b17bdad2d",
+      "after": "ed63298a48fc33c2429ecacbaa0e705cc2c73303bcb94ed3f8a4a3c9f1dd1de9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/run.log",
+      "before": null,
+      "after": "d7e05987abf26c204629d662aafbb3fa9e3fa9bcc05150ff338433ca7d3ed3eb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "397faa5f634dcc37a9958977670ee60cf1d7234ca6db773d658840cf7ab0b8d8"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "3b7c13ffe5db952be78520329d3f678ef48cba11fa11e7d48907a1b7fb39e16e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "faf36b4799b9597a430a93f1b8b91fd25359a5c9a04fa13734bb3b4e0fe31663"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "0f8d972fc9ece6f11e8931b5537761c5f0eb41e08e3f338fad831d2b117ef7f3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "96500f0488d09e94c47d55bcfc562639d4fe996ff7da55e4e44f71a9e2ab8911"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "beecef2f4481389a018489760c7f0e240b22955c14529a39608818830bd9bf24"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "4e8f897dec3ada807c7c9026735feaa2ac89c8a055f6a8dcee387a18e4844535"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "a43f912132959668b3dfe88994e1fac01c8f6bc9a97cc866ef9e9aa45f8eea2e"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "0fc08638de260b9e1baa0800ead7e20b15587cd262c331450a48da891775e7b7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "698a225ff568a75d65debd0cbfd9af4e28889722ab9add484cd8281c8cb109f9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "7aa347a600d4b7e461d9ac09d5e8798242ea19ac2a96b5bd455864696b4230d2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "4fdeb5ab9e57cc6033847f074e35eff108a11567dbd716d9c6042c25fb57c268"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "631478f1cbc840a80beb7ec556ede49caa5f9e8a5d0b0a776480ec2b11d2663d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "6b4e508534290589591b8e6d724c4d2bcebd51842e41df750bedb4aa6105e4fd"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "9726aa9aadb7277c6b889a429f8f2f02d0b3d2263067bfb9d5cfa8da3dd190b3"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "cfb4b5875b1f01b982a7dba21a1019f0edc8fb39f7e91f3cae3d96705333d2a6"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "2b0e02e08153156dd60618f8f4f6bff575c8ad96eb22f768881d7c2c85ff4afa"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "cef9857f48f97d0d8c9a1aa715d84291dbbce6c3320370f7281dbc05fd84be76"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "bd12fc20fe81d675b99c2b2eb69a9cd9b8b76cbb010cc8f9cf5ef29fcd207e06"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "4fca26387b6ee9b9d9d0b276017b0dc68ec1337c28caa67c5ca44a7062e1f9b2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "e7853a46bd4e490c7a40150b53a4a340cf48fb3b0db6a91fb22f216f52017274"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "8564a49de862553a3a1b8963d3a0318f33c4a82fc4f8a18359576002f5f91f5f"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "207936d4d7a4db86ff74d3f70d4dea2c947ed6eefc3b469edb571d031e171e66"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-32-11-970Z-eccf8c0e/summary.json",
+      "before": null,
+      "after": "71d09466538953b33b221e20a42374aa1b713edd18441ef7ebe9b88546eca5bb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/host-build/suite.log",
+      "before": null,
+      "after": "b9731c4e06723f16474a2679afa409e8a6b5fa96ae08bbfd671c979a40850f5c"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/run.log",
+      "before": null,
+      "after": "b416898e1307a0f15a62a7a7c6e299a6831978360dd31fb05f70cc44244a5b86"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/1-test-typed-node-api-scripting/cases.json",
+      "before": null,
+      "after": "fd4fce329150800c1c0dcbfc4709d1dcc62ad6a472d7e1976b5601b26b3e1ab0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/2-test-typed-node-api-context/cases.json",
+      "before": null,
+      "after": "ea33fe343fa3901a2db00dfbbbddb5f94fa283a39a8da60766c215dbe3ff7a20"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-analysis/suite.log",
+      "before": null,
+      "after": "899ef8979319f4eacc5426a1590ce6fa28dc4c255c95f3c8d5f468795d3b35ad"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-electron/suite.log",
+      "before": null,
+      "after": "018d1696699ac8a5efbb36668bff48593846a747e55098f80413551e211eab9d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/1-test-script-intellisense-jsdoc-s06-g001-integral/cases.json",
+      "before": null,
+      "after": "8b8df679c41f9593b0ad7f5e74883d13ac73ddf220cf19771de7549e47a41951"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/2-test-script-intellisense-jsdoc-s06-corr001/cases.json",
+      "before": null,
+      "after": "2b488b6a3001211c1f9c1cfea65ddc596a49780820cad46ac7052f7cb83d2e3d"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/3-test-script-intellisense-jsdoc-s06-corr002/cases.json",
+      "before": null,
+      "after": "dc67471f15fd5325322e017f0d838fc206ca2975bc6ef117b4c4ae4abc785f04"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/4-test-script-intellisense-jsdoc-s06-corr003/cases.json",
+      "before": null,
+      "after": "f7e8bad41fbd12a8c8c6ea76c507a79d1c230177c72fdbc44f6f8dfa5a146510"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/5-test-documentation-api-s01-g001/cases.json",
+      "before": null,
+      "after": "12d346de9413ac7c4ed517497515636b5a7b8559a7991092d5409f9b7ec0c586"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/7-test-script-editables-s01-g001/cases.json",
+      "before": null,
+      "after": "ddb508acbf12cf250c4d0fcd83b2394c99e4b22506dd82307845e129f88e2aa2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/8-test-fps-native-player-s16-g007-g002-g003-g001-runtime-prefab/cases.json",
+      "before": null,
+      "after": "059d21be39f4e0b38edb8787da1676e1290d9d89ff91d74d90b4c6cab87b9915"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-historical/suite.log",
+      "before": null,
+      "after": "538bc56fb763fbe36e0d4b0daa3ff9d73e0df7ec17600c18638c5cf9b8ede588"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/1-test-typed-node-api-runtime/cases.json",
+      "before": null,
+      "after": "6f250b002cf232e67f8a3f5f3171b993db5765062b8d1dad1173b1b244bbaa65"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/3-test-node-script-s05-g001/cases.json",
+      "before": null,
+      "after": "dad4b996519467e0f6543de28880f5bbdfba2f9a91c674545e5589fa65115ca0"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/4-test-node-script-lifecycle-dispatch-corr-g001/cases.json",
+      "before": null,
+      "after": "cfccbe5862e818eb855ad7a371c1adb5dd6b6bc845954adb8a69973aed57c784"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/5-test-node-area-signal-bridge-s05-g001/cases.json",
+      "before": null,
+      "after": "ec0fe9230110bb0db28b9ea4d1b1d1a645d9ad4308cb7557632260f8212334d9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/6-test-node-custom-signals-s04-g001/cases.json",
+      "before": null,
+      "after": "96989e1ac910c47646e27f3250647472f81d84633dea56ab8226224c23298228"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/7-test-node-signals-native-catalog-s01-g001/cases.json",
+      "before": null,
+      "after": "c7d6b9aa5777a169013f24f366df773d591a01a76f8e0b5718a87386439c469a"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/8-test-node-signals-audio-s02-g001/cases.json",
+      "before": null,
+      "after": "5bb53800b448fb168e47f9ff5487393b654e53c74898f1c2873edde3757336f4"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/9-test-camera-shake-s01-g001/cases.json",
+      "before": null,
+      "after": "8c1a9166381072905501797de273ef7a198004935bd3e92f240a5a31a88e45c7"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-runtime/suite.log",
+      "before": null,
+      "after": "74e937e94f92610edb2dd34e856932adeb460802622a990e17c43996b98520e9"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/1-test-typed-node-api-typescript/cases.json",
+      "before": null,
+      "after": "8b5e5c2363f58070be4df1537937963c482e5a70ec02caa8506e50573d0e56a2"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/2-test-fps-native-player-s16-g003-corr001-node-owner-types/cases.json",
+      "before": null,
+      "after": "93288262ad9e170f969f09a3c883d45f2e871b7a81f0295c87453be1732a4304"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/scripting-typed-typescript/suite.log",
+      "before": null,
+      "after": "3cc963b528ee1eb00410df9d35900b12fd96adb8cc42d26b99a89afe8102eafb"
+    },
+    {
+      "path": "test-results/consolidated-qa/2026-12-02T01-33-20-612Z-942e0c44/summary.json",
+      "before": null,
+      "after": "f4980af06cec93bd8739e297ed0d9092a0fc3f0d3be8cda2ea825cd2ac8c9870"
+    },
+    {
+      "path": "vscode-extension/lib/node-owner-types/index.js",
+      "before": "eef143f39aa115a6da6be84b756278247318ab60996965c163c5918c7f73b0d7",
+      "after": "b4b90b544e5a397cf480f166ac2f699ec2f3177169758bb1f0289e65780d8442"
+    },
+    {
+      "path": "vscode-extension/media/game-api.d.ts",
+      "before": "d5345e759602edf092d7d3d1dd3978e5c56116d6a4c689e7f69e10c62877975a",
+      "after": "0bd30fd106aa7d0462f3c67789edce19d704f16a3696ca23f9bb29c554b16d1f"
+    }
+  ]
+}

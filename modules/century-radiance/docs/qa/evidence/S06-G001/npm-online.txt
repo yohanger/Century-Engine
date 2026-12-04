@@ -1,0 +1,1 @@
+Online npm ci attempt bounded by process timeout; no completion output.

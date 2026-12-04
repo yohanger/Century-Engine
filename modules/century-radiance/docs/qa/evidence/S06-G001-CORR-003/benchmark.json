@@ -1,0 +1,335 @@
+{
+  "scope": "Synthetic CPU candidate selection and capture-axis evaluation only; no Three.js material work, renderer, GPU, real level, or iGPU claim. Unconditional selection is a comparison workload, not measured CORR-002.",
+  "node": "v22.16.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "records": [
+    {
+      "meshes": 8,
+      "distinctMaterialIds": 8,
+      "captures": 1,
+      "frames": 120,
+      "unconditionalMs": 2.7922220000000095,
+      "unconditionalQueries": 960,
+      "coldMs": 0.18113199999999097,
+      "stableMs": 0.2234990000000039,
+      "stableQueries": 0,
+      "changedMs": 0.022678999999996563,
+      "revisionWork": {
+        "frames": 122,
+        "updates": 2,
+        "skips": 120,
+        "stages": {
+          "revisionCheck": {
+            "calls": 122,
+            "totalMs": 0.06366999999998768,
+            "maxMs": 0.014603000000008137,
+            "lastMs": 0.0003060000000090213,
+            "meanMs": 0.0005218852459015383
+          },
+          "update": {
+            "calls": 2,
+            "totalMs": 0.037129000000007295,
+            "maxMs": 0.01928999999999803,
+            "lastMs": 0.017839000000009264,
+            "meanMs": 0.018564500000003648
+          },
+          "revisionCommit": {
+            "calls": 2,
+            "totalMs": 0.003415999999987207,
+            "maxMs": 0.0030399999999985994,
+            "lastMs": 0.00037599999998860767,
+            "meanMs": 0.0017079999999936035
+          }
+        }
+      },
+      "checksum": 4536
+    },
+    {
+      "meshes": 8,
+      "distinctMaterialIds": 8,
+      "captures": 4,
+      "frames": 120,
+      "unconditionalMs": 7.938271999999998,
+      "unconditionalQueries": 960,
+      "coldMs": 0.045097999999995864,
+      "stableMs": 0.09001100000000406,
+      "stableQueries": 0,
+      "changedMs": 0.030114000000011742,
+      "revisionWork": {
+        "frames": 122,
+        "updates": 2,
+        "skips": 120,
+        "stages": {
+          "revisionCheck": {
+            "calls": 122,
+            "totalMs": 0.028317000000072312,
+            "maxMs": 0.0028460000000052332,
+            "lastMs": 0.00019799999999747797,
+            "meanMs": 0.00023210655737764191
+          },
+          "update": {
+            "calls": 2,
+            "totalMs": 0.057480999999995674,
+            "maxMs": 0.029505999999997812,
+            "lastMs": 0.027974999999997863,
+            "meanMs": 0.028740499999997837
+          },
+          "revisionCommit": {
+            "calls": 2,
+            "totalMs": 0.0005479999999948859,
+            "maxMs": 0.00029499999999416104,
+            "lastMs": 0.00025300000000072487,
+            "meanMs": 0.00027399999999744296
+          }
+        }
+      },
+      "checksum": 9026.979181038492
+    },
+    {
+      "meshes": 128,
+      "distinctMaterialIds": 64,
+      "captures": 1,
+      "frames": 120,
+      "unconditionalMs": 8.754027999999991,
+      "unconditionalQueries": 15360,
+      "coldMs": 0.0482019999999892,
+      "stableMs": 0.08474200000000565,
+      "stableQueries": 0,
+      "changedMs": 0.04153099999999199,
+      "revisionWork": {
+        "frames": 122,
+        "updates": 2,
+        "skips": 120,
+        "stages": {
+          "revisionCheck": {
+            "calls": 122,
+            "totalMs": 0.025763000000054603,
+            "maxMs": 0.0012150000000019645,
+            "lastMs": 0.00021999999999877673,
+            "meanMs": 0.00021117213114798855
+          },
+          "update": {
+            "calls": 2,
+            "totalMs": 0.08074700000000234,
+            "maxMs": 0.041214999999994006,
+            "lastMs": 0.03953200000000834,
+            "meanMs": 0.04037350000000117
+          },
+          "revisionCommit": {
+            "calls": 2,
+            "totalMs": 0.0004789999999985639,
+            "maxMs": 0.00025499999999567535,
+            "lastMs": 0.00022400000000288856,
+            "meanMs": 0.00023949999999928195
+          }
+        }
+      },
+      "checksum": 81900
+    },
+    {
+      "meshes": 128,
+      "distinctMaterialIds": 64,
+      "captures": 4,
+      "frames": 120,
+      "unconditionalMs": 40.006078,
+      "unconditionalQueries": 15360,
+      "coldMs": 0.28363600000000133,
+      "stableMs": 0.08593200000001389,
+      "stableQueries": 0,
+      "changedMs": 0.11620800000000031,
+      "revisionWork": {
+        "frames": 122,
+        "updates": 2,
+        "skips": 120,
+        "stages": {
+          "revisionCheck": {
+            "calls": 122,
+            "totalMs": 0.02579600000001392,
+            "maxMs": 0.0012520000000222353,
+            "lastMs": 0.00019700000001421358,
+            "meanMs": 0.00021144262295093376
+          },
+          "update": {
+            "calls": 2,
+            "totalMs": 0.3883870000000229,
+            "maxMs": 0.2744040000000041,
+            "lastMs": 0.11398300000001882,
+            "meanMs": 0.19419350000001145
+          },
+          "revisionCommit": {
+            "calls": 2,
+            "totalMs": 0.00076399999997534,
+            "maxMs": 0.0005139999999812517,
+            "lastMs": 0.0002499999999940883,
+            "meanMs": 0.00038199999998767
+          }
+        }
+      },
+      "checksum": 939759.3075972094
+    },
+    {
+      "meshes": 1024,
+      "distinctMaterialIds": 64,
+      "captures": 1,
+      "frames": 120,
+      "unconditionalMs": 41.566596000000004,
+      "unconditionalQueries": 122880,
+      "coldMs": 0.20465699999999742,
+      "stableMs": 0.15658400000000938,
+      "stableQueries": 0,
+      "changedMs": 0.19705700000000093,
+      "revisionWork": {
+        "frames": 122,
+        "updates": 2,
+        "skips": 120,
+        "stages": {
+          "revisionCheck": {
+            "calls": 122,
+            "totalMs": 0.025819999999924903,
+            "maxMs": 0.0012429999999881147,
+            "lastMs": 0.00019800000001168883,
+            "meanMs": 0.00021163934426167953
+          },
+          "update": {
+            "calls": 2,
+            "totalMs": 0.39123100000000477,
+            "maxMs": 0.19644800000000373,
+            "lastMs": 0.19478300000000104,
+            "meanMs": 0.19561550000000238
+          },
+          "revisionCommit": {
+            "calls": 2,
+            "totalMs": 0.0005499999999756255,
+            "maxMs": 0.00031799999999293505,
+            "lastMs": 0.0002319999999826905,
+            "meanMs": 0.00027499999998781277
+          }
+        }
+      },
+      "checksum": 655200
+    },
+    {
+      "meshes": 1024,
+      "distinctMaterialIds": 64,
+      "captures": 4,
+      "frames": 120,
+      "unconditionalMs": 181.73319099999998,
+      "unconditionalQueries": 122880,
+      "coldMs": 1.5631429999999682,
+      "stableMs": 0.08807400000000598,
+      "stableQueries": 0,
+      "changedMs": 1.763653999999974,
+      "revisionWork": {
+        "frames": 122,
+        "updates": 2,
+        "skips": 120,
+        "stages": {
+          "revisionCheck": {
+            "calls": 122,
+            "totalMs": 0.026444000000367396,
+            "maxMs": 0.0020870000000172695,
+            "lastMs": 0.00019900000000916407,
+            "meanMs": 0.0002167540983636672
+          },
+          "update": {
+            "calls": 2,
+            "totalMs": 3.300804000000028,
+            "maxMs": 1.757442000000026,
+            "lastMs": 1.757442000000026,
+            "meanMs": 1.650402000000014
+          },
+          "revisionCommit": {
+            "calls": 2,
+            "totalMs": 0.0021140000000059445,
+            "maxMs": 0.001090999999973974,
+            "lastMs": 0.0010230000000319706,
+            "meanMs": 0.0010570000000029722
+          }
+        }
+      },
+      "checksum": 7518074.460754078
+    },
+    {
+      "meshes": 4096,
+      "distinctMaterialIds": 64,
+      "captures": 1,
+      "frames": 120,
+      "unconditionalMs": 152.15587,
+      "unconditionalQueries": 491520,
+      "coldMs": 1.5393930000000182,
+      "stableMs": 0.13453500000002805,
+      "stableQueries": 0,
+      "changedMs": 1.2441710000000512,
+      "revisionWork": {
+        "frames": 122,
+        "updates": 2,
+        "skips": 120,
+        "stages": {
+          "revisionCheck": {
+            "calls": 122,
+            "totalMs": 0.027617999999847598,
+            "maxMs": 0.0025530000000344444,
+            "lastMs": 0.00019599999995989492,
+            "meanMs": 0.00022637704917907866
+          },
+          "update": {
+            "calls": 2,
+            "totalMs": 2.7582250000000386,
+            "maxMs": 1.5207639999999856,
+            "lastMs": 1.237461000000053,
+            "meanMs": 1.3791125000000193
+          },
+          "revisionCommit": {
+            "calls": 2,
+            "totalMs": 0.0021679999999832944,
+            "maxMs": 0.001125000000001819,
+            "lastMs": 0.0010429999999814754,
+            "meanMs": 0.0010839999999916472
+          }
+        }
+      },
+      "checksum": 2620800
+    },
+    {
+      "meshes": 4096,
+      "distinctMaterialIds": 64,
+      "captures": 4,
+      "frames": 120,
+      "unconditionalMs": 706.5285889999999,
+      "unconditionalQueries": 491520,
+      "coldMs": 5.524089999999887,
+      "stableMs": 0.0879339999999047,
+      "stableQueries": 0,
+      "changedMs": 8.518203999999969,
+      "revisionWork": {
+        "frames": 122,
+        "updates": 2,
+        "skips": 120,
+        "stages": {
+          "revisionCheck": {
+            "calls": 122,
+            "totalMs": 0.13510900000028414,
+            "maxMs": 0.11064699999997174,
+            "lastMs": 0.00019599999995989492,
+            "meanMs": 0.00110745081967446
+          },
+          "update": {
+            "calls": 2,
+            "totalMs": 13.900138000000197,
+            "maxMs": 8.507445000000189,
+            "lastMs": 8.507445000000189,
+            "meanMs": 6.950069000000099
+          },
+          "revisionCommit": {
+            "calls": 2,
+            "totalMs": 0.0031480000000101427,
+            "maxMs": 0.001606000000037966,
+            "lastMs": 0.001606000000037966,
+            "meanMs": 0.0015740000000050713
+          }
+        }
+      },
+      "checksum": 30072297.842907827
+    }
+  ]
+}

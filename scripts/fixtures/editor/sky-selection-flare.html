@@ -1,0 +1,106 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Selección de cielo</title>
+<div id="viewport" style="width:480px;height:300px"></div><pre id="sky-selection-result">Preparando</pre>
+<script type="module">
+import * as THREE from 'three'
+import { Editor } from '/apps/authoring/editor.js'
+import { createProjectData } from '/apps/authoring/project.js'
+import { store, setEditor, cancelPendingAutosave } from '/apps/authoring/store.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import { normalizeRender } from '/engine/runtime/render/config.js'
+const out = document.getElementById('sky-selection-result'), checks = [], observations = []
+const check = (name, pass, detail) => checks.push({ name, pass: !!pass, detail })
+let editor
+try {
+  const project = createProjectData('Prueba de selección', 'empty')
+  project.terrain.enabled = false
+  const sky = makeObject('skyMap', undefined, { id: 'sky', position: [0, 1, 0], materialId: 'mt_sky', props: { syncCelestial: true, skyPhases: [] } })
+  const sun = makeObject('light', 'directional', { id: 'sun', position: [0, 1, 0], rotation: [0, 0, 0] })
+  sun.light.flareOn = true
+  sun.light.shadow = false
+  const point = makeObject('light', 'omni', { id: 'point', position: [0, 1.35, -3] })
+  point.light.flareOn = true
+  project.objects = [sky, sun, point, makeObject('primitive', 'box', { id: 'cube', position: [0, 0, 0] })]
+  project.materials = [{ id: 'mt_sky', mat: { shader: 'builtin:skybox', environment: { assetId: 'a_sky' } } }]
+  project.assets = [{ id: 'a_sky', kind: 'file', name: 'sky.json' }]
+  store.project = project
+  store.locked = false
+  store.tool = 'select'
+  store.gizmo = 'translate'
+  editor = new Editor(document.getElementById('viewport')); setEditor(editor)
+  const { vp } = editor, { renderer } = vp.pipeline, gl = renderer.getContext()
+  editor.host.assetData = async () => ({ name: 'sky.json', bytes: new TextEncoder().encode(JSON.stringify({ size: 1, rgb: Array(18).fill(.2) })) })
+  vp.persp.position.set(3, 3, 7); vp.persp.lookAt(0, 1, 0); vp.persp.updateMatrixWorld(true)
+  editor.syncAll()
+  vp.pipeline.configure(normalizeRender({ look: 'realista', profile: 'alto', ao: .9, bloom: .45, grain: 0 }))
+  cancelAnimationFrame(vp._raf)
+  await editor.radiance.prepareScene(true)
+  const sunRoot = editor.nodes.get('sun')
+  sunRoot.userData.updateFlareCamera(vp.camera)
+  const before = new THREE.Box3().setFromObject(sunRoot).getSize(new THREE.Vector3()).length()
+  let auxiliary = 0, normal = 0
+  for (const id of ['sun', 'point']) {
+    const flare = editor.nodes.get(id).userData.flare
+    const draw = flare.onBeforeRender
+    flare.onBeforeRender = function (...args) {
+      if (vp.scene.overrideMaterial) auxiliary++
+      else normal++
+      return draw.apply(this, args)
+    }
+  }
+  const select = id => {
+    store.selectedId = id; store.selectedIds = [id]
+    editor.setSelection(id, [id])
+  }
+  store.prefs.selectionStyle = 'box'
+  select('sun')
+  const boxSize = editor.boxes[0].scale.length()
+  const selectionSize = editor._selectionBounds(['sun']).getSize(new THREE.Vector3()).length()
+  check('El Sol conserva un recuadro y un foco locales aunque tenga lens flare', boxSize < 5 && selectionSize < 5, { boxSize, selectionSize, rawBounds: before })
+  const ortho = new THREE.Vector3(0, 1, 0).project(vp.camera)
+  const rect = editor.dom.getBoundingClientRect()
+  const move = (dx, dy) => editor.dom.dispatchEvent(new PointerEvent('pointermove', {
+    pointerType: 'mouse', pointerId: 1, bubbles: true, buttons: 0, button: -1,
+    clientX: rect.left + ((ortho.x + 1) / 2) * rect.width + dx,
+    clientY: rect.top + ((1 - ortho.y) / 2) * rect.height + dy,
+  }))
+  // Captura el fotograma antes del overlay, donde únicamente debería cambiar el resaltado del gizmo.
+  const size = 64, sample = new Uint8Array(size * size * 4)
+  const drawOverlay = vp.pipeline.drawEditorOverlay.bind(vp.pipeline)
+  vp.pipeline.drawEditorOverlay = (...args) => {
+    gl.readPixels((gl.drawingBufferWidth - size) >> 1, (gl.drawingBufferHeight - size) >> 1, size, size, gl.RGBA, gl.UNSIGNED_BYTE, sample)
+    return drawOverlay(...args)
+  }
+  for (const id of ['sun', 'sky']) {
+    select(id)
+    vp.pipeline.draw()
+    const stationary = sample.slice()
+    let stable = stationary.some(pixel => pixel > 0)
+    for (const [dx, dy] of [[-80,0],[0,0],[30,-10],[-55,20]]) {
+      move(dx, dy); vp.pipeline.draw()
+      stable = stable && sample.every((pixel, i) => pixel === stationary[i])
+    }
+    check('Con recuadro, mover el ratón sobre ' + id + ' mantiene los píxeles de la escena', stable && gl.getError() === gl.NO_ERROR)
+  }
+  store.prefs.selectionStyle = 'outline'
+  for (const id of ['sun', 'sky']) {
+    select(id)
+    auxiliary = 0; normal = 0
+    const oldRotation = [...store.project.objects.find(o => o.id === id).rotation]
+    for (const [dx, dy] of [[-100,0],[0,0],[25,-10],[-65,40]]) {
+      move(dx, dy); vp.step(performance.now())
+    }
+    const errors = gl.getError()
+    observations.push({ id, auxiliary, normal, errors })
+    check('Outline de ' + id + ' deja el flare en la pasada principal', auxiliary === 0 && normal > 0 && errors === gl.NO_ERROR,
+      { auxiliary, normal, errors })
+    check('Pasar el puntero sobre ' + id + ' conserva su rotación', JSON.stringify(oldRotation) === JSON.stringify(store.project.objects.find(o=>o.id===id).rotation))
+  }
+  const pass = checks.every(item => item.pass)
+  out.textContent = JSON.stringify({ pass, checks, observations, gl: gl.getParameter(gl.VERSION) }); out.dataset.pass = String(pass)
+} catch (error) {
+  out.textContent = JSON.stringify({ pass: false, checks, observations, error: String(error.stack || error) }); out.dataset.pass = 'false'
+} finally {
+  cancelPendingAutosave()
+  editor?.dispose(); setEditor(null)
+}
+</script></html>

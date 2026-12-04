@@ -1,0 +1,1585 @@
+{
+  "ok": true,
+  "data": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "lazy session initially idle",
+        "pass": true
+      },
+      {
+        "name": "native baseline stable without Radiance",
+        "pass": true
+      },
+      {
+        "name": "native baseline GL clean",
+        "pass": true
+      },
+      {
+        "name": "same session and context",
+        "pass": true
+      },
+      {
+        "name": "point registered from native node",
+        "pass": true
+      },
+      {
+        "name": "native attenuation preserved and area classified",
+        "pass": true
+      },
+      {
+        "name": "real browser worker published spatial geometry",
+        "pass": true
+      },
+      {
+        "name": "same native objects and no additional light",
+        "pass": true
+      },
+      {
+        "name": "native image unchanged",
+        "pass": true
+      },
+      {
+        "name": "GL clean",
+        "pass": true
+      },
+      {
+        "name": "Rect Area Light native forward axis illuminates actual framebuffer without duplicate emitter",
+        "pass": true
+      },
+      {
+        "name": "Rect Area Light back face does not illuminate the receiver",
+        "pass": true
+      },
+      {
+        "name": "production AO excludes real rectangular helper without replacing its materials",
+        "pass": true
+      },
+      {
+        "name": "production renderer uses Radiance for mounted emitters",
+        "pass": true
+      },
+      {
+        "name": "Radiance view policy changes drawn pixels with native state preserved",
+        "pass": true
+      },
+      {
+        "name": "restoring direct light restores the production image",
+        "pass": true
+      },
+      {
+        "name": "editor Build publishes a real Lightmaps asset",
+        "pass": true
+      },
+      {
+        "name": "Lightmass consumes the quality selected in World Settings",
+        "pass": true
+      },
+      {
+        "name": "production PBR binds the published atlas with static diffuse replacement",
+        "pass": true
+      },
+      {
+        "name": "the same Build publishes indirect probes for the movable receiver",
+        "pass": true
+      },
+      {
+        "name": "Indirect Lighting uses active Radiance atlas and probes without modifying authoring",
+        "pass": true
+      },
+      {
+        "name": "Lighting Only restores Radiance materials and geometry",
+        "pass": true
+      },
+      {
+        "name": "Leaving diagnostics restores baked image",
+        "pass": true
+      },
+      {
+        "name": "a movable receiver outside the volume loses SH without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "returning to coverage restores SH without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "baked static energy changes real PBR pixels",
+        "pass": true
+      },
+      {
+        "name": "restoring the published atlas restores the baked image",
+        "pass": true
+      },
+      {
+        "name": "baked draw keeps the editable geometry and material",
+        "pass": true
+      },
+      {
+        "name": "cancelling the worker preserves the last published assets",
+        "pass": true
+      },
+      {
+        "name": "packaged host owns independent session",
+        "pass": true
+      },
+      {
+        "name": "packaged light identity and mobility",
+        "pass": true
+      },
+      {
+        "name": "packaged runtime renderer activates direct Radiance",
+        "pass": true
+      },
+      {
+        "name": "runtime reopens the published atlas without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "runtime reopens the indirect volume without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "reset releases module and keeps host",
+        "pass": true
+      },
+      {
+        "name": "Play mounts its own Radiance session",
+        "pass": true
+      },
+      {
+        "name": "Play consumes published Lightmaps and SH without rebuilding",
+        "pass": true
+      },
+      {
+        "name": "stopping Play restores authoring and releases the Play session",
+        "pass": true
+      },
+      {
+        "name": "runtime disposal releases its module",
+        "pass": true
+      },
+      {
+        "name": "native SkyMap changes actual pixels without registering Sky Light",
+        "pass": true
+      },
+      {
+        "name": "visual LDR sky keeps 128px faces independent of 64px optical budget",
+        "pass": true
+      },
+      {
+        "name": "full resolution LDR background contributes actual pixels",
+        "pass": true
+      },
+      {
+        "name": "spatial revision keeps configured background during draw",
+        "pass": true
+      },
+      {
+        "name": "native Sky Light and two reflection nodes register actual descriptors",
+        "pass": true
+      },
+      {
+        "name": "Build All publishes environment visibility, captures, atlas and ILC",
+        "pass": true
+      },
+      {
+        "name": "Lightmass consumes native importance bounds",
+        "pass": true
+      },
+      {
+        "name": "native environment has real resident HDR and valid captures",
+        "pass": true
+      },
+      {
+        "name": "WebGL exposes real context loss testing",
+        "pass": true
+      },
+      {
+        "name": "real WebGL loss pauses host drawing and releases optical adapters",
+        "pass": true
+      },
+      {
+        "name": "loss preserves authored resources and built archives",
+        "pass": true
+      },
+      {
+        "name": "real context restoration reuses Renderer and Radiance module",
+        "pass": true
+      },
+      {
+        "name": "restored generation reconstructs built environment, atlas and probes",
+        "pass": true
+      },
+      {
+        "name": "recovered draw preserves authored resources, archives and pixels",
+        "pass": true
+      },
+      {
+        "name": "production HDR uses Radiance auto exposure and borrowed buffers",
+        "pass": true
+      },
+      {
+        "name": "production HDR bloom owns only quarter resolution targets",
+        "pass": true
+      },
+      {
+        "name": "disabling optical effects releases Radiance HDR targets",
+        "pass": true
+      },
+      {
+        "name": "production Shadow Manager assigns one map",
+        "pass": true
+      },
+      {
+        "name": "production Shadow Manager assigns requested point light",
+        "pass": true
+      },
+      {
+        "name": "production Shadow Manager respects point resolution",
+        "pass": true
+      },
+      {
+        "name": "production Shadow Manager submits map",
+        "pass": true
+      },
+      {
+        "name": "production Shadow Manager owns one shadow target",
+        "pass": true
+      },
+      {
+        "name": "production Shadow Manager GL clean",
+        "pass": true
+      },
+      {
+        "name": "production shadow changes actual receiver pixels without changing authored light",
+        "pass": true
+      },
+      {
+        "name": "stable production shadow reuses submitted map",
+        "pass": true
+      },
+      {
+        "name": "moving native caster invalidates and resubmits its map",
+        "pass": true
+      },
+      {
+        "name": "disabling Shadow Manager releases native map with no equivalent provider",
+        "pass": true
+      },
+      {
+        "name": "production ambient occlusion uses Radiance depth and PBR receivers",
+        "pass": true
+      },
+      {
+        "name": "disabling production ambient occlusion releases its depth target",
+        "pass": true
+      },
+      {
+        "name": "production directional descriptor overrides inherited raster settings",
+        "pass": true
+      },
+      {
+        "name": "production directional map changes actual pixels within budget",
+        "pass": true,
+        "detail": {
+          "stage": "directional-receiver",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "direction": [
+            -0.32139380484326985,
+            -0.7660444431189779,
+            -0.5566703992264195
+          ],
+          "receiver": [
+            -0.6712797049418245,
+            2.220446049250313e-16,
+            -1.1626905550490843
+          ],
+          "camera": [
+            -3.6712797049418255,
+            5,
+            -6.3588429777557165
+          ],
+          "entries": [
+            {
+              "id": "qa-shadow-sun",
+              "resolution": 512,
+              "faces": 1,
+              "reservedTexels": 262144,
+              "token": 1,
+              "needsUpdate": false,
+              "affectedPrimitives": 0
+            }
+          ],
+          "submitted": 1,
+          "darkerChannels": 4439,
+          "maxDarkening": 197,
+          "glError": 0,
+          "adapter": {
+            "nativeLights": 1,
+            "shadowTargets": 1,
+            "releases": 0,
+            "skippedSubmissions": 0
+          }
+        }
+      },
+      {
+        "name": "intersecting caster invalidates directional map and changes pixels",
+        "pass": true
+      },
+      {
+        "name": "intersecting directional shadow is stable across identical frames",
+        "pass": true
+      },
+      {
+        "name": "returning geometry from intersection restores directional image",
+        "pass": true
+      },
+      {
+        "name": "observed GPU deletions belong to current generation",
+        "pass": true
+      },
+      {
+        "name": "cleanup completes without GL errors",
+        "pass": true
+      },
+      {
+        "name": "all GPU deletions including cleanup belong to current generation",
+        "pass": true
+      }
+    ],
+    "pixelTrace": [
+      {
+        "stage": "control",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "before-initialization-gl",
+        "code": 0
+      },
+      {
+        "stage": "prepare",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "inspect-lights",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "inspect-spatial",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "rect-native-forward",
+        "changedBytes": 83,
+        "changedPixels": 28,
+        "maxDelta": 13,
+        "first": {
+          "x": 41,
+          "y": 27,
+          "before": [
+            129,
+            113,
+            87,
+            255
+          ],
+          "after": [
+            135,
+            119,
+            91,
+            255
+          ]
+        }
+      },
+      {
+        "stage": "rect-native-back",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "production-restored",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "production-baked",
+        "changedBytes": 1177,
+        "changedPixels": 639,
+        "maxDelta": 2,
+        "first": {
+          "x": 35,
+          "y": 13,
+          "before": [
+            38,
+            36,
+            31,
+            255
+          ],
+          "after": [
+            38,
+            36,
+            32,
+            255
+          ]
+        },
+        "atlas": {
+          "boundMeshes": 1,
+          "textureResident": true,
+          "allocatedBytes": 15552,
+          "staticDirectTextureResident": true,
+          "composition": "static-diffuse-baked; indirect-baked; native specular and dynamic direct retained",
+          "lastError": null
+        }
+      },
+      {
+        "stage": "after-viewmodes",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "production-zero-static-energy",
+        "changedBytes": 2402,
+        "changedPixels": 819,
+        "maxDelta": 122,
+        "first": {
+          "x": 35,
+          "y": 13,
+          "before": [
+            38,
+            36,
+            32,
+            255
+          ],
+          "after": [
+            14,
+            13,
+            11,
+            255
+          ]
+        }
+      },
+      {
+        "stage": "production-baked-restored",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "cancelled-bake",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "visual-sky",
+        "changedBytes": 11338,
+        "changedPixels": 3949,
+        "maxDelta": 108,
+        "first": {
+          "x": 0,
+          "y": 0,
+          "before": [
+            252,
+            150,
+            117,
+            255
+          ],
+          "after": [
+            233,
+            152,
+            58,
+            255
+          ]
+        }
+      },
+      {
+        "stage": "restored-context",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "visual-adapted",
+        "changedBytes": 12288,
+        "changedPixels": 4096,
+        "maxDelta": 145,
+        "first": {
+          "x": 0,
+          "y": 0,
+          "before": [
+            252,
+            138,
+            112,
+            255
+          ],
+          "after": [
+            163,
+            2,
+            25,
+            255
+          ]
+        }
+      },
+      {
+        "stage": "before-shadow-reset",
+        "glError": 0,
+        "staleGpuOperations": 0
+      },
+      {
+        "stage": "shadow-reset-session",
+        "glError": 0,
+        "staleGpuOperations": 0
+      },
+      {
+        "stage": "shadow-release-scene-nodes",
+        "glError": 0,
+        "staleGpuOperations": 0
+      },
+      {
+        "stage": "shadow-sync-environment",
+        "glError": 0,
+        "staleGpuOperations": 0
+      },
+      {
+        "stage": "shadow-configure-pipeline",
+        "glError": 0,
+        "staleGpuOperations": 0
+      },
+      {
+        "stage": "shadow-prepare-session",
+        "glError": 0,
+        "staleGpuOperations": 0
+      },
+      {
+        "stage": "shadow-allocation",
+        "glError": 0,
+        "lifecycleErrors": [],
+        "shadows": {
+          "enabled": true,
+          "budget": {
+            "resolution": 512,
+            "maxLights": 2,
+            "maxFaces": 7,
+            "maxTexels": 2359296
+          },
+          "maxTextureSize": 8192,
+          "assigned": 1,
+          "faces": 6,
+          "reservedTexels": 2097152,
+          "denied": [],
+          "invalidations": 1,
+          "submitted": 1,
+          "planBuilds": 2,
+          "planningMs": 0.2000000011175871,
+          "fullMembershipQueries": 1,
+          "incrementalMembershipChecks": 0,
+          "entries": [
+            {
+              "id": "qa-shadow-light",
+              "resolution": 512,
+              "faces": 6,
+              "reservedTexels": 2097152,
+              "token": 1,
+              "needsUpdate": false,
+              "affectedPrimitives": 0
+            }
+          ]
+        },
+        "adapter": {
+          "nativeLights": 1,
+          "shadowTargets": 1,
+          "releases": 0,
+          "skippedSubmissions": 0
+        }
+      },
+      {
+        "stage": "directional-receiver",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "direction": [
+          -0.32139380484326985,
+          -0.7660444431189779,
+          -0.5566703992264195
+        ],
+        "receiver": [
+          -0.6712797049418245,
+          2.220446049250313e-16,
+          -1.1626905550490843
+        ],
+        "camera": [
+          -3.6712797049418255,
+          5,
+          -6.3588429777557165
+        ],
+        "entries": [
+          {
+            "id": "qa-shadow-sun",
+            "resolution": 512,
+            "faces": 1,
+            "reservedTexels": 262144,
+            "token": 1,
+            "needsUpdate": false,
+            "affectedPrimitives": 0
+          }
+        ],
+        "submitted": 1,
+        "darkerChannels": 4439,
+        "maxDarkening": 197,
+        "glError": 0,
+        "adapter": {
+          "nativeLights": 1,
+          "shadowTargets": 1,
+          "releases": 0,
+          "skippedSubmissions": 0
+        }
+      },
+      {
+        "stage": "directional-intersection",
+        "changedBytes": 3112,
+        "changedPixels": 1044,
+        "maxDelta": 197,
+        "first": {
+          "x": 37,
+          "y": 12,
+          "before": [
+            186,
+            180,
+            167,
+            255
+          ],
+          "after": [
+            188,
+            182,
+            169,
+            255
+          ]
+        }
+      },
+      {
+        "stage": "directional-intersection-stable",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "directional-returned",
+        "changedBytes": 0,
+        "changedPixels": 0,
+        "maxDelta": 0,
+        "first": null
+      },
+      {
+        "stage": "cleanup:target",
+        "glError": 0
+      },
+      {
+        "stage": "cleanup:terrain",
+        "glError": 0
+      },
+      {
+        "stage": "cleanup:runtime",
+        "glError": 0
+      },
+      {
+        "stage": "cleanup:packageHost",
+        "glError": 0
+      },
+      {
+        "stage": "before-final-context-loss",
+        "glError": 0
+      }
+    ],
+    "staleGpuOperations": [],
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "error": null,
+    "cleanupErrors": []
+  },
+  "status": "PASS",
+  "diagnostics": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "nt occlusion releases its depth target\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"disabling production ambient occlusion releases its depth target\",\"checks\":null,\"text\":\"ass\\\":true},{\\\"name\\\":\\\"packaged light identity and mobility\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"packaged runtime renderer activates direct Radiance\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime reopens the published atlas without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime reopens the indirect volume without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"reset releases module and keeps host\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play mounts its own Radiance session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play consumes published Lightmaps and SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"stopping Play restores authoring and releases the Play session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime disposal releases its module\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native SkyMap changes actual pixels without registering Sky Light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"visual LDR sky keeps 128px faces independent of 64px optical budget\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"full resolution LDR background contributes actual pixels\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"spatial revision keeps configured background during draw\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native Sky Light and two reflection nodes register actual descriptors\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Build All publishes environment visibility, captures, atlas and ILC\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Lightmass consumes native importance bounds\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native environment has real resident HDR and valid captures\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"WebGL exposes real context loss testing\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"real WebGL loss pauses host drawing and releases optical adapters\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"loss preserves authored resources and built archives\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"real context restoration reuses Renderer and Radiance module\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"restored generation reconstructs built environment, atlas and probes\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"recovered draw preserves authored resources, archives and pixels\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production HDR uses Radiance auto exposure and borrowed buffers\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production HDR bloom owns only quarter resolution targets\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"disabling optical effects releases Radiance HDR targets\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager assigns one map\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager assigns requested point light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager respects point resolution\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager submits map\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager owns one shadow target\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager GL clean\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production shadow changes actual receiver pixels without changing authored light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"stable production shadow reuses submitted map\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"moving native caster invalidates and resubmits its map\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"disabling Shadow Manager releases native map with no equivalent provider\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production ambient occlusion uses Radiance depth and PBR receivers\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"disabling production ambient occlusion releases its depth target\\\",\\\"pass\\\":true}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"production directional descriptor overrides inherited raster settings\",\"check\":{\"name\":\"production directional descriptor overrides inherited raster settings\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"production directional map changes actual pixels within budget\",\"check\":{\"name\":\"production directional map changes actual pixels within budget\",\"pass\":true,\"detail\":{\"stage\":\"directional-receiver\",\"renderer\":\"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\"direction\":[-0.32139380484326985,-0.7660444431189779,-0.5566703992264195],\"receiver\":[-0.6712797049418245,2.220446049250313e-16,-1.1626905550490843],\"camera\":[-3.6712797049418255,5,-6.3588429777557165],\"entries\":[{\"id\":\"qa-shadow-sun\",\"resolution\":512,\"faces\":1,\"reservedTexels\":262144,\"token\":1,\"needsUpdate\":false,\"affectedPrimitives\":0}],\"submitted\":1,\"darkerChannels\":4439,\"maxDarkening\":197,\"glError\":0,\"adapter\":{\"nativeLights\":1,\"shadowTargets\":1,\"releases\":0,\"skippedSubmissions\":0}}}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"intersecting caster invalidates directional map and changes pixels\",\"check\":{\"name\":\"intersecting caster invalidates directional map and changes pixels\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"intersecting directional shadow is stable across identical frames\",\"check\":{\"name\":\"intersecting directional shadow is stable across identical frames\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"returning geometry from intersection restores directional image\",\"check\":{\"name\":\"returning geometry from intersection restores directional image\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"observed GPU deletions belong to current generation\",\"check\":{\"name\":\"observed GPU deletions belong to current generation\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"cleanup\"}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"cleanup\",\"check\":{\"name\":\"cleanup completes without GL errors\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"cleanup\",\"check\":{\"name\":\"all GPU deletions including cleanup belong to current generation\",\"pass\":true}}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+    "stderr": "[20750:1203/004119.591409:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20750:1203/004119.591478:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20750:1203/004119.662099:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20750:1203/004119.662165:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20750:1203/004119.685106:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20750:1203/004119.718896:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[20750:1203/004119.721628:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20750:1203/004119.745656:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+  },
+  "stage": "complete",
+  "stages": [
+    {
+      "phase": "startup",
+      "atMs": 0
+    },
+    {
+      "phase": "prepare",
+      "atMs": 141
+    },
+    {
+      "phase": "execute",
+      "atMs": 2063
+    },
+    {
+      "phase": "validate",
+      "atMs": 24342
+    }
+  ],
+  "progress": {
+    "stage": "validate",
+    "waiting": "validating fixture result"
+  },
+  "fixture": "scripts/fixtures/editor/radiance-integration.html",
+  "budgets": {
+    "server": null,
+    "startup": 30000,
+    "prepare": 30000,
+    "execute": 90000,
+    "validate": null,
+    "cleanup": 10000
+  },
+  "sourceDifferences": [],
+  "readiness": {
+    "url": "http://127.0.0.1:44379/__century_qa_ready",
+    "attempts": 4,
+    "elapsedMs": 451,
+    "last": {
+      "status": 200,
+      "statusText": "OK",
+      "identity": "2ad4deef-37ec-4a44-a9a2-dcdf41836699"
+    },
+    "history": [
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-integration-electron.mjs:10:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44379",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44379\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-integration-electron.mjs:10:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44379",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44379\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-integration-electron.mjs:10:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44379",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44379\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "status": 200,
+        "statusText": "OK",
+        "identity": "2ad4deef-37ec-4a44-a9a2-dcdf41836699"
+      }
+    ],
+    "process": {
+      "closed": false,
+      "code": null,
+      "signal": null,
+      "spawnError": null
+    }
+  },
+  "phases": {
+    "run": {
+      "ok": true,
+      "data": {
+        "pass": true,
+        "checks": [
+          {
+            "name": "lazy session initially idle",
+            "pass": true
+          },
+          {
+            "name": "native baseline stable without Radiance",
+            "pass": true
+          },
+          {
+            "name": "native baseline GL clean",
+            "pass": true
+          },
+          {
+            "name": "same session and context",
+            "pass": true
+          },
+          {
+            "name": "point registered from native node",
+            "pass": true
+          },
+          {
+            "name": "native attenuation preserved and area classified",
+            "pass": true
+          },
+          {
+            "name": "real browser worker published spatial geometry",
+            "pass": true
+          },
+          {
+            "name": "same native objects and no additional light",
+            "pass": true
+          },
+          {
+            "name": "native image unchanged",
+            "pass": true
+          },
+          {
+            "name": "GL clean",
+            "pass": true
+          },
+          {
+            "name": "Rect Area Light native forward axis illuminates actual framebuffer without duplicate emitter",
+            "pass": true
+          },
+          {
+            "name": "Rect Area Light back face does not illuminate the receiver",
+            "pass": true
+          },
+          {
+            "name": "production AO excludes real rectangular helper without replacing its materials",
+            "pass": true
+          },
+          {
+            "name": "production renderer uses Radiance for mounted emitters",
+            "pass": true
+          },
+          {
+            "name": "Radiance view policy changes drawn pixels with native state preserved",
+            "pass": true
+          },
+          {
+            "name": "restoring direct light restores the production image",
+            "pass": true
+          },
+          {
+            "name": "editor Build publishes a real Lightmaps asset",
+            "pass": true
+          },
+          {
+            "name": "Lightmass consumes the quality selected in World Settings",
+            "pass": true
+          },
+          {
+            "name": "production PBR binds the published atlas with static diffuse replacement",
+            "pass": true
+          },
+          {
+            "name": "the same Build publishes indirect probes for the movable receiver",
+            "pass": true
+          },
+          {
+            "name": "Indirect Lighting uses active Radiance atlas and probes without modifying authoring",
+            "pass": true
+          },
+          {
+            "name": "Lighting Only restores Radiance materials and geometry",
+            "pass": true
+          },
+          {
+            "name": "Leaving diagnostics restores baked image",
+            "pass": true
+          },
+          {
+            "name": "a movable receiver outside the volume loses SH without rebuilding",
+            "pass": true
+          },
+          {
+            "name": "returning to coverage restores SH without rebuilding",
+            "pass": true
+          },
+          {
+            "name": "baked static energy changes real PBR pixels",
+            "pass": true
+          },
+          {
+            "name": "restoring the published atlas restores the baked image",
+            "pass": true
+          },
+          {
+            "name": "baked draw keeps the editable geometry and material",
+            "pass": true
+          },
+          {
+            "name": "cancelling the worker preserves the last published assets",
+            "pass": true
+          },
+          {
+            "name": "packaged host owns independent session",
+            "pass": true
+          },
+          {
+            "name": "packaged light identity and mobility",
+            "pass": true
+          },
+          {
+            "name": "packaged runtime renderer activates direct Radiance",
+            "pass": true
+          },
+          {
+            "name": "runtime reopens the published atlas without rebuilding",
+            "pass": true
+          },
+          {
+            "name": "runtime reopens the indirect volume without rebuilding",
+            "pass": true
+          },
+          {
+            "name": "reset releases module and keeps host",
+            "pass": true
+          },
+          {
+            "name": "Play mounts its own Radiance session",
+            "pass": true
+          },
+          {
+            "name": "Play consumes published Lightmaps and SH without rebuilding",
+            "pass": true
+          },
+          {
+            "name": "stopping Play restores authoring and releases the Play session",
+            "pass": true
+          },
+          {
+            "name": "runtime disposal releases its module",
+            "pass": true
+          },
+          {
+            "name": "native SkyMap changes actual pixels without registering Sky Light",
+            "pass": true
+          },
+          {
+            "name": "visual LDR sky keeps 128px faces independent of 64px optical budget",
+            "pass": true
+          },
+          {
+            "name": "full resolution LDR background contributes actual pixels",
+            "pass": true
+          },
+          {
+            "name": "spatial revision keeps configured background during draw",
+            "pass": true
+          },
+          {
+            "name": "native Sky Light and two reflection nodes register actual descriptors",
+            "pass": true
+          },
+          {
+            "name": "Build All publishes environment visibility, captures, atlas and ILC",
+            "pass": true
+          },
+          {
+            "name": "Lightmass consumes native importance bounds",
+            "pass": true
+          },
+          {
+            "name": "native environment has real resident HDR and valid captures",
+            "pass": true
+          },
+          {
+            "name": "WebGL exposes real context loss testing",
+            "pass": true
+          },
+          {
+            "name": "real WebGL loss pauses host drawing and releases optical adapters",
+            "pass": true
+          },
+          {
+            "name": "loss preserves authored resources and built archives",
+            "pass": true
+          },
+          {
+            "name": "real context restoration reuses Renderer and Radiance module",
+            "pass": true
+          },
+          {
+            "name": "restored generation reconstructs built environment, atlas and probes",
+            "pass": true
+          },
+          {
+            "name": "recovered draw preserves authored resources, archives and pixels",
+            "pass": true
+          },
+          {
+            "name": "production HDR uses Radiance auto exposure and borrowed buffers",
+            "pass": true
+          },
+          {
+            "name": "production HDR bloom owns only quarter resolution targets",
+            "pass": true
+          },
+          {
+            "name": "disabling optical effects releases Radiance HDR targets",
+            "pass": true
+          },
+          {
+            "name": "production Shadow Manager assigns one map",
+            "pass": true
+          },
+          {
+            "name": "production Shadow Manager assigns requested point light",
+            "pass": true
+          },
+          {
+            "name": "production Shadow Manager respects point resolution",
+            "pass": true
+          },
+          {
+            "name": "production Shadow Manager submits map",
+            "pass": true
+          },
+          {
+            "name": "production Shadow Manager owns one shadow target",
+            "pass": true
+          },
+          {
+            "name": "production Shadow Manager GL clean",
+            "pass": true
+          },
+          {
+            "name": "production shadow changes actual receiver pixels without changing authored light",
+            "pass": true
+          },
+          {
+            "name": "stable production shadow reuses submitted map",
+            "pass": true
+          },
+          {
+            "name": "moving native caster invalidates and resubmits its map",
+            "pass": true
+          },
+          {
+            "name": "disabling Shadow Manager releases native map with no equivalent provider",
+            "pass": true
+          },
+          {
+            "name": "production ambient occlusion uses Radiance depth and PBR receivers",
+            "pass": true
+          },
+          {
+            "name": "disabling production ambient occlusion releases its depth target",
+            "pass": true
+          },
+          {
+            "name": "production directional descriptor overrides inherited raster settings",
+            "pass": true
+          },
+          {
+            "name": "production directional map changes actual pixels within budget",
+            "pass": true,
+            "detail": {
+              "stage": "directional-receiver",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "direction": [
+                -0.32139380484326985,
+                -0.7660444431189779,
+                -0.5566703992264195
+              ],
+              "receiver": [
+                -0.6712797049418245,
+                2.220446049250313e-16,
+                -1.1626905550490843
+              ],
+              "camera": [
+                -3.6712797049418255,
+                5,
+                -6.3588429777557165
+              ],
+              "entries": [
+                {
+                  "id": "qa-shadow-sun",
+                  "resolution": 512,
+                  "faces": 1,
+                  "reservedTexels": 262144,
+                  "token": 1,
+                  "needsUpdate": false,
+                  "affectedPrimitives": 0
+                }
+              ],
+              "submitted": 1,
+              "darkerChannels": 4439,
+              "maxDarkening": 197,
+              "glError": 0,
+              "adapter": {
+                "nativeLights": 1,
+                "shadowTargets": 1,
+                "releases": 0,
+                "skippedSubmissions": 0
+              }
+            }
+          },
+          {
+            "name": "intersecting caster invalidates directional map and changes pixels",
+            "pass": true
+          },
+          {
+            "name": "intersecting directional shadow is stable across identical frames",
+            "pass": true
+          },
+          {
+            "name": "returning geometry from intersection restores directional image",
+            "pass": true
+          },
+          {
+            "name": "observed GPU deletions belong to current generation",
+            "pass": true
+          },
+          {
+            "name": "cleanup completes without GL errors",
+            "pass": true
+          },
+          {
+            "name": "all GPU deletions including cleanup belong to current generation",
+            "pass": true
+          }
+        ],
+        "pixelTrace": [
+          {
+            "stage": "control",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "before-initialization-gl",
+            "code": 0
+          },
+          {
+            "stage": "prepare",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "inspect-lights",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "inspect-spatial",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "rect-native-forward",
+            "changedBytes": 83,
+            "changedPixels": 28,
+            "maxDelta": 13,
+            "first": {
+              "x": 41,
+              "y": 27,
+              "before": [
+                129,
+                113,
+                87,
+                255
+              ],
+              "after": [
+                135,
+                119,
+                91,
+                255
+              ]
+            }
+          },
+          {
+            "stage": "rect-native-back",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "production-restored",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "production-baked",
+            "changedBytes": 1177,
+            "changedPixels": 639,
+            "maxDelta": 2,
+            "first": {
+              "x": 35,
+              "y": 13,
+              "before": [
+                38,
+                36,
+                31,
+                255
+              ],
+              "after": [
+                38,
+                36,
+                32,
+                255
+              ]
+            },
+            "atlas": {
+              "boundMeshes": 1,
+              "textureResident": true,
+              "allocatedBytes": 15552,
+              "staticDirectTextureResident": true,
+              "composition": "static-diffuse-baked; indirect-baked; native specular and dynamic direct retained",
+              "lastError": null
+            }
+          },
+          {
+            "stage": "after-viewmodes",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "production-zero-static-energy",
+            "changedBytes": 2402,
+            "changedPixels": 819,
+            "maxDelta": 122,
+            "first": {
+              "x": 35,
+              "y": 13,
+              "before": [
+                38,
+                36,
+                32,
+                255
+              ],
+              "after": [
+                14,
+                13,
+                11,
+                255
+              ]
+            }
+          },
+          {
+            "stage": "production-baked-restored",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "cancelled-bake",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "visual-sky",
+            "changedBytes": 11338,
+            "changedPixels": 3949,
+            "maxDelta": 108,
+            "first": {
+              "x": 0,
+              "y": 0,
+              "before": [
+                252,
+                150,
+                117,
+                255
+              ],
+              "after": [
+                233,
+                152,
+                58,
+                255
+              ]
+            }
+          },
+          {
+            "stage": "restored-context",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "visual-adapted",
+            "changedBytes": 12288,
+            "changedPixels": 4096,
+            "maxDelta": 145,
+            "first": {
+              "x": 0,
+              "y": 0,
+              "before": [
+                252,
+                138,
+                112,
+                255
+              ],
+              "after": [
+                163,
+                2,
+                25,
+                255
+              ]
+            }
+          },
+          {
+            "stage": "before-shadow-reset",
+            "glError": 0,
+            "staleGpuOperations": 0
+          },
+          {
+            "stage": "shadow-reset-session",
+            "glError": 0,
+            "staleGpuOperations": 0
+          },
+          {
+            "stage": "shadow-release-scene-nodes",
+            "glError": 0,
+            "staleGpuOperations": 0
+          },
+          {
+            "stage": "shadow-sync-environment",
+            "glError": 0,
+            "staleGpuOperations": 0
+          },
+          {
+            "stage": "shadow-configure-pipeline",
+            "glError": 0,
+            "staleGpuOperations": 0
+          },
+          {
+            "stage": "shadow-prepare-session",
+            "glError": 0,
+            "staleGpuOperations": 0
+          },
+          {
+            "stage": "shadow-allocation",
+            "glError": 0,
+            "lifecycleErrors": [],
+            "shadows": {
+              "enabled": true,
+              "budget": {
+                "resolution": 512,
+                "maxLights": 2,
+                "maxFaces": 7,
+                "maxTexels": 2359296
+              },
+              "maxTextureSize": 8192,
+              "assigned": 1,
+              "faces": 6,
+              "reservedTexels": 2097152,
+              "denied": [],
+              "invalidations": 1,
+              "submitted": 1,
+              "planBuilds": 2,
+              "planningMs": 0.2000000011175871,
+              "fullMembershipQueries": 1,
+              "incrementalMembershipChecks": 0,
+              "entries": [
+                {
+                  "id": "qa-shadow-light",
+                  "resolution": 512,
+                  "faces": 6,
+                  "reservedTexels": 2097152,
+                  "token": 1,
+                  "needsUpdate": false,
+                  "affectedPrimitives": 0
+                }
+              ]
+            },
+            "adapter": {
+              "nativeLights": 1,
+              "shadowTargets": 1,
+              "releases": 0,
+              "skippedSubmissions": 0
+            }
+          },
+          {
+            "stage": "directional-receiver",
+            "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "direction": [
+              -0.32139380484326985,
+              -0.7660444431189779,
+              -0.5566703992264195
+            ],
+            "receiver": [
+              -0.6712797049418245,
+              2.220446049250313e-16,
+              -1.1626905550490843
+            ],
+            "camera": [
+              -3.6712797049418255,
+              5,
+              -6.3588429777557165
+            ],
+            "entries": [
+              {
+                "id": "qa-shadow-sun",
+                "resolution": 512,
+                "faces": 1,
+                "reservedTexels": 262144,
+                "token": 1,
+                "needsUpdate": false,
+                "affectedPrimitives": 0
+              }
+            ],
+            "submitted": 1,
+            "darkerChannels": 4439,
+            "maxDarkening": 197,
+            "glError": 0,
+            "adapter": {
+              "nativeLights": 1,
+              "shadowTargets": 1,
+              "releases": 0,
+              "skippedSubmissions": 0
+            }
+          },
+          {
+            "stage": "directional-intersection",
+            "changedBytes": 3112,
+            "changedPixels": 1044,
+            "maxDelta": 197,
+            "first": {
+              "x": 37,
+              "y": 12,
+              "before": [
+                186,
+                180,
+                167,
+                255
+              ],
+              "after": [
+                188,
+                182,
+                169,
+                255
+              ]
+            }
+          },
+          {
+            "stage": "directional-intersection-stable",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "directional-returned",
+            "changedBytes": 0,
+            "changedPixels": 0,
+            "maxDelta": 0,
+            "first": null
+          },
+          {
+            "stage": "cleanup:target",
+            "glError": 0
+          },
+          {
+            "stage": "cleanup:terrain",
+            "glError": 0
+          },
+          {
+            "stage": "cleanup:runtime",
+            "glError": 0
+          },
+          {
+            "stage": "cleanup:packageHost",
+            "glError": 0
+          },
+          {
+            "stage": "before-final-context-loss",
+            "glError": 0
+          }
+        ],
+        "staleGpuOperations": [],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "error": null,
+        "cleanupErrors": []
+      },
+      "status": "PASS",
+      "diagnostics": {
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "nt occlusion releases its depth target\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"disabling production ambient occlusion releases its depth target\",\"checks\":null,\"text\":\"ass\\\":true},{\\\"name\\\":\\\"packaged light identity and mobility\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"packaged runtime renderer activates direct Radiance\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime reopens the published atlas without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime reopens the indirect volume without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"reset releases module and keeps host\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play mounts its own Radiance session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Play consumes published Lightmaps and SH without rebuilding\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"stopping Play restores authoring and releases the Play session\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"runtime disposal releases its module\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native SkyMap changes actual pixels without registering Sky Light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"visual LDR sky keeps 128px faces independent of 64px optical budget\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"full resolution LDR background contributes actual pixels\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"spatial revision keeps configured background during draw\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native Sky Light and two reflection nodes register actual descriptors\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Build All publishes environment visibility, captures, atlas and ILC\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"Lightmass consumes native importance bounds\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"native environment has real resident HDR and valid captures\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"WebGL exposes real context loss testing\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"real WebGL loss pauses host drawing and releases optical adapters\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"loss preserves authored resources and built archives\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"real context restoration reuses Renderer and Radiance module\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"restored generation reconstructs built environment, atlas and probes\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"recovered draw preserves authored resources, archives and pixels\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production HDR uses Radiance auto exposure and borrowed buffers\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production HDR bloom owns only quarter resolution targets\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"disabling optical effects releases Radiance HDR targets\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager assigns one map\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager assigns requested point light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager respects point resolution\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager submits map\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager owns one shadow target\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production Shadow Manager GL clean\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production shadow changes actual receiver pixels without changing authored light\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"stable production shadow reuses submitted map\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"moving native caster invalidates and resubmits its map\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"disabling Shadow Manager releases native map with no equivalent provider\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"production ambient occlusion uses Radiance depth and PBR receivers\\\",\\\"pass\\\":true},{\\\"name\\\":\\\"disabling production ambient occlusion releases its depth target\\\",\\\"pass\\\":true}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"production directional descriptor overrides inherited raster settings\",\"check\":{\"name\":\"production directional descriptor overrides inherited raster settings\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"production directional map changes actual pixels within budget\",\"check\":{\"name\":\"production directional map changes actual pixels within budget\",\"pass\":true,\"detail\":{\"stage\":\"directional-receiver\",\"renderer\":\"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\"direction\":[-0.32139380484326985,-0.7660444431189779,-0.5566703992264195],\"receiver\":[-0.6712797049418245,2.220446049250313e-16,-1.1626905550490843],\"camera\":[-3.6712797049418255,5,-6.3588429777557165],\"entries\":[{\"id\":\"qa-shadow-sun\",\"resolution\":512,\"faces\":1,\"reservedTexels\":262144,\"token\":1,\"needsUpdate\":false,\"affectedPrimitives\":0}],\"submitted\":1,\"darkerChannels\":4439,\"maxDarkening\":197,\"glError\":0,\"adapter\":{\"nativeLights\":1,\"shadowTargets\":1,\"releases\":0,\"skippedSubmissions\":0}}}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"intersecting caster invalidates directional map and changes pixels\",\"check\":{\"name\":\"intersecting caster invalidates directional map and changes pixels\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"intersecting directional shadow is stable across identical frames\",\"check\":{\"name\":\"intersecting directional shadow is stable across identical frames\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"returning geometry from intersection restores directional image\",\"check\":{\"name\":\"returning geometry from intersection restores directional image\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"observed GPU deletions belong to current generation\",\"check\":{\"name\":\"observed GPU deletions belong to current generation\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"cleanup\"}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"cleanup\",\"check\":{\"name\":\"cleanup completes without GL errors\",\"pass\":true}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"cleanup\",\"check\":{\"name\":\"all GPU deletions including cleanup belong to current generation\",\"pass\":true}}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+        "stderr": "[20750:1203/004119.591409:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20750:1203/004119.591478:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20750:1203/004119.662099:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20750:1203/004119.662165:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[20750:1203/004119.685106:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20750:1203/004119.718896:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[20750:1203/004119.721628:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[20750:1203/004119.745656:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+      },
+      "stage": "validate",
+      "stages": [
+        {
+          "phase": "startup",
+          "atMs": 0
+        },
+        {
+          "phase": "prepare",
+          "atMs": 141
+        },
+        {
+          "phase": "execute",
+          "atMs": 2063
+        },
+        {
+          "phase": "validate",
+          "atMs": 24342
+        }
+      ],
+      "progress": {
+        "stage": "validate",
+        "waiting": "validating fixture result"
+      }
+    }
+  },
+  "elapsedMs": 25069,
+  "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m243\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44379\u001b[22m/\u001b[39m\n",
+  "error": null,
+  "cleanupError": null,
+  "server": {
+    "closed": true,
+    "code": 143,
+    "signal": null,
+    "spawnError": null
+  }
+}

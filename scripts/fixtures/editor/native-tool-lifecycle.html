@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 30/11/2026
+Descripcion del archivo: Verifica el ciclo de vida de los marcos nativos de herramientas mediante el shell Electron del editor. -->
+<html lang="es"><head><meta charset="utf-8"><title>Native tool lifecycle QA</title></head><body><div id="qa-root"></div><script type="module">
+import {createApp,h,ref,nextTick,onMounted,onBeforeUnmount} from 'vue'
+import '/apps/shared/ui/styles.css'
+import AppWindow from '/apps/editor/ui/components/AppWindow.vue'
+import FloatingEditorWindow from '/apps/editor/ui/components/FloatingEditorWindow.vue'
+import DockTree from '/apps/editor/ui/components/DockTree.vue'
+import {store,createProjectData} from '/apps/authoring/store.js'
+import {defaultDockLayout,findDockPanel,moveDockPanel} from '/apps/authoring/editor/docking.js'
+import {getNativeToolDocument} from '/apps/authoring/editor/native-tool-registry.js'
+import {notifyNativeDock,setDockSpawn} from '/apps/authoring/editor/native-dock.js'
+import {revealDockPanel} from '/apps/authoring/editor/view-dock-session.js'
+store.ui.mode='desktop';store.locked=false;store.project=createProjectData('Native Window QA','empty');store.prefs.dockLayout=defaultDockLayout();store.prefs.bottomOpen=true
+store.project.shaders=[{id:'qa-shader',name:'qa.glsl',graph:{}}];store.shaderEditId='qa-shader'
+const active=ref(''), counters={mounts:0,unmounts:0,closes:0};let decision=null,guardCalls=0
+const kinds={eventEditor:'events',shaderEditor:'shaderEditor',shaderGraph:'shaderGraph'}
+const Payload={setup(){const value=ref('original');onMounted(()=>counters.mounts++);onBeforeUnmount(()=>counters.unmounts++);return()=>h('input',{id:'qa-content',value:value.value,onInput:e=>value.value=e.target.value})}}
+const guard=()=>{guardCalls++;return new Promise(resolve=>decision=resolve)}
+const close=()=>{counters.closes++;active.value='';store.ui.shaderWorkspace=false}
+const app=createApp({setup(){return()=>h('main',[h('div',{style:'position:fixed;inset:60px 20px 20px;display:flex;flex-direction:column'},['center','bottom'].map(zone=>h('section',{key:zone,style:'flex:1;min-height:0'},store.prefs.dockLayout.zones[zone]?[h(DockTree,{node:store.prefs.dockLayout.zones[zone],zone})]:[]))),active.value?h(kinds[active.value]?FloatingEditorWindow:AppWindow,{key:active.value,dockPanelId:active.value,label:active.value,title:active.value,nativeTool:kinds[active.value]||true,nativeOnDemand:true,initialWidth:620,initialHeight:420,width:620,height:420,beforeNativeClose:active.value==='eventEditor'?guard:()=>true,onClose:close},{default:()=>h(Payload)}):null])}})
+app.mount('#qa-root');await nextTick()
+window.__toolQA={
+ open(id){if(active.value===id){revealDockPanel(store,id);return}if(active.value)throw Error('Herramienta aún abierta');active.value=id;store.ui.shaderWorkspace=id==='shaderGraph'},
+ attach(){const id=active.value;store.prefs.dockLayout=moveDockPanel(store.prefs.dockLayout,id,'bottom');notifyNativeDock(id,'attach')},
+ detach(x,y){setDockSpawn(active.value,{x,y});notifyNativeDock(active.value,'detach')},
+ decide(value){const resolve=decision;decision=null;resolve?.(value)},
+ state(){const id=active.value,doc=id?getNativeToolDocument(id):null,content=(doc||document).querySelector('#qa-content');return {active:id,where:id?findDockPanel(store.prefs.dockLayout,id):null,native:!!doc,payload:content?.value??null,owner:!!content&&content.ownerDocument===(doc||document),dockOwner:content?.closest('.lf-dock-target')?.id??null,controls:doc?.querySelectorAll('.aw-btn,.floating-editor-action').length??null,pending:!!decision,guardCalls,...counters}},
+}
+</script></body></html>

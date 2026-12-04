@@ -1,0 +1,367 @@
+{
+  "ok": true,
+  "data": {
+    "pass": true,
+    "gl": "CodeMirror y Vue en Electron, sin QA visual ni GPU",
+    "checks": [
+      {
+        "name": "S06-01 Script Editor real montado",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-02 CodeMirror único",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-03 primer script anotado cargado",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-04 CodeMirror propone @property vida",
+        "pass": true,
+        "detail": "[\"vida\",\"nombre\"]"
+      },
+      {
+        "name": "S06-05 CodeMirror propone @property nombre",
+        "pass": true,
+        "detail": "[\"vida\",\"nombre\"]"
+      },
+      {
+        "name": "S06-06 no aparecen propiedades inventadas",
+        "pass": true,
+        "detail": "[\"vida\",\"nombre\"]"
+      },
+      {
+        "name": "S06-07 hover recoge tipo JSDoc",
+        "pass": true,
+        "detail": "{\"from\":128,\"to\":135,\"word\":\"jugador\",\"title\":\"jugador: { vida: number; nombre: string }\",\"doc\":\"\"}"
+      },
+      {
+        "name": "S06-08 conserva opciones API de Century",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-09 no filtra anotaciones a otro documento",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-10 cambia a recurso Nodo real",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-11 CodeMirror no se recrea al navegar",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-12 parámetro de game-api.d.ts genera propiedades",
+        "pass": true,
+        "detail": "[\"is_valid\",\"call\",\"connect\",\"disconnect\",\"parent\",\"children\",\"get_node\",\"id\",\"name\",\"object3D\",\"active\",\"visible\",\"mobility\",\"effectiveMobility\",\"position\",\"move\",\"tag\",\"add_to_group\",\"remove_from_group\",\"is_in_group\",\"get_groups\",\"layers\",\"inLayer\",\"surface\",\"dontDestroyOnLoad\",\"keepOnLoad\",\"held\",\"heldSlot\",\"light\",\"type\",\"rotation\",\"scale\",\"worldPosition\",\"worldForward\",\"distanceTo\",\"playAnimation\",\"stopAnimation\",\"pauseAnimation\",\"resumeAnimation\",\"isAnimating\",\"animations\"]"
+      },
+      {
+        "name": "S06-13 firma de @returns disponible",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-14 No hay registros de script paralelos",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-15 alojamiento flotante conservado",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "S06-16 ningún canvas 3D añadido",
+        "pass": true,
+        "detail": "canvas ajenos=0"
+      }
+    ]
+  },
+  "status": "PASS",
+  "diagnostics": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "LF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"load\",\"waiting\":\"fixture navigation\"}\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"waiting\":\"fixture-result\"}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+    "stderr": "[23462:1202/041552.471379:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23462:1202/041552.471552:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23462:1202/041552.471568:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23462:1202/041552.471580:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23462:1202/041552.573506:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23462:1202/041552.756494:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[23462:1202/041552.758223:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23462:1202/041552.791016:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \nFailed to create /home/oai/.cache for shader cache (Permission denied)---disabling.\nFailed to create /home/oai/.cache for shader cache (Permission denied)---disabling.\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+  },
+  "stage": "complete",
+  "stages": [
+    {
+      "phase": "startup",
+      "atMs": 0
+    },
+    {
+      "phase": "prepare",
+      "atMs": 515
+    },
+    {
+      "phase": "execute",
+      "atMs": 6749
+    },
+    {
+      "phase": "validate",
+      "atMs": 6777
+    }
+  ],
+  "progress": {
+    "stage": "validate",
+    "waiting": "validating fixture result"
+  },
+  "fixture": "scripts/fixtures/editor/script-intellisense-jsdoc-s06-g001-integral.html",
+  "budgets": {
+    "server": null,
+    "startup": null,
+    "prepare": null,
+    "execute": null,
+    "validate": null,
+    "cleanup": 10000
+  },
+  "sourceDifferences": [],
+  "readiness": {
+    "url": "http://127.0.0.1:44158/__century_qa_ready",
+    "attempts": 7,
+    "elapsedMs": 1139,
+    "last": {
+      "status": 200,
+      "statusText": "OK",
+      "identity": "2326460b-2901-4aee-8d3c-ccb8c6958754"
+    },
+    "history": [
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-script-intellisense-jsdoc-s06-g001-integral-electron.mjs:5:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44158",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44158\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-script-intellisense-jsdoc-s06-g001-integral-electron.mjs:5:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44158",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44158\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-script-intellisense-jsdoc-s06-g001-integral-electron.mjs:5:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44158",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44158\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-script-intellisense-jsdoc-s06-g001-integral-electron.mjs:5:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44158",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44158\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-script-intellisense-jsdoc-s06-g001-integral-electron.mjs:5:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44158",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44158\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-script-intellisense-jsdoc-s06-g001-integral-electron.mjs:5:18)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44158",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44158\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "status": 200,
+        "statusText": "OK",
+        "identity": "2326460b-2901-4aee-8d3c-ccb8c6958754"
+      }
+    ],
+    "process": {
+      "closed": false,
+      "code": null,
+      "signal": null,
+      "spawnError": null
+    }
+  },
+  "phases": {
+    "run": {
+      "ok": true,
+      "data": {
+        "pass": true,
+        "gl": "CodeMirror y Vue en Electron, sin QA visual ni GPU",
+        "checks": [
+          {
+            "name": "S06-01 Script Editor real montado",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-02 CodeMirror único",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-03 primer script anotado cargado",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-04 CodeMirror propone @property vida",
+            "pass": true,
+            "detail": "[\"vida\",\"nombre\"]"
+          },
+          {
+            "name": "S06-05 CodeMirror propone @property nombre",
+            "pass": true,
+            "detail": "[\"vida\",\"nombre\"]"
+          },
+          {
+            "name": "S06-06 no aparecen propiedades inventadas",
+            "pass": true,
+            "detail": "[\"vida\",\"nombre\"]"
+          },
+          {
+            "name": "S06-07 hover recoge tipo JSDoc",
+            "pass": true,
+            "detail": "{\"from\":128,\"to\":135,\"word\":\"jugador\",\"title\":\"jugador: { vida: number; nombre: string }\",\"doc\":\"\"}"
+          },
+          {
+            "name": "S06-08 conserva opciones API de Century",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-09 no filtra anotaciones a otro documento",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-10 cambia a recurso Nodo real",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-11 CodeMirror no se recrea al navegar",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-12 parámetro de game-api.d.ts genera propiedades",
+            "pass": true,
+            "detail": "[\"is_valid\",\"call\",\"connect\",\"disconnect\",\"parent\",\"children\",\"get_node\",\"id\",\"name\",\"object3D\",\"active\",\"visible\",\"mobility\",\"effectiveMobility\",\"position\",\"move\",\"tag\",\"add_to_group\",\"remove_from_group\",\"is_in_group\",\"get_groups\",\"layers\",\"inLayer\",\"surface\",\"dontDestroyOnLoad\",\"keepOnLoad\",\"held\",\"heldSlot\",\"light\",\"type\",\"rotation\",\"scale\",\"worldPosition\",\"worldForward\",\"distanceTo\",\"playAnimation\",\"stopAnimation\",\"pauseAnimation\",\"resumeAnimation\",\"isAnimating\",\"animations\"]"
+          },
+          {
+            "name": "S06-13 firma de @returns disponible",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-14 No hay registros de script paralelos",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-15 alojamiento flotante conservado",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "S06-16 ningún canvas 3D añadido",
+            "pass": true,
+            "detail": "canvas ajenos=0"
+          }
+        ]
+      },
+      "status": "PASS",
+      "diagnostics": {
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "LF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"load\",\"waiting\":\"fixture navigation\"}\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"waiting\":\"fixture-result\"}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+        "stderr": "[23462:1202/041552.471379:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23462:1202/041552.471552:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23462:1202/041552.471568:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23462:1202/041552.471580:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23462:1202/041552.573506:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23462:1202/041552.756494:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[23462:1202/041552.758223:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23462:1202/041552.791016:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \nFailed to create /home/oai/.cache for shader cache (Permission denied)---disabling.\nFailed to create /home/oai/.cache for shader cache (Permission denied)---disabling.\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+      },
+      "stage": "validate",
+      "stages": [
+        {
+          "phase": "startup",
+          "atMs": 0
+        },
+        {
+          "phase": "prepare",
+          "atMs": 515
+        },
+        {
+          "phase": "execute",
+          "atMs": 6749
+        },
+        {
+          "phase": "validate",
+          "atMs": 6777
+        }
+      ],
+      "progress": {
+        "stage": "validate",
+        "waiting": "validating fixture result"
+      }
+    }
+  },
+  "elapsedMs": 8104,
+  "vite": "\u001b[2m4:15:51 AM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m Re-optimizing dependencies because vite config has changed\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m585\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44158\u001b[22m/\u001b[39m\n",
+  "error": null,
+  "cleanupError": null,
+  "server": {
+    "closed": true,
+    "code": 143,
+    "signal": null,
+    "spawnError": null
+  }
+}

@@ -1,0 +1,115 @@
+
+> @century/radiance@0.0.7-s06-corr.6 bench:gameplay-incremental
+> npm run build && node benchmarks/gameplay-incremental.mjs
+
+
+> @century/radiance@0.0.7-s06-corr.6 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> @century/radiance@0.0.7-s06-corr.6 clean
+> node tools/Clean.mjs
+
+{
+  "scope": "CPU selection, real SceneRegistry journal and ShadowManager; excludes rasterization, materials and GPU",
+  "node": "v22.16.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "results": [
+    {
+      "receivers": 8,
+      "movers": 1,
+      "frames": 120,
+      "fullMs": 4.069892999999993,
+      "incrementalMs": 1.0015680000000344,
+      "fullQueries": 960,
+      "localQueries": 120,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 120,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 8,
+      "movers": 4,
+      "frames": 120,
+      "fullMs": 1.681385999999975,
+      "incrementalMs": 0.9753779999999779,
+      "fullQueries": 960,
+      "localQueries": 480,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 480,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 128,
+      "movers": 1,
+      "frames": 120,
+      "fullMs": 5.659058999999907,
+      "incrementalMs": 0.19219099999989453,
+      "fullQueries": 15360,
+      "localQueries": 120,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 120,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 128,
+      "movers": 4,
+      "frames": 120,
+      "fullMs": 5.3249460000000965,
+      "incrementalMs": 0.5076850000000803,
+      "fullQueries": 15360,
+      "localQueries": 480,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 480,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 1024,
+      "movers": 1,
+      "frames": 120,
+      "fullMs": 45.269103000000044,
+      "incrementalMs": 0.309874999999991,
+      "fullQueries": 122880,
+      "localQueries": 120,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 120,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 1024,
+      "movers": 4,
+      "frames": 120,
+      "fullMs": 34.649920000000066,
+      "incrementalMs": 0.45791600000003996,
+      "fullQueries": 122880,
+      "localQueries": 480,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 480,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 4096,
+      "movers": 1,
+      "frames": 120,
+      "fullMs": 149.785126,
+      "incrementalMs": 0.45721100000014303,
+      "fullQueries": 491520,
+      "localQueries": 120,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 120,
+      "shadowSubmissions": 120
+    },
+    {
+      "receivers": 4096,
+      "movers": 4,
+      "frames": 120,
+      "fullMs": 155.30047999999988,
+      "incrementalMs": 1.0262100000002192,
+      "fullQueries": 491520,
+      "localQueries": 480,
+      "shadowFullMembershipQueries": 0,
+      "shadowIncrementalMembershipChecks": 480,
+      "shadowSubmissions": 120
+    }
+  ]
+}

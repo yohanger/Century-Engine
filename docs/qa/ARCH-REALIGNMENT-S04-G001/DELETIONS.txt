@@ -1,0 +1,8 @@
+src/engine/runtime/render/diagnostic-hud-model.js
+src/engine/runtime/render/gpu-cluster-data.js
+src/engine/runtime/render/gpu-cluster-draw.js
+src/engine/runtime/render/infinite-grid.js
+src/engine/runtime/render/view-diagnostics-contract.js
+src/engine/runtime/render/view-diagnostics.js
+src/engine/runtime/render/viewport-nav.js
+src/engine/runtime/render/viewport.js

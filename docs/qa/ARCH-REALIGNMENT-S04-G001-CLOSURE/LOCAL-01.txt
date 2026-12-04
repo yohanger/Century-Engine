@@ -1,0 +1,334 @@
+
+C:\DEV\CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE>npm ci
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated @npmcli/move-file@2.0.1: This functionality has been moved to @npmcli/fs
+npm warn deprecated npmlog@6.0.2: This package is no longer supported.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated are-we-there-yet@3.0.1: This package is no longer supported.
+npm warn deprecated gauge@4.0.4: This package is no longer supported.
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 505 packages, and audited 508 packages in 1m
+
+93 packages are looking for funding
+  run `npm fund` for details
+
+21 vulnerabilities (7 moderate, 13 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @vscode/vsce-sign@2.1.0 (postinstall: node ./src/postinstall.js)
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+C:\DEV\CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE>npm run test:suite -- architecture-realignment-viewport-world
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs architecture-realignment-viewport-world
+
+✔ Clústeres conservan el contrato de servicios y restauran índices compartidos incluso con instancias invisibles (4.1922ms)
+✔ El coordinador concede una sola autoridad de modificación y conserva el orden de actualización (10.4524ms)
+✔ LOD libera niveles derivados al podar instancias y restaura la geometría original (4.3117ms)
+✔ La propiedad explícita de scripting sobre un recurso de nodo sobrevive al desmontaje (1.2321ms)
+✔ La liberación fallida de un proveedor no impide desmontar el otro (6.6608ms)
+✔ Los módulos especializados no instancian el otro ni se instancian desde Renderer (11.602ms)
+✔ Un error de liberación no cancela el montaje de la escena restaurada (4.9936ms)
+✔ Los recursos de modelos y cachés se liberan una vez por identidad (5.9698ms)
+✔ Texturas auxiliares independientes y perezosas por contexto (1.3814ms)
+✔ Un error de dispose no impide liberar los demás recursos (1.286ms)
+✔ Play no adquiere autoridad mientras existen operaciones editoriales iniciadas (18.536ms)
+✔ Road y Sprite no publican una carga después de cerrar su contexto (4.9017ms)
+✔ Una carga del editor suspendido queda en su propia caché sin actualizar Play (3.3939ms)
+✔ Fallo de preparación no expone autoría ni desmonta el mundo editorial (4.9619ms)
+✔ Los contextos gráficos restauran identidad y comparten únicamente el pipeline (5.8187ms)
+✔ Recursos compartidos entre nodos se liberan al retirar la última referencia (0.8951ms)
+✔ La frontera lógica excluye hijos independientes, no gráficos de prefab (0.9488ms)
+✔ Cambiar un material retira el anterior sin afectar el nuevo (0.5913ms)
+✔ Estados mutables y destructores pertenecen a cada contexto (0.3959ms)
+✔ Viewport no vuelve a publicar alias de los servicios de Renderer (8.4032ms)
+✔ Un recurso temporal separado en el mismo turno conserva propietario y se libera (3.1832ms)
+✔ Recursos externos al árbol requieren registro y no se pueden liberar mientras están montados (0.8659ms)
+✔ Un recurso mutable de autoría no se adopta ni se libera desde Play (0.5535ms)
+✔ Uniforms anidados de un shader quedan registrados (0.5238ms)
+✔ Renderer recibe datos de vista y servicios, no una instancia Viewport (5.3231ms)
+✔ Copia mutable y referencias originales separadas (4.7567ms)
+✔ Las escenas temporales preservan datos sin modificar el origen de lectura (0.8459ms)
+✔ Una lectura pendiente no puede publicar después de cerrar (1.1626ms)
+✔ Escrituras y apertura de otro contexto rechazadas mientras se ejecuta (0.6847ms)
+✔ Un proyecto con valores no finitos se rechaza antes de adquirir el contexto (0.9951ms)
+✔ Show Flags desactivan contribuciones individuales sin mutar configuración del juego (4.2707ms)
+✔ Play/Runtime consumen el mismo render sin preset editorial ni flags (1.3901ms)
+✔ Show Flags persisten en workspace y no se introducen en project.render (1.0565ms)
+✔ Renderer posee el contexto y compositor; Viewport solicita dibujo (9.8341ms)
+✔ El contrato de host distingue transición temporal y autoría (17.9253ms)
+✔ No hay ruta WebGPU activa en las entradas auditadas (6.0423ms)
+✔ Fallo al montar Play devuelve identidad y datos de autoría y libera la frontera (6.0089ms)
+✔ G004-01: snapshot previo conserva vista ortográfica y ambas cámaras (4.2029ms)
+✔ G004-02: al restaurar se recuperan proyección, objetivo, zoom y suscriptores (0.691ms)
+✔ G004-03: la restauración de perspectiva mantiene el quaternion (0.3416ms)
+✔ G004-04: begin conserva cámara ortográfica y stop restaura ambas cámaras (1.9396ms)
+✔ G004-05: restaurar autoría tras visitar una escena de ejecución (0.4146ms)
+✔ G004-06: orbital seleccionada no se prepara cuando está desactivada o en Play (0.3438ms)
+✖ G004-07: preparar órbita utiliza centro seleccionado y evita actualizaciones redundantes (0.9956ms)
+✔ G004-08: cambio de selección no dispara encuadre instantáneo (0.6105ms)
+✔ G004-09: Enfocar conserva orientación y reúne selección múltiple (0.3119ms)
+✔ G004-10: atajos numéricos y navegación fly siguen presentes (2.7996ms)
+✔ G004-11: las acciones tienen permisos diferenciados por tipo de nodo (0.5682ms)
+✔ G004-12: Spawn usa altura de ojos y orientación horizontal antes de convertir a local (0.2846ms)
+✔ G004-13: pilotaje utiliza un listener reutilizado y una sola entrada de historial (0.2668ms)
+✔ G004-14: pilotaje cesa al cambiar selección, escena, entrar a Play o disponer del editor (3.8816ms)
+✖ G004-15: barra del viewport y menú Ver exponen las mismas acciones; Shift+F5 no muta Spawn (5.106ms)
+✔ G004-16: Player exportado no depende de la selección del Editor (5.0063ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 51
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 469.822
+
+✖ failing tests:
+
+test at scripts\test-editor-ux-s01-g004.mjs:79:1
+✖ G004-07: preparar órbita utiliza centro seleccionado y evita actualizaciones redundantes (0.9956ms)
+  ReferenceError [Error]: finiteVector is not defined
+      at Object._prepareSelectionOrbit (eval at <anonymous> (file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/test-editor-ux-s01-g004.mjs:40:13), <anonymous>:11:5)
+      at TestContext.<anonymous> (file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/test-editor-ux-s01-g004.mjs:81:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at scripts\test-editor-ux-s01-g004.mjs:118:1
+✖ G004-15: barra del viewport y menú Ver exponen las mismas acciones; Shift+F5 no muta Spawn (5.106ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Orbitar alrededor de la selección/. Input:
+
+  '<script setup>\n' +
+    '// Aspecto y escala se comparten entre la vista previa y la partida.\n' +
+    "import { computed, watch } from 'vue'\n" +
+    "import { store } from '../core/store.js'\n" +
+    "import { command, run } from '../core/commands.js'\n" +
+    "import { SHOW_FLAGS } from '../engine/runtime/viewport/view-settings.js'\n" +
+    "import { RENDERERS } from '../engine/runtime/render/config.js'\n" +
+    "import { VIEW_MODES } from '../engine/runtime/viewport/view-diagnostics-contract.js'\n" +
+    "import { GIZMO_CATEGORIES } from '../core/editor/gizmo-visibility.js'\n" +
+    "import { getAudio } from '../engine/runtime/audio/engine.js'\n" +
+    "import Icon from './Icon.vue'\n" +
+    '\n' +
+    "const ASPECTS = [['free', 'Libre'], ['16:9', '16:9'], ['16:10', '16:10'], ['21:9', '21:9'], ['4:3', '4:3'], ['3:2', '3:2'], ['1:1', '1:1'], ['9:16', '9:16 (vertical)']]\n" +
+    "const tab = computed(() => store.ui.mode === 'desktop' ? store.ui.viewTab : (store.play.on ? 'game' : store.gameView.on ? 'game' : 'scene'))\n" +
+    'const p = store.prefs\n' +
+    '\n' +
+    "const toggles = [['view.grid', 'Rejilla'], ['view.wire', 'Malla'], ['view.lights', 'Luces del proyecto'], ['view.terrain', 'Terreno']]\n" +
+    "const views = [['view.persp', 'Perspectiva'], ['view.top', 'Superior'], ['view.front', 'Frontal'], ['view.right', 'Lateral']]\n" +
+    '\n' +
+    'watch(() => p.gameMute, (m) => getAudio().setMuted(m))\n' +
+    'const modeStatus = computed(() => {\n' +
+    "  const mode = store.view.mode || 'lit'\n" +
+    "  if (mode === 'lit') return ''\n" +
+    "  return store.editor?.vp?.viewDiagnostics?.capability(mode)?.reason || ''\n" +
+    '})\n' +
+    'function selectViewMode(e) {\n' +
+    '  store.view.wireframe = false // el interruptor legacy no bloquea la selección de LOD real\n' +
+    '  store.view.mode = e.target.value\n' +
+    '}\n' +
+    "const scaleLabel = computed(() => (+p.gameScale).toFixed(2).replace(/\\.?0+$/, '') + '×')\n" +
+    '\n' +
+    '// Reutiliza el menú contextual único de Century: no hay segundo popover ni estado paralelo.\n' +
+    'function gizmoItems() {\n' +
+    '  return [\n' +
+    "    { heading: 'Gizmos de escena' },\n" +
+    "    { label: 'Mostrar gizmos', icon: 'eye', checked: p.showGizmos !== false,\n" +
+    '      keep: true, run: () => { p.showGizmos = p.showGizmos === false } },\n' +
+    '    { sep: true },\n' +
+    "    { heading: 'Visibilidad por tipo' },\n" +
+    '    ...GIZMO_CATEGORIES.map(({ id, label, icon }) => ({\n' +
+    '      label, icon, checked: p.gizmoCategories?.[id] !== false, keep: true,\n' +
+    '      run: () => { (p.gizmoCategories ??= {})[id] = p.gizmoCategories[id] === false },\n' +
+    '    })),\n' +
+    '  ]\n' +
+    '}\n' +
+    'function showItems() {\n' +
+    '  return [\n' +
+    "    { label: 'Postprocesamiento', checked: store.view.fx !== false, keep: true, run: () => { store.view.fx = store.view.fx === false } },\n" +
+    '    { sep: true },\n' +
+    '    ...SHOW_FLAGS.map(([key, label]) => ({ label, checked: store.view[key] !== false, keep: true, run: () => { store.view[key] = store.view[key] === false } })),\n' +
+    "    { sep: true }, { heading: 'Método de visualización' },\n" +
+    "    { label: 'Usar configuración del juego', checked: !store.view.renderMethod, run: () => { store.view.renderMethod = '' } },\n" +
+    '    ...RENDERERS.map(({ id, name }) => ({ label: name, checked: store.view.renderMethod === id, run: () => { store.view.renderMethod = id } })),\n' +
+    '  ]\n' +
+    '}\n' +
+    'function openShow(e) {\n' +
+    '  if (store.menu?.showFlags) { store.menu = null; return }\n' +
+    '  const rect = e.currentTarget.getBoundingClientRect()\n' +
+    '  store.addModal = null\n' +
+    '  store.menu = { showFlags: true, x: rect.left, y: rect.bottom + 2, items: showItems(), rebuild: showItems, returnFocus: e.currentTarget }\n' +
+    '}\n' +
+    'function openGizmos(e) {\n' +
+    '  if (store.menu?.gizmos) { store.menu = null; return }\n' +
+    '  const rect = e.currentTarget.getBoundingClientRect()\n' +
+    '  store.addModal = null\n' +
+    '  store.menu = { gizmos: true, x: rect.left, y: rect.bottom + 2,\n' +
+    '    items: gizmoItems(), rebuild: gizmoItems, returnFocus: e.currentTarget }\n' +
+    '}\n' +
+    '</script>\n' +
+    '\n' +
+    '<template>\n' +
+    `  <div class="vb" role="toolbar" :aria-label="tab === 'scene' ? 'Herramientas de la vista de edición' : 'Herramientas de la vista de juego'">\n` +
+    '\n' +
+    `    <template v-if="tab === 'scene'">\n` +
+    '      <div class="grp">\n' +
+    '        <button v-for="[id, t] in toggles" :key="id" class="ib" :class="{ on: command(id).checked() }" :data-tooltip="t" :aria-label="t" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>\n' +
+    '      </div>\n' +
+    '      <div class="grp">\n' +
+    '        <button v-for="[id, t] in views" :key="id" class="ib" :data-tooltip="`Vista ${t.toLowerCase()}`" :aria-label="`Vista ${t.toLowerCase()}`" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>\n' +
+    `        <button class="ib" data-tooltip="Encuadrar todo (F)" aria-label="Encuadrar todo" @click="run('view.frame')"><Icon name="frame" :size="14" /></button>\n` +
+    '      </div>\n' +
+    `      <label class="sel mode-sel" :data-tooltip="VIEW_MODES.find(m => m.id === (store.view.mode || 'lit'))?.label">\n` +
+    '        <span class="lb">Vista</span>\n' +
+    `        <select :value="store.view.mode || 'lit'" @change="selectViewMode" aria-label="Modo de visualización del renderer">\n` +
+    '          <option v-for="mode in VIEW_MODES" :key="mode.id" :value="mode.id">{{ mode.label }}</option>\n' +
+    '        </select>\n' +
+    '      </label>\n' +
+    '      <span v-if="modeStatus" class="mode-unavailable" :title="modeStatus">No disponible</span>\n' +
+    '      <button class="ib" :class="{ on: store.view.perf }" data-tooltip="GPU Profiler · F3 (mediciones reales por pasada)" aria-label="GPU Profiler" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="14" /></button>\n' +
+    '      <span class="grow"></span>\n' +
+    '      <div class="grp" aria-label="Opciones de visualización">\n' +
+    '        <button class="gizmo-trigger" :class="{ on: store.menu?.showFlags }" aria-label="Mostrar" aria-haspopup="menu" :aria-expanded="!!store.menu?.showFlags" @click="openShow"><Icon name="eye" :size="14" /><span>Mostrar</span><Icon name="chevd" :size="12" /></button>\n' +
+    '      </div>\n' +
+    '      <div class="grp" aria-label="Opciones de gizmos">\n' +
+    '        <button class="gizmo-trigger" :class="{ on: store.menu?.gizmos, muted: p.showGizmos === false }"\n' +
+    '          aria-label="Configurar gizmos" aria-haspopup="menu" :aria-expanded="!!store.menu?.gizmos"\n' +
+    '          data-tooltip="Mostrar y configurar gizmos de escena" @click="openGizmos">\n' +
+    '          <Icon name="eye" :size="14" /><span>Gizmos</span><Icon name="chevd" :size="12" />\n' +
+    '        </button>\n' +
+    '      </div>\n' +
+    '      <div class="grp" aria-label="Dispositivo de navegación">\n' +
+    `        <button class="ib" :class="{ on: p.navigation === 'trackpad' }"\n` +
+    '          :aria-label="`Navegación: ${p.navigation === \'trackpad\' ? \'trackpad\' : \'ratón\'}. Cambiar a ${p.navigation === \'trackpad\' ? \'ratón\' : \'trackpad\'}`"\n' +
+    `          :aria-pressed="p.navigation === 'trackpad'"\n` +
+    '          :data-tooltip="`Navegación: ${p.navigation === \'trackpad\' ? \'trackpad\' : \'ratón\'}. Pulsar para alternar`"\n' +
+    `          @click="run(p.navigation === 'trackpad' ? 'nav.mouse' : 'nav.trackpad')">\n` +
+    `          <Icon :name="p.navigation === 'trackpad' ? 'trackpad' : 'mouse'" :size="14" />\n` +
+    '        </button>\n' +
+    '      </div>\n' +
+    '    </template>\n' +
+    '\n' +
+    '    <template v-else>\n' +
+    '      <label class="sel" data-tooltip="Relación de aspecto de la pantalla del juego">\n' +
+    '        <span class="lb">Aspecto</span>\n' +
+    '        <select v-model="p.gameAspect" aria-label="Relación de aspecto">\n' +
+    '          <option v-for="[v, l] in ASPECTS" :key="v" :value="v">{{ l }}</option>\n' +
+    '        </select>\n' +
+    '      </label>\n' +
+    '      <label class="sel scale" data-tooltip="Escala de la pantalla del juego dentro de la vista">\n' +
+    '        <span class="lb">Escala</span>\n' +
+    '        <input v-model.number="p.gameScale" type="range" min="0.25" max="1" step="0.05" aria-label="Escala" />\n' +
+    '        <span class="val">{{ scaleLabel }}</span>\n' +
+    '      </label>\n' +
+    '      <button v-if="store.play.on" class="tg" :class="{ on: p.gameMaximize }" :aria-pressed="p.gameMaximize" data-tooltip="Oculta los paneles mientras juegas" @click="p.gameMaximize = !p.gameMaximize">Maximizar al jugar</button>\n' +
+    `      <button v-if="store.play.on" class="tg" :class="{ on: p.gameMute }" :aria-pressed="p.gameMute" data-tooltip="Silencia el audio del editor mientras juegas (no cambia el mezclador del proyecto)" @click="p.gameMute = !p.gameMute"><Icon :name="p.gameMute ? 'mute' : 'volume'" :size="13" />Silenciar</button>\n` +
+    '      <button class="tg" :class="{ on: store.view.perf }" :aria-pressed="store.view.perf" data-tooltip="Estadísticas de rendimiento" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="13" />Stats</button>\n' +
+    '      <span class="grow"></span>\n' +
+    '      <span v-if="store.play.on && store.play.paused" class="chip warn">En pausa</span>\n' +
+    '      <span v-if="store.play.on && !store.play.player" class="chip" data-tooltip="La escena no tiene un CharacterBody3D controlado">Sin jugador</span>\n' +
+    '    </template>\n' +
+    '  </div>\n' +
+    '</template>\n' +
+    '\n' +
+    '<style scoped>\n' +
+    '.vb { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; background: var(--g-850); border-bottom: 1px solid var(--hair); flex: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }\n' +
+    '.vb::-webkit-scrollbar { display: none; }\n' +
+    '.grp { display: flex; gap: 1px; padding: 1px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; flex: none; }\n' +
+    '.ib { width: 24px; height: 20px; padding: 0; border-color: transparent; background: transparent; color: var(--text-3); }\n' +
+    '.ib:hover { color: var(--text); background: var(--g-700); }\n' +
+    '.ib.on { color: var(--blue-hi); background: var(--blue-wash); }\n' +
+    '.gizmo-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 20px; padding: 0 6px; border: 0; background: transparent; color: var(--text-2); white-space: nowrap; font-size: 11px; }\n' +
+    '.gizmo-trigger:hover, .gizmo-trigger.on { background: var(--g-700); color: var(--text); }\n' +
+    '.gizmo-trigger.muted { color: var(--text-3); }\n' +
+    '.gizmo-trigger:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: -2px; }\n' +
+    '.grow { flex: 1; }\n' +
+    '.sel { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; color: var(--text-2); flex: none; }\n' +
+    '.sel.on { color: var(--amber); }\n' +
+    '.mode-sel select { max-width: 190px; }\n' +
+    '.mode-unavailable { font-size: 10px; color: var(--warn); white-space: nowrap; }\n' +
+    '.sel select { background: transparent; border: 0; height: 20px; padding: 0 '... 504 more characters
+
+      at TestContext.<anonymous> (file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/test-editor-ux-s01-g004.mjs:120:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<script setup>\n// Aspecto y escala se comparten entre la vista previa y la partida.\nimport { computed, watch } from \'vue\'\nimport { store } from \'../core/store.js\'\nimport { command, run } from \'../core/commands.js\'\nimport { SHOW_FLAGS } from \'../engine/runtime/viewport/view-settings.js\'\nimport { RENDERERS } from \'../engine/runtime/render/config.js\'\nimport { VIEW_MODES } from \'../engine/runtime/viewport/view-diagnostics-contract.js\'\nimport { GIZMO_CATEGORIES } from \'../core/editor/gizmo-visibility.js\'\nimport { getAudio } from \'../engine/runtime/audio/engine.js\'\nimport Icon from \'./Icon.vue\'\n\nconst ASPECTS = [[\'free\', \'Libre\'], [\'16:9\', \'16:9\'], [\'16:10\', \'16:10\'], [\'21:9\', \'21:9\'], [\'4:3\', \'4:3\'], [\'3:2\', \'3:2\'], [\'1:1\', \'1:1\'], [\'9:16\', \'9:16 (vertical)\']]\nconst tab = computed(() => store.ui.mode === \'desktop\' ? store.ui.viewTab : (store.play.on ? \'game\' : store.gameView.on ? \'game\' : \'scene\'))\nconst p = store.prefs\n\nconst toggles = [[\'view.grid\', \'Rejilla\'], [\'view.wire\', \'Malla\'], [\'view.lights\', \'Luces del proyecto\'], [\'view.terrain\', \'Terreno\']]\nconst views = [[\'view.persp\', \'Perspectiva\'], [\'view.top\', \'Superior\'], [\'view.front\', \'Frontal\'], [\'view.right\', \'Lateral\']]\n\nwatch(() => p.gameMute, (m) => getAudio().setMuted(m))\nconst modeStatus = computed(() => {\n  const mode = store.view.mode || \'lit\'\n  if (mode === \'lit\') return \'\'\n  return store.editor?.vp?.viewDiagnostics?.capability(mode)?.reason || \'\'\n})\nfunction selectViewMode(e) {\n  store.view.wireframe = false // el interruptor legacy no bloquea la selección de LOD real\n  store.view.mode = e.target.value\n}\nconst scaleLabel = computed(() => (+p.gameScale).toFixed(2).replace(/\\.?0+$/, \'\') + \'×\')\n\n// Reutiliza el menú contextual único de Century: no hay segundo popover ni estado paralelo.\nfunction gizmoItems() {\n  return [\n    { heading: \'Gizmos de escena\' },\n    { label: \'Mostrar gizmos\', icon: \'eye\', checked: p.showGizmos !== false,\n      keep: true, run: () => { p.showGizmos = p.showGizmos === false } },\n    { sep: true },\n    { heading: \'Visibilidad por tipo\' },\n    ...GIZMO_CATEGORIES.map(({ id, label, icon }) => ({\n      label, icon, checked: p.gizmoCategories?.[id] !== false, keep: true,\n      run: () => { (p.gizmoCategories ??= {})[id] = p.gizmoCategories[id] === false },\n    })),\n  ]\n}\nfunction showItems() {\n  return [\n    { label: \'Postprocesamiento\', checked: store.view.fx !== false, keep: true, run: () => { store.view.fx = store.view.fx === false } },\n    { sep: true },\n    ...SHOW_FLAGS.map(([key, label]) => ({ label, checked: store.view[key] !== false, keep: true, run: () => { store.view[key] = store.view[key] === false } })),\n    { sep: true }, { heading: \'Método de visualización\' },\n    { label: \'Usar configuración del juego\', checked: !store.view.renderMethod, run: () => { store.view.renderMethod = \'\' } },\n    ...RENDERERS.map(({ id, name }) => ({ label: name, checked: store.view.renderMethod === id, run: () => { store.view.renderMethod = id } })),\n  ]\n}\nfunction openShow(e) {\n  if (store.menu?.showFlags) { store.menu = null; return }\n  const rect = e.currentTarget.getBoundingClientRect()\n  store.addModal = null\n  store.menu = { showFlags: true, x: rect.left, y: rect.bottom + 2, items: showItems(), rebuild: showItems, returnFocus: e.currentTarget }\n}\nfunction openGizmos(e) {\n  if (store.menu?.gizmos) { store.menu = null; return }\n  const rect = e.currentTarget.getBoundingClientRect()\n  store.addModal = null\n  store.menu = { gizmos: true, x: rect.left, y: rect.bottom + 2,\n    items: gizmoItems(), rebuild: gizmoItems, returnFocus: e.currentTarget }\n}\n</script>\n\n<template>\n  <div class="vb" role="toolbar" :aria-label="tab === \'scene\' ? \'Herramientas de la vista de edición\' : \'Herramientas de la vista de juego\'">\n\n    <template v-if="tab === \'scene\'">\n      <div class="grp">\n        <button v-for="[id, t] in toggles" :key="id" class="ib" :class="{ on: command(id).checked() }" :data-tooltip="t" :aria-label="t" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>\n      </div>\n      <div class="grp">\n        <button v-for="[id, t] in views" :key="id" class="ib" :data-tooltip="`Vista ${t.toLowerCase()}`" :aria-label="`Vista ${t.toLowerCase()}`" @click="run(id)"><Icon :name="command(id).icon" :size="14" /></button>\n        <button class="ib" data-tooltip="Encuadrar todo (F)" aria-label="Encuadrar todo" @click="run(\'view.frame\')"><Icon name="frame" :size="14" /></button>\n      </div>\n      <label class="sel mode-sel" :data-tooltip="VIEW_MODES.find(m => m.id === (store.view.mode || \'lit\'))?.label">\n        <span class="lb">Vista</span>\n        <select :value="store.view.mode || \'lit\'" @change="selectViewMode" aria-label="Modo de visualización del renderer">\n          <option v-for="mode in VIEW_MODES" :key="mode.id" :value="mode.id">{{ mode.label }}</option>\n        </select>\n      </label>\n      <span v-if="modeStatus" class="mode-unavailable" :title="modeStatus">No disponible</span>\n      <button class="ib" :class="{ on: store.view.perf }" data-tooltip="GPU Profiler · F3 (mediciones reales por pasada)" aria-label="GPU Profiler" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="14" /></button>\n      <span class="grow"></span>\n      <div class="grp" aria-label="Opciones de visualización">\n        <button class="gizmo-trigger" :class="{ on: store.menu?.showFlags }" aria-label="Mostrar" aria-haspopup="menu" :aria-expanded="!!store.menu?.showFlags" @click="openShow"><Icon name="eye" :size="14" /><span>Mostrar</span><Icon name="chevd" :size="12" /></button>\n      </div>\n      <div class="grp" aria-label="Opciones de gizmos">\n        <button class="gizmo-trigger" :class="{ on: store.menu?.gizmos, muted: p.showGizmos === false }"\n          aria-label="Configurar gizmos" aria-haspopup="menu" :aria-expanded="!!store.menu?.gizmos"\n          data-tooltip="Mostrar y configurar gizmos de escena" @click="openGizmos">\n          <Icon name="eye" :size="14" /><span>Gizmos</span><Icon name="chevd" :size="12" />\n        </button>\n      </div>\n      <div class="grp" aria-label="Dispositivo de navegación">\n        <button class="ib" :class="{ on: p.navigation === \'trackpad\' }"\n          :aria-label="`Navegación: ${p.navigation === \'trackpad\' ? \'trackpad\' : \'ratón\'}. Cambiar a ${p.navigation === \'trackpad\' ? \'ratón\' : \'trackpad\'}`"\n          :aria-pressed="p.navigation === \'trackpad\'"\n          :data-tooltip="`Navegación: ${p.navigation === \'trackpad\' ? \'trackpad\' : \'ratón\'}. Pulsar para alternar`"\n          @click="run(p.navigation === \'trackpad\' ? \'nav.mouse\' : \'nav.trackpad\')">\n          <Icon :name="p.navigation === \'trackpad\' ? \'trackpad\' : \'mouse\'" :size="14" />\n        </button>\n      </div>\n    </template>\n\n    <template v-else>\n      <label class="sel" data-tooltip="Relación de aspecto de la pantalla del juego">\n        <span class="lb">Aspecto</span>\n        <select v-model="p.gameAspect" aria-label="Relación de aspecto">\n          <option v-for="[v, l] in ASPECTS" :key="v" :value="v">{{ l }}</option>\n        </select>\n      </label>\n      <label class="sel scale" data-tooltip="Escala de la pantalla del juego dentro de la vista">\n        <span class="lb">Escala</span>\n        <input v-model.number="p.gameScale" type="range" min="0.25" max="1" step="0.05" aria-label="Escala" />\n        <span class="val">{{ scaleLabel }}</span>\n      </label>\n      <button v-if="store.play.on" class="tg" :class="{ on: p.gameMaximize }" :aria-pressed="p.gameMaximize" data-tooltip="Oculta los paneles mientras juegas" @click="p.gameMaximize = !p.gameMaximize">Maximizar al jugar</button>\n      <button v-if="store.play.on" class="tg" :class="{ on: p.gameMute }" :aria-pressed="p.gameMute" data-tooltip="Silencia el audio del editor mientras juegas (no cambia el mezclador del proyecto)" @click="p.gameMute = !p.gameMute"><Icon :name="p.gameMute ? \'mute\' : \'volume\'" :size="13" />Silenciar</button>\n      <button class="tg" :class="{ on: store.view.perf }" :aria-pressed="store.view.perf" data-tooltip="Estadísticas de rendimiento" @click="store.view.perf = !store.view.perf"><Icon name="chart" :size="13" />Stats</button>\n      <span class="grow"></span>\n      <span v-if="store.play.on && store.play.paused" class="chip warn">En pausa</span>\n      <span v-if="store.play.on && !store.play.player" class="chip" data-tooltip="La escena no tiene un CharacterBody3D controlado">Sin jugador</span>\n    </template>\n  </div>\n</template>\n\n<style scoped>\n.vb { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; background: var(--g-850); border-bottom: 1px solid var(--hair); flex: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }\n.vb::-webkit-scrollbar { display: none; }\n.grp { display: flex; gap: 1px; padding: 1px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; flex: none; }\n.ib { width: 24px; height: 20px; padding: 0; border-color: transparent; background: transparent; color: var(--text-3); }\n.ib:hover { color: var(--text); background: var(--g-700); }\n.ib.on { color: var(--blue-hi); background: var(--blue-wash); }\n.gizmo-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 20px; padding: 0 6px; border: 0; background: transparent; color: var(--text-2); white-space: nowrap; font-size: 11px; }\n.gizmo-trigger:hover, .gizmo-trigger.on { background: var(--g-700); color: var(--text); }\n.gizmo-trigger.muted { color: var(--text-3); }\n.gizmo-trigger:focus-visible { outline: 2px solid var(--blue-hi); outline-offset: -2px; }\n.grow { flex: 1; }\n.sel { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; background: var(--g-900); border: 1px solid var(--hair); border-radius: 5px; color: var(--text-2); flex: none; }\n.sel.on { color: var(--amber); }\n.mode-sel select { max-width: 190px; }\n.mode-unavailable { font-size: 10px; color: var(--warn); white-space: nowrap; }\n.sel select { background: transparent; border: 0; height: 20px; padding: 0 '... 504 more characters,
+    expected: /Orbitar alrededor de la selección/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+C:\DEV\CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE>npm run test:suite -- architecture-realignment-viewport-world-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs architecture-realignment-viewport-world-electron
+
+Downloading Electron binary...
+✖ PlayWorld y Renderer: montaje, mutaciones, restauración y liberación reales (14484.1575ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14893.5133
+
+✖ failing tests:
+
+test at scripts\test-architecture-realignment-viewport-world-electron.mjs:6:1
+✖ PlayWorld y Renderer: montaje, mutaciones, restauración y liberación reales (14484.1575ms)
+  Error: Electron no devolvió resultado: {"exitCode":4294967295,"stdout":"","stderr":""}
+  Vite:
+    VITE v6.4.4  ready in 3445 ms
+
+    ➜  Local:   http://127.0.0.1:44420/
+
+      at file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:71:150
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async run (file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:71:20)
+      at async verifyWebGL (file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:77:25)
+      at async TestContext.<anonymous> (file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/test-architecture-realignment-viewport-world-electron.mjs:7:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    [cause]: Error: Electron no devolvió resultado: {"exitCode":4294967295,"stdout":"","stderr":""}
+        at decodeElectronResult (file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:24:20)
+        at ChildProcess.<anonymous> (file:///C:/DEV/CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:43:21)
+        at ChildProcess.emit (node:events:514:20)
+        at maybeClose (node:internal/child_process:1156:16)
+        at ChildProcess._handle.onexit (node:internal/child_process:334:5)
+  }
+
+C:\DEV\CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE>npm run build
+
+> century@0.26.13 build
+> vite build && vite build --mode runtime
+
+vite v6.4.4 building for production...
+transforming (181) node_modules\@vue\compiler-dom\dist\compiler-dom.esm-bundler.jsTerminate batch job (Y/N)? y
+
+C:\DEV\CENTURY_ENGINE_ARCH_REALIGNMENT_S02_G001_SOURCE_BASELINE>

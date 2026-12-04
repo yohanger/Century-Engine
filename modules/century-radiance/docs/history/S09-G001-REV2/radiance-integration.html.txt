@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Radiance consumer QA</title><style>#viewport,#runtime{width:480px;height:300px}</style></head><body><div id="viewport"></div><div id="runtime"></div><pre id="radiance-integration-result">Running</pre>
+<script type="module">
+import * as THREE from 'three'
+import { Editor } from '/src/core/editor.js'
+import { createProjectData, splitProject } from '/src/core/project.js'
+import { store, setEditor } from '/src/core/store.js'
+import { SceneGraph } from '/src/engine/runtime/scene-graph.js'
+import { makeObject } from '/src/engine/runtime/nodes/index.js'
+import { Terrain } from '/src/engine/runtime/geometry/terrain.js'
+import { createPackageHost } from '/src/engine/runtime/package/host.js'
+import { readPackage, writePackage } from '/src/engine/runtime/package/format.js'
+const out=document.getElementById('radiance-integration-result'),checks=[]
+const check=(name,pass)=>{checks.push({name,pass:!!pass});out.dataset.stage=name;out.textContent=JSON.stringify({checks});if(!pass)throw Error(name)}
+let editor,runtime,packageHost,target,terrain
+try {
+  const project=createProjectData('Radiance consumer QA','empty');project.terrain.enabled=false
+  const point=makeObject('light','omni',{id:'point'});point.light.decay=2;point.light.mode='dynamic'
+  const area=makeObject('light','area',{id:'area'}),old=makeObject('light','omni',{id:'legacy'});old.light.decay=1
+  project.objects=[point,area,old,makeObject('primitive','box',{id:'cube',position:[0,0,0]})]
+  store.project=project;store.locked=false;editor=new Editor(document.getElementById('viewport'));setEditor(editor)
+  terrain=new Terrain(64,8,project.terrain.layers);terrain.enabled=false;await editor.loadScene({terrain:terrain.serialize(),settings:project.settings});terrain.dispose();terrain=null
+  editor.syncAll();editor.syncEnvironment()
+  const renderer=editor.vp.renderer,scene=editor.vp.scene,gl=renderer.getContext(),light=editor.nodes.get('point').userData.light
+  target=new THREE.WebGLRenderTarget(64,64);editor.vp.camera.position.set(4,4,8);editor.vp.camera.lookAt(0,0,0)
+  const pixels=()=>{renderer.setRenderTarget(target);try{renderer.render(scene,editor.vp.camera);const p=new Uint8Array(64*64*4);renderer.readRenderTargetPixels(target,0,0,64,64,p);return p}finally{renderer.setRenderTarget(null)}}
+  const before=pixels(),nativeCount=()=>{let n=0;scene.traverse(o=>{if(o.isLight)n++});return n},count=nativeCount()
+  check('lazy session initially idle',editor.radiance.diagnostics().state==='idle')
+  const [module,again]=await Promise.all([editor.radiance.prepare(),editor.radiance.prepare()]);check('same session and context',module===again&&module.getDiagnostics().state==='ready'&&renderer.getContext()===gl)
+  let d=await editor.radiance.inspectLights();check('point registered from native node',module.lights.get('point')?.intensity===light.intensity&&d.authority==='native-host')
+  check('legacy attenuation and area classified',d.inspection.blockers.some(b=>b.id==='legacy'&&b.code==='attenuation')&&d.inspection.exclusions.some(b=>b.id==='area'&&b.code==='complementary-area'))
+  d=await editor.radiance.inspectSpatial();check('real browser worker published spatial geometry',d.spatial.registry.workerBuilds>0&&d.spatial.registry.primitives>0)
+  check('same native objects and no additional light',editor.nodes.get('point').userData.light===light&&nativeCount()===count)
+  const after=pixels();check('native image unchanged',before.every((v,i)=>v===after[i]))
+  check('GL clean',gl.getError()===gl.NO_ERROR)
+  const {meta,scene:record}=splitProject(project,editor.serializeTerrain()),pkg=await readPackage(await writePackage({data:meta,scenes:[{id:meta.activeSceneId,name:'QA',data:record}],files:new Map()}))
+  packageHost=createPackageHost({pkg,storage:localStorage});runtime=new SceneGraph(document.getElementById('runtime'),packageHost);await packageHost.attach(runtime)
+  const other=await runtime.radiance.prepare();check('packaged host owns independent session',other!==module&&runtime.vp.renderer.getContext()!==gl)
+  const runtimeLights=await runtime.radiance.inspectLights();check('packaged light identity and mobility',other.lights.get('point')?.mobility==='Movable'&&runtimeLights.lights.lights>=1)
+  editor.radiance.reset();check('reset releases module and keeps host',module.getDiagnostics().state==='disposed'&&editor.nodes.get('point').userData.light===light)
+  runtime.dispose();runtime=null;check('runtime disposal releases its module',other.getDiagnostics().state==='disposed')
+  out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,gl:gl.getParameter(gl.VERSION),checks})
+} catch(error){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(error.stack||error)})}
+finally{target?.dispose();terrain?.dispose();runtime?.dispose();packageHost?.dispose();editor?.dispose()}
+</script></body></html>

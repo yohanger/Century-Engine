@@ -1,0 +1,509 @@
+{
+  "ok": false,
+  "data": {
+    "checks": [
+      {
+        "name": "environment-sky-pixel",
+        "pass": true,
+        "detail": "{\"off\":[0,0,0],\"on\":[0,0,204]}"
+      },
+      {
+        "name": "environment-diffuse-suppression",
+        "pass": true,
+        "detail": "{\"on\":[0,0,204],\"suppressed\":[0,0,7]}"
+      },
+      {
+        "name": "environment-baked-diffuse-energy-retained",
+        "pass": true,
+        "detail": "{\"bakedOnly\":[39,0,0],\"combined\":[39,0,7]}"
+      },
+      {
+        "name": "environment-pbr-native-sky-parity",
+        "pass": true,
+        "detail": "{\"patched\":[0,0,195],\"native\":[0,0,195]}"
+      },
+      {
+        "name": "environment-metal-specular-retained",
+        "pass": true,
+        "detail": "{\"metal\":[0,0,204],\"metalBaked\":[0,0,204]}"
+      },
+      {
+        "name": "environment-hdr-captures",
+        "pass": true,
+        "detail": "explicit sphere and box cubemap capture"
+      },
+      {
+        "name": "environment-capture-archive",
+        "pass": true,
+        "detail": "no recapture on import"
+      },
+      {
+        "name": "environment-invalid-archive-atomic",
+        "pass": true,
+        "detail": "failed archive preserves resident captures"
+      },
+      {
+        "name": "environment-capture-resource-rehydration",
+        "pass": true,
+        "detail": "resource release and rehydration, not an actual lost context"
+      },
+      {
+        "name": "environment-local-reflection-pixel",
+        "pass": true,
+        "detail": "{\"metal\":[0,0,204],\"reflected\":[252,0,3]}"
+      },
+      {
+        "name": "environment-real-context-restore",
+        "pass": true,
+        "detail": "{\"reflected\":[252,0,3],\"restored\":[252,0,3]}"
+      },
+      {
+        "name": "visual-hdr-capture-isolation",
+        "pass": true,
+        "detail": "{\"reflected\":[252,0,3],\"after\":[252,0,3]}"
+      },
+      {
+        "name": "environment-incremental-transform",
+        "pass": true,
+        "detail": "only receiver uniforms; no material/hook replacement or capture"
+      },
+      {
+        "name": "environment-detached-frame-incremental",
+        "pass": false,
+        "detail": "only moved receiver updated on production sync; idle frame unchanged"
+      },
+      {
+        "name": "environment-incremental-material-change",
+        "pass": true,
+        "detail": "material edits force binding refresh without recapture"
+      },
+      {
+        "name": "environment-camera-no-recapture",
+        "pass": true,
+        "detail": "no capture triggered by camera"
+      },
+      {
+        "name": "environment-stale-fallback",
+        "pass": true,
+        "detail": "[0,0,0]"
+      },
+      {
+        "name": "environment-native-material-restored",
+        "pass": true,
+        "detail": "exact original hooks restored"
+      },
+      {
+        "name": "environment-captured-scene",
+        "pass": true,
+        "detail": "background capture excludes near geometry"
+      },
+      {
+        "name": "environment-sky-cached-shadow-regression",
+        "pass": true,
+        "detail": "fresh auxiliary capture and renderer shadow state restored"
+      },
+      {
+        "name": "environment-capture-history-independent",
+        "pass": true,
+        "detail": "independent capture records including resource rehydration"
+      },
+      {
+        "name": "environment-hdr-import",
+        "pass": true,
+        "detail": "{\"north\":[1.003921627998352,0,0],\"south\":[0,0,2.007843255996704]}"
+      },
+      {
+        "name": "environment-exr-import",
+        "pass": true,
+        "detail": "{\"north\":[1,0,0],\"south\":[0,0,2]}"
+      },
+      {
+        "name": "environment-hdr-over-one",
+        "pass": true,
+        "detail": "{\"background\":[4,0.5,0.125],\"events\":31}"
+      },
+      {
+        "name": "environment-hdr-face-orientation",
+        "pass": true,
+        "detail": "{\"quadrant\":[0.125,4,0.5],\"opposite\":[4,0.5,0.125]}"
+      },
+      {
+        "name": "environment-texture-identity",
+        "pass": true,
+        "detail": "missing content hash rejected; changed source version invalidates"
+      },
+      {
+        "name": "environment-shared-material-isolated",
+        "pass": true,
+        "detail": "independent per-object uniforms, exact host material restored"
+      },
+      {
+        "name": "environment-external-map-fallback",
+        "pass": true,
+        "detail": "external authority preserved; compatible wall still attached"
+      },
+      {
+        "name": "environment-occluded-priority-fallback-pixel",
+        "pass": false,
+        "detail": "{\"unblocked\":[0,0,0],\"scope\":\"black sky, blocked high priority, red visible low priority\"}"
+      },
+      {
+        "name": "environment-no-gl-error",
+        "pass": true,
+        "detail": "GL error state clear"
+      },
+      {
+        "name": "environment-native-overlay-cache-isolation",
+        "pass": false,
+        "detail": "{\"hostRestored\":true,\"stable\":true,\"unblocked\":[0,0,0],\"resumed\":[0,0,0]}"
+      },
+      {
+        "name": "environment-native-overlay-no-gl-error",
+        "pass": true,
+        "detail": "GL error state clear after native/overlay transition"
+      },
+      {
+        "name": "environment-capture-keeps-custom-material-program",
+        "pass": true,
+        "detail": "{\"skyPixel\":[0,2,0],\"reflectionPixel\":[0,2,0],\"overlayDefines\":true}"
+      },
+      {
+        "name": "environment-custom-material-program-invalidates-capture",
+        "pass": true,
+        "detail": "shader key changed since capture"
+      }
+    ],
+    "pass": false,
+    "error": null
+  },
+  "status": "FAIL",
+  "diagnostics": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "capture excludes near geometry\\\"},{\\\"name\\\":\\\"environment-sky-cached-shadow-regression\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"fresh auxiliary capture and renderer shadow state restored\\\"},{\\\"name\\\":\\\"environment-capture-history-independent\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"independent capture records including resource rehydration\\\"},{\\\"name\\\":\\\"environment-hdr-import\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"north\\\\\\\":[1.003921627998352,0,0],\\\\\\\"south\\\\\\\":[0,0,2.007843255996704]}\\\"},{\\\"name\\\":\\\"environment-exr-import\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"north\\\\\\\":[1,0,0],\\\\\\\"south\\\\\\\":[0,0,2]}\\\"},{\\\"name\\\":\\\"environment-hdr-over-one\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"background\\\\\\\":[4,0.5,0.125],\\\\\\\"events\\\\\\\":31}\\\"},{\\\"name\\\":\\\"environment-hdr-face-orientation\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"quadrant\\\\\\\":[0.125,4,0.5],\\\\\\\"opposite\\\\\\\":[4,0.5,0.125]}\\\"},{\\\"name\\\":\\\"environment-texture-identity\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"missing content hash rejected; changed source version invalidates\\\"},{\\\"name\\\":\\\"environment-shared-material-isolated\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"independent per-object uniforms, exact host material restored\\\"},{\\\"name\\\":\\\"environment-external-map-fallback\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"external authority preserved; compatible wall still attached\\\"},{\\\"name\\\":\\\"environment-occluded-priority-fallback-pixel\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"{\\\\\\\"unblocked\\\\\\\":[0,0,0],\\\\\\\"scope\\\\\\\":\\\\\\\"black sky, blocked high priority, red visible low priority\\\\\\\"}\\\"},{\\\"name\\\":\\\"environment-no-gl-error\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"GL error state clear\\\"},{\\\"name\\\":\\\"environment-native-overlay-cache-isolation\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"{\\\\\\\"hostRestored\\\\\\\":true,\\\\\\\"stable\\\\\\\":true,\\\\\\\"unblocked\\\\\\\":[0,0,0],\\\\\\\"resumed\\\\\\\":[0,0,0]}\\\"},{\\\"name\\\":\\\"environment-native-overlay-no-gl-error\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"GL error state clear after native/overlay transition\\\"},{\\\"name\\\":\\\"environment-capture-keeps-custom-material-program\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"skyPixel\\\\\\\":[0,2,0],\\\\\\\"reflectionPixel\\\\\\\":[0,2,0],\\\\\\\"overlayDefines\\\\\\\":true}\\\"}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"environment-custom-material-program-invalidates-capture\",\"check\":{\"name\":\"environment-custom-material-program-invalidates-capture\",\"pass\":true,\"detail\":\"shader key changed since capture\"}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"environment-custom-material-program-invalidates-capture\",\"checks\":null,\"text\":\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"metal\\\\\\\":[0,0,204],\\\\\\\"reflected\\\\\\\":[252,0,3]}\\\"},{\\\"name\\\":\\\"environment-real-context-restore\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"reflected\\\\\\\":[252,0,3],\\\\\\\"restored\\\\\\\":[252,0,3]}\\\"},{\\\"name\\\":\\\"visual-hdr-capture-isolation\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"reflected\\\\\\\":[252,0,3],\\\\\\\"after\\\\\\\":[252,0,3]}\\\"},{\\\"name\\\":\\\"environment-incremental-transform\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"only receiver uniforms; no material/hook replacement or capture\\\"},{\\\"name\\\":\\\"environment-detached-frame-incremental\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"only moved receiver updated on production sync; idle frame unchanged\\\"},{\\\"name\\\":\\\"environment-incremental-material-change\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"material edits force binding refresh without recapture\\\"},{\\\"name\\\":\\\"environment-camera-no-recapture\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"no capture triggered by camera\\\"},{\\\"name\\\":\\\"environment-stale-fallback\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"[0,0,0]\\\"},{\\\"name\\\":\\\"environment-native-material-restored\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"exact original hooks restored\\\"},{\\\"name\\\":\\\"environment-captured-scene\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"background capture excludes near geometry\\\"},{\\\"name\\\":\\\"environment-sky-cached-shadow-regression\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"fresh auxiliary capture and renderer shadow state restored\\\"},{\\\"name\\\":\\\"environment-capture-history-independent\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"independent capture records including resource rehydration\\\"},{\\\"name\\\":\\\"environment-hdr-import\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"north\\\\\\\":[1.003921627998352,0,0],\\\\\\\"south\\\\\\\":[0,0,2.007843255996704]}\\\"},{\\\"name\\\":\\\"environment-exr-import\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"north\\\\\\\":[1,0,0],\\\\\\\"south\\\\\\\":[0,0,2]}\\\"},{\\\"name\\\":\\\"environment-hdr-over-one\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"background\\\\\\\":[4,0.5,0.125],\\\\\\\"events\\\\\\\":31}\\\"},{\\\"name\\\":\\\"environment-hdr-face-orientation\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"quadrant\\\\\\\":[0.125,4,0.5],\\\\\\\"opposite\\\\\\\":[4,0.5,0.125]}\\\"},{\\\"name\\\":\\\"environment-texture-identity\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"missing content hash rejected; changed source version invalidates\\\"},{\\\"name\\\":\\\"environment-shared-material-isolated\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"independent per-object uniforms, exact host material restored\\\"},{\\\"name\\\":\\\"environment-external-map-fallback\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"external authority preserved; compatible wall still attached\\\"},{\\\"name\\\":\\\"environment-occluded-priority-fallback-pixel\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"{\\\\\\\"unblocked\\\\\\\":[0,0,0],\\\\\\\"scope\\\\\\\":\\\\\\\"black sky, blocked high priority, red visible low priority\\\\\\\"}\\\"},{\\\"name\\\":\\\"environment-no-gl-error\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"GL error state clear\\\"},{\\\"name\\\":\\\"environment-native-overlay-cache-isolation\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"{\\\\\\\"hostRestored\\\\\\\":true,\\\\\\\"stable\\\\\\\":true,\\\\\\\"unblocked\\\\\\\":[0,0,0],\\\\\\\"resumed\\\\\\\":[0,0,0]}\\\"},{\\\"name\\\":\\\"environment-native-overlay-no-gl-error\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"GL error state clear after native/overlay transition\\\"},{\\\"name\\\":\\\"environment-capture-keeps-custom-material-program\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"skyPixel\\\\\\\":[0,2,0],\\\\\\\"reflectionPixel\\\\\\\":[0,2,0],\\\\\\\"overlayDefines\\\\\\\":true}\\\"},{\\\"name\\\":\\\"environment-custom-material-program-invalidates-capture\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"shader key changed since capture\\\"}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+    "stderr": "[23227:1203/005845.425935:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23227:1203/005845.425998:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23227:1203/005845.531540:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23227:1203/005845.531561:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23227:1203/005845.561414:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23227:1203/005845.580698:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[23227:1203/005845.580805:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23227:1203/005845.607113:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[23254:1203/005846.160435:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[23254:1203/005846.459190:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[23254:1203/005846.770402:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\n"
+  },
+  "stage": "validate",
+  "stages": [
+    {
+      "phase": "startup",
+      "atMs": 0
+    },
+    {
+      "phase": "prepare",
+      "atMs": 173
+    },
+    {
+      "phase": "execute",
+      "atMs": 749
+    },
+    {
+      "phase": "validate",
+      "atMs": 10886
+    }
+  ],
+  "progress": {
+    "stage": "validate",
+    "waiting": "validating fixture result"
+  },
+  "fixture": "scripts/fixtures/editor/radiance-library-environment.html",
+  "budgets": {
+    "server": null,
+    "startup": 30000,
+    "prepare": 30000,
+    "execute": 90000,
+    "validate": null,
+    "cleanup": 10000
+  },
+  "sourceDifferences": [],
+  "readiness": {
+    "url": "http://127.0.0.1:44382/__century_qa_ready",
+    "attempts": 4,
+    "elapsedMs": 374,
+    "last": {
+      "status": 200,
+      "statusText": "OK",
+      "identity": "97ddb57c-2003-471e-a472-74c8398325de"
+    },
+    "history": [
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-library-environment-electron.mjs:8:2)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44382",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44382\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-library-environment-electron.mjs:8:2)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44382",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44382\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-library-environment-electron.mjs:8:2)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44382",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44382\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "status": 200,
+        "statusText": "OK",
+        "identity": "97ddb57c-2003-471e-a472-74c8398325de"
+      }
+    ],
+    "process": {
+      "closed": false,
+      "code": null,
+      "signal": null,
+      "spawnError": null
+    }
+  },
+  "phases": {
+    "run": {
+      "ok": false,
+      "data": {
+        "checks": [
+          {
+            "name": "environment-sky-pixel",
+            "pass": true,
+            "detail": "{\"off\":[0,0,0],\"on\":[0,0,204]}"
+          },
+          {
+            "name": "environment-diffuse-suppression",
+            "pass": true,
+            "detail": "{\"on\":[0,0,204],\"suppressed\":[0,0,7]}"
+          },
+          {
+            "name": "environment-baked-diffuse-energy-retained",
+            "pass": true,
+            "detail": "{\"bakedOnly\":[39,0,0],\"combined\":[39,0,7]}"
+          },
+          {
+            "name": "environment-pbr-native-sky-parity",
+            "pass": true,
+            "detail": "{\"patched\":[0,0,195],\"native\":[0,0,195]}"
+          },
+          {
+            "name": "environment-metal-specular-retained",
+            "pass": true,
+            "detail": "{\"metal\":[0,0,204],\"metalBaked\":[0,0,204]}"
+          },
+          {
+            "name": "environment-hdr-captures",
+            "pass": true,
+            "detail": "explicit sphere and box cubemap capture"
+          },
+          {
+            "name": "environment-capture-archive",
+            "pass": true,
+            "detail": "no recapture on import"
+          },
+          {
+            "name": "environment-invalid-archive-atomic",
+            "pass": true,
+            "detail": "failed archive preserves resident captures"
+          },
+          {
+            "name": "environment-capture-resource-rehydration",
+            "pass": true,
+            "detail": "resource release and rehydration, not an actual lost context"
+          },
+          {
+            "name": "environment-local-reflection-pixel",
+            "pass": true,
+            "detail": "{\"metal\":[0,0,204],\"reflected\":[252,0,3]}"
+          },
+          {
+            "name": "environment-real-context-restore",
+            "pass": true,
+            "detail": "{\"reflected\":[252,0,3],\"restored\":[252,0,3]}"
+          },
+          {
+            "name": "visual-hdr-capture-isolation",
+            "pass": true,
+            "detail": "{\"reflected\":[252,0,3],\"after\":[252,0,3]}"
+          },
+          {
+            "name": "environment-incremental-transform",
+            "pass": true,
+            "detail": "only receiver uniforms; no material/hook replacement or capture"
+          },
+          {
+            "name": "environment-detached-frame-incremental",
+            "pass": false,
+            "detail": "only moved receiver updated on production sync; idle frame unchanged"
+          },
+          {
+            "name": "environment-incremental-material-change",
+            "pass": true,
+            "detail": "material edits force binding refresh without recapture"
+          },
+          {
+            "name": "environment-camera-no-recapture",
+            "pass": true,
+            "detail": "no capture triggered by camera"
+          },
+          {
+            "name": "environment-stale-fallback",
+            "pass": true,
+            "detail": "[0,0,0]"
+          },
+          {
+            "name": "environment-native-material-restored",
+            "pass": true,
+            "detail": "exact original hooks restored"
+          },
+          {
+            "name": "environment-captured-scene",
+            "pass": true,
+            "detail": "background capture excludes near geometry"
+          },
+          {
+            "name": "environment-sky-cached-shadow-regression",
+            "pass": true,
+            "detail": "fresh auxiliary capture and renderer shadow state restored"
+          },
+          {
+            "name": "environment-capture-history-independent",
+            "pass": true,
+            "detail": "independent capture records including resource rehydration"
+          },
+          {
+            "name": "environment-hdr-import",
+            "pass": true,
+            "detail": "{\"north\":[1.003921627998352,0,0],\"south\":[0,0,2.007843255996704]}"
+          },
+          {
+            "name": "environment-exr-import",
+            "pass": true,
+            "detail": "{\"north\":[1,0,0],\"south\":[0,0,2]}"
+          },
+          {
+            "name": "environment-hdr-over-one",
+            "pass": true,
+            "detail": "{\"background\":[4,0.5,0.125],\"events\":31}"
+          },
+          {
+            "name": "environment-hdr-face-orientation",
+            "pass": true,
+            "detail": "{\"quadrant\":[0.125,4,0.5],\"opposite\":[4,0.5,0.125]}"
+          },
+          {
+            "name": "environment-texture-identity",
+            "pass": true,
+            "detail": "missing content hash rejected; changed source version invalidates"
+          },
+          {
+            "name": "environment-shared-material-isolated",
+            "pass": true,
+            "detail": "independent per-object uniforms, exact host material restored"
+          },
+          {
+            "name": "environment-external-map-fallback",
+            "pass": true,
+            "detail": "external authority preserved; compatible wall still attached"
+          },
+          {
+            "name": "environment-occluded-priority-fallback-pixel",
+            "pass": false,
+            "detail": "{\"unblocked\":[0,0,0],\"scope\":\"black sky, blocked high priority, red visible low priority\"}"
+          },
+          {
+            "name": "environment-no-gl-error",
+            "pass": true,
+            "detail": "GL error state clear"
+          },
+          {
+            "name": "environment-native-overlay-cache-isolation",
+            "pass": false,
+            "detail": "{\"hostRestored\":true,\"stable\":true,\"unblocked\":[0,0,0],\"resumed\":[0,0,0]}"
+          },
+          {
+            "name": "environment-native-overlay-no-gl-error",
+            "pass": true,
+            "detail": "GL error state clear after native/overlay transition"
+          },
+          {
+            "name": "environment-capture-keeps-custom-material-program",
+            "pass": true,
+            "detail": "{\"skyPixel\":[0,2,0],\"reflectionPixel\":[0,2,0],\"overlayDefines\":true}"
+          },
+          {
+            "name": "environment-custom-material-program-invalidates-capture",
+            "pass": true,
+            "detail": "shader key changed since capture"
+          }
+        ],
+        "pass": false,
+        "error": null
+      },
+      "status": "FAIL",
+      "diagnostics": {
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "capture excludes near geometry\\\"},{\\\"name\\\":\\\"environment-sky-cached-shadow-regression\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"fresh auxiliary capture and renderer shadow state restored\\\"},{\\\"name\\\":\\\"environment-capture-history-independent\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"independent capture records including resource rehydration\\\"},{\\\"name\\\":\\\"environment-hdr-import\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"north\\\\\\\":[1.003921627998352,0,0],\\\\\\\"south\\\\\\\":[0,0,2.007843255996704]}\\\"},{\\\"name\\\":\\\"environment-exr-import\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"north\\\\\\\":[1,0,0],\\\\\\\"south\\\\\\\":[0,0,2]}\\\"},{\\\"name\\\":\\\"environment-hdr-over-one\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"background\\\\\\\":[4,0.5,0.125],\\\\\\\"events\\\\\\\":31}\\\"},{\\\"name\\\":\\\"environment-hdr-face-orientation\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"quadrant\\\\\\\":[0.125,4,0.5],\\\\\\\"opposite\\\\\\\":[4,0.5,0.125]}\\\"},{\\\"name\\\":\\\"environment-texture-identity\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"missing content hash rejected; changed source version invalidates\\\"},{\\\"name\\\":\\\"environment-shared-material-isolated\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"independent per-object uniforms, exact host material restored\\\"},{\\\"name\\\":\\\"environment-external-map-fallback\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"external authority preserved; compatible wall still attached\\\"},{\\\"name\\\":\\\"environment-occluded-priority-fallback-pixel\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"{\\\\\\\"unblocked\\\\\\\":[0,0,0],\\\\\\\"scope\\\\\\\":\\\\\\\"black sky, blocked high priority, red visible low priority\\\\\\\"}\\\"},{\\\"name\\\":\\\"environment-no-gl-error\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"GL error state clear\\\"},{\\\"name\\\":\\\"environment-native-overlay-cache-isolation\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"{\\\\\\\"hostRestored\\\\\\\":true,\\\\\\\"stable\\\\\\\":true,\\\\\\\"unblocked\\\\\\\":[0,0,0],\\\\\\\"resumed\\\\\\\":[0,0,0]}\\\"},{\\\"name\\\":\\\"environment-native-overlay-no-gl-error\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"GL error state clear after native/overlay transition\\\"},{\\\"name\\\":\\\"environment-capture-keeps-custom-material-program\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"skyPixel\\\\\\\":[0,2,0],\\\\\\\"reflectionPixel\\\\\\\":[0,2,0],\\\\\\\"overlayDefines\\\\\\\":true}\\\"}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"environment-custom-material-program-invalidates-capture\",\"check\":{\"name\":\"environment-custom-material-program-invalidates-capture\",\"pass\":true,\"detail\":\"shader key changed since capture\"}}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":\"environment-custom-material-program-invalidates-capture\",\"checks\":null,\"text\":\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"metal\\\\\\\":[0,0,204],\\\\\\\"reflected\\\\\\\":[252,0,3]}\\\"},{\\\"name\\\":\\\"environment-real-context-restore\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"reflected\\\\\\\":[252,0,3],\\\\\\\"restored\\\\\\\":[252,0,3]}\\\"},{\\\"name\\\":\\\"visual-hdr-capture-isolation\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"reflected\\\\\\\":[252,0,3],\\\\\\\"after\\\\\\\":[252,0,3]}\\\"},{\\\"name\\\":\\\"environment-incremental-transform\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"only receiver uniforms; no material/hook replacement or capture\\\"},{\\\"name\\\":\\\"environment-detached-frame-incremental\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"only moved receiver updated on production sync; idle frame unchanged\\\"},{\\\"name\\\":\\\"environment-incremental-material-change\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"material edits force binding refresh without recapture\\\"},{\\\"name\\\":\\\"environment-camera-no-recapture\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"no capture triggered by camera\\\"},{\\\"name\\\":\\\"environment-stale-fallback\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"[0,0,0]\\\"},{\\\"name\\\":\\\"environment-native-material-restored\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"exact original hooks restored\\\"},{\\\"name\\\":\\\"environment-captured-scene\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"background capture excludes near geometry\\\"},{\\\"name\\\":\\\"environment-sky-cached-shadow-regression\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"fresh auxiliary capture and renderer shadow state restored\\\"},{\\\"name\\\":\\\"environment-capture-history-independent\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"independent capture records including resource rehydration\\\"},{\\\"name\\\":\\\"environment-hdr-import\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"north\\\\\\\":[1.003921627998352,0,0],\\\\\\\"south\\\\\\\":[0,0,2.007843255996704]}\\\"},{\\\"name\\\":\\\"environment-exr-import\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"north\\\\\\\":[1,0,0],\\\\\\\"south\\\\\\\":[0,0,2]}\\\"},{\\\"name\\\":\\\"environment-hdr-over-one\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"background\\\\\\\":[4,0.5,0.125],\\\\\\\"events\\\\\\\":31}\\\"},{\\\"name\\\":\\\"environment-hdr-face-orientation\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"quadrant\\\\\\\":[0.125,4,0.5],\\\\\\\"opposite\\\\\\\":[4,0.5,0.125]}\\\"},{\\\"name\\\":\\\"environment-texture-identity\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"missing content hash rejected; changed source version invalidates\\\"},{\\\"name\\\":\\\"environment-shared-material-isolated\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"independent per-object uniforms, exact host material restored\\\"},{\\\"name\\\":\\\"environment-external-map-fallback\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"external authority preserved; compatible wall still attached\\\"},{\\\"name\\\":\\\"environment-occluded-priority-fallback-pixel\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"{\\\\\\\"unblocked\\\\\\\":[0,0,0],\\\\\\\"scope\\\\\\\":\\\\\\\"black sky, blocked high priority, red visible low priority\\\\\\\"}\\\"},{\\\"name\\\":\\\"environment-no-gl-error\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"GL error state clear\\\"},{\\\"name\\\":\\\"environment-native-overlay-cache-isolation\\\",\\\"pass\\\":false,\\\"detail\\\":\\\"{\\\\\\\"hostRestored\\\\\\\":true,\\\\\\\"stable\\\\\\\":true,\\\\\\\"unblocked\\\\\\\":[0,0,0],\\\\\\\"resumed\\\\\\\":[0,0,0]}\\\"},{\\\"name\\\":\\\"environment-native-overlay-no-gl-error\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"GL error state clear after native/overlay transition\\\"},{\\\"name\\\":\\\"environment-capture-keeps-custom-material-program\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"{\\\\\\\"skyPixel\\\\\\\":[0,2,0],\\\\\\\"reflectionPixel\\\\\\\":[0,2,0],\\\\\\\"overlayDefines\\\\\\\":true}\\\"},{\\\"name\\\":\\\"environment-custom-material-program-invalidates-capture\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"shader key changed since capture\\\"}]}\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+        "stderr": "[23227:1203/005845.425935:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23227:1203/005845.425998:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23227:1203/005845.531540:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23227:1203/005845.531561:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[23227:1203/005845.561414:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23227:1203/005845.580698:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[23227:1203/005845.580805:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[23227:1203/005845.607113:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[23254:1203/005846.160435:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[23254:1203/005846.459190:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\n[23254:1203/005846.770402:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\n"
+      },
+      "stage": "validate",
+      "stages": [
+        {
+          "phase": "startup",
+          "atMs": 0
+        },
+        {
+          "phase": "prepare",
+          "atMs": 173
+        },
+        {
+          "phase": "execute",
+          "atMs": 749
+        },
+        {
+          "phase": "validate",
+          "atMs": 10886
+        }
+      ],
+      "progress": {
+        "stage": "validate",
+        "waiting": "validating fixture result"
+      }
+    }
+  },
+  "elapsedMs": 11517,
+  "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m267\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44382\u001b[22m/\u001b[39m\n",
+  "error": {
+    "name": "Error",
+    "message": "[FAIL] {\n  \"status\": \"FAIL\",\n  \"stage\": \"validate\",\n  \"reloads\": null,\n  \"stages\": [\n    {\n      \"phase\": \"startup\",\n      \"atMs\": 0\n    },\n    {\n      \"phase\": \"prepare\",\n      \"atMs\": 173\n    },\n    {\n      \"phase\": \"execute\",\n      \"atMs\": 749\n    },\n    {\n      \"phase\": \"validate\",\n      \"atMs\": 10886\n    }\n  ],\n  \"progress\": {\n    \"stage\": \"validate\",\n    \"waiting\": \"validating fixture result\"\n  },\n  \"result\": {\n    \"checks\": [\n      {\n        \"name\": \"environment-sky-pixel\",\n        \"pass\": true,\n        \"detail\": \"{\\\"off\\\":[0,0,0],\\\"on\\\":[0,0,204]}\"\n      },\n      {\n        \"name\": \"environment-diffuse-suppression\",\n        \"pass\": true,\n        \"detail\": \"{\\\"on\\\":[0,0,204],\\\"suppressed\\\":[0,0,7]}\"\n      },\n      {\n        \"name\": \"environment-baked-diffuse-energy-retained\",\n        \"pass\": true,\n        \"detail\": \"{\\\"bakedOnly\\\":[39,0,0],\\\"combined\\\":[39,0,7]}\"\n      },\n      {\n        \"name\": \"environment-pbr-native-sky-parity\",\n        \"pass\": true,\n        \"detail\": \"{\\\"patched\\\":[0,0,195],\\\"native\\\":[0,0,195]}\"\n      },\n      {\n        \"name\": \"environment-metal-specular-retained\",\n        \"pass\": true,\n        \"detail\": \"{\\\"metal\\\":[0,0,204],\\\"metalBaked\\\":[0,0,204]}\"\n      },\n      {\n        \"name\": \"environment-hdr-captures\",\n        \"pass\": true,\n        \"detail\": \"explicit sphere and box cubemap capture\"\n      },\n      {\n        \"name\": \"environment-capture-archive\",\n        \"pass\": true,\n        \"detail\": \"no recapture on import\"\n      },\n      {\n        \"name\": \"environment-invalid-archive-atomic\",\n        \"pass\": true,\n        \"detail\": \"failed archive preserves resident captures\"\n      },\n      {\n        \"name\": \"environment-capture-resource-rehydration\",\n        \"pass\": true,\n        \"detail\": \"resource release and rehydration, not an actual lost context\"\n      },\n      {\n        \"name\": \"environment-local-reflection-pixel\",\n        \"pass\": true,\n        \"detail\": \"{\\\"metal\\\":[0,0,204],\\\"reflected\\\":[252,0,3]}\"\n      },\n      {\n        \"name\": \"environment-real-context-restore\",\n        \"pass\": true,\n        \"detail\": \"{\\\"reflected\\\":[252,0,3],\\\"restored\\\":[252,0,3]}\"\n      },\n      {\n        \"name\": \"visual-hdr-capture-isolation\",\n        \"pass\": true,\n        \"detail\": \"{\\\"reflected\\\":[252,0,3],\\\"after\\\":[252,0,3]}\"\n      },\n      {\n        \"name\": \"environment-incremental-transform\",\n        \"pass\": true,\n        \"detail\": \"only receiver uniforms; no material/hook replacement or capture\"\n      },\n      {\n        \"name\": \"environment-detached-frame-incremental\",\n        \"pass\": false,\n        \"detail\": \"only moved receiver updated on production sync; idle frame unchanged\"\n      },\n      {\n        \"name\": \"environment-incremental-material-change\",\n        \"pass\": true,\n        \"detail\": \"material edits force binding refresh without recapture\"\n      },\n      {\n        \"name\": \"environment-camera-no-recapture\",\n        \"pass\": true,\n        \"detail\": \"no capture triggered by camera\"\n      },\n      {\n        \"name\": \"environment-stale-fallback\",\n        \"pass\": true,\n        \"detail\": \"[0,0,0]\"\n      },\n      {\n        \"name\": \"environment-native-material-restored\",\n        \"pass\": true,\n        \"detail\": \"exact original hooks restored\"\n      },\n      {\n        \"name\": \"environment-captured-scene\",\n        \"pass\": true,\n        \"detail\": \"background capture excludes near geometry\"\n      },\n      {\n        \"name\": \"environment-sky-cached-shadow-regression\",\n        \"pass\": true,\n        \"detail\": \"fresh auxiliary capture and renderer shadow state restored\"\n      },\n      {\n        \"name\": \"environment-capture-history-independent\",\n        \"pass\": true,\n        \"detail\": \"independent capture records including resource rehydration\"\n      },\n      {\n        \"name\": \"environment-hdr-import\",\n        \"pass\": true,\n        \"detail\": \"{\\\"north\\\":[1.003921627998352,0,0],\\\"south\\\":[0,0,2.007843255996704]}\"\n      },\n      {\n        \"name\": \"environment-exr-import\",\n        \"pass\": true,\n        \"detail\": \"{\\\"north\\\":[1,0,0],\\\"south\\\":[0,0,2]}\"\n      },\n      {\n        \"name\": \"environment-hdr-over-one\",\n        \"pass\": true,\n        \"detail\": \"{\\\"background\\\":[4,0.5,0.125],\\\"events\\\":31}\"\n      },\n      {\n        \"name\": \"environment-hdr-face-orientation\",\n        \"pass\": true,\n        \"detail\": \"{\\\"quadrant\\\":[0.125,4,0.5],\\\"opposite\\\":[4,0.5,0.125]}\"\n      },\n      {\n        \"name\": \"environment-texture-identity\",\n        \"pass\": true,\n        \"detail\": \"missing content hash rejected; changed source version invalidates\"\n      },\n      {\n        \"name\": \"environment-shared-material-isolated\",\n        \"pass\": true,\n        \"detail\": \"independent per-object uniforms, exact host material restored\"\n      },\n      {\n        \"name\": \"environment-external-map-fallback\",\n        \"pass\": true,\n        \"detail\": \"external authority preserved; compatible wall still attached\"\n      },\n      {\n        \"name\": \"environment-occluded-priority-fallback-pixel\",\n        \"pass\": false,\n        \"detail\": \"{\\\"unblocked\\\":[0,0,0],\\\"scope\\\":\\\"black sky, blocked high priority, red visible low priority\\\"}\"\n      },\n      {\n        \"name\": \"environment-no-gl-error\",\n        \"pass\": true,\n        \"detail\": \"GL error state clear\"\n      },\n      {\n        \"name\": \"environment-native-overlay-cache-isolation\",\n        \"pass\": false,\n        \"detail\": \"{\\\"hostRestored\\\":true,\\\"stable\\\":true,\\\"unblocked\\\":[0,0,0],\\\"resumed\\\":[0,0,0]}\"\n      },\n      {\n        \"name\": \"environment-native-overlay-no-gl-error\",\n        \"pass\": true,\n        \"detail\": \"GL error state clear after native/overlay transition\"\n      },\n      {\n        \"name\": \"environment-capture-keeps-custom-material-program\",\n        \"pass\": true,\n        \"detail\": \"{\\\"skyPixel\\\":[0,2,0],\\\"reflectionPixel\\\":[0,2,0],\\\"overlayDefines\\\":true}\"\n      },\n      {\n        \"name\": \"environment-custom-material-program-invalidates-capture\",\n        \"pass\": true,\n        \"detail\": \"shader key changed since capture\"\n      }\n    ],\n    \"pass\": false,\n    \"error\": null\n  },\n  \"error\": null,\n  \"diagnostics\": {\n    \"exitCode\": 0,\n    \"signal\": null,\n    \"stdout\": \"capture excludes near geometry\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-sky-cached-shadow-regression\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"fresh auxiliary capture and renderer shadow state restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-capture-history-independent\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"independent capture records including resource rehydration\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-import\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"north\\\\\\\\\\\\\\\":[1.003921627998352,0,0],\\\\\\\\\\\\\\\"south\\\\\\\\\\\\\\\":[0,0,2.007843255996704]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-exr-import\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"north\\\\\\\\\\\\\\\":[1,0,0],\\\\\\\\\\\\\\\"south\\\\\\\\\\\\\\\":[0,0,2]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-over-one\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"background\\\\\\\\\\\\\\\":[4,0.5,0.125],\\\\\\\\\\\\\\\"events\\\\\\\\\\\\\\\":31}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-face-orientation\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"quadrant\\\\\\\\\\\\\\\":[0.125,4,0.5],\\\\\\\\\\\\\\\"opposite\\\\\\\\\\\\\\\":[4,0.5,0.125]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-texture-identity\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"missing content hash rejected; changed source version invalidates\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-shared-material-isolated\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"independent per-object uniforms, exact host material restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-external-map-fallback\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"external authority preserved; compatible wall still attached\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-occluded-priority-fallback-pixel\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"unblocked\\\\\\\\\\\\\\\":[0,0,0],\\\\\\\\\\\\\\\"scope\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"black sky, blocked high priority, red visible low priority\\\\\\\\\\\\\\\"}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-no-gl-error\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"GL error state clear\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-overlay-cache-isolation\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"hostRestored\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"stable\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"unblocked\\\\\\\\\\\\\\\":[0,0,0],\\\\\\\\\\\\\\\"resumed\\\\\\\\\\\\\\\":[0,0,0]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-overlay-no-gl-error\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"GL error state clear after native/overlay transition\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-capture-keeps-custom-material-program\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"skyPixel\\\\\\\\\\\\\\\":[0,2,0],\\\\\\\\\\\\\\\"reflectionPixel\\\\\\\\\\\\\\\":[0,2,0],\\\\\\\\\\\\\\\"overlayDefines\\\\\\\\\\\\\\\":true}\\\\\\\"}]}\\\",\\\"readyState\\\":\\\"complete\\\",\\\"codeMirror\\\":false}}\\nLF_WEBGL_QA_PROGRESS:{\\\"stage\\\":\\\"fixture-result\\\",\\\"fixture\\\":{\\\"stage\\\":\\\"environment-custom-material-program-invalidates-capture\\\",\\\"check\\\":{\\\"name\\\":\\\"environment-custom-material-program-invalidates-capture\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"shader key changed since capture\\\"}}}\\nLF_WEBGL_QA_PROGRESS:{\\\"stage\\\":\\\"fixture-result\\\",\\\"fixture\\\":{\\\"stage\\\":\\\"environment-custom-material-program-invalidates-capture\\\",\\\"checks\\\":null,\\\"text\\\":\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"metal\\\\\\\\\\\\\\\":[0,0,204],\\\\\\\\\\\\\\\"reflected\\\\\\\\\\\\\\\":[252,0,3]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-real-context-restore\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"reflected\\\\\\\\\\\\\\\":[252,0,3],\\\\\\\\\\\\\\\"restored\\\\\\\\\\\\\\\":[252,0,3]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"visual-hdr-capture-isolation\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"reflected\\\\\\\\\\\\\\\":[252,0,3],\\\\\\\\\\\\\\\"after\\\\\\\\\\\\\\\":[252,0,3]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-incremental-transform\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"only receiver uniforms; no material/hook replacement or capture\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-detached-frame-incremental\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"only moved receiver updated on production sync; idle frame unchanged\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-incremental-material-change\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"material edits force binding refresh without recapture\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-camera-no-recapture\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"no capture triggered by camera\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-stale-fallback\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"[0,0,0]\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-material-restored\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"exact original hooks restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-captured-scene\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"background capture excludes near geometry\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-sky-cached-shadow-regression\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"fresh auxiliary capture and renderer shadow state restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-capture-history-independent\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"independent capture records including resource rehydration\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-import\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"north\\\\\\\\\\\\\\\":[1.003921627998352,0,0],\\\\\\\\\\\\\\\"south\\\\\\\\\\\\\\\":[0,0,2.007843255996704]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-exr-import\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"north\\\\\\\\\\\\\\\":[1,0,0],\\\\\\\\\\\\\\\"south\\\\\\\\\\\\\\\":[0,0,2]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-over-one\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"background\\\\\\\\\\\\\\\":[4,0.5,0.125],\\\\\\\\\\\\\\\"events\\\\\\\\\\\\\\\":31}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-face-orientation\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"quadrant\\\\\\\\\\\\\\\":[0.125,4,0.5],\\\\\\\\\\\\\\\"opposite\\\\\\\\\\\\\\\":[4,0.5,0.125]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-texture-identity\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"missing content hash rejected; changed source version invalidates\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-shared-material-isolated\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"independent per-object uniforms, exact host material restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-external-map-fallback\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"external authority preserved; compatible wall still attached\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-occluded-priority-fallback-pixel\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"unblocked\\\\\\\\\\\\\\\":[0,0,0],\\\\\\\\\\\\\\\"scope\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"black sky, blocked high priority, red visible low priority\\\\\\\\\\\\\\\"}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-no-gl-error\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"GL error state clear\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-overlay-cache-isolation\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"hostRestored\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"stable\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"unblocked\\\\\\\\\\\\\\\":[0,0,0],\\\\\\\\\\\\\\\"resumed\\\\\\\\\\\\\\\":[0,0,0]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-overlay-no-gl-error\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"GL error state clear after native/overlay transition\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-capture-keeps-custom-material-program\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"skyPixel\\\\\\\\\\\\\\\":[0,2,0],\\\\\\\\\\\\\\\"reflectionPixel\\\\\\\\\\\\\\\":[0,2,0],\\\\\\\\\\\\\\\"overlayDefines\\\\\\\\\\\\\\\":true}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-custom-material-program-invalidates-capture\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"shader key changed since capture\\\\\\\"}]}\\\",\\\"readyState\\\":\\\"complete\\\",\\\"codeMirror\\\":false}}\\nLF_WEBGL_QA_STAGE:validate\\nLF_WEBGL_QA_PROGRESS:{\\\"stage\\\":\\\"validate\\\",\\\"waiting\\\":\\\"validating fixture result\\\"}\\n\",\n    \"stderr\": \"[23227:1203/005845.425935:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\\n[23227:1203/005845.425998:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\\n[23227:1203/005845.531540:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\\n[23227:1203/005845.531561:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\\n[23227:1203/005845.561414:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\\n[23227:1203/005845.580698:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \\n[23227:1203/005845.580805:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\\n[23227:1203/005845.607113:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \\n[23254:1203/005846.160435:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\\n[23254:1203/005846.459190:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\\n[23254:1203/005846.770402:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\\n  Policy set or a policy with \\\"unsafe-eval\\\" enabled. This exposes users of\\n  this app to unnecessary security risks.\\n\\nFor more information and help, consult\\nhttps://electronjs.org/docs/tutorial/security.\\nThis warning will not show up\\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\\n\"\n  },\n  \"vite\": \"\\n  \\u001b[32m\\u001b[1mVITE\\u001b[22m v6.4.4\\u001b[39m  \\u001b[2mready in \\u001b[0m\\u001b[1m267\\u001b[22m\\u001b[2m\\u001b[0m ms\\u001b[22m\\n\\n  \\u001b[32m➜\\u001b[39m  \\u001b[1mLocal\\u001b[22m:   \\u001b[36mhttp://127.0.0.1:\\u001b[1m44382\\u001b[22m/\\u001b[39m\\n\"\n}",
+    "stack": "Error: [FAIL] {\n  \"status\": \"FAIL\",\n  \"stage\": \"validate\",\n  \"reloads\": null,\n  \"stages\": [\n    {\n      \"phase\": \"startup\",\n      \"atMs\": 0\n    },\n    {\n      \"phase\": \"prepare\",\n      \"atMs\": 173\n    },\n    {\n      \"phase\": \"execute\",\n      \"atMs\": 749\n    },\n    {\n      \"phase\": \"validate\",\n      \"atMs\": 10886\n    }\n  ],\n  \"progress\": {\n    \"stage\": \"validate\",\n    \"waiting\": \"validating fixture result\"\n  },\n  \"result\": {\n    \"checks\": [\n      {\n        \"name\": \"environment-sky-pixel\",\n        \"pass\": true,\n        \"detail\": \"{\\\"off\\\":[0,0,0],\\\"on\\\":[0,0,204]}\"\n      },\n      {\n        \"name\": \"environment-diffuse-suppression\",\n        \"pass\": true,\n        \"detail\": \"{\\\"on\\\":[0,0,204],\\\"suppressed\\\":[0,0,7]}\"\n      },\n      {\n        \"name\": \"environment-baked-diffuse-energy-retained\",\n        \"pass\": true,\n        \"detail\": \"{\\\"bakedOnly\\\":[39,0,0],\\\"combined\\\":[39,0,7]}\"\n      },\n      {\n        \"name\": \"environment-pbr-native-sky-parity\",\n        \"pass\": true,\n        \"detail\": \"{\\\"patched\\\":[0,0,195],\\\"native\\\":[0,0,195]}\"\n      },\n      {\n        \"name\": \"environment-metal-specular-retained\",\n        \"pass\": true,\n        \"detail\": \"{\\\"metal\\\":[0,0,204],\\\"metalBaked\\\":[0,0,204]}\"\n      },\n      {\n        \"name\": \"environment-hdr-captures\",\n        \"pass\": true,\n        \"detail\": \"explicit sphere and box cubemap capture\"\n      },\n      {\n        \"name\": \"environment-capture-archive\",\n        \"pass\": true,\n        \"detail\": \"no recapture on import\"\n      },\n      {\n        \"name\": \"environment-invalid-archive-atomic\",\n        \"pass\": true,\n        \"detail\": \"failed archive preserves resident captures\"\n      },\n      {\n        \"name\": \"environment-capture-resource-rehydration\",\n        \"pass\": true,\n        \"detail\": \"resource release and rehydration, not an actual lost context\"\n      },\n      {\n        \"name\": \"environment-local-reflection-pixel\",\n        \"pass\": true,\n        \"detail\": \"{\\\"metal\\\":[0,0,204],\\\"reflected\\\":[252,0,3]}\"\n      },\n      {\n        \"name\": \"environment-real-context-restore\",\n        \"pass\": true,\n        \"detail\": \"{\\\"reflected\\\":[252,0,3],\\\"restored\\\":[252,0,3]}\"\n      },\n      {\n        \"name\": \"visual-hdr-capture-isolation\",\n        \"pass\": true,\n        \"detail\": \"{\\\"reflected\\\":[252,0,3],\\\"after\\\":[252,0,3]}\"\n      },\n      {\n        \"name\": \"environment-incremental-transform\",\n        \"pass\": true,\n        \"detail\": \"only receiver uniforms; no material/hook replacement or capture\"\n      },\n      {\n        \"name\": \"environment-detached-frame-incremental\",\n        \"pass\": false,\n        \"detail\": \"only moved receiver updated on production sync; idle frame unchanged\"\n      },\n      {\n        \"name\": \"environment-incremental-material-change\",\n        \"pass\": true,\n        \"detail\": \"material edits force binding refresh without recapture\"\n      },\n      {\n        \"name\": \"environment-camera-no-recapture\",\n        \"pass\": true,\n        \"detail\": \"no capture triggered by camera\"\n      },\n      {\n        \"name\": \"environment-stale-fallback\",\n        \"pass\": true,\n        \"detail\": \"[0,0,0]\"\n      },\n      {\n        \"name\": \"environment-native-material-restored\",\n        \"pass\": true,\n        \"detail\": \"exact original hooks restored\"\n      },\n      {\n        \"name\": \"environment-captured-scene\",\n        \"pass\": true,\n        \"detail\": \"background capture excludes near geometry\"\n      },\n      {\n        \"name\": \"environment-sky-cached-shadow-regression\",\n        \"pass\": true,\n        \"detail\": \"fresh auxiliary capture and renderer shadow state restored\"\n      },\n      {\n        \"name\": \"environment-capture-history-independent\",\n        \"pass\": true,\n        \"detail\": \"independent capture records including resource rehydration\"\n      },\n      {\n        \"name\": \"environment-hdr-import\",\n        \"pass\": true,\n        \"detail\": \"{\\\"north\\\":[1.003921627998352,0,0],\\\"south\\\":[0,0,2.007843255996704]}\"\n      },\n      {\n        \"name\": \"environment-exr-import\",\n        \"pass\": true,\n        \"detail\": \"{\\\"north\\\":[1,0,0],\\\"south\\\":[0,0,2]}\"\n      },\n      {\n        \"name\": \"environment-hdr-over-one\",\n        \"pass\": true,\n        \"detail\": \"{\\\"background\\\":[4,0.5,0.125],\\\"events\\\":31}\"\n      },\n      {\n        \"name\": \"environment-hdr-face-orientation\",\n        \"pass\": true,\n        \"detail\": \"{\\\"quadrant\\\":[0.125,4,0.5],\\\"opposite\\\":[4,0.5,0.125]}\"\n      },\n      {\n        \"name\": \"environment-texture-identity\",\n        \"pass\": true,\n        \"detail\": \"missing content hash rejected; changed source version invalidates\"\n      },\n      {\n        \"name\": \"environment-shared-material-isolated\",\n        \"pass\": true,\n        \"detail\": \"independent per-object uniforms, exact host material restored\"\n      },\n      {\n        \"name\": \"environment-external-map-fallback\",\n        \"pass\": true,\n        \"detail\": \"external authority preserved; compatible wall still attached\"\n      },\n      {\n        \"name\": \"environment-occluded-priority-fallback-pixel\",\n        \"pass\": false,\n        \"detail\": \"{\\\"unblocked\\\":[0,0,0],\\\"scope\\\":\\\"black sky, blocked high priority, red visible low priority\\\"}\"\n      },\n      {\n        \"name\": \"environment-no-gl-error\",\n        \"pass\": true,\n        \"detail\": \"GL error state clear\"\n      },\n      {\n        \"name\": \"environment-native-overlay-cache-isolation\",\n        \"pass\": false,\n        \"detail\": \"{\\\"hostRestored\\\":true,\\\"stable\\\":true,\\\"unblocked\\\":[0,0,0],\\\"resumed\\\":[0,0,0]}\"\n      },\n      {\n        \"name\": \"environment-native-overlay-no-gl-error\",\n        \"pass\": true,\n        \"detail\": \"GL error state clear after native/overlay transition\"\n      },\n      {\n        \"name\": \"environment-capture-keeps-custom-material-program\",\n        \"pass\": true,\n        \"detail\": \"{\\\"skyPixel\\\":[0,2,0],\\\"reflectionPixel\\\":[0,2,0],\\\"overlayDefines\\\":true}\"\n      },\n      {\n        \"name\": \"environment-custom-material-program-invalidates-capture\",\n        \"pass\": true,\n        \"detail\": \"shader key changed since capture\"\n      }\n    ],\n    \"pass\": false,\n    \"error\": null\n  },\n  \"error\": null,\n  \"diagnostics\": {\n    \"exitCode\": 0,\n    \"signal\": null,\n    \"stdout\": \"capture excludes near geometry\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-sky-cached-shadow-regression\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"fresh auxiliary capture and renderer shadow state restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-capture-history-independent\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"independent capture records including resource rehydration\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-import\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"north\\\\\\\\\\\\\\\":[1.003921627998352,0,0],\\\\\\\\\\\\\\\"south\\\\\\\\\\\\\\\":[0,0,2.007843255996704]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-exr-import\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"north\\\\\\\\\\\\\\\":[1,0,0],\\\\\\\\\\\\\\\"south\\\\\\\\\\\\\\\":[0,0,2]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-over-one\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"background\\\\\\\\\\\\\\\":[4,0.5,0.125],\\\\\\\\\\\\\\\"events\\\\\\\\\\\\\\\":31}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-face-orientation\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"quadrant\\\\\\\\\\\\\\\":[0.125,4,0.5],\\\\\\\\\\\\\\\"opposite\\\\\\\\\\\\\\\":[4,0.5,0.125]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-texture-identity\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"missing content hash rejected; changed source version invalidates\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-shared-material-isolated\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"independent per-object uniforms, exact host material restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-external-map-fallback\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"external authority preserved; compatible wall still attached\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-occluded-priority-fallback-pixel\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"unblocked\\\\\\\\\\\\\\\":[0,0,0],\\\\\\\\\\\\\\\"scope\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"black sky, blocked high priority, red visible low priority\\\\\\\\\\\\\\\"}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-no-gl-error\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"GL error state clear\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-overlay-cache-isolation\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"hostRestored\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"stable\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"unblocked\\\\\\\\\\\\\\\":[0,0,0],\\\\\\\\\\\\\\\"resumed\\\\\\\\\\\\\\\":[0,0,0]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-overlay-no-gl-error\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"GL error state clear after native/overlay transition\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-capture-keeps-custom-material-program\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"skyPixel\\\\\\\\\\\\\\\":[0,2,0],\\\\\\\\\\\\\\\"reflectionPixel\\\\\\\\\\\\\\\":[0,2,0],\\\\\\\\\\\\\\\"overlayDefines\\\\\\\\\\\\\\\":true}\\\\\\\"}]}\\\",\\\"readyState\\\":\\\"complete\\\",\\\"codeMirror\\\":false}}\\nLF_WEBGL_QA_PROGRESS:{\\\"stage\\\":\\\"fixture-result\\\",\\\"fixture\\\":{\\\"stage\\\":\\\"environment-custom-material-program-invalidates-capture\\\",\\\"check\\\":{\\\"name\\\":\\\"environment-custom-material-program-invalidates-capture\\\",\\\"pass\\\":true,\\\"detail\\\":\\\"shader key changed since capture\\\"}}}\\nLF_WEBGL_QA_PROGRESS:{\\\"stage\\\":\\\"fixture-result\\\",\\\"fixture\\\":{\\\"stage\\\":\\\"environment-custom-material-program-invalidates-capture\\\",\\\"checks\\\":null,\\\"text\\\":\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"metal\\\\\\\\\\\\\\\":[0,0,204],\\\\\\\\\\\\\\\"reflected\\\\\\\\\\\\\\\":[252,0,3]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-real-context-restore\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"reflected\\\\\\\\\\\\\\\":[252,0,3],\\\\\\\\\\\\\\\"restored\\\\\\\\\\\\\\\":[252,0,3]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"visual-hdr-capture-isolation\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"reflected\\\\\\\\\\\\\\\":[252,0,3],\\\\\\\\\\\\\\\"after\\\\\\\\\\\\\\\":[252,0,3]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-incremental-transform\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"only receiver uniforms; no material/hook replacement or capture\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-detached-frame-incremental\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"only moved receiver updated on production sync; idle frame unchanged\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-incremental-material-change\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"material edits force binding refresh without recapture\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-camera-no-recapture\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"no capture triggered by camera\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-stale-fallback\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"[0,0,0]\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-material-restored\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"exact original hooks restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-captured-scene\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"background capture excludes near geometry\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-sky-cached-shadow-regression\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"fresh auxiliary capture and renderer shadow state restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-capture-history-independent\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"independent capture records including resource rehydration\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-import\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"north\\\\\\\\\\\\\\\":[1.003921627998352,0,0],\\\\\\\\\\\\\\\"south\\\\\\\\\\\\\\\":[0,0,2.007843255996704]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-exr-import\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"north\\\\\\\\\\\\\\\":[1,0,0],\\\\\\\\\\\\\\\"south\\\\\\\\\\\\\\\":[0,0,2]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-over-one\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"background\\\\\\\\\\\\\\\":[4,0.5,0.125],\\\\\\\\\\\\\\\"events\\\\\\\\\\\\\\\":31}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-hdr-face-orientation\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"quadrant\\\\\\\\\\\\\\\":[0.125,4,0.5],\\\\\\\\\\\\\\\"opposite\\\\\\\\\\\\\\\":[4,0.5,0.125]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-texture-identity\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"missing content hash rejected; changed source version invalidates\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-shared-material-isolated\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"independent per-object uniforms, exact host material restored\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-external-map-fallback\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"external authority preserved; compatible wall still attached\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-occluded-priority-fallback-pixel\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"unblocked\\\\\\\\\\\\\\\":[0,0,0],\\\\\\\\\\\\\\\"scope\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"black sky, blocked high priority, red visible low priority\\\\\\\\\\\\\\\"}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-no-gl-error\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"GL error state clear\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-overlay-cache-isolation\\\\\\\",\\\\\\\"pass\\\\\\\":false,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"hostRestored\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"stable\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"unblocked\\\\\\\\\\\\\\\":[0,0,0],\\\\\\\\\\\\\\\"resumed\\\\\\\\\\\\\\\":[0,0,0]}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-native-overlay-no-gl-error\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"GL error state clear after native/overlay transition\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-capture-keeps-custom-material-program\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"skyPixel\\\\\\\\\\\\\\\":[0,2,0],\\\\\\\\\\\\\\\"reflectionPixel\\\\\\\\\\\\\\\":[0,2,0],\\\\\\\\\\\\\\\"overlayDefines\\\\\\\\\\\\\\\":true}\\\\\\\"},{\\\\\\\"name\\\\\\\":\\\\\\\"environment-custom-material-program-invalidates-capture\\\\\\\",\\\\\\\"pass\\\\\\\":true,\\\\\\\"detail\\\\\\\":\\\\\\\"shader key changed since capture\\\\\\\"}]}\\\",\\\"readyState\\\":\\\"complete\\\",\\\"codeMirror\\\":false}}\\nLF_WEBGL_QA_STAGE:validate\\nLF_WEBGL_QA_PROGRESS:{\\\"stage\\\":\\\"validate\\\",\\\"waiting\\\":\\\"validating fixture result\\\"}\\n\",\n    \"stderr\": \"[23227:1203/005845.425935:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\\n[23227:1203/005845.425998:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\\n[23227:1203/005845.531540:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\\n[23227:1203/005845.531561:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\\n[23227:1203/005845.561414:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\\n[23227:1203/005845.580698:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \\n[23227:1203/005845.580805:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\\n[23227:1203/005845.607113:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \\n[23254:1203/005846.160435:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\\n[23254:1203/005846.459190:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\\n[23254:1203/005846.770402:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\\n  Policy set or a policy with \\\"unsafe-eval\\\" enabled. This exposes users of\\n  this app to unnecessary security risks.\\n\\nFor more information and help, consult\\nhttps://electronjs.org/docs/tutorial/security.\\nThis warning will not show up\\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\\n[WebGL] [.WebGL-0x99400193a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) (http://127.0.0.1:44382/scripts/fixtures/editor/radiance-library-environment.html:0)\\n\"\n  },\n  \"vite\": \"\\n  \\u001b[32m\\u001b[1mVITE\\u001b[22m v6.4.4\\u001b[39m  \\u001b[2mready in \\u001b[0m\\u001b[1m267\\u001b[22m\\u001b[2m\\u001b[0m ms\\u001b[22m\\n\\n  \\u001b[32m➜\\u001b[39m  \\u001b[1mLocal\\u001b[22m:   \\u001b[36mhttp://127.0.0.1:\\u001b[1m44382\\u001b[22m/\\u001b[39m\\n\"\n}\n    at qaError (file:///tmp/ce_rad/scripts/qa-http-ready.mjs:10:24)\n    at run (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:185:22)\n    at async verifyWebGL (file:///tmp/ce_rad/scripts/qa-electron-webgl-runner.mjs:188:69)\n    at async TestContext.<anonymous> (file:///tmp/ce_rad/scripts/test-radiance-library-environment-electron.mjs:8:2)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)"
+  },
+  "cleanupError": null,
+  "server": {
+    "closed": true,
+    "code": 143,
+    "signal": null,
+    "spawnError": null
+  }
+}

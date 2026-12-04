@@ -1,0 +1,80 @@
+{
+  "node": "v26.13.1",
+  "platform": "win32",
+  "sourceSha256": "b692c0f70c3cc2cff16920ed10ba3fbc25bcdc1d8b09294bda8dfddfd815a373",
+  "sourceFiles": 1748,
+  "profile": "generic-gameplay-framework",
+  "startedAt": "2026-12-01T19:11:09.601Z",
+  "selection": [
+    "host-build",
+    "generic-gameplay-electron"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "reason": null,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "id": "host-build",
+      "objective": "Compilación Editor y Runtime",
+      "backend": null,
+      "durationMs": 249792
+    },
+    {
+      "status": "FAIL",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-generic-gameplay-electron.mjs",
+          "status": "FAIL",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 1,
+            "topLevel": 1,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 23,
+            "failed": 0
+          },
+          "fixtureReports": [
+            "generic-gameplay-electron\\1-test-generic-gameplay-electron\\fixtures\\generic-gameplay-result.json"
+          ]
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 23,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "generic-gameplay-electron",
+      "objective": "Play y Runtime del paquete con nodos, InputMap, guardado y rollback",
+      "backend": null,
+      "durationMs": 53169
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-01T19:16:12.609Z",
+  "status": "FAIL",
+  "sourceDifferences": []
+}

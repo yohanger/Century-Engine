@@ -1,0 +1,6 @@
+# Auditoría de entrada
+Baseline 7.038 archivos: ZIP, inventario y copia local coinciden por SHA-256. TriangHor cerrado excepcionalmente por ratificación; cobertura por nodo, Prefabs, streaming, contacto físico, hardware real y Runtime autónomo pendientes. Catálogo y Scripting mantienen obligaciones residuales.
+
+Referencia UE 4.1: Runtime/Engine/Private/ShowFlags.cpp (Unlit desactiva postprocesamiento e iluminación mediante flags), Runtime/Renderer/Private/ShaderComplexityRendering.cpp (diagnóstico específico del renderer). No se incorpora código UE. Century utiliza WebGL2, no dispone del conteo de instrucciones GPU compiladas.
+
+Auditoría: `view-diagnostics.js` sustituye materiales; los materiales PBR con `userData.rt` calculan `Surface.albedo` en el gancho de compilación de `pbr.js`, perdido al sustituirlos por MeshBasicMaterial. ShaderMaterial conserva el shader sin garantía. Overdraw omite alpha y side. Indirect sustituye el material y no atraviesa `RadianceSceneSession.drawDirect`, por lo que no acredita lightmaps/sondas. Topología y LOD cuentan fuentes efectivas, pero instancing, visibilidad y grupos requieren cobertura adicional. Mantener pipeline, autoridades y pruebas existentes. Baseline gráfico mediante fixture sobre fuentes originales. No acreditar hardware real, CPU/GPU exacta, VRAM o soporte de shaders opacos sin evidencia.

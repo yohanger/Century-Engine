@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: S02: área rectangular es variante del nodo Light (no un sistema paralelo)
+ok 1 - S02: área rectangular es variante del nodo Light (no un sistema paralelo)
+  ---
+  duration_ms: 0.752075
+  type: 'test'
+  ...
+# Subtest: S02: el render común Editor/Player inicializa LTC oficial
+ok 2 - S02: el render común Editor/Player inicializa LTC oficial
+  ---
+  duration_ms: 0.208765
+  type: 'test'
+  ...
+# Subtest: S02: ancho, alto y energía usan el modelo de luz original
+ok 3 - S02: ancho, alto y energía usan el modelo de luz original
+  ---
+  duration_ms: 0.137428
+  type: 'test'
+  ...
+# Subtest: S02: inspector muestra dimensiones y no muestra opciones incompatibles
+ok 4 - S02: inspector muestra dimensiones y no muestra opciones incompatibles
+  ---
+  duration_ms: 0.393434
+  type: 'test'
+  ...
+# Subtest: S02: no se crean sombras ni volumetría ficticia
+ok 5 - S02: no se crean sombras ni volumetría ficticia
+  ---
+  duration_ms: 0.17269
+  type: 'test'
+  ...
+# Subtest: S02: el trazador existente no confunde RectAreaLight con direccional
+ok 6 - S02: el trazador existente no confunde RectAreaLight con direccional
+  ---
+  duration_ms: 0.081824
+  type: 'test'
+  ...
+# Subtest: S02: luces anteriores conservan sus tipos y ruta
+ok 7 - S02: luces anteriores conservan sus tipos y ruta
+  ---
+  duration_ms: 0.186011
+  type: 'test'
+  ...
+# Subtest: S02: la fuente mantiene el contrato de orientación -Z
+ok 8 - S02: la fuente mantiene el contrato de orientación -Z
+  ---
+  duration_ms: 0.095294
+  type: 'test'
+  ...
+# Subtest: S02: construcción dinámica requiere npm ci
+ok 9 - S02: construcción dinámica requiere npm ci # SKIP
+  ---
+  duration_ms: 0.233262
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 55.927347

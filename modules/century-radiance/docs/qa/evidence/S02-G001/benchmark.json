@@ -1,0 +1,31 @@
+{
+  "scope": "CPU planning and acknowledgement only; synthetic 10000 primitives / 64 spot lights; acknowledgement simulated, no GPU rendering",
+  "environment": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+  },
+  "results": [
+    {
+      "mode": "stable",
+      "samples": 300,
+      "p50Ms": 0.00817800000004354,
+      "p95Ms": 0.034011000000020886,
+      "plannedUpdates": 0
+    },
+    {
+      "mode": "moving-near",
+      "samples": 300,
+      "p50Ms": 0.41753499999998667,
+      "p95Ms": 2.3694360000000074,
+      "plannedUpdates": 299
+    },
+    {
+      "mode": "moving-far",
+      "samples": 300,
+      "p50Ms": 0.2720439999999371,
+      "p95Ms": 2.1001839999998992,
+      "plannedUpdates": 0
+    }
+  ]
+}

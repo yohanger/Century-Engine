@@ -1,0 +1,196 @@
+{
+  "counts": {
+    "tests": 18,
+    "failed": 0,
+    "passed": 18,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 18,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 47.828827,
+  "cases": [
+    {
+      "name": "RI-01 · el Inspector renderiza el editor real de perfiles",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.961953,
+      "error": null
+    },
+    {
+      "name": "RI-02 · selecciona perfil por ID, no por nombre",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.438856,
+      "error": null
+    },
+    {
+      "name": "RI-03 · no abre una segunda ventana para .post",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 6.903692,
+      "error": null
+    },
+    {
+      "name": "RI-04 · reutiliza ParamForm y el catálogo de efectos",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.450575,
+      "error": null
+    },
+    {
+      "name": "RI-05 · selección simple de .post en Assets muestra Inspector",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 41,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.368445,
+      "error": null
+    },
+    {
+      "name": "RI-06 · doble clic en .post abre y crear selecciona sin activar",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.57971,
+      "error": null
+    },
+    {
+      "name": "RI-07 · apertura desde el slot de cámara y Spawn no se pierde",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 51,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.432097,
+      "error": null
+    },
+    {
+      "name": "RI-08 · GameManager conserva edición de perfil",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 56,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.157654,
+      "error": null
+    },
+    {
+      "name": "RI-09 · seleccionar nodo de escena devuelve el Inspector de escena",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 62,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.862997,
+      "error": null
+    },
+    {
+      "name": "RI-10 · preview Antes/Después reutiliza el renderer",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 67,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.803074,
+      "error": null
+    },
+    {
+      "name": "RI-11 · Inspector desmonta la previsualización al cambiar de pestaña o perfil",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 73,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.201668,
+      "error": null
+    },
+    {
+      "name": "RI-12 · cambios en valores usan persistencia original",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 78,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.133096,
+      "error": null
+    },
+    {
+      "name": "RI-13 · sigue disponible el gráfico de postprocesado",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 83,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.065637,
+      "error": null
+    },
+    {
+      "name": "RI-14 · no introduce otra autoridad de selección",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 88,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.171192,
+      "error": null
+    },
+    {
+      "name": "RI-15 · perfiles .profile antiguos conservan la extensión al renombrar",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 93,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.608814,
+      "error": null
+    },
+    {
+      "name": "RI-16 · editabilidad no cambia el formato ni los límites de los perfiles",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 98,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.081496,
+      "error": null
+    },
+    {
+      "name": "RI-17 · UI estrecha conserva formulario y layout vertical",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 110,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.920911,
+      "error": null
+    },
+    {
+      "name": "RI-18 · la selección muestra el Inspector en escritorio o drawer",
+      "file": "/tmp/century/scripts/test-resource-inspector-g001.mjs",
+      "line": 115,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.083886,
+      "error": null
+    }
+  ]
+}

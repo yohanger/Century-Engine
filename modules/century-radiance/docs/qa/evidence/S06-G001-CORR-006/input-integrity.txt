@@ -1,0 +1,14 @@
+301 inventoried entries, mismatches: []
+Additional inputs: ['CENTURY_RADIANCE_HANDOFF_S06_CORR_006.md', 'evidence/CORR-004-Gameplay.json', 'evidence/CORR-005-QA-Intel-UHD605.txt', 'evidence/CORR-005-QA-SwiftShader.txt']
+Continuity match: CENTURY_RADIANCE_HANDOFF_S06_CORR_006.md
+Continuity match: evidence/CORR-004-Gameplay.json
+Continuity match: evidence/CORR-005-QA-Intel-UHD605.txt
+Continuity match: evidence/CORR-005-QA-SwiftShader.txt
+Production, playground, benchmark, Roadmap and previous Node test files unchanged: 85
+No input files removed
+package.json only package version changed
+package-lock.json only package version changed
+Input ZIP SHA256: 5c9ffd4097922c7be78948936938c5bb37819e3aab28f239ac29894da461cf4a
+UE ZIP SHA256: ea52ca166d2dfa57a6be26fa106256520296463d177cfd3912f89f9d69c00bae
+
+Ledger verificado: seis hojas, 245 celdas nuevas, solo seis celdas previas actualizadas (ROADMAP C8/D8, BACKLOG C194/D194, GATES D17/E17); resto de valores previos intactos; copia original archivada.

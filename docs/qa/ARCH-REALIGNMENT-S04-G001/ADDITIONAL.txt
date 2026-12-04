@@ -1,0 +1,212 @@
+TAP version 13
+# Subtest: GM3-01: resource shared by maps, private runtime rules and explicit selection
+ok 1 - GM3-01: resource shared by maps, private runtime rules and explicit selection
+  ---
+  duration_ms: 3.037864
+  type: 'test'
+  ...
+# Subtest: GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled
+ok 2 - GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled
+  ---
+  duration_ms: 1.327623
+  type: 'test'
+  ...
+# Subtest: GM3-03: controller confirms only validated physical character and releases it
+ok 3 - GM3-03: controller confirms only validated physical character and releases it
+  ---
+  duration_ms: 0.524261
+  type: 'test'
+  ...
+# Subtest: GM3-04: live scripting rules modify only current GameMode and reject missing authority
+ok 4 - GM3-04: live scripting rules modify only current GameMode and reject missing authority
+  ---
+  duration_ms: 0.419683
+  type: 'test'
+  ...
+# Subtest: GM3-05: authored FPS locomotion consumes run, jump and speed rules
+ok 5 - GM3-05: authored FPS locomotion consumes run, jump and speed rules
+  ---
+  duration_ms: 25.64585
+  type: 'test'
+  ...
+# Subtest: GM3-06: native crouch obeys GameMode and physical shape boundary
+ok 6 - GM3-06: native crouch obeys GameMode and physical shape boundary
+  ---
+  duration_ms: 0.792155
+  type: 'test'
+  ...
+# Subtest: GM3-07: scene exit precedes physical teardown and new scripts start after setup
+ok 7 - GM3-07: scene exit precedes physical teardown and new scripts start after setup
+  ---
+  duration_ms: 1.692293
+  type: 'test'
+  ...
+# Subtest: GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose
+ok 8 - GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose
+  ---
+  duration_ms: 3.727164
+  type: 'test'
+  ...
+# Subtest: GM3-09: one physical authority and no legacy player factory
+ok 9 - GM3-09: one physical authority and no legacy player factory
+  ---
+  duration_ms: 1.231949
+  type: 'test'
+  ...
+# Subtest: GM3-10: save prevalidation preserves native identity and API prefab revision
+ok 10 - GM3-10: save prevalidation preserves native identity and API prefab revision
+  ---
+  duration_ms: 4.773303
+  type: 'test'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/ce-s04/scripts/test-clusters-and-irradiance.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-clusters-and-irradiance.mjs
+not ok 2 - scripts/test-clusters-and-irradiance.mjs
+  ---
+  duration_ms: 112.985553
+  type: 'test'
+  location: '/tmp/ce-s04/scripts/test-clusters-and-irradiance.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: TOOL-01 npm electron/start/filmmaker conservan el mismo launcher
+ok 12 - TOOL-01 npm electron/start/filmmaker conservan el mismo launcher
+  ---
+  duration_ms: 7.277952
+  type: 'test'
+  ...
+# Subtest: TOOL-02 arranque normal abre Electron local sin servidor Vite ni recompilación
+ok 13 - TOOL-02 arranque normal abre Electron local sin servidor Vite ni recompilación
+  ---
+  duration_ms: 241.489801
+  type: 'test'
+  ...
+# Subtest: TOOL-03 FilmMaker conserva su entrada nativa sin servidor Vite
+ok 14 - TOOL-03 FilmMaker conserva su entrada nativa sin servidor Vite
+  ---
+  duration_ms: 209.343151
+  type: 'test'
+  ...
+# Subtest: TOOL-04 --built conserva el alias de dist existente
+ok 15 - TOOL-04 --built conserva el alias de dist existente
+  ---
+  duration_ms: 137.599856
+  type: 'test'
+  ...
+# Subtest: TOOL-05 sin build se bloquea con error claro y sin abrir Electron ni Vite
+ok 16 - TOOL-05 sin build se bloquea con error claro y sin abrir Electron ni Vite
+  ---
+  duration_ms: 36.651814
+  type: 'test'
+  ...
+# Subtest: TOOL-06 --build es la ruta de compilación explícita (con simulador Vite)
+ok 17 - TOOL-06 --build es la ruta de compilación explícita (con simulador Vite)
+  ---
+  duration_ms: 148.215246
+  type: 'test'
+  ...
+# Subtest: TOOL-07 distribución conserva build previo y empaquetado
+ok 18 - TOOL-07 distribución conserva build previo y empaquetado
+  ---
+  duration_ms: 0.201114
+  type: 'test'
+  ...
+# Subtest: TOOL-08 los grupos históricos de QA siguen presentes
+ok 19 - TOOL-08 los grupos históricos de QA siguen presentes
+  ---
+  duration_ms: 1.518201
+  type: 'test'
+  ...
+# Subtest: TOOL-09 el runner de desarrollo conserva el bloqueo ante fallo Vite
+ok 20 - TOOL-09 el runner de desarrollo conserva el bloqueo ante fallo Vite
+  ---
+  duration_ms: 0.308796
+  type: 'test'
+  ...
+# Subtest: TOOL-10 lanzadores sin activación WebGPU
+ok 21 - TOOL-10 lanzadores sin activación WebGPU
+  ---
+  duration_ms: 0.314265
+  type: 'test'
+  ...
+# Subtest: TOOL-11 fallo del servidor Vite afecta a electron:dev, pero no al modo normal
+ok 22 - TOOL-11 fallo del servidor Vite afecta a electron:dev, pero no al modo normal
+  ---
+  duration_ms: 279.374583
+  type: 'test'
+  ...
+# Subtest: TOOL-12 fuente alterada = advertencia desactualizada y apertura permitida
+ok 23 - TOOL-12 fuente alterada = advertencia desactualizada y apertura permitida
+  ---
+  duration_ms: 65.946206
+  type: 'test'
+  ...
+# Subtest: TOOL-13 falta manifiesto legado = estado NO VERIFICABLE, sin falsa antigüedad
+ok 24 - TOOL-13 falta manifiesto legado = estado NO VERIFICABLE, sin falsa antigüedad
+  ---
+  duration_ms: 58.849187
+  type: 'test'
+  ...
+# Subtest: TOOL-14 manifiesto dañado = NO VERIFICABLE, sin bloquear
+ok 25 - TOOL-14 manifiesto dañado = NO VERIFICABLE, sin bloquear
+  ---
+  duration_ms: 68.339919
+  type: 'test'
+  ...
+# Subtest: TOOL-15 versión de paquete divergente = desactualizada
+ok 26 - TOOL-15 versión de paquete divergente = desactualizada
+  ---
+  duration_ms: 63.499745
+  type: 'test'
+  ...
+# Subtest: TOOL-16 bundle enlazado ausente = bloqueo de build incompleta
+ok 27 - TOOL-16 bundle enlazado ausente = bloqueo de build incompleta
+  ---
+  duration_ms: 36.919974
+  type: 'test'
+  ...
+# Subtest: TOOL-17 VITE_DEV_URL heredada no cambia modo a servidor Vite
+ok 28 - TOOL-17 VITE_DEV_URL heredada no cambia modo a servidor Vite
+  ---
+  duration_ms: 63.099691
+  type: 'test'
+  ...
+# Subtest: TOOL-18 la huella es invariante a mtime y detecta archivos nuevos
+ok 29 - TOOL-18 la huella es invariante a mtime y detecta archivos nuevos
+  ---
+  duration_ms: 3.243254
+  type: 'test'
+  ...
+# Subtest: TOOL-19 FilmMaker sin artefacto propio se bloquea aunque exista Editor
+ok 30 - TOOL-19 FilmMaker sin artefacto propio se bloquea aunque exista Editor
+  ---
+  duration_ms: 37.545479
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 29
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1689.003366

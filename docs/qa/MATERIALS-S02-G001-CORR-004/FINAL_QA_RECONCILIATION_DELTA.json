@@ -1,0 +1,31 @@
+{
+  "gate": "CENTURY-ENGINE-MATERIALS-S02-G001-CORR-004-RESOURCE-AUTHORITY-AND-UNITY-LIKE-INSPECTOR-CONSOLIDATION",
+  "base": "CENTURY_ENGINE_MATERIALS_S02_G001_CORR004_REMAINING_IMPLEMENTATION_SOURCE_BASELINE.zip",
+  "baseSha256": "880d21288344f274e1f6c8c8e9826871d84919770e57170d1b9344610e1f8d24",
+  "modified": [
+    "docs/qa/MATERIALS-S02-G001-CORR-004/EDITORIAL_TRACEABILITY_148.csv",
+    "scripts/fixtures/editor/asset-inspector-integrity.html",
+    "scripts/fixtures/vfx/s03/ui.html",
+    "scripts/test-assets-slot-dnd-s01-g004.mjs",
+    "scripts/test-resource-inspector-g001.mjs",
+    "scripts/test-resource-inspector-g002.mjs",
+    "scripts/test-resource-inspector-g003.mjs",
+    "scripts/test-scene-inspector-s01-g001.mjs",
+    "scripts/test-vfx-inspector-s01-g001.mjs",
+    "scripts/test-vfx-resource-s01-g001.mjs",
+    "scripts/test-vfx-ui-s03-g001.mjs"
+  ],
+  "new": [
+    "docs/qa/MATERIALS-S02-G001-CORR-004/FINAL_QA_RECONCILIATION.md",
+    "docs/qa/MATERIALS-S02-G001-CORR-004/FINAL_QA_RECONCILIATION_DELTA.json",
+    "docs/qa/MATERIALS-S02-G001-CORR-004/final-qa-reconciliation-summary.json",
+    "docs/qa/MATERIALS-S02-G001-CORR-004/final-qa-reconciliation.log",
+    "docs/qa/MATERIALS-S02-G001-CORR-004/final-qa-syntax.log",
+    "docs/qa/MATERIALS-S02-G001-CORR-004/windows-remaining-pass-fail.log",
+    "docs/qa/MATERIALS-S02-G001-CORR-004/windows-remaining-qa.zip",
+    "docs/qa/MATERIALS-S02-G001-CORR-004/windows-remaining-summary.json"
+  ],
+  "removed": [],
+  "qaSourceSha256": "49b536fb44603f9d04f06d0958f21855bdb9baee4b518a7975259146b4d1efea",
+  "apply": "Overlay on REMAINING_IMPLEMENTATION exact baseline; no production changes, no deletions or dependencies."
+}

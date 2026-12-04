@@ -1,0 +1,8 @@
+src/visual/VisualComposition.ts PASS
+adapters/three/ThreeAmbientOcclusion.ts PASS
+adapters/three/ThreeVisualAdapter.ts PASS
+examples/playground/VisualPreview.ts PASS
+examples/playground/main.ts PASS
+tests/browser/Visual.browser.ts PASS
+tests/browser/Indirect.browser.ts PASS
+tests/browser/Environment.browser.ts PASS

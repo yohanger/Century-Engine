@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "tests": 9,
+    "failed": 0,
+    "passed": 9,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 9,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 25.064748,
+  "cases": [
+    {
+      "name": "Las tres fuentes exactas son verificables e idempotentes; se rechaza contenido diferente",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 17,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.380842,
+      "error": null
+    },
+    {
+      "name": "Lensflare original infringe propiedad entre mundos; la versión corregida mantiene instancias independientes",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 46,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.906477,
+      "error": null
+    },
+    {
+      "name": "orbit: no captura sin gesto válido, durante lock ni con canvas separado",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 75,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.697072,
+      "error": null
+    },
+    {
+      "name": "orbit: un rechazo DOM esperado no abre gesto; un error inesperado se propaga",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 81,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.473755,
+      "error": null
+    },
+    {
+      "name": "orbit: captura y liberación de puntero correcto; otros punteros no modifican gesto",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 85,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.458602,
+      "error": null
+    },
+    {
+      "name": "transform: no captura sin gesto válido, durante lock ni con canvas separado",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 75,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.455377,
+      "error": null
+    },
+    {
+      "name": "transform: un rechazo DOM esperado no abre gesto; un error inesperado se propaga",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 81,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.169025,
+      "error": null
+    },
+    {
+      "name": "transform: captura y liberación de puntero correcto; otros punteros no modifican gesto",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 85,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.17239,
+      "error": null
+    },
+    {
+      "name": "TransformControls cancela la transformación y retira listener de movimiento",
+      "file": "/tmp/ce_rad/scripts/test-three-addon-ownership.mjs",
+      "line": 89,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.704643,
+      "error": null
+    }
+  ]
+}

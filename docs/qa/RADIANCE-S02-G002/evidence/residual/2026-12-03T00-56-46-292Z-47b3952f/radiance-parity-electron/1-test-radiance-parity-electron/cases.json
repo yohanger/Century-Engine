@@ -1,0 +1,56 @@
+{
+  "counts": {
+    "tests": 4,
+    "failed": 0,
+    "passed": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 4,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 31145.501268,
+  "cases": [
+    {
+      "name": "Native reflection archive and framebuffer across packaged worlds",
+      "file": "/tmp/ce_rad/scripts/test-radiance-parity-electron.mjs",
+      "line": 7,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 7660.987185,
+      "error": null
+    },
+    {
+      "name": "Edited box reflection archive and isolated framebuffer across packaged worlds",
+      "file": "/tmp/ce_rad/scripts/test-radiance-parity-electron.mjs",
+      "line": 13,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 7410.970303,
+      "error": null
+    },
+    {
+      "name": "Forward+ sphere reflection across packaged worlds",
+      "file": "/tmp/ce_rad/scripts/test-radiance-parity-electron.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 8192.610337,
+      "error": null
+    },
+    {
+      "name": "Forward+ box reflection across packaged worlds",
+      "file": "/tmp/ce_rad/scripts/test-radiance-parity-electron.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 7874.797316,
+      "error": null
+    }
+  ]
+}

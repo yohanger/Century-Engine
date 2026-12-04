@@ -1,0 +1,461 @@
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>cd vendor\century-radiance
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>npm ci
+
+added 25 packages, and audited 26 packages in 16s
+
+5 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>npm run verify:manifest
+
+> @century/radiance@0.0.8-s07.2 verify:manifest
+> node tools/VerifyManifest.mjs
+
+PASS: 526 manifest entries match size and SHA-256
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>npm run typecheck
+
+> @century/radiance@0.0.8-s07.2 typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p tsconfig.browser.json
+
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>npm test
+
+> @century/radiance@0.0.8-s07.2 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> @century/radiance@0.0.8-s07.2 build
+> npm run clean && tsc -p tsconfig.json
+
+
+> @century/radiance@0.0.8-s07.2 clean
+> node tools/Clean.mjs
+
+✔ HDR cube axes and texel centers agree on all six faces (7.5799ms)
+✔ HDR source is bounded, linear and does not alias caller data (31.0415ms)
+✔ sky revision participates in bake fingerprint but identical updates do not invalidate (90.3175ms)
+✔ unoccluded constant sky integrates to pi L in shared surface transport without direct energy (37.4082ms)
+✔ constant sky volume recovers analytic diffuse irradiance with antipodal SH samples (28.026ms)
+✔ disabled or zero bounce sky contributes no energy (11.1667ms)
+✔ sphere and box priority blend partition preserves unit weight and sky fallback (2.2195ms)
+✔ parallax corrected rays hit analytic sphere and axis aligned box (1.1586ms)
+✔ reflection registry validates capture shape, budget, defensive copies and reset (5.6069ms)
+✔ real Worker sky reaches Lightmap and ILC, and sky edit invalidates both without a bake (535.4752ms)
+✔ shader patch preserves native multiscattering specular and gates only environment diffuse (228.5209ms)
+✔ foreground gameplay restarts phase warmup after long pause and retains measured stalls (6.5811ms)
+✔ invalid timestamp and exhausted warmup restart preserve exact phase and interval (4.7236ms)
+✔ GPU isolation only reports paired deltas after full measured coverage (1.8245ms)
+✔ a blocked high-priority capture cannot consume a visible lower-priority weight (159.6149ms)
+✔ GLSL visibility precedes weight normalization and sky residual (55.2057ms)
+✔ ILC receiver eligibility is independent of covered cell while volume stays current (69.407ms)
+✔ sky mobility separates runtime radiance from baked authority and lower hemisphere (31.085ms)
+✔ rotated box uses local influence, world projection and conservative overlap (3.7512ms)
+✔ linear panorama preserves hemisphere and row orientation (2.8116ms)
+✔ capture archive validates checksum, dependencies, descriptor and resolution (59.7956ms)
+✔ open visibility field interpolates without runtime rays and invalidates on static geometry (17.2198ms)
+✔ closed room excludes sky visibility with precalculated rays (43.043ms)
+✔ benchmark reports exact changed state categories (465.2781ms)
+✔ capture history retains a failed sky operation across later successful local captures (10.6474ms)
+✔ capture history caps retained attempts and events while retaining latest failure (1.304ms)
+✔ revision work skips stable frames and commits the post-work attachment revision (1.8731ms)
+✔ revision work invalidates on every token, reset and failed transaction (1.4149ms)
+✔ stable selection work is bounded independently of mesh count after publication (14.5683ms)
+✔ GL trace attributes unexpected numeric errors to their boundary and retains failures after a clean sample (5.4831ms)
+✔ GL trace distinguishes explicitly observed context loss from unexpected errors (0.7739ms)
+✔ GL trace never excuses a context loss code outside an observed loss boundary (0.8634ms)
+✔ GL trace marks an exhausted error sampling budget as incomplete (0.674ms)
+✔ GL trace fails if the actual context state differs from the expected state even with no queued error (0.6654ms)
+✔ packed half values preserve HDR energy, subnormals and finite limits (5.2307ms)
+✔ packed face flips both axes into the optical convention (0.6885ms)
+✔ failed readback, NaN and negative HDR cannot publish (2.0867ms)
+✔ empty capture registry and actual budget overflow are distinct (1.392ms)
+✔ capture depth rejects receiver behind static wall without runtime raycasts (77.8986ms)
+✔ primitive journal deduplicates transforms and distinguishes shared material, geometry, addition and removal (15.574ms)
+✔ journal history overflow and reset request full reconciliation; static move is not local (18.2206ms)
+✔ one moved primitive updates shadow membership without full scene queries and preserves counts (22.7586ms)
+✔ selector using journal matches full reference over deterministic motion (52.4708ms)
+✔ GPU timer polls without blocking, bounds outstanding queries and drops disjoint results (2.7945ms)
+✔ gameplay trial preserves phase attribution and excludes warmup samples (5.0392ms)
+✔ SH L0 constant and L1 directional cosine convolution (6.4878ms)
+✔ bounded volume plan rejects bad extents and budgets (2.8208ms)
+✔ no light injection in dark scene or from direct sources without reflective surfaces (70.5477ms)
+✔ real chromatic emissive transport and deterministic coefficients (42.356ms)
+✔ Stationary contributes reflected transport, Movable light does not (40.6139ms)
+✔ trilinear interpolation is bounded and blocked cells have no fallback across walls (26.3425ms)
+✔ real Worker, import, cache hits, movable edits, no runtime raycasts (377.114ms)
+✔ cancel and stale result preserve previous volume; malformed imports rejected (423.6557ms)
+✔ build budgets and reset reject partial publication (10.7345ms)
+✔ module lifecycle owns ILC and serializes editorial builds (233.9145ms)
+✔ shader patch adds only native indirect irradiance and rejects invalid shader structure (187.0824ms)
+✔ movable receiver opt-out does not invalidate a published static ILC volume (308.3219ms)
+✔ inventory excludes generated outputs and detects additions, changes, deletions and duplicates (124.4373ms)
+✔ boundary analyzer resolves allowed relative imports and rejects escapes and nonliteral imports (108.1783ms)
+✔ browser discovery respects an explicit executable and rejects missing paths (14.0556ms)
+✔ lifecycle is idempotent, resettable, and disposable (10.1477ms)
+✔ context loss is observable and restoration reinitializes resources (11.9128ms)
+✔ worker channel recovery is explicit and never replays transferred requests (98.7878ms)
+✔ reset while context is lost prevents unsolicited restoration (1.328ms)
+✔ light descriptors are validated, defensively copied and unchanged edits are no-ops (8.0673ms)
+✔ mobility classifies preview and future bake eligibility, with runtime restrictions (4.1479ms)
+✔ directional, point and spot direct irradiance obey direction, cutoff and distance (2.4757ms)
+✔ influence queries reuse TLAS and reject AABB corners beyond local sphere (12.9956ms)
+✔ shadow budgets account for point views, atlas reservation and stable priority (5.3391ms)
+✔ stable scene and optical edits reuse submitted maps, camera is not a planner input (3.7584ms)
+✔ old and new bounds invalidate only relevant local lights, directional is conservative (3.5632ms)
+✔ geometry replacement even with unchanged AABB invalidates map; history overflow falls back conservatively (14.7078ms)
+✔ stale shadow submission cannot acknowledge newer geometry or removed light (1.6953ms)
+✔ disable, budget reassignment, context invalidation and reset require fresh tokens (2.767ms)
+✔ device texture limit constrains point atlas reservation and rejects unsupported resolution (1.4521ms)
+✔ authored inverse-linear falloff and finite cutoff are independent of shadow clipping (1.2468ms)
+✔ unbounded local light retains distant members and clipping change invalidates its shadow token (2.0007ms)
+✔ deterministic chart packing, nonoverlapping tiles, movable excluded, per-instance texel targets (19.9068ms)
+✔ valid source UV repacked, malformed and degenerate UV fall back without modifying source (2.7222ms)
+✔ dilation never mixes charts; HDR channels remain independent (6.0315ms)
+✔ atlas budgets reject excessive allocations and invalid HDR data (4.0465ms)
+✔ real Worker evaluates exact texel targets and analytic irradiance (272.6834ms)
+✔ moving object does not invalidate atlas, static edit does (220.4333ms)
+✔ cancel and budget failure retain the previous published atlas (266.0779ms)
+✔ validated import checks content fingerprint, layout and finite HDR; prior result preserved (225.6601ms)
+✔ stale Worker result rejected, reset clears atlas (269.6686ms)
+✔ benchmark history retains complete measurements after cancellation or another benchmark (1243.1719ms)
+✔ texel transport receives actual chromatic emission and never adds it to direct HDR (422.996ms)
+✔ disabling indirect reception keeps static geometry as a ray occluder but excludes its atlas charts (3.7851ms)
+✔ presets and bounds validate explicit finite work budgets (9.6343ms)
+✔ dark scene has no artificial direct or indirect energy (53.5446ms)
+✔ Static direct irradiance equals analytic directional cosine; Stationary and Movable excluded from baked direct (11.2844ms)
+✔ point source matches inverse-square attenuation with cosine and smooth cutoff (6.7987ms)
+✔ static occluder blocks direct transport, movable occluder is excluded (33.2653ms)
+✔ emitting plane transfers real chromatic irradiance; zero bounce and black scene do not (250.3509ms)
+✔ stationary source contributes at diffuse bounces and metallic surface contributes no diffuse reflection (275.0273ms)
+✔ multi-bounce uses bounded paths, identical sample locations and nonnegative added energy (189.317ms)
+✔ importance prioritizes equal-area triangles without removing outside transport geometry (19.0745ms)
+✔ snapshot reuses existing BLAS packet; mirror normal uses inverse transpose and source remains isolated (3.5814ms)
+✔ real Worker publishes valid HDR result, movable edit leaves it valid, static edit marks stale without auto bake (262.5767ms)
+✔ real Worker cancellation and stale revision preserve last published result (259.6345ms)
+✔ ray budget exhaustion and corrupt response never publish partial results (234.6988ms)
+✔ reset cancels pending Worker and prevents old publication; module lifecycle owns Lightmass (148.7666ms)
+✔ real worker preserves inverse-linear unbounded authored light in baked direct transport (199.6268ms)
+✔ frame metrics use observed intervals and distinguish CPU submission (3.6519ms)
+✔ operation log is bounded, snapshot independent and clearable (0.7246ms)
+✔ diagnostic JSON preserves nested values and unavailable measurements (0.66ms)
+✔ copy uses the complete text and propagates fallback failure (1.8937ms)
+✔ root entry targets the real playground and build preserves both validation entries (14.7697ms)
+✔ shared geometry creates one BLAS, immutable consumer copies and separate instances (33.535ms)
+✔ ray query matches independent exhaustive world-space intersections across 400 deterministic rays (312.6212ms)
+✔ negative and nonuniform scale, rotation around Y, world distance, parallel ray and max distance (3.5324ms)
+✔ moving a primitive refits ancestors without rebuilding BLAS/TLAS or static revision (15.5698ms)
+✔ bounds queries match exhaustive AABB tests and observe removal/reinsertion (15.1824ms)
+✔ regions are lazy, subdivision occupied-only, bounded LRU and selective invalidation (4.7577ms)
+✔ geometry edits replace only affected BLAS, material edits do not change spatial tree (2.2198ms)
+✔ invalid input is rejected atomically and references must be released before resources (5.3892ms)
+✔ real Worker builds geometry, returns typed binary and reports monotonic progress (255.4737ms)
+✔ real Worker cancellation keeps the previous geometry and prevents stale publication (201.0941ms)
+✔ reset cancels publication, clears owned registry resources, and allows reuse (191.8064ms)
+✔ malformed Worker tree packet cannot replace a valid BLAS (1.489ms)
+✔ CenturyRadiance owns scene lifetime without making geometry dependent on WebGL (3.2255ms)
+✔ binary Worker BLAS with multiple branches matches synchronous construction (279.8245ms)
+✔ mask respects native shadow and cookie priority, stable order, and independent kind indices (6.0046ms)
+✔ patch wraps only selected native diffuse accumulations and adds baked contribution once (4.3676ms)
+✔ unsupported shader layout or invalid masks are rejected before binding (1.451ms)
+✔ visual defaults preserve native exposure and neutral effects; invalid values rejected (4.5683ms)
+✔ local visual volume blends outside bounds and preserves unrelated settings (1.4913ms)
+✔ global and local volume priority and stable ID tie break are deterministic (0.852ms)
+✔ volume publication is defensive and invalid changes are atomic (0.8589ms)
+✔ AO settings blend and parameter errors identify the exact field and range (1.4031ms)
+✔ WebGL2 backend allocates, reports, resets, and releases owned resources (5.1752ms)
+✔ consumer bindings survive successful initialization (1.9442ms)
+✔ consumer bindings survive failed initialization (1.6579ms)
+✔ exception during target allocation releases owned objects (0.7472ms)
+✔ worker transfers ownership and returns deterministic result (111.5989ms)
+✔ worker cancellation rejects and releases the request (91.5578ms)
+✔ channel error rejects all in-flight jobs and terminates once (1.7715ms)
+✔ silent endpoint times out and invalid limits are rejected before transfer (28.1018ms)
+✔ dispose settles pending requests and failed post marks the channel terminal (1.5325ms)
+✔ malformed response fails the channel without orphaning a promise (42.2982ms)
+ℹ tests 141
+ℹ suites 0
+ℹ pass 141
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9508.2769
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE\vendor\century-radiance>cd ..\..
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm ci
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated @npmcli/move-file@2.0.1: This functionality has been moved to @npmcli/fs
+npm warn deprecated npmlog@6.0.2: This package is no longer supported.
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated are-we-there-yet@3.0.1: This package is no longer supported.
+npm warn deprecated gauge@4.0.4: This package is no longer supported.
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 505 packages, and audited 508 packages in 3m
+
+93 packages are looking for funding
+  run `npm fund` for details
+
+21 vulnerabilities (7 moderate, 13 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @vscode/vsce-sign@2.1.0 (postinstall: node ./src/postinstall.js)
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- radiance-integration
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs radiance-integration
+
+✔ effective light inspection maps host mobility, linear color, world pose and target without touching native owners (6.9197ms)
+✔ native attenuation and unbounded range are preserved; invalid lights and old masks remain blockers; area remains complementary (4.4741ms)
+✔ spatial snapshot shares geometry and material, excludes nested authored roots and records unsupported surfaces (1.9737ms)
+✔ shared session uses actual Radiance registries and real Node worker; stable light edit and reset do not mutate host (210.1557ms)
+✔ late module import cannot publish after scene reset or disposal (1.9264ms)
+✔ unsupported API and non-WebGL2 renderer do not initialize a second backend (0.7658ms)
+✔ editor build fingerprint includes Radiance functional sources but not documents or build outputs (51.5475ms)
+✔ pending initialization is cancelled when the graphical world changes on the same renderer (2.18ms)
+✔ a mounted world owns an independent session even when sharing the same WebGL2 context (4.6631ms)
+✔ reconciling the same scene retains BLAS, refits movable transforms and retires only unused resources (236.6426ms)
+✔ in-place position edits rebuild the affected geometry even when identity and triangle count are unchanged (248.8193ms)
+✔ mobility is authored independently of GI and inherited through nonspatial parents (3.2211ms)
+✔ environment nodes supply native world bounds, reflection descriptors and an explicit SkyMap source (8.3065ms)
+✔ SkyMap uses shared decoded HDR without emitting until a native Sky Light references it (12.7013ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1122.7673
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- radiance-integration-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs radiance-integration-electron
+
+Downloading Electron binary...
+Electron WebGL: WebGL 2.0 (OpenGL ES 3.0 Chromium); verificaciones: 38
+✔ Century draws Radiance direct lighting, Lightmaps and SH in Editor, Play and packaged Runtime (89579.6073ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90142.9748
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run build
+
+> century@0.26.13 build
+> vite build && vite build --mode runtime
+
+vite v6.4.4 building for production...
+✓ 939 modules transformed.
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.data             0.00 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.data           0.00 kB
+dist/build-started-at.txt                                        0.01 kB │ gzip:     0.03 kB
+dist/build-source-manifest.json                                  0.15 kB │ gzip:     0.14 kB
+dist/mediapipe/hands/hands.binarypb                              0.55 kB
+dist/mediapipe/pose/pose_web.binarypb                            1.01 kB
+dist/filmmaker.html                                              1.13 kB │ gzip:     0.44 kB
+dist/index.html                                                  2.29 kB │ gzip:     0.64 kB
+dist/mediapipe/pose/pose_solution_packed_assets_loader.js        8.00 kB
+dist/mediapipe/hands/hands_solution_packed_assets_loader.js      8.33 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff        22.10 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2       22.59 kB
+dist/assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff        23.88 kB
+dist/assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff        23.92 kB
+dist/assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2       24.18 kB
+dist/assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2       24.25 kB
+dist/assets/RadianceWorker-f0ZxN84G.js                          37.15 kB
+dist/assets/selawksb-D2uE_0oe.ttf                               44.19 kB
+dist/assets/selawk-C-v0f3OO.ttf                                 44.22 kB
+dist/mediapipe/hands/hands.js                                   45.58 kB
+dist/mediapipe/pose/pose.js                                     47.09 kB
+dist/assets/basis_transcoder-o4Hde_L7.js                        57.53 kB
+dist/three-decoders/basis/basis_transcoder.js                   57.53 kB
+dist/assets/draco_wasm_wrapper-fZCQGLGb.js                      58.46 kB
+dist/three-decoders/draco/draco_wasm_wrapper.js                 58.46 kB
+dist/assets/draco_wasm_wrapper-DxJM36Ib.js                      58.76 kB
+dist/assets/levelforge-splash-D7WzRX03.webp                     95.61 kB
+dist/assets/draco_decoder-Z1_iN-Ht.wasm                        192.42 kB │ gzip:    63.46 kB
+dist/three-decoders/draco/draco_decoder.wasm                   192.42 kB │ gzip:    63.46 kB
+dist/assets/JetBrainsMono-Regular-Dh36KTnx.ttf                 273.90 kB
+dist/mediapipe/pose/pose_solution_wasm_bin.js                  276.47 kB
+dist/mediapipe/hands/hands_solution_wasm_bin.js                276.47 kB
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.js             276.48 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.js           276.48 kB
+dist/assets/draco_decoder-C32yEggz.wasm                        285.75 kB │ gzip:    88.64 kB
+dist/three-decoders/draco/draco_decoder.js                     512.47 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm                     527.33 kB │ gzip:   247.62 kB
+dist/three-decoders/basis/basis_transcoder.wasm                527.33 kB │ gzip:   247.62 kB
+dist/assets/draco_decoder-fzg4nYZr.js                          719.41 kB
+dist/assets/jolt-physics.wasm-CvlHROwB.wasm                  2,021.57 kB │ gzip:   748.49 kB
+dist/mediapipe/hands/hand_landmark_lite.tflite               2,071.41 kB
+dist/mediapipe/pose/pose_landmark_lite.tflite                2,819.82 kB
+dist/mediapipe/pose/pose_solution_packed_assets.data         2,962.29 kB
+dist/mediapipe/hands/hands_solution_packed_assets.data       4,326.73 kB
+dist/mediapipe/hands/hand_landmark_full.tflite               5,478.69 kB
+dist/mediapipe/hands/hands_solution_wasm_bin.wasm            5,917.21 kB │ gzip: 1,821.46 kB
+dist/mediapipe/pose/pose_solution_wasm_bin.wasm              5,994.57 kB │ gzip: 1,843.60 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.wasm       6,026.26 kB │ gzip: 1,823.32 kB
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.wasm         6,104.37 kB │ gzip: 1,844.97 kB
+dist/mediapipe/pose/pose_landmark_full.tflite                6,440.51 kB
+dist/assets/RtInventoryGrid-u2JAvt9g.css                         1.20 kB │ gzip:     0.55 kB
+dist/assets/film-CZ9y1kQa.css                                    1.28 kB │ gzip:     0.61 kB
+dist/assets/ColorGradePanel-D_bQF5W4.css                         1.87 kB │ gzip:     0.74 kB
+dist/assets/EngineSettingsModal-DyQL_mK1.css                     2.35 kB │ gzip:     0.82 kB
+dist/assets/ColorInput-DB6a6IPX.css                              2.66 kB │ gzip:     1.03 kB
+dist/assets/MobileCapabilities-D39Et5hP.css                      3.09 kB │ gzip:     1.15 kB
+dist/assets/styles-CqWmesK4.css                                  7.87 kB │ gzip:     2.54 kB
+dist/assets/EventEditor-s5KHN47-.css                             8.46 kB │ gzip:     2.16 kB
+dist/assets/filmmaker-C2yNSK3t.css                              15.41 kB │ gzip:     4.11 kB
+dist/assets/ShaderGraphEditor-s_RX13OW.css                      17.29 kB │ gzip:     4.08 kB
+dist/assets/ScriptEditor-DtzhE4Od.css                           18.31 kB │ gzip:     3.81 kB
+dist/assets/UiEditor-BMWJKasG.css                               22.96 kB │ gzip:     4.65 kB
+dist/assets/FilmApp-C5vm4NwB.css                                23.81 kB │ gzip:     4.96 kB
+dist/assets/AskWindows-uirhs2cj.css                             86.54 kB │ gzip:    15.33 kB
+dist/assets/index-COoIZYjC.css                                 228.16 kB │ gzip:    43.98 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                0.09 kB │ gzip:     0.10 kB
+dist/assets/jolt-physics.wasm-IG-a1VFR.js                        0.10 kB │ gzip:     0.11 kB
+dist/assets/editorBake-B4br9tmB.js                               0.29 kB │ gzip:     0.23 kB
+dist/assets/web-RWEuxXVB.js                                      0.36 kB │ gzip:     0.25 kB
+dist/assets/index-BsMTItR6.js                                    0.52 kB │ gzip:     0.33 kB
+dist/assets/styles-Te6TIL0c.js                                   0.71 kB │ gzip:     0.40 kB
+dist/assets/files-BER2f-B9.js                                    1.32 kB │ gzip:     0.73 kB
+dist/assets/index-BvYcYBzf.js                                    1.71 kB │ gzip:     0.85 kB
+dist/assets/filmmaker-B3UnuSvF.js                                2.22 kB │ gzip:     1.05 kB
+dist/assets/tooltips-KzF_fdle.js                                 3.04 kB │ gzip:     1.24 kB
+dist/assets/tools-CZUcjVDs.js                                    4.09 kB │ gzip:     2.00 kB
+dist/assets/ColorGradePanel-B-CLb0k6.js                          4.35 kB │ gzip:     2.09 kB
+dist/assets/ColorInput-D1SsWq0v.js                               6.76 kB │ gzip:     2.96 kB
+dist/assets/occlusion-bake-BlTYsf2w.js                           7.47 kB │ gzip:     3.24 kB
+dist/assets/vscode-DOJWaBrH.js                                   8.10 kB │ gzip:     3.46 kB
+dist/assets/index-Cm4UvZWK.js                                    8.29 kB │ gzip:     3.39 kB
+dist/assets/web-lSSIfZSD.js                                      8.97 kB │ gzip:     3.10 kB
+dist/assets/EngineSettingsModal-DJGvnUMm.js                      9.00 kB │ gzip:     3.72 kB
+dist/assets/session-CBytiSnQ.js                                 10.55 kB │ gzip:     3.85 kB
+dist/assets/components-CfniYKKD.js                              15.05 kB │ gzip:     5.66 kB
+dist/assets/worker-client-Ce6XpM48.js                           15.66 kB │ gzip:     6.06 kB
+dist/assets/ScriptEditor-DFNWnqbm.js                            22.93 kB │ gzip:     8.19 kB
+dist/assets/MobileCapabilities-eRSBFgoJ.js                      27.79 kB │ gzip:    10.51 kB
+dist/assets/EventEditor-DW6Esm90.js                             28.41 kB │ gzip:    10.70 kB
+dist/assets/ShaderGraphEditor-DKzOEVZW.js                       44.46 kB │ gzip:    15.76 kB
+dist/assets/standalone-BazYaFez.js                              77.82 kB │ gzip:    26.04 kB
+dist/assets/node-reference-BIID2O95.js                          83.43 kB │ gzip:    26.30 kB
+dist/assets/jszip.min-FRb2G0DQ.js                               97.87 kB │ gzip:    30.42 kB
+dist/assets/UiEditor-jVK1sLEV.js                               123.07 kB │ gzip:    47.95 kB
+dist/assets/tools-register-BpzuopBm.js                         133.34 kB │ gzip:    45.25 kB
+dist/assets/html-B-qLsy26.js                                   144.92 kB │ gzip:    46.64 kB
+dist/assets/editor-CM8OSndT.js                                 145.06 kB │ gzip:    44.70 kB
+dist/assets/postcss-_X8MqbBc.js                                150.41 kB │ gzip:    43.25 kB
+dist/assets/vue-DMHeCWcm.js                                    179.84 kB │ gzip:    67.15 kB
+dist/assets/FilmApp-CTDWgRbb.js                                182.20 kB │ gzip:    60.15 kB
+dist/assets/public-api-DNe1aMwd.js                             191.42 kB │ gzip:    59.70 kB
+dist/assets/estree-B2JyRpo9.js                                 200.14 kB │ gzip:    57.42 kB
+dist/assets/three-ltc-ByKlWrIX.js                              247.12 kB │ gzip:   101.09 kB
+dist/assets/three-core-BJCfBLKq.js                             318.40 kB │ gzip:    87.32 kB
+dist/assets/film-zpPCnogA.js                                   320.76 kB │ gzip:   105.66 kB
+dist/assets/babel-q9-XJZEE.js                                  322.51 kB │ gzip:    85.05 kB
+dist/assets/three-webgl-BtI0WsjU.js                            358.45 kB │ gzip:    87.62 kB
+dist/assets/engine-geometry-50Q_6dgB.js                        417.65 kB │ gzip:   145.94 kB
+dist/assets/engine-play-CIL0A5et.js                            702.92 kB │ gzip:   229.38 kB
+dist/assets/index-DPwkVhtK.js                                  749.59 kB │ gzip:   246.25 kB
+dist/assets/jolt-physics.wasm-Cm-0eAp4.js                      930.87 kB │ gzip:   134.75 kB
+dist/assets/engine-scene-DRTHzZq9.js                         1,101.24 kB │ gzip:   369.85 kB
+dist/assets/AskWindows-CC9vUpnF.js                           1,117.85 kB │ gzip:   365.35 kB
+✓ built in 1m 17s
+vite v6.4.4 building for runtime...
+✓ 443 modules transformed.
+dist-runtime/runtime.html                                    1.51 kB │ gzip:   0.55 kB
+dist-runtime/assets/ngm-engine-emblem-oqbgL822.webp         34.90 kB
+dist-runtime/assets/RadianceWorker-f0ZxN84G.js              37.15 kB
+dist-runtime/assets/selawksb-D2uE_0oe.ttf                   44.19 kB
+dist-runtime/assets/selawk-C-v0f3OO.ttf                     44.22 kB
+dist-runtime/assets/basis_transcoder-o4Hde_L7.js            57.53 kB
+dist-runtime/three-decoders/basis/basis_transcoder.js       57.53 kB
+dist-runtime/assets/draco_wasm_wrapper-fZCQGLGb.js          58.46 kB
+dist-runtime/three-decoders/draco/draco_wasm_wrapper.js     58.46 kB
+dist-runtime/assets/draco_wasm_wrapper-DxJM36Ib.js          58.76 kB
+dist-runtime/assets/levelforge-splash-D7WzRX03.webp         95.61 kB
+dist-runtime/assets/draco_decoder-Z1_iN-Ht.wasm            192.42 kB │ gzip:  63.46 kB
+dist-runtime/three-decoders/draco/draco_decoder.wasm       192.42 kB │ gzip:  63.46 kB
+dist-runtime/assets/JetBrainsMono-Regular-Dh36KTnx.ttf     273.90 kB
+dist-runtime/assets/draco_decoder-C32yEggz.wasm            285.75 kB │ gzip:  88.64 kB
+dist-runtime/three-decoders/draco/draco_decoder.js         512.47 kB
+dist-runtime/assets/basis_transcoder-VXdx5NbI.wasm         527.33 kB │ gzip: 247.62 kB
+dist-runtime/three-decoders/basis/basis_transcoder.wasm    527.33 kB │ gzip: 247.62 kB
+dist-runtime/assets/draco_decoder-fzg4nYZr.js              719.41 kB
+dist-runtime/assets/jolt-physics.wasm-CvlHROwB.wasm      2,021.57 kB │ gzip: 748.49 kB
+dist-runtime/assets/runtime-pc5C_ypu.css                    15.95 kB │ gzip:   4.44 kB
+dist-runtime/assets/jolt-physics.wasm-IG-a1VFR.js            0.10 kB │ gzip:   0.11 kB
+dist-runtime/assets/worker-client-BCv-MXvn.js               15.66 kB │ gzip:   6.07 kB
+dist-runtime/assets/runtime-B5g769dN.js                     45.66 kB │ gzip:  16.65 kB
+dist-runtime/assets/jszip.min-D6lIi_ay.js                   97.86 kB │ gzip:  30.42 kB
+dist-runtime/assets/vue-CVIspzqI.js                        179.69 kB │ gzip:  67.07 kB
+dist-runtime/assets/public-api-D_5vgAIx.js                 191.42 kB │ gzip:  59.70 kB
+dist-runtime/assets/three-ltc-Ciwu_3te.js                  247.13 kB │ gzip: 101.09 kB
+dist-runtime/assets/three-core-DaeCfvRv.js                 306.81 kB │ gzip:  84.53 kB
+dist-runtime/assets/three-webgl-CavQVaLS.js                358.44 kB │ gzip:  87.63 kB
+dist-runtime/assets/engine-geometry-wGNEVNnC.js            410.63 kB │ gzip: 143.30 kB
+dist-runtime/assets/engine-play-Bw1vu9uJ.js                629.53 kB │ gzip: 204.02 kB
+dist-runtime/assets/jolt-physics.wasm-DXyymqTk.js          930.87 kB │ gzip: 134.74 kB
+dist-runtime/assets/engine-scene-Y4MN6ep2.js             1,053.76 kB │ gzip: 353.72 kB
+✓ built in 26.22s
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run electron:dev
+
+> century@0.26.13 electron:dev
+> node scripts/electron-dev.mjs
+
+file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/prepare-vscode-extension.mjs:22
+      throw new Error(`Extensión desactualizada: ${copy}. Ejecuta node scripts/sync-extension.mjs.`)
+            ^
+
+Error: Extensión desactualizada: media/game-api.d.ts. Ejecuta node scripts/sync-extension.mjs.
+    at prepareVSCodeExtension (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/prepare-vscode-extension.mjs:22:13)
+    at async file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/electron-dev.mjs:10:1
+
+Node.js v26.13.1
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run electron
+
+> century@0.26.13 electron
+> node scripts/electron-start.mjs
+
+file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/prepare-vscode-extension.mjs:22
+      throw new Error(`Extensión desactualizada: ${copy}. Ejecuta node scripts/sync-extension.mjs.`)
+            ^
+
+Error: Extensión desactualizada: media/game-api.d.ts. Ejecuta node scripts/sync-extension.mjs.
+    at prepareVSCodeExtension (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/prepare-vscode-extension.mjs:22:13)
+    at async file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/electron-start.mjs:57:1
+
+Node.js v26.13.1
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>

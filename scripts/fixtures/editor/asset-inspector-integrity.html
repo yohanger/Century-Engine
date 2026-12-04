@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 30/11/2026
+Descripcion del archivo: Comprueba la integración entre Project, Inspector y el importador de texturas ambientales. -->
+<html lang="en"><head><meta charset="utf-8"><title>Asset Inspector</title></head><body><pre id="asset-inspector-result">Loading…</pre><div id="app"></div><script type="module">
+import '/apps/shared/ui/styles.css'
+import {createApp,nextTick,markRaw,h} from 'vue'
+import UiRoot from '/engine/runtime/ui/UiRoot.vue'
+import {PlayMode} from '/engine/runtime/events/play.js'
+import ProjectPanel from '/apps/editor/ui/components/ProjectPanel.vue'
+import InspectorDock from '/apps/editor/ui/components/InspectorDock.vue'
+import ColorInput from '/apps/editor/ui/components/ColorInput.vue'
+import {store,createProjectData,createMaterial,createShaderGraph,importFiles,configureHistory,resetHistory,undo,redo,cancelPendingAutosave,setShaderCode,createPhysicsMaterial,updatePhysicsMaterial,assignPhysicsMaterial,removeEntry,selectObject,commit} from '/apps/authoring/store.js'
+import {makeObject} from '/engine/runtime/nodes/index.js'
+import {SKYBOX_SHADER_ID} from '/engine/runtime/render/material-resource.js'
+import {captureHostEnvironment} from '/engine/integrations/radiance/environment-snapshot.js'
+import {decodeEnvironmentAsset} from '/engine/integrations/radiance/environment-session.js'
+import * as api from '/engine/integrations/radiance/public-api.ts'
+import * as THREE from 'three'
+import {createImportedTexture} from '/engine/runtime/render/texture-import.js'
+import {applySprite,makeSpriteMesh} from '/engine/runtime/nodes/sprite.js'
+import {assetImage,assetUrl} from '/apps/authoring/store.js'
+import {assetData,applyTextureEnvironment} from '/apps/authoring/state/assets.js'
+import {drainAuthoringWrites} from '/apps/authoring/editor/play-world.js'
+const out=document.getElementById('asset-inspector-result'),checks=[],warnings=[]
+const check=(name,pass,details)=>{checks.push({name,pass:!!pass,...(details===undefined?{}:{details})});out.dataset.stage=name;out.dataset.checks=String(checks.length);console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:name,check:{name,pass:!!pass}}));if(!pass)throw Error(name)}
+const tick=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
+const q=s=>document.querySelector(s),tile=name=>[...document.querySelectorAll('.tile')].find(e=>e.querySelector('.lbl')?.textContent.trim()===name)
+const until=async (predicate,label)=>{const deadline=performance.now()+20000;do{const result=predicate();if(result)return result;await tick()}while(performance.now()<deadline);throw Error(label)}
+const readPixels=async img=>{await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(img,0,0);const {data}=ctx.getImageData(0,0,c.width,c.height);const width=c.width,height=c.height;c.width=c.height=0;return {width,height,at:(x,y)=>Array.from(data.slice((y*width+x)*4,(y*width+x)*4+4))}}
+const previewImage=()=>q('.mr-environment-preview[data-preview-state="ready"]')
+const isColor=(pixel,index)=>pixel[index]>150&&pixel[(index+1)%3]<20&&pixel[(index+2)%3]<20
+const click=async element=>{if(!element)throw Error('Missing control');element.click();await tick()}
+const change=async (selector,value)=>{const el=q(selector);if(!el)throw Error(selector);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));await tick()}
+const button=text=>[...document.querySelectorAll('.asset-inspector button')].find(e=>e.textContent.trim()===text)
+const apply=async()=>{
+ const control=button('Apply');if(!control||control.disabled)throw Error('Apply unavailable')
+ control.click();await drainAuthoringWrites();await tick()
+ const error=q('[data-fold-id="texture-import"] [role="alert"]');if(error)throw Error(error.textContent)
+}
+const imageReady=()=>new Promise((resolve,reject)=>{
+ const host=q('[data-testid="asset-inspector"]');if(!host){reject(Error('Missing texture Inspector'));return}
+ const observer=new MutationObserver(inspect)
+ function inspect(){const error=q('[data-fold-id="asset-preview"] [role="alert"]'), image=q('.image-preview');if(error){observer.disconnect();reject(Error(error.textContent))}else if(image){observer.disconnect();image.decode().then(()=>resolve(image),reject)}}
+ observer.observe(host,{childList:true,subtree:true,attributes:true});inspect()
+})
+let app
+try {
+ store.locked=false;store.play.on=false;store.edit.on=false;store.project=createProjectData('Asset Inspector QA');store.project.objects=[]
+ store.editor=markRaw({snapshotTerrain:()=>({layers:[],foliage:[]}),syncObject(){},syncAll(){},syncEnvironment(){},setSelection(){},refreshMaterials(){}})
+ store.selectedIds=[];store.selectedId=null;store.projSel=null;store.prefs.rightTab='object';configureHistory({save(){},hasDisk:()=>false,markPending(){}});resetHistory()
+ const material=createMaterial(null,'Assets/Materials','Surface.material'),graph=createShaderGraph('Assets/Shaders','QA.glsl',true)
+ const canvas=document.createElement('canvas');canvas.width=8;canvas.height=6;const ctx=canvas.getContext('2d');ctx.fillStyle='#ff0000';ctx.fillRect(0,0,8,6)
+ const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));check('Import actual PNG',await importFiles([new File([blob],'Sky.png',{type:'image/png'})],'Assets/Textures')===1)
+ const texture=store.project.assets.find(a=>a.name==='Sky.png'),id=material.id,tid=texture.id,mat=()=>store.project.materials.find(m=>m.id===id),tex=()=>store.project.assets.find(a=>a.id===tid)
+ store.projFolder='Assets/Materials';resetHistory()
+ app=createApp({components:{ProjectPanel,InspectorDock},template:'<div style="display:flex;height:700px"><div style="width:650px"><ProjectPanel/></div><div style="width:330px"><InspectorDock pane="object"/></div></div>'});app.component('ColorInput',ColorInput)
+ app.config.warnHandler=(message,instance,trace)=>{warnings.push({message,trace});console.warn('[Vue warn]: '+message,trace)}
+ app.mount('#app');await tick()
+ const tilePreview=tile('Surface.material').querySelector('.mr-sphere');tilePreview.scrollIntoView({block:'nearest'});await tick()
+ const rendered=await new Promise((resolve,reject)=>{const observer=new MutationObserver(inspect);function inspect(){if(tilePreview.dataset.previewState==='ready'){observer.disconnect();const img=tilePreview.querySelector('img');img.decode().then(()=>resolve(img),reject)}else if(tilePreview.dataset.previewState==='error'){observer.disconnect();reject(Error(tilePreview.title))}}observer.observe(tilePreview,{attributes:true,childList:true,subtree:true});inspect()})
+ check('Project renders actual material thumbnail',rendered.src.startsWith('data:image/png')&&rendered.naturalWidth===96&&rendered.naturalHeight===96)
+ await click(tile('Surface.material'));check('Resource selected in Inspector',store.projSel?.id===id&&!!q('[data-testid="material-inspector"]'))
+ await click(q('button[aria-label="Subir un nivel"]'));check('Parent navigation preserves material',store.projSel?.id===id&&!!q('[data-testid="material-inspector"]'))
+ const folder=tile('Textures');await click(folder);folder.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));await tick();check('Folder navigation preserves material',store.projFolder==='Assets/Textures'&&store.projSel?.id===id)
+ const transfer=new DataTransfer();tile('Sky.png').dispatchEvent(new DragEvent('dragstart',{bubbles:true,cancelable:true,dataTransfer:transfer}));await tick();check('Drag start preserves destination',store.projSel?.id===id&&!!q('[data-testid="material-inspector"]'))
+ q('select[aria-label="Albedo texture"]').closest('.resource-drop-slot').dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:transfer}));tile('Sky.png').dispatchEvent(new DragEvent('dragend',{bubbles:true,dataTransfer:transfer}));await tick();check('Actual Project drag assigns texture',mat().mat.maps.albedo===tid)
+ undo();await tick();check('Undo retains resource identity',store.projSel?.id===id&&mat()?.id===id&&!!q('[data-testid="material-inspector"]')&&!!mat().mat&&!mat().mat.maps?.albedo)
+ redo();await tick();check('Redo retains resource identity',store.projSel?.id===id&&mat()?.id===id&&!!q('[data-testid="material-inspector"]')&&!!mat().mat&&mat().mat.maps?.albedo===tid)
+ await click(q('.resource-lock'));await click(tile('Sky.png'));check('Locked inspector retains material',!!q('[data-testid="material-inspector"]')&&store.projSel?.id===tid)
+ await click(q('.resource-lock'));check('Unlock exposes texture',!!q('[data-testid="asset-inspector"]'))
+ check('Image preview decodes actual bytes',(await imageReady()).naturalWidth===8)
+ await change('select[aria-label="Texture type"]','normal');await change('select[aria-label="Filter Mode"]','point');await change('select[aria-label="Wrap Mode"]','clamp');await change('select[aria-label="Generate Mip Maps"]','disabled');await apply();check('Texture import metadata commits actual settings',tex().textureImport?.type==='normal'&&tex().textureImport.colorSpace==='linear'&&tex().textureImport.filter==='point'&&tex().textureImport.wrap==='clamp'&&tex().textureImport.mipmaps==='disabled')
+ undo();await tick();check('Texture import undo preserves inspected texture',store.projSel?.id===tid&&!!tex()&&(tex().textureImport?.type??'default')==='default')
+ redo();await tick();check('Texture import redo restores settings and identity',store.projSel?.id===tid&&tex()?.textureImport?.type==='normal'&&tex().textureImport.filter==='point')
+ await change('select[aria-label="Filter Mode"]','bilinear');await click(button('Revert'));check('Revert restores committed sampler',q('select[aria-label="Filter Mode"]').value==='point'&&tex().textureImport.filter==='point')
+ await change('select[aria-label="Texture type"]','default');await apply();check('Default type restored before cube import',tex().textureImport?.type==='default')
+ await change('select[aria-label="Texture shape"]','cube');await apply();check('Apply commits verified cube layout',tex().environmentMapping==='cross-horizontal')
+ await change('select[aria-label="Cubemap mapping"]','panoramic');await click(button('Revert'));check('Revert restores committed layout',q('select[aria-label="Cubemap mapping"]').value==='cross-horizontal'&&tex().environmentMapping==='cross-horizontal')
+ const cube=await decodeEnvironmentAsset(await assetData(tid),api,tex().environmentMapping);check('Native Radiance cube receives linear image',cube.size===2&&api.sampleCube(cube,[1,0,0])[0]>.99)
+ store.projFolder='Assets/Materials';await tick();await click(tile('Surface.material'));await change('select[aria-label="Shader"]',SKYBOX_SHADER_ID);check('Skybox uses same material',mat().mat.shader===SKYBOX_SHADER_ID)
+ store.projFolder='Assets/Textures';await tick();const t2=new DataTransfer();tile('Sky.png').dispatchEvent(new DragEvent('dragstart',{bubbles:true,cancelable:true,dataTransfer:t2}));q('select[aria-label="Environment texture"]').closest('.resource-drop-slot').dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:t2}));tile('Sky.png').dispatchEvent(new DragEvent('dragend',{bubbles:true,dataTransfer:t2}));await tick();check('Skybox accepts configured texture',mat().mat.environment.assetId===tid)
+ const envPreview=await until(previewImage,'Automatic environment preview unavailable')
+ const redSrc=envPreview.src,redPreview=await readPixels(envPreview)
+ check('Skybox panorama loads automatically without manual control',redPreview.width===256&&redPreview.height===128&&isColor(redPreview.at(128,64),0)&&![...q('[data-testid="material-inspector"]').querySelectorAll('button')].some(b=>b.textContent.trim()==='Load Preview'))
+ store.projFolder='Assets/Materials';await tick();tile('Surface.material').scrollIntoView({block:'nearest'})
+ const sphere=await until(()=>tile('Surface.material')?.querySelector('.mr-sphere[data-preview-state="ready"] img'),'Skybox thumbnail unavailable')
+ const spherePixels=await readPixels(sphere)
+ check('Skybox thumbnail contains complete sphere and transparent margin',spherePixels.width===96&&spherePixels.height===96&&[[48,8],[48,87],[8,48],[87,48],[48,48]].every(([x,y])=>spherePixels.at(x,y)[3]===255&&isColor(spherePixels.at(x,y),0))&&[[0,0],[0,48],[95,48],[48,0],[48,95]].every(([x,y])=>spherePixels.at(x,y)[3]===0))
+ const label=tile('Surface.material').querySelector('.lbl'),labelStyle=getComputedStyle(label)
+ check('Material label retains full filename without splitting extension',label.title==='Surface.material'&&labelStyle.whiteSpace==='nowrap'&&labelStyle.textOverflow==='ellipsis'&&label.getBoundingClientRect().width<=tile('Surface.material').getBoundingClientRect().width)
+ ctx.fillStyle='#0000ff';ctx.fillRect(0,0,8,6);const blueBlob=await new Promise(r=>canvas.toBlob(r,'image/png'))
+ check('Import alternate environment image',await importFiles([new File([blueBlob],'BlueSky.png',{type:'image/png'})],'Assets/Textures')===1)
+ const blueId=store.project.assets.find(a=>a.name==='BlueSky.png').id
+ await change('select[aria-label="Environment texture"]',blueId)
+ const blue=await readPixels(await until(()=>{const img=previewImage();return img&&img.src!==redSrc?img:null},'Environment assignment did not refresh preview'))
+ check('Environment assignment refreshes actual panorama',isColor(blue.at(128,64),2))
+ await change('select[aria-label="Environment projection"]','panoramic')
+ await until(()=>q('[data-testid="material-inspector"] [data-preview-state="error"]'),'Invalid projection did not report preview error')
+ check('Invalid projection clears obsolete panorama',!previewImage())
+ await change('select[aria-label="Environment projection"]','auto');await change('select[aria-label="Environment texture"]',tid)
+ const restored=await readPixels(await until(previewImage,'Environment preview did not recover'))
+ check('Latest valid environment restores panorama after invalidation',isColor(restored.at(128,64),0))
+ store.projFolder='Assets/Textures';await tick()
+ const project={...store.project,objects:[{id:'sky',type:'skyMap',materialId:id,props:{}}]};check('SkyMap resolves same texture',captureHostEnvironment({host:{project},nodes:new Map([['sky',{visible:true,parent:null}]])}).skyMap.assetId===tid)
+ await click(tile('Sky.png'));await change('select[aria-label="Texture shape"]','2d');await apply();check('Skybox source can remain Texture2D',!tex().environmentMapping)
+ const projected=captureHostEnvironment({host:{project},nodes:new Map([['sky',{visible:true,parent:null}]])}).skyMap
+ check('Material retains its image and automatic projection',projected.assetId===tid&&projected.mapping==='auto')
+ const decoded=await decodeEnvironmentAsset(await assetData(tid),api,projected.mapping);check('Unconverted 2D image supplies actual linear pixels',decoded.size===2&&api.sampleCube(decoded,[1,0,0])[0]>.99)
+ store.projFolder='Assets/Shaders';await tick();await click(tile('QA.glsl'));check('Shader inspected contextually',!!q('[data-testid="shader-resource-inspector"]'))
+ const before=graph.code;setShaderCode(graph.id,'invalid replacement');check('Generated GLSL has one authority',store.project.shaders.find(s=>s.id===graph.id).code===before)
+ check('Generated code is read-only',q('.shader-inspector .cm-content[contenteditable="false"]'))
+ const contact=createPhysicsMaterial(), contactId=contact.id
+ store.projFolder=contact.folder;await tick();await click(tile(contact.name));check('Physics Material inspected contextually',store.projSel?.id===contactId&&!!q('[data-testid="physics-material-inspector"]'))
+ check('Physics Material edit commits values',updatePhysicsMaterial(contactId,{friction:.2,restitution:.7})&&store.project.physicsMaterials.find(m=>m.id===contactId).restitution===.7)
+ const body=makeObject('staticbody3d','staticbody3d',{id:'o_contact_qa',name:'Contact QA'});store.project.objects.push(body);commit('Crear cuerpo');selectObject(body.id);await tick()
+ const currentBody=()=>store.project.objects.find(o=>o.id===body.id), localFriction=body.props.friction
+ check('Body exposes Physics Material slot',!!q('[data-testid="physics-material-slot"]'))
+ const contactTransfer=new DataTransfer();tile(contact.name).dispatchEvent(new DragEvent('dragstart',{bubbles:true,cancelable:true,dataTransfer:contactTransfer}));await tick()
+ q('[data-testid="physics-material-slot"] .resource-drop-slot').dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:contactTransfer}));tile(contact.name).dispatchEvent(new DragEvent('dragend',{bubbles:true,dataTransfer:contactTransfer}));await tick()
+ check('Project drag assigns shared contact without replacing local values',currentBody().props.physicsMaterialId===contactId&&currentBody().props.friction===localFriction)
+ undo();await tick();check('Physics Material assignment undo',!currentBody().props.physicsMaterialId)
+ redo();await tick();check('Physics Material assignment redo',currentBody().props.physicsMaterialId===contactId)
+ check('Referenced Physics Material cannot be deleted',await removeEntry('physicsmaterial',contactId)===false)
+ check('Unassignment preserves local contact',assignPhysicsMaterial(body.id,'')&&currentBody().props.friction===localFriction&&!currentBody().props.physicsMaterialId)
+ check('Unused Physics Material can be deleted',await removeEntry('physicsmaterial',contactId)===true&&!store.project.physicsMaterials.some(m=>m.id===contactId))
+ const physicalHeaders=[
+  [body,'physical-body-inspector'],
+  [makeObject('rigidbody3d','rigidbody3d',{id:'o_contact_rigid_qa'}),'physical-body-inspector'],
+  [makeObject('characterbody3d','characterbody3d',{id:'o_contact_character_qa'}),'character-body-inspector'],
+  [makeObject('area3d','area3d',{id:'o_contact_area_qa'}),'area3d-inspector'],
+  [makeObject('collisionshape3d','box',{id:'o_contact_shape_qa',parentId:body.id}),'collision-shape-inspector']
+ ]
+ store.project.objects.push(...physicalHeaders.slice(1).map(([node])=>node));commit('Crear nodos físicos')
+ const headerIcons=[]
+ for(const [node,section] of physicalHeaders){
+  selectObject(node.id);await tick()
+  headerIcons.push({type:node.type,path:q(`[data-testid="${section}"] > header svg.ic path`)?.getAttribute('d')||null})
+ }
+ check('Physical node headers render distinct registry icons',headerIcons.every(item=>!!item.path)&&new Set(headerIcons.map(item=>item.path)).size===physicalHeaders.length,headerIcons)
+ const sample=document.createElement('canvas');sample.width=64;sample.height=32;const pixel=sample.getContext('2d');pixel.fillStyle='#204080';pixel.fillRect(0,0,64,32);pixel.fillStyle='#80c020';pixel.fillRect(32,0,32,32)
+ const sourceBlob=await new Promise(resolve=>sample.toBlob(resolve,'image/png'));check('Import independent pixel source',await importFiles([new File([sourceBlob],'Channels.png',{type:'image/png'})],'Assets/Textures')===1)
+ const channels=store.project.assets.find(a=>a.name==='Channels.png'), channelId=channels.id, current=()=>store.project.assets.find(a=>a.id===channelId)
+ store.projFolder='Assets/Textures';await tick();await click(tile('Channels.png'));await imageReady()
+ const originalBytes=new Uint8Array((await assetData(channelId)).bytes)
+ await change('select[aria-label="Texture type"]','single-channel');await change('select[aria-label="Channel"]','green');await change('select[aria-label="Max Size"]','32');await apply()
+ const preparedTexture=createImportedTexture(await assetImage(channelId),THREE,current())
+ try {check('Single Channel and Max Size affect real imported texture',preparedTexture.isDataTexture&&preparedTexture.image.width===32&&preparedTexture.image.height===16&&preparedTexture.image.data[0]===64&&preparedTexture.image.data[1]===64&&preparedTexture.image.data[2]===64&&preparedTexture.image.data[3]===255)}finally{preparedTexture.dispose()}
+ await change('select[aria-label="Texture type"]','sprite');await apply()
+ const sprite=createImportedTexture(await assetImage(channelId),THREE,current()), mesh=makeSpriteMesh()
+ try {applySprite(mesh,{type:'sprite3d',props:{image:channelId},color:'#ffffff',opacity:1},sprite);check('Sprite import PPU applies to real mesh',Math.abs(mesh.scale.x-.64)<.0001&&Math.abs(mesh.scale.y-.32)<.0001&&mesh.position.x===0&&mesh.position.y===0)}finally{mesh.geometry.dispose();mesh.material.dispose();sprite.dispose()}
+ await change('select[aria-label="Sprite Mode"]','multiple');await click(button('Add Region'))
+ const setRegion=async(label,value)=>{const input=q(`input[aria-label="${label}"]`);input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));await tick()}
+ await setRegion('Region name 1','Left');await setRegion('Region 1 Width',.5);await setRegion('Region name 2','Right');await setRegion('Region 2 Width',.5);await setRegion('Region 2 X',.5);await setRegion('Region 2 Pivot X',0);await apply()
+ const atlasSettings=current().textureImport,[left,right]=atlasSettings.regions
+ check('Sprite Multiple persists named independent regions',atlasSettings.spriteMode==='multiple'&&left.id!==right.id&&left.name==='Left'&&right.name==='Right'&&right.region.join(',')==='0.5,0,0.5,1')
+ const atlas=createImportedTexture(await assetImage(channelId),THREE,current()),a=makeSpriteMesh(),b=makeSpriteMesh()
+ const spriteObject=(region,type='sprite3d')=>({id:`qa-${region.id}`,name:region.name,type,props:{image:channelId,spriteRegionId:region.id},position:[0,0,0],scale:[1,1,1],rotation:[0,0,0],color:'#ffffff',opacity:1})
+ const close=(x,y)=>Math.abs(x-y)<.00001
+ try {
+  applySprite(a,spriteObject(left),atlas);applySprite(b,spriteObject(right),atlas)
+  check('Two Sprite3D regions share atlas with independent UV and pivot',a.material.map===atlas&&b.material.map===atlas&&close(a.geometry.attributes.uv.getX(0),0)&&close(a.geometry.attributes.uv.getX(1),.5)&&close(b.geometry.attributes.uv.getX(0),.5)&&close(b.geometry.attributes.uv.getX(1),1)&&close(b.scale.x,.32)&&close(b.position.x,.16))
+  applySprite(b,{...spriteObject(right),props:{image:channelId,spriteRegionId:''}},atlas);check('Removing the region restores full atlas UV',close(b.geometry.attributes.uv.getX(0),0)&&close(b.geometry.attributes.uv.getX(1),1)&&close(b.scale.x,.64))
+  const node=spriteObject(right,'sprite2d')
+  const play={state:{spriteRev:0},project:{objects:[node],assets:[current()]},_nodeEnabled:()=>true,ed:{nodes:new Map()},rt:{assetUrl,assetImage},_releaseImportedAssetUrls:PlayMode.prototype._releaseImportedAssetUrls}
+  const host=document.createElement('div');host.style.cssText='width:640px;height:360px;position:relative';document.body.append(host)
+  const ui=createApp({render:()=>h(UiRoot,{manager:{play,themeStyle:()=>({}),themeFontCss:()=>'',screens:()=>[],getSprites:()=>PlayMode.prototype._sprites2d.call(play)}})})
+  let uiMounted=false
+  try {
+   await PlayMode.prototype._loadAssetUrls.call(play)
+   const layout=play.importedAssetLayouts.get(channelId),sourceUrl=play.assetUrlsById.get(channelId)
+   ui.mount(host);uiMounted=true;await tick();const region=host.querySelector('.rt-sprite-region');const img=region?.querySelector('img');if(img)await img.decode()
+   const pixels=document.createElement('canvas');pixels.width=layout?.width||1;pixels.height=layout?.height||1;const ctx=pixels.getContext('2d');if(img)ctx.drawImage(img,0,0);const rightPixel=Array.from(ctx.getImageData(Math.max(0,pixels.width-2),0,1,1).data);pixels.width=pixels.height=0
+   check('Sprite2D runtime crops the same region in real UI',!!img&&!!sourceUrl&&img.src===sourceUrl&&img.naturalWidth===layout?.width&&img.naturalHeight===layout?.height&&layout.width===atlas.userData.importLayout.width&&layout.height===atlas.userData.importLayout.height&&img.style.width==='200%'&&img.style.left==='-100%'&&region.style.width==='16px'&&region.style.transformOrigin==='0% 50%'&&rightPixel.join(',')==='128,192,32,255',{layout,rightPixel,sourceUrl:!!sourceUrl,naturalSize:img?[img.naturalWidth,img.naturalHeight]:null,style:region?.style.cssText})
+  }finally{if(uiMounted)ui.unmount();host.remove();play._releaseImportedAssetUrls()}
+  const reference=makeObject('sprite3d','sprite3d',{id:'qa-atlas-reference',props:{image:channelId,spriteRegionId:right.id}});store.project.objects.push(reference)
+  try {let rejected=false;try{await applyTextureEnvironment(channelId,'',{...atlasSettings,regions:[left]})}catch(error){rejected=String(error.message).includes('Remove sprite region references')}check('Referenced sprite region cannot be deleted',rejected&&current().textureImport.regions.some(r=>r.id===right.id))}
+  finally{store.project.objects=store.project.objects.filter(o=>o.id!==reference.id)}
+ }finally{a.geometry.dispose();a.material.dispose();b.geometry.dispose();b.material.dispose();atlas.dispose()}
+ const afterBytes=new Uint8Array((await assetData(channelId)).bytes);check('Source image bytes remain unchanged',afterBytes.length===originalBytes.length&&afterBytes.every((value,i)=>value===originalBytes[i]))
+ check('Inspector renders without Vue warnings',warnings.length===0,warnings)
+ out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,checks,warnings},null,2)
+}catch(error){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,warnings,error:String(error.stack||error)},null,2)}
+finally{cancelPendingAutosave();app?.unmount()}
+</script></body></html>

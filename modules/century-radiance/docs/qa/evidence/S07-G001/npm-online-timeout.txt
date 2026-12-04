@@ -1,0 +1,1 @@
+npm ci --fetch-retries=0 --fetch-timeout=5000: execution timed out after 25000 ms; no successful exact install.

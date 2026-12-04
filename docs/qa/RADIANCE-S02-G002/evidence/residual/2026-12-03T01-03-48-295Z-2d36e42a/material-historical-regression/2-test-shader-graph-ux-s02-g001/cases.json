@@ -1,0 +1,176 @@
+{
+  "counts": {
+    "tests": 16,
+    "failed": 0,
+    "passed": 16,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 16,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 15.888086,
+  "cases": [
+    {
+      "name": "UXS2-01 · Un único editor existente conserva su shell flotante",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 15,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.902813,
+      "error": null
+    },
+    {
+      "name": "UXS2-02 · Workspace: lienzo central y rail derecho en el mismo nivel",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.23844,
+      "error": null
+    },
+    {
+      "name": "UXS2-03 · El grafo ocupa un área independiente sin panel superpuesto",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.167152,
+      "error": null
+    },
+    {
+      "name": "UXS2-04 · Propiedades de grafo permanecen editables en el rail derecho",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 33,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.214224,
+      "error": null
+    },
+    {
+      "name": "UXS2-05 · Preview reutiliza el componente real y está fuera del canvas",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 40,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.261094,
+      "error": null
+    },
+    {
+      "name": "UXS2-06 · Salida y GLSL comparten dock inferior, no capa superpuesta",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 46,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.173743,
+      "error": null
+    },
+    {
+      "name": "UXS2-07 · Mensajes de compilación visibles y errores concretos",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 53,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.174063,
+      "error": null
+    },
+    {
+      "name": "UXS2-08 · Toolbar conserva acciones reales y añade compilación manual",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 59,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.160002,
+      "error": null
+    },
+    {
+      "name": "UXS2-09 · No se perdió la selección múltiple, edges ni las operaciones nodales",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 67,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.332422,
+      "error": null
+    },
+    {
+      "name": "UXS2-10 · Teclado conserva undo, redo, guardar, buscar, encuadre y Delete",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 72,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.544853,
+      "error": null
+    },
+    {
+      "name": "UXS2-11 · Adaptación de ventana con toolbar sin scroll horizontal",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 80,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.200583,
+      "error": null
+    },
+    {
+      "name": "UXS2-12 · Ventanas de otros editores conservan geometría previa",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 87,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.084227,
+      "error": null
+    },
+    {
+      "name": "UXS2-13 · Edición sigue usando el guardado y el compilador originales",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 92,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.068333,
+      "error": null
+    },
+    {
+      "name": "UXS2-16 · Shader Graph abre como herramienta Electron y la X nativa cierra sin acoplar",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 97,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.181504,
+      "error": null
+    },
+    {
+      "name": "UXS2-14 · Material existente y post continúan generando GLSL válido",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 106,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.592636,
+      "error": null
+    },
+    {
+      "name": "UXS2-15 · Grafo guardado sigue preservando nodos y coordenadas",
+      "file": "/tmp/ce_rad/scripts/test-shader-graph-ux-s02-g001.mjs",
+      "line": 115,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.16546,
+      "error": null
+    }
+  ]
+}

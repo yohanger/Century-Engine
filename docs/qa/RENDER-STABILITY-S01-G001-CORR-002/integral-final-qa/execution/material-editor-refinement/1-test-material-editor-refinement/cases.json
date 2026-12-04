@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "tests": 6,
+    "failed": 0,
+    "passed": 6,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 6,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 14.488328,
+  "cases": [
+    {
+      "name": "Texture default is preserved through graph normalization and GLSL metadata",
+      "file": "/tmp/ce_integral_runner/scripts/test-material-editor-refinement.mjs",
+      "line": 11,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.844386,
+      "error": null
+    },
+    {
+      "name": "Assignment uses the graph property and rejects incompatible destinations",
+      "file": "/tmp/ce_integral_runner/scripts/test-material-editor-refinement.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.231579,
+      "error": null
+    },
+    {
+      "name": "Drag payload resolves only known compatible entries, rejects multiple and forged assets",
+      "file": "/tmp/ce_integral_runner/scripts/test-material-editor-refinement.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.722458,
+      "error": null
+    },
+    {
+      "name": "Environment material survives serialization without overwriting surface properties",
+      "file": "/tmp/ce_integral_runner/scripts/test-material-editor-refinement.mjs",
+      "line": 37,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.616909,
+      "error": null
+    },
+    {
+      "name": "SkyMap resolves shared environment assets and never consumes direct assignments",
+      "file": "/tmp/ce_integral_runner/scripts/test-material-editor-refinement.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.755418,
+      "error": null
+    },
+    {
+      "name": "Shader determines material context without discarding the identity or surface values",
+      "file": "/tmp/ce_integral_runner/scripts/test-material-editor-refinement.mjs",
+      "line": 56,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.321054,
+      "error": null
+    }
+  ]
+}

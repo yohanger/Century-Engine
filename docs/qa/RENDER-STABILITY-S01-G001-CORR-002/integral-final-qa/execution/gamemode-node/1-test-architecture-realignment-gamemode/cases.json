@@ -1,0 +1,116 @@
+{
+  "counts": {
+    "tests": 10,
+    "failed": 0,
+    "passed": 10,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 10,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 24.237809,
+  "cases": [
+    {
+      "name": "GM3-01: resource shared by maps, private runtime rules and explicit selection",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.403655,
+      "error": null
+    },
+    {
+      "name": "GM3-02: native identity, missing, ambiguous, wrong type, inactive, deferred and disabled",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.758683,
+      "error": null
+    },
+    {
+      "name": "GM3-03: controller confirms only validated physical character and releases it",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.320343,
+      "error": null
+    },
+    {
+      "name": "GM3-04: live scripting rules modify only current GameMode and reject missing authority",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.53136,
+      "error": null
+    },
+    {
+      "name": "GM3-05: authored FPS locomotion consumes run, jump and speed rules",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.987314,
+      "error": null
+    },
+    {
+      "name": "GM3-06: native crouch obeys GameMode and physical shape boundary",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 35,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.561677,
+      "error": null
+    },
+    {
+      "name": "GM3-07: scene exit precedes physical teardown and new scripts start after setup",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 40,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.991874,
+      "error": null
+    },
+    {
+      "name": "GM3-08: camera uses assigned Camera3D or actual possessed child, never virtual player pose",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 43,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.054829,
+      "error": null
+    },
+    {
+      "name": "GM3-09: one physical authority and no legacy player factory",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 46,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.233758,
+      "error": null
+    },
+    {
+      "name": "GM3-10: save prevalidation preserves native identity and API prefab revision",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-gamemode.mjs",
+      "line": 49,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.848999,
+      "error": null
+    }
+  ]
+}

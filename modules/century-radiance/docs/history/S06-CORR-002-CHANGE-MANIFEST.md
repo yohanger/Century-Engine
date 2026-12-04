@@ -1,0 +1,3 @@
+# CHANGE — S06-G001-CORR-002
+
+Entrada 0.0.7-s06-corr.1, salida 0.0.7-s06-corr.2. Corrección de captura HDR compartida, diagnóstico por cara, presupuesto, profundidad de conectividad local, dependencia de texturas, materiales compartidos, alcance de benchmark. Gate autorizado; fuente parcial, GPU pendiente. Se conservan fuentes, contratos, histórico, evidencia local y 104 tests Node previos; 109/109 PASS con compilador alternativo. Sin nuevas dependencias, eliminaciones, integración ni Git. Ver Gate y QA. CHANGE contiene únicamente fuentes/documentación/ledger/evidencias añadidas o modificadas respecto al ZIP adjunto; SOURCE_BASELINE completo sin builds/cachés.

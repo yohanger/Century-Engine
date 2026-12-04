@@ -1,0 +1,1 @@
+Core typecheck exit=0

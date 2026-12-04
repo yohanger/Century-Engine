@@ -1,0 +1,136 @@
+{
+  "counts": {
+    "tests": 12,
+    "failed": 0,
+    "passed": 12,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 12,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 24.287634,
+  "cases": [
+    {
+      "name": "Unassigned uses native rules without a resource; missing and duplicate references remain invalid",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 21,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.152423,
+      "error": null
+    },
+    {
+      "name": "Resource decoding preserves identity and concretizes inherited data only once; never assigns a scene",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.454234,
+      "error": null
+    },
+    {
+      "name": "Unassigned legacy level data cannot create a GameMode or assign an existing one",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 38,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.422226,
+      "error": null
+    },
+    {
+      "name": "Actual PlayMode start denies invalid maps before session, on flag or progress changes",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 42,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.518468,
+      "error": null
+    },
+    {
+      "name": "Actual scene transition rejects invalid explicit target before fade or teardown",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 51,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.206829,
+      "error": null
+    },
+    {
+      "name": "Actual manager initialization publishes a private rules copy and resets on valid scene change",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 58,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.573574,
+      "error": null
+    },
+    {
+      "name": "Save restoration validates target before changing gameplay and package refuses invalid explicit entry",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 64,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.214089,
+      "error": null
+    },
+    {
+      "name": "Script API cannot fabricate rules without a selected GameMode",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 74,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.878727,
+      "error": null
+    },
+    {
+      "name": "No editor controls or stored history reintroduce project GameMode inheritance",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 79,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.908098,
+      "error": null
+    },
+    {
+      "name": "Optional GameMode uses native identity and API without creating authored resources",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 85,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.666103,
+      "error": null
+    },
+    {
+      "name": "Optional map enters the actual startup path; initial and cleanup errors remain observable",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 94,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.937503,
+      "error": null
+    },
+    {
+      "name": "Stop cancela la preparación pendiente antes de esperar el arranque",
+      "file": "/tmp/ce_integral_runner/scripts/test-architecture-realignment-explicit-gamemode.mjs",
+      "line": 103,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.586284,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# S05-G001 change manifest
+
+Input S04 CORR-001 SOURCE_BASELINE SHA-256 `a365ef749ed7f0037978a92b2ce4bc7a8be7ecac0ed790295a3c82a6ce7e7587`. Apply relative to independent module root. No deletions. Prior manifest/change/ledger archived. Closure by holder of S04 and correction with diagnostic and pending QA preserved. Shared Lightmass transport extended for volumetric SH, ILC Worker/registry/caching, Three.js adapter source, Playground and tests. Dependencies unchanged except root version. Full hashes in ledger/SOURCE-MANIFEST.json. Gate open; exact browser build/QA blocked. No integration, Git writes or changes to historical Generation I or UE sources.

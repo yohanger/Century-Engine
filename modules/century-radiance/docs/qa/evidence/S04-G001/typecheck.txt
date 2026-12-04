@@ -1,0 +1,7 @@
+v22.16.0
+Version 5.8.3
+core_exit=0
+error TS2688: Cannot find type definition file for 'vite/client'.
+  The file is in the program because:
+    Entry point of type library 'vite/client' specified in compilerOptions
+browser_exit=2

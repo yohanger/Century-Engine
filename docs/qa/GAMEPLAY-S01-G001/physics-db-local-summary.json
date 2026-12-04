@@ -1,0 +1,217 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "sourceSha256": "d0e85916a341ad5bfb43cf15a048837912de27af24f4dff222811df549fc3258",
+  "sourceFiles": 1755,
+  "profile": "generic-gameplay-framework",
+  "startedAt": "2026-12-01T13:48:10.819Z",
+  "selection": [
+    "generic-gameplay-input-node",
+    "generic-gameplay-physics-node",
+    "generic-gameplay-database-node"
+  ],
+  "results": [
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-generic-gameplay-input-lifecycle.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 9,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 9,
+            "topLevel": 9,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-camera-shake-s01-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 21,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 21,
+            "topLevel": 21,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "generic-gameplay-input-node",
+      "objective": "Independencia temporal y entrada",
+      "backend": null,
+      "durationMs": 157
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 64,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-node-character-area-s04-g001.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 31,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 31,
+            "topLevel": 31,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-architecture-realignment-gamemode.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 10,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 10,
+            "topLevel": 10,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        },
+        {
+          "file": "scripts/test-timeline-universal-animation-s13-g008-g001-corr003-collision-shapes.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 23,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 23,
+            "topLevel": 23,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "generic-gameplay-physics-node",
+      "objective": "Instancias físicas y precedencia temporal (frontera simulada)",
+      "backend": null,
+      "durationMs": 236
+    },
+    {
+      "status": "PASS",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "blocked": 0
+      },
+      "children": [
+        {
+          "file": "scripts/test-generic-gameplay-database.mjs",
+          "status": "PASS",
+          "counts": {
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "todo": 0,
+            "blocked": 0,
+            "tests": 4,
+            "topLevel": 4,
+            "suites": 0
+          },
+          "cleanupUnconfirmed": false,
+          "reason": null,
+          "fixtureChecks": {
+            "passed": 0,
+            "failed": 0
+          },
+          "fixtureReports": []
+        }
+      ],
+      "fixtureChecks": {
+        "passed": 0,
+        "failed": 0
+      },
+      "cleanupUnconfirmed": false,
+      "id": "generic-gameplay-database-node",
+      "objective": "Datos y guardado lógico independiente",
+      "backend": null,
+      "durationMs": 79
+    }
+  ],
+  "coverageGaps": [],
+  "finishedAt": "2026-12-01T13:48:11.295Z",
+  "status": "PASS",
+  "sourceDifferences": []
+}

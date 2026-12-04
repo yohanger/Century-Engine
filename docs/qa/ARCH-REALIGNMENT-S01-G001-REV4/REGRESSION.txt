@@ -1,0 +1,980 @@
+TAP version 13
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/realign4/scripts/test-editor-ux-s01-g003-corr-001.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-editor-ux-s01-g003-corr-001.mjs
+not ok 1 - scripts/test-editor-ux-s01-g003-corr-001.mjs
+  ---
+  duration_ms: 44.545487
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-editor-ux-s01-g003-corr-001.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: G003-03: luz rectangular usa helper oficial, centrado y unido al emisor
+ok 2 - G003-03: luz rectangular usa helper oficial, centrado y unido al emisor
+  ---
+  duration_ms: 0.734227
+  type: 'test'
+  ...
+# Subtest: G003-04: sin sombras o mapas adicionales para RectAreaLight 
+ok 3 - G003-04: sin sombras o mapas adicionales para RectAreaLight 
+  ---
+  duration_ms: 1.026479
+  type: 'test'
+  ...
+# Subtest: G003-12: helper oficial no invade el modo Player
+ok 4 - G003-12: helper oficial no invade el modo Player
+  ---
+  duration_ms: 0.15887
+  type: 'test'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/realign4/src/engine/runtime/fluids/container-mpm.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-liquid-hydrology-s06-g001.mjs
+not ok 3 - scripts/test-liquid-hydrology-s06-g001.mjs
+  ---
+  duration_ms: 44.625588
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-liquid-hydrology-s06-g001.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/realign4/src/engine/runtime/fluids/container-mpm.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-liquid-rainflow-s07-g001.mjs
+not ok 4 - scripts/test-liquid-rainflow-s07-g001.mjs
+  ---
+  duration_ms: 43.250965
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-liquid-rainflow-s07-g001.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/realign4/src/engine/runtime/fluids/container-mpm.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-liquid-waterbody-coupling-s09-g001.mjs
+not ok 5 - scripts/test-liquid-waterbody-coupling-s09-g001.mjs
+  ---
+  duration_ms: 42.721025
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-liquid-waterbody-coupling-s09-g001.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/realign4/src/engine/runtime/geometry/terrain.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-performance-controller.mjs
+not ok 6 - scripts/test-performance-controller.mjs
+  ---
+  duration_ms: 41.977753
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-performance-controller.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: PV-01 · interior de una caja aplica el peso completo
+ok 9 - PV-01 · interior de una caja aplica el peso completo
+  ---
+  duration_ms: 1.579172
+  type: 'test'
+  ...
+# Subtest: PV-02 · fuera de caja sin margen = cero
+ok 10 - PV-02 · fuera de caja sin margen = cero
+  ---
+  duration_ms: 0.199351
+  type: 'test'
+  ...
+# Subtest: PV-03 · punto a mitad del margen tiene mezcla 0.5
+ok 11 - PV-03 · punto a mitad del margen tiene mezcla 0.5
+  ---
+  duration_ms: 0.294905
+  type: 'test'
+  ...
+# Subtest: PV-04 · borde exterior termina en cero
+ok 12 - PV-04 · borde exterior termina en cero
+  ---
+  duration_ms: 0.162615
+  type: 'test'
+  ...
+# Subtest: PV-05 · peso se limita al intervalo 0..1
+ok 13 - PV-05 · peso se limita al intervalo 0..1
+  ---
+  duration_ms: 0.221184
+  type: 'test'
+  ...
+# Subtest: PV-06 · peso cero desactiva influencia
+ok 14 - PV-06 · peso cero desactiva influencia
+  ---
+  duration_ms: 0.135374
+  type: 'test'
+  ...
+# Subtest: PV-07 · esfera interior por escala mayor
+ok 15 - PV-07 · esfera interior por escala mayor
+  ---
+  duration_ms: 0.274564
+  type: 'test'
+  ...
+# Subtest: PV-08 · esfera exterior aplica distancia de mezcla
+ok 16 - PV-08 · esfera exterior aplica distancia de mezcla
+  ---
+  duration_ms: 0.151448
+  type: 'test'
+  ...
+# Subtest: PV-09 · rotación de caja respeta la dirección del eje
+ok 17 - PV-09 · rotación de caja respeta la dirección del eje
+  ---
+  duration_ms: 0.698684
+  type: 'test'
+  ...
+# Subtest: PV-10 · volumen desplazado mide desde su centro
+ok 18 - PV-10 · volumen desplazado mide desde su centro
+  ---
+  duration_ms: 0.552273
+  type: 'test'
+  ...
+# Subtest: PV-11 · no hay objetos: no se altera render
+ok 19 - PV-11 · no hay objetos: no se altera render
+  ---
+  duration_ms: 0.587296
+  type: 'test'
+  ...
+# Subtest: PV-12 · sin cámara activa no crea influencia
+ok 20 - PV-12 · sin cámara activa no crea influencia
+  ---
+  duration_ms: 0.313573
+  type: 'test'
+  ...
+# Subtest: PV-13 · perfil inexistente no sustituye render
+ok 21 - PV-13 · perfil inexistente no sustituye render
+  ---
+  duration_ms: 0.449769
+  type: 'test'
+  ...
+# Subtest: PV-14 · volumen desactivado se ignora
+ok 22 - PV-14 · volumen desactivado se ignora
+  ---
+  duration_ms: 0.188644
+  type: 'test'
+  ...
+# Subtest: PV-15 · volumen oculto se ignora
+ok 23 - PV-15 · volumen oculto se ignora
+  ---
+  duration_ms: 0.193412
+  type: 'test'
+  ...
+# Subtest: PV-16 · volumen fuera de escena se ignora
+ok 24 - PV-16 · volumen fuera de escena se ignora
+  ---
+  duration_ms: 0.156166
+  type: 'test'
+  ...
+# Subtest: PV-17 · se aplica efecto existente de un .post
+ok 25 - PV-17 · se aplica efecto existente de un .post
+  ---
+  duration_ms: 0.554957
+  type: 'test'
+  ...
+# Subtest: PV-18 · la mitad del peso mezcla contra Render
+ok 26 - PV-18 · la mitad del peso mezcla contra Render
+  ---
+  duration_ms: 0.753567
+  type: 'test'
+  ...
+# Subtest: PV-19 · mayor prioridad domina en superposición
+ok 27 - PV-19 · mayor prioridad domina en superposición
+  ---
+  duration_ms: 0.217599
+  type: 'test'
+  ...
+# Subtest: PV-20 · la prioridad no depende del orden de nodos
+ok 28 - PV-20 · la prioridad no depende del orden de nodos
+  ---
+  duration_ms: 0.730072
+  type: 'test'
+  ...
+# Subtest: PV-21 · empate se decide por id, no por orden de los datos
+ok 29 - PV-21 · empate se decide por id, no por orden de los datos
+  ---
+  duration_ms: 6.240254
+  type: 'test'
+  ...
+# Subtest: PV-22 · .profile anterior funciona en volumen
+ok 30 - PV-22 · .profile anterior funciona en volumen
+  ---
+  duration_ms: 0.133611
+  type: 'test'
+  ...
+# Subtest: PV-23 · tiempo del volumen más prioritario
+ok 31 - PV-23 · tiempo del volumen más prioritario
+  ---
+  duration_ms: 0.131709
+  type: 'test'
+  ...
+# Subtest: PV-24 · renderChanged evita repetir los ajustes idénticos
+ok 32 - PV-24 · renderChanged evita repetir los ajustes idénticos
+  ---
+  duration_ms: 0.299803
+  type: 'test'
+  ...
+# Subtest: PV-25 · sin objeto físico no se consultan colisiones Jolt
+ok 33 - PV-25 · sin objeto físico no se consultan colisiones Jolt
+  ---
+  duration_ms: 0.458181
+  type: 'test'
+  ...
+# Subtest: PV-26 · nodo inscrito en menú Añadir e Inspector
+ok 34 - PV-26 · nodo inscrito en menú Añadir e Inspector
+  ---
+  duration_ms: 0.72963
+  type: 'test'
+  ...
+# Subtest: PV-27 · el Inspector permite todos los parámetros de mezcla
+ok 35 - PV-27 · el Inspector permite todos los parámetros de mezcla
+  ---
+  duration_ms: 0.776912
+  type: 'test'
+  ...
+# Subtest: PV-28 · runtime consulta volúmenes después de resolver la cámara efectiva
+ok 36 - PV-28 · runtime consulta volúmenes después de resolver la cámara efectiva
+  ---
+  duration_ms: 0.136827
+  type: 'test'
+  ...
+# Subtest: PV-29 · Play esconde el gizmo sin ocultar el volumen
+ok 37 - PV-29 · Play esconde el gizmo sin ocultar el volumen
+  ---
+  duration_ms: 0.157738
+  type: 'test'
+  ...
+# Subtest: PV-30 · editor comparte exactamente el resolvedor de volumen
+ok 38 - PV-30 · editor comparte exactamente el resolvedor de volumen
+  ---
+  duration_ms: 0.19236
+  type: 'test'
+  ...
+# Subtest: PV-31 · script explícito prevalece sobre volúmenes
+ok 39 - PV-31 · script explícito prevalece sobre volúmenes
+  ---
+  duration_ms: 0.393844
+  type: 'test'
+  ...
+# Subtest: PV-32 · clear vuelve a la mezcla espacial
+ok 40 - PV-32 · clear vuelve a la mezcla espacial
+  ---
+  duration_ms: 0.199751
+  type: 'test'
+  ...
+# Subtest: PV-33 · se conserva el render original sin mutaciones
+ok 41 - PV-33 · se conserva el render original sin mutaciones
+  ---
+  duration_ms: 0.126551
+  type: 'test'
+  ...
+# Subtest: PV-34 · los nodos no participan en horneado ni prefab graphic
+ok 42 - PV-34 · los nodos no participan en horneado ni prefab graphic
+  ---
+  duration_ms: 0.114443
+  type: 'test'
+  ...
+# Subtest: PV-35 · sin volúmenes el runtime no interpola ni reconstruye passes extras
+ok 43 - PV-35 · sin volúmenes el runtime no interpola ni reconstruye passes extras
+  ---
+  duration_ms: 0.110557
+  type: 'test'
+  ...
+# Subtest: PV-36 · un padre oculto anula el volumen
+ok 44 - PV-36 · un padre oculto anula el volumen
+  ---
+  duration_ms: 0.086741
+  type: 'test'
+  ...
+# Subtest: PV-37 · entrada temporal interpolada sin saltar al destino
+ok 45 - PV-37 · entrada temporal interpolada sin saltar al destino
+  ---
+  duration_ms: 0.231459
+  type: 'test'
+  ...
+# Subtest: PV-38 · salida temporal continúa varios fotogramas
+ok 46 - PV-38 · salida temporal continúa varios fotogramas
+  ---
+  duration_ms: 0.246301
+  type: 'test'
+  ...
+# Subtest: PV-39 · cambio de cámara cambia la influencia espacial
+ok 47 - PV-39 · cambio de cámara cambia la influencia espacial
+  ---
+  duration_ms: 0.128463
+  type: 'test'
+  ...
+# Subtest: S02-01: grupos de escena y nivel únicos
+ok 48 - S02-01: grupos de escena y nivel únicos
+  ---
+  duration_ms: 0.964525
+  type: 'test'
+  ...
+# Subtest: S02-02: orden de grupos
+ok 49 - S02-02: orden de grupos
+  ---
+  duration_ms: 0.195195
+  type: 'test'
+  ...
+# Subtest: S02-03: GameManager y transiciones son escena
+ok 50 - S02-03: GameManager y transiciones son escena
+  ---
+  duration_ms: 0.099019
+  type: 'test'
+  ...
+# Subtest: S02-04: nivel permanece en configuración de escena
+ok 51 - S02-04: nivel permanece en configuración de escena
+  ---
+  duration_ms: 0.293964
+  type: 'test'
+  ...
+# Subtest: S02-16: modelo de escena persiste environment sin schema nuevo
+ok 52 - S02-16: modelo de escena persiste environment sin schema nuevo
+  ---
+  duration_ms: 0.198199
+  type: 'test'
+  ...
+# Subtest: S02-18: estilo usa tokens existentes
+ok 53 - S02-18: estilo usa tokens existentes
+  ---
+  duration_ms: 0.103035
+  type: 'test'
+  ...
+# Subtest: S02-20: panel estrecho usa minmax y min-width
+ok 54 - S02-20: panel estrecho usa minmax y min-width
+  ---
+  duration_ms: 0.147172
+  type: 'test'
+  ...
+# Subtest: S02-21: elementos de transición no desaparecen
+ok 55 - S02-21: elementos de transición no desaparecen
+  ---
+  duration_ms: 0.145509
+  type: 'test'
+  ...
+# Subtest: S02-22: persistencia del GameManager conservada
+ok 56 - S02-22: persistencia del GameManager conservada
+  ---
+  duration_ms: 0.336658
+  type: 'test'
+  ...
+# Subtest: S02-23: no campos de clima en script ni eventos
+ok 57 - S02-23: no campos de clima en script ni eventos
+  ---
+  duration_ms: 0.326353
+  type: 'test'
+  ...
+# Subtest: TT2-01: desplazamiento Y conserva alturas locales y posiciona malla/vegetación
+ok 58 - TT2-01: desplazamiento Y conserva alturas locales y posiciona malla/vegetación
+  ---
+  duration_ms: 1.607345
+  type: 'test'
+  ...
+# Subtest: TT2-02: suelo reporta altura mundial y conserva NaN fuera de superficie
+ok 59 - TT2-02: suelo reporta altura mundial y conserva NaN fuera de superficie
+  ---
+  duration_ms: 0.330949
+  type: 'test'
+  ...
+# Subtest: TT2-03: raycast localiza el origen Y y devuelve impacto mundial
+ok 60 - TT2-03: raycast localiza el origen Y y devuelve impacto mundial
+  ---
+  duration_ms: 0.249066
+  type: 'test'
+  ...
+# Subtest: TT2-04: las coordenadas X/Z de llamadas antiguas conservan Y
+ok 61 - TT2-04: las coordenadas X/Z de llamadas antiguas conservan Y
+  ---
+  duration_ms: 0.086551
+  type: 'test'
+  ...
+# Subtest: TT2-05: estado serializado/snapshot contienen oy, cero es compatible
+not ok 62 - TT2-05: estado serializado/snapshot contienen oy, cero es compatible
+  ---
+  duration_ms: 0.475387
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-terrain-transform-s02-g001.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: 'normalizeTerrainBake is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Terrain.restore (evalmachine.<anonymous>:686:5)
+    TestContext.<anonymous> (file:///tmp/realign4/scripts/test-terrain-transform-s02-g001.mjs:41:23)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: TT2-06: ninguna traslación de terreno altera altura local original
+ok 63 - TT2-06: ninguna traslación de terreno altera altura local original
+  ---
+  duration_ms: 0.15249
+  type: 'test'
+  ...
+# Subtest: TT2-07: consultas combinadas devuelven elevación mundial
+ok 64 - TT2-07: consultas combinadas devuelven elevación mundial
+  ---
+  duration_ms: 0.233652
+  type: 'test'
+  ...
+# Subtest: TT2-08: rango mundial incluye offset Y
+ok 65 - TT2-08: rango mundial incluye offset Y
+  ---
+  duration_ms: 0.195355
+  type: 'test'
+  ...
+# Subtest: TT2-09: fusión para exportar hornea oy sin duplicar una malla desplazada
+ok 66 - TT2-09: fusión para exportar hornea oy sin duplicar una malla desplazada
+  ---
+  duration_ms: 0.951155
+  type: 'test'
+  ...
+# Subtest: TT2-10: piezas a distintas cotas no se sueldan automáticamente
+ok 67 - TT2-10: piezas a distintas cotas no se sueldan automáticamente
+  ---
+  duration_ms: 0.447435
+  type: 'test'
+  ...
+# Subtest: TT2-11: el gizmo permite Y y representa su posición real
+ok 68 - TT2-11: el gizmo permite Y y representa su posición real
+  ---
+  duration_ms: 0.27173
+  type: 'test'
+  ...
+# Subtest: TT2-12: Inspector expone X, Y, Z y restablece persistencia
+ok 69 - TT2-12: Inspector expone X, Y, Z y restablece persistencia
+  ---
+  duration_ms: 0.106731
+  type: 'test'
+  ...
+# Subtest: TT2-13: Jolt ubica el cuerpo en la misma altura que el mesh
+ok 70 - TT2-13: Jolt ubica el cuerpo en la misma altura que el mesh
+  ---
+  duration_ms: 0.196907
+  type: 'test'
+  ...
+# Subtest: TT2-14: rampa y aplanado convierten cotas mundiales a locales
+ok 71 - TT2-14: rampa y aplanado convierten cotas mundiales a locales
+  ---
+  duration_ms: 0.220513
+  type: 'test'
+  ...
+# Subtest: TT2-15: no se desplazan físicamente cuerpos de agua al elevar terreno
+ok 72 - TT2-15: no se desplazan físicamente cuerpos de agua al elevar terreno
+  ---
+  duration_ms: 0.123767
+  type: 'test'
+  ...
+# Subtest: TT2-16: vegetación y hojas reciben alturas mundiales
+ok 73 - TT2-16: vegetación y hojas reciben alturas mundiales
+  ---
+  duration_ms: 0.108754
+  type: 'test'
+  ...
+# Subtest: TT2-17: S04 conserva dimensionado y no recuadra la cámara
+ok 74 - TT2-17: S04 conserva dimensionado y no recuadra la cámara
+  ---
+  duration_ms: 0.17904
+  type: 'test'
+  ...
+# Subtest: S02: área rectangular es variante del nodo Light (no un sistema paralelo)
+ok 75 - S02: área rectangular es variante del nodo Light (no un sistema paralelo)
+  ---
+  duration_ms: 0.969112
+  type: 'test'
+  ...
+# Subtest: S02: el render común Editor/Player inicializa LTC oficial
+ok 76 - S02: el render común Editor/Player inicializa LTC oficial
+  ---
+  duration_ms: 0.303558
+  type: 'test'
+  ...
+# Subtest: S02: ancho, alto y energía usan el modelo de luz original
+ok 77 - S02: ancho, alto y energía usan el modelo de luz original
+  ---
+  duration_ms: 0.19905
+  type: 'test'
+  ...
+# Subtest: S02: inspector muestra dimensiones y no muestra opciones incompatibles
+ok 78 - S02: inspector muestra dimensiones y no muestra opciones incompatibles
+  ---
+  duration_ms: 0.428537
+  type: 'test'
+  ...
+# Subtest: S02: no se crean sombras ni volumetría ficticia
+ok 79 - S02: no se crean sombras ni volumetría ficticia
+  ---
+  duration_ms: 0.258751
+  type: 'test'
+  ...
+# Subtest: S02: luces anteriores conservan sus tipos y ruta
+ok 80 - S02: luces anteriores conservan sus tipos y ruta
+  ---
+  duration_ms: 0.213843
+  type: 'test'
+  ...
+# Subtest: S02: la fuente mantiene el contrato de orientación -Z
+ok 81 - S02: la fuente mantiene el contrato de orientación -Z
+  ---
+  duration_ms: 0.266912
+  type: 'test'
+  ...
+# Subtest: S02: construcción dinámica requiere npm ci
+ok 82 - S02: construcción dinámica requiere npm ci # SKIP
+  ---
+  duration_ms: 0.104578
+  type: 'test'
+  ...
+# Subtest: S09-01 · duración mínima protege claves reales y simulación horneada
+ok 83 - S09-01 · duración mínima protege claves reales y simulación horneada
+  ---
+  duration_ms: 0.964025
+  type: 'test'
+  ...
+# Subtest: S09-02 · cambiar la duración de un tramo conserva identidades, valores y vecinos
+ok 84 - S09-02 · cambiar la duración de un tramo conserva identidades, valores y vecinos
+  ---
+  duration_ms: 1.021481
+  type: 'test'
+  ...
+# Subtest: S09-03 · segmentos deshabilitados para comandos, pistas únicas y física
+ok 85 - S09-03 · segmentos deshabilitados para comandos, pistas únicas y física
+  ---
+  duration_ms: 0.26542
+  type: 'test'
+  ...
+# Subtest: S09-04 · duración numérica usa el mismo límite y el zoom queda independiente
+ok 86 - S09-04 · duración numérica usa el mismo límite y el zoom queda independiente
+  ---
+  duration_ms: 0.572654
+  type: 'test'
+  ...
+# Subtest: S09-05 · cámara del Editor crea una clave local y no cambia el nodo original
+ok 87 - S09-05 · cámara del Editor crea una clave local y no cambia el nodo original
+  ---
+  duration_ms: 0.577471
+  type: 'test'
+  ...
+# Subtest: S09-09 · trayectoria usa evalNode, padres temporales y overlay del editor, sin persistencia
+not ok 88 - S09-09 · trayectoria usa evalNode, padres temporales y overlay del editor, sin persistencia
+  ---
+  duration_ms: 1.046338
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-timeline-advanced-direction-s09-g001-integral.mjs:109:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /selectedTrack:track\?\.kind==='node'/. Input:
+    
+    '// Un solo transporte de Preview por Editor. La vista Timeline lo controla, pero no lo posee.\n' +
+      '// El estado no se serializa ni altera la estructura persistente de los recursos.\n' +
+      "import { ref, watch } from 'vue'\n" +
+      "import { TimelinePreview } from './preview.js'\n" +
+      "import { TimelineEventPreview } from './event-preview.js'\n" +
+      '\n' +
+      "export const timelinePlaybackKey = Symbol('Century Timeline Playback')\n" +
+      '\n' +
+      'export function createTimelinePlayback({getContext, getProject, getEditor, getObjects, worldMatrix,\n' +
+      '  onWarning = () => {}, requestFrame = callback => requestAnimationFrame(callback),\n' +
+      '  cancelFrame = handle => cancelAnimationFrame(handle), now = () => performance.now(),\n' +
+      '  createEventPreview = options => new TimelineEventPreview(options),\n' +
+      '  createVisualPreview = options => new TimelinePreview(options)}) {\n' +
+      "  const time = ref(0), playing = ref(false), previewEnabled = ref(true), caption = ref(''), dialog = ref(null)\n" +
+      '  const visual = createVisualPreview({getEditor,getObjects,worldMatrix,onWarning,getSceneId:()=>getContext()?.sceneId})\n' +
+      '  let resource = null, contextAtStart = null, raf = 0, last = 0, ticking = false\n' +
+      '  let selectedTrack = null, suppressed = false, suppressedAt = 0\n' +
+      '  const events = createEventPreview({\n' +
+      '    getProject, getEditor,\n' +
+      '    onCaption: message => {caption.value = message},\n' +
+      '    onDialog: message => { dialog.value = message ? { ...message, at: events.time } : null },\n' +
+      '    onWarning,\n' +
+      '    onEnd: () => {playing.value=false;cancelFrame(raf);raf=0; suppressed=true; suppressedAt=time.value;previewEnabled.value=false},\n' +
+      '  })\n' +
+      '  function contextValid() {\n' +
+      '    if (!resource) return true\n' +
+      '    const current=getContext(), origin=contextAtStart\n' +
+      '    return !!current?.project && current.project === origin?.project &&\n' +
+      '      current.sceneId === origin.sceneId && current.editor === origin.editor &&\n' +
+      '      current.timelineId === resource.id && !current.playOn && !current.locked && !current.cinematic &&\n' +
+      '      (current.project.timelines || []).includes(resource)\n' +
+      '  }\n' +
+      '  function validate() {if (resource && !contextValid()) stop();return !resource || contextValid()}\n' +
+      '  function refresh(timeline = resource, track = selectedTrack) {\n' +
+      '    if (resource && timeline?.id === resource.id) selectedTrack=track\n' +
+      '    const context=getContext()\n' +
+      '    if (!timeline || suppressed || !previewEnabled.value || !context?.project ||\n' +
+      '      context.playOn || context.locked || context.cinematic || !contextValid()) {visual.stop();return}\n' +
+      '    visual.apply(timeline,time.value,{enabled:true,selectedTrack:track})\n' +
+      '  }\n' +
+      '  function tick(timestamp) {\n' +
+      '    raf=0\n' +
+      '    if (!playing.value) return\n' +
+      '    if (!contextValid()) {stop();return}\n' +
+      '    const dt=Math.max(0,Math.min(.1,(timestamp-last)/1000));last=timestamp\n' +
+      '    ticking=true\n' +
+      '    const active=events.update(dt)\n' +
+      '    time.value=events.time\n' +
+      '    ticking=false\n' +
+      '    if (!active) {playing.value=false;visual.stop();return}\n' +
+      '    refresh()\n' +
+      '    raf=requestFrame(tick)\n' +
+      '  }\n' +
+      '  function pause() {\n' +
+      '    if (!playing.value) return\n' +
+      '    playing.value=false;cancelFrame(raf);raf=0;events.pause()\n' +
+      '    // La pausa conserva la evaluación temporal; la edición autoral requiere una acción explícita.\n' +
+      '  }\n' +
+      '  /** Cesión explícita para editar la pose autoral en pausa; la selección no la invoca. */\n' +
+      '  function yieldToEditing() {\n' +
+      '    if (playing.value || !previewEnabled.value) return false\n' +
+      '    previewEnabled.value=false\n' +
+      '    return true\n' +
+      '  }\n' +
+      '  function stop() {\n' +
+      '    playing.value=false;cancelFrame(raf);raf=0;events.stop()\n' +
+      '    resource=null;contextAtStart=null;selectedTrack=null\n' +
+      "    suppressed=true;suppressedAt=0;time.value=0;caption.value='';dialog.value=null;visual.stop()\n" +
+      '  }\n' +
+      '  function toggle(timeline, track = null) {\n' +
+      '    if (!timeline) return false\n' +
+      '    if (playing.value) {pause();return false}\n' +
+      '    if (!resource || resource!==timeline) {\n' +
+      '      stop();resource=timeline;contextAtStart=getContext()\n' +
+      '    }\n' +
+      '    // La pista elegida en Timeline conserva prioridad también al iniciar Play.\n' +
+      '    selectedTrack = track?.id && timeline.tracks?.includes(track) ? track : null\n' +
+      '    if (!contextValid()) {stop();return false}\n' +
+      '    if(time.value>=timeline.duration)time.value=0\n' +
+      '    previewEnabled.value=true;suppressed=false;suppressedAt=null\n' +
+      '    if(events.active && events.runner?.tl===timeline) {\n' +
+      '      if(events.time!==time.value)events.seek(time.value)\n' +
+      '      events.resume()\n' +
+      '    } else events.start(timeline,time.value)\n' +
+      '    playing.value=events.active && !events.paused\n' +
+      '    if(playing.value){last=now();refresh();raf=requestFrame(tick)}\n' +
+      '    return playing.value\n' +
+      '  }\n' +
+      '  function seek(value) {\n' +
+      '    const end=resource?.duration ?? Number.MAX_SAFE_INTEGER\n' +
+      '    const next=Math.max(0,Math.min(end,Number(value)||0))\n' +
+      '    suppressed=false\n' +
+      '    previewEnabled.value=true\n' +
+      '    time.value=next\n' +
+      '  }\n' +
+      '  watch(time, value=>{\n' +
+      '    if(ticking)return\n' +
+      '    if(events.active && !events.paused)events.seek(value)\n' +
+      "    else if(events.paused) {caption.value='';dialog.value=null}\n" +
+      '    if(suppressed && value!==suppressedAt)suppressed=false\n' +
+      '    if(resource)refresh()\n' +
+      "  },{flush:'sync'})\n" +
+      '  watch(previewEnabled, enabled=>{\n' +
+      '    // Desactivar Preview mientras se edita no debe reiniciar un runner pausado ni el cabezal.\n' +
+      '    if (!enabled && playing.value) stop()\n' +
+      '    else if (!enabled) visual.stop()\n' +
+      "  }, {flush:'sync'})\n" +
+      '  function dispose(){stop()}\n' +
+      '  return {time,playing,previewEnabled,caption,dialog,toggle,pause,stop,seek,refresh,validate,dispose,yieldToEditing,\n' +
+      '    eventsEdited() { events.runner?.refreshEditedEvents() },\n' +
+      '    get resourceId(){return resource?.id||null},get active(){return events.active},get paused(){return events.paused}}\n' +
+      '}\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    // Un solo transporte de Preview por Editor. La vista Timeline lo controla, pero no lo posee.
+    // El estado no se serializa ni altera la estructura persistente de los recursos.
+    import { ref, watch } from 'vue'
+    import { TimelinePreview } from './preview.js'
+    import { TimelineEventPreview } from './event-preview.js'
+    
+    export const timelinePlaybackKey = Symbol('Century Timeline Playback')
+    
+    export function createTimelinePlayback({getContext, getProject, getEditor, getObjects, worldMatrix,
+      onWarning = () => {}, requestFrame = callback => requestAnimationFrame(callback),
+      cancelFrame = handle => cancelAnimationFrame(handle), now = () => performance.now(),
+      createEventPreview = options => new TimelineEventPreview(options),
+      createVisualPreview = options => new TimelinePreview(options)}) {
+      const time = ref(0), playing = ref(false), previewEnabled = ref(true), caption = ref(''), dialog = ref(null)
+      const visual = createVisualPreview({getEditor,getObjects,worldMatrix,onWarning,getSceneId:()=>getContext()?.sceneId})
+      let resource = null, contextAtStart = null, raf = 0, last = 0, ticking = false
+      let selectedTrack = null, suppressed = false, suppressedAt = 0
+      const events = createEventPreview({
+        getProject, getEditor,
+        onCaption: message => {caption.value = message},
+        onDialog: message => { dialog.value = message ? { ...message, at: events.time } : null },
+        onWarning,
+        onEnd: () => {playing.value=false;cancelFrame(raf);raf=0; suppressed=true; suppressedAt=time.value;previewEnabled.value=false},
+      })
+      function contextValid() {
+        if (!resource) return true
+        const current=getContext(), origin=contextAtStart
+        return !!current?.project && current.project === origin?.project &&
+          current.sceneId === origin.sceneId && current.editor === origin.editor &&
+          current.timelineId === resource.id && !current.playOn && !current.locked && !current.cinematic &&
+          (current.project.timelines || []).includes(resource)
+      }
+      function validate() {if (resource && !contextValid()) stop();return !resource || contextValid()}
+      function refresh(timeline = resource, track = selectedTrack) {
+        if (resource && timeline?.id === resource.id) selectedTrack=track
+        const context=getContext()
+        if (!timeline || suppressed || !previewEnabled.value || !context?.project ||
+          context.playOn || context.locked || context.cinematic || !contextValid()) {visual.stop();return}
+        visual.apply(timeline,time.value,{enabled:true,selectedTrack:track})
+      }
+      function tick(timestamp) {
+        raf=0
+        if (!playing.value) return
+        if (!contextValid()) {stop();return}
+        const dt=Math.max(0,Math.min(.1,(timestamp-last)/1000));last=timestamp
+        ticking=true
+        const active=events.update(dt)
+        time.value=events.time
+        ticking=false
+        if (!active) {playing.value=false;visual.stop();return}
+        refresh()
+        raf=requestFrame(tick)
+      }
+      function pause() {
+        if (!playing.value) return
+        playing.value=false;cancelFrame(raf);raf=0;events.pause()
+        // La pausa conserva la evaluación temporal; la edición autoral requiere una acción explícita.
+      }
+      /** Cesión explícita para editar la pose autoral en pausa; la selección no la invoca. */
+      function yieldToEditing() {
+        if (playing.value || !previewEnabled.value) return false
+        previewEnabled.value=false
+        return true
+      }
+      function stop() {
+        playing.value=false;cancelFrame(raf);raf=0;events.stop()
+        resource=null;contextAtStart=null;selectedTrack=null
+        suppressed=true;suppressedAt=0;time.value=0;caption.value='';dialog.value=null;visual.stop()
+      }
+      function toggle(timeline, track = null) {
+        if (!timeline) return false
+        if (playing.value) {pause();return false}
+        if (!resource || resource!==timeline) {
+          stop();resource=timeline;contextAtStart=getContext()
+        }
+        // La pista elegida en Timeline conserva prioridad también al iniciar Play.
+        selectedTrack = track?.id && timeline.tracks?.includes(track) ? track : null
+        if (!contextValid()) {stop();return false}
+        if(time.value>=timeline.duration)time.value=0
+        previewEnabled.value=true;suppressed=false;suppressedAt=null
+        if(events.active && events.runner?.tl===timeline) {
+          if(events.time!==time.value)events.seek(time.value)
+          events.resume()
+        } else events.start(timeline,time.value)
+        playing.value=events.active && !events.paused
+        if(playing.value){last=now();refresh();raf=requestFrame(tick)}
+        return playing.value
+      }
+      function seek(value) {
+        const end=resource?.duration ?? Number.MAX_SAFE_INTEGER
+        const next=Math.max(0,Math.min(end,Number(value)||0))
+        suppressed=false
+        previewEnabled.value=true
+        time.value=next
+      }
+      watch(time, value=>{
+        if(ticking)return
+        if(events.active && !events.paused)events.seek(value)
+        else if(events.paused) {caption.value='';dialog.value=null}
+        if(suppressed && value!==suppressedAt)suppressed=false
+        if(resource)refresh()
+      },{flush:'sync'})
+      watch(previewEnabled, enabled=>{
+        // Desactivar Preview mientras se edita no debe reiniciar un runner pausado ni el cabezal.
+        if (!enabled && playing.value) stop()
+        else if (!enabled) visual.stop()
+      }, {flush:'sync'})
+      function dispose(){stop()}
+      return {time,playing,previewEnabled,caption,dialog,toggle,pause,stop,seek,refresh,validate,dispose,yieldToEditing,
+        eventsEdited() { events.runner?.refreshEditedEvents() },
+        get resourceId(){return resource?.id||null},get active(){return events.active},get paused(){return events.paused}}
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/realign4/scripts/test-timeline-advanced-direction-s09-g001-integral.mjs:117:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S09-10 · scrubbing no dispara efectos de gameplay ni audio desde preview
+ok 89 - S09-10 · scrubbing no dispara efectos de gameplay ni audio desde preview
+  ---
+  duration_ms: 0.2586
+  type: 'test'
+  ...
+# Subtest: S09-11 · overlay real genera líneas, puntos, flechas y libera sus propias geometrías
+ok 90 - S09-11 · overlay real genera líneas, puntos, flechas y libera sus propias geometrías
+  ---
+  duration_ms: 1.576728
+  type: 'test'
+  ...
+# Subtest: S09-12 · la ruta incorpora movimiento de la jerarquía y no dibuja continuidad falsa en nearest
+ok 91 - S09-12 · la ruta incorpora movimiento de la jerarquía y no dibuja continuidad falsa en nearest
+  ---
+  duration_ms: 0.342907
+  type: 'test'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/realign4/src/engine/runtime/fluids/container-mpm.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-water-native-s01-g001.mjs
+not ok 12 - scripts/test-water-native-s01-g001.mjs
+  ---
+  duration_ms: 80.23896
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-water-native-s01-g001.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/realign4/src/engine/runtime/fluids/container-mpm.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-water-s02.mjs
+not ok 13 - scripts/test-water-s02.mjs
+  ---
+  duration_ms: 74.015834
+  type: 'test'
+  location: '/tmp/realign4/scripts/test-water-s02.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..93
+# tests 93
+# suites 0
+# pass 83
+# fail 9
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 319.076958

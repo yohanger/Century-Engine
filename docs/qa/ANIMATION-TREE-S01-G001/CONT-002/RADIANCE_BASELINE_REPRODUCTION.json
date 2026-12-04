@@ -1,0 +1,134 @@
+{
+  "scope": "Read-only production TS from local ZIP; no source modifications; synthetic volume and static surface, not current The Room; worker intentionally must not be reached for preflight rejection scenario; no full transport, no graphical QA",
+  "node": "v22.16.0",
+  "results": [
+    {
+      "quality": "Preview",
+      "samples": 8192,
+      "primaryUpperBound": 131072,
+      "status": "ACCEPT"
+    },
+    {
+      "quality": "Preview",
+      "samples": 8193,
+      "primaryUpperBound": 131088,
+      "status": "REJECT",
+      "code": "INVALID_ARGUMENT",
+      "message": "Invalid bake work budget"
+    },
+    {
+      "quality": "Medium",
+      "samples": 8192,
+      "primaryUpperBound": 1048576,
+      "status": "ACCEPT"
+    },
+    {
+      "quality": "Medium",
+      "samples": 8193,
+      "primaryUpperBound": 1048704,
+      "status": "REJECT",
+      "code": "INVALID_ARGUMENT",
+      "message": "Invalid bake work budget"
+    },
+    {
+      "quality": "High",
+      "samples": 5208,
+      "primaryUpperBound": 1999872,
+      "status": "ACCEPT"
+    },
+    {
+      "quality": "High",
+      "samples": 5209,
+      "primaryUpperBound": 2000256,
+      "status": "REJECT",
+      "code": "INVALID_ARGUMENT",
+      "message": "Primary trajectory upper bound exceeds ray budget"
+    },
+    {
+      "quality": "High",
+      "samples": 8192,
+      "primaryUpperBound": 3145728,
+      "status": "REJECT",
+      "code": "INVALID_ARGUMENT",
+      "message": "Primary trajectory upper bound exceeds ray budget"
+    },
+    {
+      "quality": "Production",
+      "samples": 1953,
+      "primaryUpperBound": 1999872,
+      "status": "ACCEPT"
+    },
+    {
+      "quality": "Production",
+      "samples": 1954,
+      "primaryUpperBound": 2000896,
+      "status": "REJECT",
+      "code": "INVALID_ARGUMENT",
+      "message": "Primary trajectory upper bound exceeds ray budget"
+    },
+    {
+      "quality": "Production",
+      "samples": 8192,
+      "primaryUpperBound": 8388608,
+      "status": "REJECT",
+      "code": "INVALID_ARGUMENT",
+      "message": "Primary trajectory upper bound exceeds ray budget"
+    }
+  ],
+  "volume": {
+    "layout": {
+      "bounds": [
+        0,
+        0,
+        0,
+        19,
+        19,
+        19
+      ],
+      "dimensions": [
+        20,
+        20,
+        20
+      ],
+      "step": [
+        1,
+        1,
+        1
+      ],
+      "probes": 8000,
+      "cells": 6859
+    },
+    "settings": {
+      "bounds": [
+        0,
+        0,
+        0,
+        19,
+        19,
+        19
+      ],
+      "spacing": 1,
+      "maxProbes": 8192,
+      "maxBytes": 1048576
+    },
+    "status": "REJECT",
+    "code": "INVALID_ARGUMENT",
+    "message": "Primary trajectory upper bound exceeds ray budget"
+  },
+  "atlas": {
+    "triangles": 132,
+    "coveredTexels": 1980,
+    "width": 108,
+    "height": 99,
+    "settings": {
+      "texelsPerEdge": 5,
+      "maxAtlasSize": 512,
+      "maxTexels": 262144
+    },
+    "primaryUpperBound": 2027520,
+    "workerCalls": 0,
+    "status": "REJECT",
+    "code": "INVALID_ARGUMENT",
+    "message": "Primary trajectory upper bound exceeds ray budget"
+  }
+}

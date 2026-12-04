@@ -1,0 +1,35 @@
+{
+  "baseline_sha256": "2efb47651f31fce23ab7bfe6feeab4176e8fb889cb7730a42158ddb4e393469c",
+  "modified": [
+    "scripts/fixtures/editor/model-material-inspector-ux.html",
+    "scripts/qa-suites.json",
+    "scripts/test-material-editor-refinement.mjs",
+    "scripts/test-model-material-inspector-ux-electron.mjs",
+    "src/components/MaterialResourceEditor.vue",
+    "src/components/MaterialSection.vue",
+    "src/components/MaterialShader.vue",
+    "src/components/MaterialSurfaceDetail.vue",
+    "src/components/ProjectPanel.vue",
+    "src/components/ShaderPreview.vue",
+    "src/core/state/materials.js",
+    "src/engine/runtime/radiance/environment-session.js",
+    "src/engine/runtime/render/material-resource.js",
+    "src/engine/runtime/render/shaderlib.js",
+    "src/engine/runtime/render/surface-detail.js"
+  ],
+  "added": [
+    "docs/architecture/CENTURY-ENGINE-MATERIALS-S02-G001-CORR-002-UNITY-LIKE-MATERIAL-INSPECTOR-AND-SHADER-SELECTION_CONTRACT.md",
+    "docs/ledger/CE_ENGINE_MATERIALS_S02_G001_CORR002_LEDGER.xlsx",
+    "docs/qa/MATERIALS-S02-G001-CORR-002/QA.md",
+    "docs/qa/MATERIALS-S02-G001-CORR-002/build.log",
+    "docs/qa/MATERIALS-S02-G001-CORR-002/change-manifest.json",
+    "docs/qa/MATERIALS-S02-G001-CORR-002/node-tests.log",
+    "docs/qa/MATERIALS-S02-G001-CORR-002/npm-install.log",
+    "docs/qa/MATERIALS-S02-G001-CORR-002/syntax.log",
+    "scripts/fixtures/editor/material-editor-unified.html",
+    "scripts/test-material-editor-unified-electron.mjs"
+  ],
+  "removed": [],
+  "radiance_vendor_unchanged": true,
+  "status": "PARTIAL"
+}

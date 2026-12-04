@@ -1,0 +1,6 @@
+User-provided browser fixture result (REV1):
+{
+  "pass": false,
+  "checks": [],
+  "error": "TypeError: u.areaFrame?.update is not a function\n    at Object.update (http://127.0.0.1:44379/src/engine/runtime/nodes/light.js:343:20)\n    at Editor._rebuild (http://127.0.0.1:44379/src/engine/runtime/scene/objects.js:39:9)\n    at Editor.syncObject (http://127.0.0.1:44379/src/engine/runtime/scene/objects.js:116:68)\n    at Editor.syncAll (http://127.0.0.1:44379/src/engine/runtime/scene-graph.js:194:55)\n    at Editor.syncAll (http://127.0.0.1:44379/src/core/editor.js:74:11)\n    at http://127.0.0.1:44379/scripts/fixtures/editor/radiance-integration.html?html-proxy&index=0.js:21:10"
+}

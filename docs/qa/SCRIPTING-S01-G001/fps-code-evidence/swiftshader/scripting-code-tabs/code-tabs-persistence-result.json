@@ -1,0 +1,439 @@
+{
+  "ok": true,
+  "data": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "Guardado inicial productivo",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Archivo real de proyecto",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "A inicialmente guardado",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Cambiar escena no ensucia A",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Dos pestañas",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "B modificado",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Tab acepta IntelliSense",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Tab sitúa cursor en argumentos",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Checkpoint A actualizado",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "B no confirmado",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Escena anterior en archivo y checkpoint",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Archivo A actualizado sin B",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Cambios ajenos siguen en memoria",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "B conserva indicador",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Preferencia no cambia contenido",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Tab sin sugerencia aplica cuatro espacios",
+        "pass": true,
+        "detail": "\"    \""
+      },
+      {
+        "name": "Tabulación real y ancho cuatro",
+        "pass": true,
+        "detail": "\"\\t\""
+      },
+      {
+        "name": "Prettier respeta tabulación",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Cancelar protege documento",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Descartar conserva recurso B y restaura revisión",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Guardar documento nuevo",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Nuevo documento persistido",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Última pestaña vuelve a Inicio sin eliminar recursos",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Code conserva autoría y bloquea edición durante PlayWorld",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Autoría y mundo de ejecución protegidos",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Code vuelve a edición sin perder documento",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "gl": "CodeMirror, IndexedDB y OPFS reales; selector de directorio inyectado"
+  },
+  "status": "PASS",
+  "diagnostics": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "LF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"load\",\"waiting\":\"fixture navigation\"}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"focus\",\"waiting\":\"effective-window-focus\"}\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:0\",\"index\":0}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:1\",\"index\":1}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:2\",\"index\":2}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:3\",\"index\":3}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:4\",\"index\":4}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"waiting\":\"fixture-result\"}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+    "stderr": "[29678:1202/051353.355480:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[29678:1202/051353.355991:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[29678:1202/051353.443797:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[29678:1202/051353.443834:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[29678:1202/051353.474702:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[29678:1202/051353.500837:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[29678:1202/051353.501747:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[29678:1202/051353.538300:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+  },
+  "stage": "complete",
+  "stages": [
+    {
+      "phase": "startup",
+      "atMs": 0
+    },
+    {
+      "phase": "prepare",
+      "atMs": 173
+    },
+    {
+      "phase": "execute",
+      "atMs": 2765
+    },
+    {
+      "phase": "validate",
+      "atMs": 5960
+    }
+  ],
+  "progress": {
+    "stage": "validate",
+    "waiting": "validating fixture result"
+  },
+  "fixture": "scripts/fixtures/editor/code-tabs-persistence.html",
+  "budgets": {
+    "server": null,
+    "startup": null,
+    "prepare": null,
+    "execute": 90000,
+    "validate": null,
+    "cleanup": 10000
+  },
+  "sourceDifferences": [],
+  "readiness": {
+    "url": "http://127.0.0.1:44466/__century_qa_ready",
+    "attempts": 5,
+    "elapsedMs": 533,
+    "last": {
+      "status": 200,
+      "statusText": "OK",
+      "identity": "07ac95c6-6fc6-4791-9fd5-e02403371a56"
+    },
+    "history": [
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-code-tabs-persistence-electron.mjs:8:3)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44466",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44466\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-code-tabs-persistence-electron.mjs:8:3)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44466",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44466\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-code-tabs-persistence-electron.mjs:8:3)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44466",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44466\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async waitServer (file:///tmp/ce_final/scripts/qa-http-ready.mjs:42:24)\n    at async verifyWebGL (file:///tmp/ce_final/scripts/qa-electron-webgl-runner.mjs:169:15)\n    at async TestContext.<anonymous> (file:///tmp/ce_final/scripts/test-code-tabs-persistence-electron.mjs:8:3)\n    at async Test.run (node:internal/test_runner/test:1054:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44466",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44466\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1636:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "status": 200,
+        "statusText": "OK",
+        "identity": "07ac95c6-6fc6-4791-9fd5-e02403371a56"
+      }
+    ],
+    "process": {
+      "closed": false,
+      "code": null,
+      "signal": null,
+      "spawnError": null
+    }
+  },
+  "phases": {
+    "run": {
+      "ok": true,
+      "data": {
+        "pass": true,
+        "checks": [
+          {
+            "name": "Guardado inicial productivo",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Archivo real de proyecto",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "A inicialmente guardado",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Cambiar escena no ensucia A",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Dos pestañas",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "B modificado",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Tab acepta IntelliSense",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Tab sitúa cursor en argumentos",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Checkpoint A actualizado",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "B no confirmado",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Escena anterior en archivo y checkpoint",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Archivo A actualizado sin B",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Cambios ajenos siguen en memoria",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "B conserva indicador",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Preferencia no cambia contenido",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Tab sin sugerencia aplica cuatro espacios",
+            "pass": true,
+            "detail": "\"    \""
+          },
+          {
+            "name": "Tabulación real y ancho cuatro",
+            "pass": true,
+            "detail": "\"\\t\""
+          },
+          {
+            "name": "Prettier respeta tabulación",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Cancelar protege documento",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Descartar conserva recurso B y restaura revisión",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Guardar documento nuevo",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Nuevo documento persistido",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Última pestaña vuelve a Inicio sin eliminar recursos",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Code conserva autoría y bloquea edición durante PlayWorld",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Autoría y mundo de ejecución protegidos",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "Code vuelve a edición sin perder documento",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "gl": "CodeMirror, IndexedDB y OPFS reales; selector de directorio inyectado"
+      },
+      "status": "PASS",
+      "diagnostics": {
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "LF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"load\",\"waiting\":\"fixture navigation\"}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"focus\",\"waiting\":\"effective-window-focus\"}\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:0\",\"index\":0}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:1\",\"index\":1}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:2\",\"index\":2}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:3\",\"index\":3}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"native-key:4\",\"index\":4}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"waiting\":\"fixture-result\"}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+        "stderr": "[29678:1202/051353.355480:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[29678:1202/051353.355991:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[29678:1202/051353.443797:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[29678:1202/051353.443834:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[29678:1202/051353.474702:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[29678:1202/051353.500837:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[29678:1202/051353.501747:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/oai/bus: No such file or directory\n[29678:1202/051353.538300:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+      },
+      "stage": "validate",
+      "stages": [
+        {
+          "phase": "startup",
+          "atMs": 0
+        },
+        {
+          "phase": "prepare",
+          "atMs": 173
+        },
+        {
+          "phase": "execute",
+          "atMs": 2765
+        },
+        {
+          "phase": "validate",
+          "atMs": 5960
+        }
+      ],
+      "progress": {
+        "stage": "validate",
+        "waiting": "validating fixture result"
+      }
+    }
+  },
+  "elapsedMs": 6856,
+  "vite": "\u001b[2m5:13:53 AM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m Re-optimizing dependencies because vite config has changed\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m325\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44466\u001b[22m/\u001b[39m\n",
+  "error": null,
+  "cleanupError": null,
+  "server": {
+    "closed": true,
+    "code": 143,
+    "signal": null,
+    "spawnError": null
+  }
+}

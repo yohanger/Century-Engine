@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Redo de primitiva a malla actualiza materiales sobre la representación reconstruida
+ok 1 - Redo de primitiva a malla actualiza materiales sobre la representación reconstruida
+  ---
+  duration_ms: 23.359833
+  type: 'test'
+  ...
+# Subtest: Undo de malla a primitiva conserva correspondencia antes del refresco
+ok 2 - Undo de malla a primitiva conserva correspondencia antes del refresco
+  ---
+  duration_ms: 16.769797
+  type: 'test'
+  ...
+# Subtest: Deshacer y rehacer cambios del render sin cambiar el tipo no reconstruye el objeto
+ok 3 - Deshacer y rehacer cambios del render sin cambiar el tipo no reconstruye el objeto
+  ---
+  duration_ms: 9.498104
+  type: 'test'
+  ...
+# Subtest: Cambio editorial de render fuera del historial continúa siendo inmediato
+ok 4 - Cambio editorial de render fuera del historial continúa siendo inmediato
+  ---
+  duration_ms: 34.892848
+  type: 'test'
+  ...
+# Subtest: Una sincronización fallida descarta observadores intermedios y la restauración anterior los reactiva
+ok 5 - Una sincronización fallida descarta observadores intermedios y la restauración anterior los reactiva
+  ---
+  duration_ms: 21.283349
+  type: 'test'
+  ...
+# Subtest: Los cambios de render intermedios se consolidan antes de publicar el estado final
+ok 6 - Los cambios de render intermedios se consolidan antes de publicar el estado final
+  ---
+  duration_ms: 10.450801
+  type: 'test'
+  ...
+# Subtest: Si también falla la recuperación del historial se conservan ambas excepciones
+ok 7 - Si también falla la recuperación del historial se conservan ambas excepciones
+  ---
+  duration_ms: 11.647998
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 303.117639

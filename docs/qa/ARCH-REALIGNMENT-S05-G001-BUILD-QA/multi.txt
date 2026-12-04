@@ -1,0 +1,270 @@
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs multi-inspector-universal-occlusion
+
+TAP version 13
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'three' imported from /tmp/ce-buildqa/scripts/test-camera-occlusion-s17-g002.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: scripts/test-camera-occlusion-s17-g002.mjs
+not ok 1 - scripts/test-camera-occlusion-s17-g002.mjs
+  ---
+  duration_ms: 54.230163
+  type: 'test'
+  location: '/tmp/ce-buildqa/scripts/test-camera-occlusion-s17-g002.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: FOLD-01 · identidades semánticas no dependen de traducciones ni nombre del nodo
+ok 2 - FOLD-01 · identidades semánticas no dependen de traducciones ni nombre del nodo
+  ---
+  duration_ms: 2.381448
+  type: 'test'
+  ...
+# Subtest: FOLD-02 · las secciones del nodo declaran ID estable; Prefab comparte ID en ramas excluyentes
+ok 3 - FOLD-02 · las secciones del nodo declaran ID estable; Prefab comparte ID en ramas excluyentes
+  ---
+  duration_ms: 0.533997
+  type: 'test'
+  ...
+# Subtest: FOLD-03 · la migración antigua de nodos es no destructiva y conserva el título histórico
+ok 4 - FOLD-03 · la migración antigua de nodos es no destructiva y conserva el título histórico
+  ---
+  duration_ms: 0.854128
+  type: 'test'
+  ...
+# Subtest: FOLD-04 · no migra ni altera preferencias cuando no existe una clave antigua
+ok 5 - FOLD-04 · no migra ni altera preferencias cuando no existe una clave antigua
+  ---
+  duration_ms: 1.000815
+  type: 'test'
+  ...
+# Subtest: FOLD-05 · dos tipos de nodo no comparten estado de plegado
+ok 6 - FOLD-05 · dos tipos de nodo no comparten estado de plegado
+  ---
+  duration_ms: 1.012361
+  type: 'test'
+  ...
+# Subtest: FOLD-06 · editor de recursos distingue familias sin incorporar ID mutable
+ok 7 - FOLD-06 · editor de recursos distingue familias sin incorporar ID mutable
+  ---
+  duration_ms: 0.664429
+  type: 'test'
+  ...
+# Subtest: FOLD-07 · las preferencias ambiguas resource:* se asignan a una sola familia
+ok 8 - FOLD-07 · las preferencias ambiguas resource:* se asignan a una sola familia
+  ---
+  duration_ms: 0.666752
+  type: 'test'
+  ...
+# Subtest: FOLD-08 · pestañas Malla, Pintura y Señales no comparten estados
+ok 9 - FOLD-08 · pestañas Malla, Pintura y Señales no comparten estados
+  ---
+  duration_ms: 0.589048
+  type: 'test'
+  ...
+# Subtest: FOLD-09 · clic en encabezado e icono pliega sin duplicar gestores
+ok 10 - FOLD-09 · clic en encabezado e icono pliega sin duplicar gestores
+  ---
+  duration_ms: 1.032922
+  type: 'test'
+  ...
+# Subtest: FOLD-10 · botones internos y campos no disparan plegado accidental
+ok 11 - FOLD-10 · botones internos y campos no disparan plegado accidental
+  ---
+  duration_ms: 0.847859
+  type: 'test'
+  ...
+# Subtest: FOLD-11 · Enter/Espacio operan el encabezado, no los controles hijos
+ok 12 - FOLD-11 · Enter/Espacio operan el encabezado, no los controles hijos
+  ---
+  duration_ms: 0.677658
+  type: 'test'
+  ...
+# Subtest: FOLD-12 · la acción solo escribe prefs y no cambia los datos del proyecto
+ok 13 - FOLD-12 · la acción solo escribe prefs y no cambia los datos del proyecto
+  ---
+  duration_ms: 0.531012
+  type: 'test'
+  ...
+# Subtest: FOLD-13 · sección con data-testid previo conserva identidad estable como fallback
+ok 14 - FOLD-13 · sección con data-testid previo conserva identidad estable como fallback
+  ---
+  duration_ms: 0.467228
+  type: 'test'
+  ...
+# Subtest: FOLD-14 · no introduce un segundo componente, plugin de tooltips ni cambios de Player
+ok 15 - FOLD-14 · no introduce un segundo componente, plugin de tooltips ni cambios de Player
+  ---
+  duration_ms: 0.254705
+  type: 'test'
+  ...
+# Subtest: FOLD-15 · los scripts Vue conservan sintaxis y los IDs de claves anteriores
+ok 16 - FOLD-15 · los scripts Vue conservan sintaxis y los IDs de claves anteriores
+  ---
+  duration_ms: 0.152835
+  type: 'test'
+  ...
+# Subtest: FOLD-16 · fixture Electron exige exactamente sus 23 verificaciones reales
+ok 17 - FOLD-16 · fixture Electron exige exactamente sus 23 verificaciones reales
+  ---
+  duration_ms: 0.216128
+  type: 'test'
+  ...
+# Subtest: FOLD-17 · el contexto de Audio Mixer no se confunde con recursos generales
+ok 18 - FOLD-17 · el contexto de Audio Mixer no se confunde con recursos generales
+  ---
+  duration_ms: 0.487588
+  type: 'test'
+  ...
+# Subtest: estado mixto y Mobility aplicado a toda la selección en un único historial
+ok 19 - estado mixto y Mobility aplicado a toda la selección en un único historial
+  ---
+  duration_ms: 2.566119
+  type: 'test'
+  ...
+# Subtest: los valores coincidentes no crean operaciones de historial
+ok 20 - los valores coincidentes no crean operaciones de historial
+  ---
+  duration_ms: 0.857423
+  type: 'test'
+  ...
+# Subtest: los nodos bloqueados impiden cambios parciales
+ok 21 - los nodos bloqueados impiden cambios parciales
+  ---
+  duration_ms: 0.770325
+  type: 'test'
+  ...
+# Subtest: los nodos vinculados no se alteran
+ok 22 - los nodos vinculados no se alteran
+  ---
+  duration_ms: 1.150224
+  type: 'test'
+  ...
+# Subtest: edición de un eje conserva los otros dos ejes de cada nodo
+ok 23 - edición de un eje conserva los otros dos ejes de cada nodo
+  ---
+  duration_ms: 1.821292
+  type: 'test'
+  ...
+# Subtest: escala inválida o valor numérico no finito se rechazan antes de mutar
+ok 24 - escala inválida o valor numérico no finito se rechazan antes de mutar
+  ---
+  duration_ms: 0.718678
+  type: 'test'
+  ...
+# Subtest: las primitivas enlazadas respetan escala uniforme y vínculo XZ
+ok 25 - las primitivas enlazadas respetan escala uniforme y vínculo XZ
+  ---
+  duration_ms: 0.877492
+  type: 'test'
+  ...
+# Subtest: fallo de sincronización revierte todos los nodos sin registrar Undo
+ok 26 - fallo de sincronización revierte todos los nodos sin registrar Undo
+  ---
+  duration_ms: 1.087662
+  type: 'test'
+  ...
+# Subtest: las selecciones inválidas y los campos no compartidos se rechazan
+ok 27 - las selecciones inválidas y los campos no compartidos se rechazan
+  ---
+  duration_ms: 1.094081
+  type: 'test'
+  ...
+# Subtest: Mobility y recepción indirecta se editan independientemente y se rechazan campos retirados
+ok 28 - Mobility y recepción indirecta se editan independientemente y se rechazan campos retirados
+  ---
+  duration_ms: 2.961782
+  type: 'test'
+  ...
+# Subtest: apariencia compartida acepta valores válidos y preserva las diferencias ajenas
+ok 29 - apariencia compartida acepta valores válidos y preserva las diferencias ajenas
+  ---
+  duration_ms: 1.225575
+  type: 'test'
+  ...
+# Subtest: los escalones compartidos de varias escaleras cambian juntos sin afectar otras primitivas
+ok 30 - los escalones compartidos de varias escaleras cambian juntos sin afectar otras primitivas
+  ---
+  duration_ms: 0.921858
+  type: 'test'
+  ...
+# Subtest: Recibe cortes conserva el estado mixto y aplica el mismo valor a primitivas compatibles
+ok 31 - Recibe cortes conserva el estado mixto y aplica el mismo valor a primitivas compatibles
+  ---
+  duration_ms: 0.978231
+  type: 'test'
+  ...
+# Subtest: los triángulos no indexados de un cuadrilátero forman una superficie completa
+ok 32 - los triángulos no indexados de un cuadrilátero forman una superficie completa
+  ---
+  duration_ms: 1.183233
+  type: 'test'
+  ...
+# Subtest: las mallas editadas con dos paredes y un hueco no producen un oclusor dentro del hueco
+ok 33 - las mallas editadas con dos paredes y un hueco no producen un oclusor dentro del hueco
+  ---
+  duration_ms: 0.614755
+  type: 'test'
+  ...
+# Subtest: geometría indexada y no indexada producen geometría de oclusión equivalente
+ok 34 - geometría indexada y no indexada producen geometría de oclusión equivalente
+  ---
+  duration_ms: 0.370866
+  type: 'test'
+  ...
+# Subtest: triángulo aislado produce una superficie interna conservadora
+ok 35 - triángulo aislado produce una superficie interna conservadora
+  ---
+  duration_ms: 0.198513
+  type: 'test'
+  ...
+# Subtest: triángulos degenerados no pueden probar oclusión
+ok 36 - triángulos degenerados no pueden probar oclusión
+  ---
+  duration_ms: 0.936499
+  type: 'test'
+  ...
+# Subtest: la firma geométrica detecta cambios de coordenadas sin modificar versiones de atributos
+ok 37 - la firma geométrica detecta cambios de coordenadas sin modificar versiones de atributos
+  ---
+  duration_ms: 0.467519
+  type: 'test'
+  ...
+# Subtest: los límites GPU se procesan por lotes sin truncar las superficies candidatas
+ok 38 - los límites GPU se procesan por lotes sin truncar las superficies candidatas
+  ---
+  duration_ms: 0.344738
+  type: 'test'
+  ...
+# Subtest: la versión invalida horneados anteriores y la cámara verifica firma y límites
+ok 39 - la versión invalida horneados anteriores y la cámara verifica firma y límites
+  ---
+  duration_ms: 0.142029
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 38
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.826132

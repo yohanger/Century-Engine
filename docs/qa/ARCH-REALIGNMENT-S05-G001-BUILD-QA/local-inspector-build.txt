@@ -1,0 +1,422 @@
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- occlusion-bake-bounds-integrity
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs occlusion-bake-bounds-integrity
+
+✔ FOLD-01 · identidades semánticas no dependen de traducciones ni nombre del nodo (7.4522ms)
+✔ FOLD-02 · las secciones del nodo declaran ID estable; Prefab comparte ID en ramas excluyentes (1.8618ms)
+✔ FOLD-03 · la migración antigua de nodos es no destructiva y conserva el título histórico (2.2328ms)
+✔ FOLD-04 · no migra ni altera preferencias cuando no existe una clave antigua (6.2388ms)
+✔ FOLD-05 · dos tipos de nodo no comparten estado de plegado (2.7193ms)
+✔ FOLD-06 · editor de recursos distingue familias sin incorporar ID mutable (1.4383ms)
+✔ FOLD-07 · las preferencias ambiguas resource:* se asignan a una sola familia (1.5455ms)
+✔ FOLD-08 · pestañas Malla, Pintura y Señales no comparten estados (1.4723ms)
+✔ FOLD-09 · clic en encabezado e icono pliega sin duplicar gestores (1.91ms)
+✔ FOLD-10 · botones internos y campos no disparan plegado accidental (1.6735ms)
+✔ FOLD-11 · Enter/Espacio operan el encabezado, no los controles hijos (1.6653ms)
+✔ FOLD-12 · la acción solo escribe prefs y no cambia los datos del proyecto (1.424ms)
+✔ FOLD-13 · sección con data-testid previo conserva identidad estable como fallback (1.3777ms)
+✔ FOLD-14 · no introduce un segundo componente, plugin de tooltips ni cambios de Player (0.7279ms)
+✔ FOLD-15 · los scripts Vue conservan sintaxis y los IDs de claves anteriores (0.2664ms)
+✔ FOLD-16 · fixture Electron exige exactamente sus 23 verificaciones reales (2.8195ms)
+✔ FOLD-17 · el contexto de Audio Mixer no se confunde con recursos generales (1.8028ms)
+✔ estado mixto y Mobility aplicado a toda la selección en un único historial (7.9787ms)
+✔ los valores coincidentes no crean operaciones de historial (3.5879ms)
+✔ los nodos bloqueados impiden cambios parciales (4.1584ms)
+✔ los nodos vinculados no se alteran (6.6228ms)
+✔ edición de un eje conserva los otros dos ejes de cada nodo (3.525ms)
+✔ escala inválida o valor numérico no finito se rechazan antes de mutar (4.5054ms)
+✔ las primitivas enlazadas respetan escala uniforme y vínculo XZ (4.8376ms)
+✔ fallo de sincronización revierte todos los nodos sin registrar Undo (3.9983ms)
+✔ las selecciones inválidas y los campos no compartidos se rechazan (3.7228ms)
+✔ Mobility y recepción indirecta se editan independientemente y se rechazan campos retirados (5.628ms)
+✔ apariencia compartida acepta valores válidos y preserva las diferencias ajenas (18.1112ms)
+✔ los escalones compartidos de varias escaleras cambian juntos sin afectar otras primitivas (4.2849ms)
+✔ Recibe cortes conserva el estado mixto y aplica el mismo valor a primitivas compatibles (5.3036ms)
+✔ los triángulos no indexados de un cuadrilátero forman una superficie completa (2.3229ms)
+✔ las mallas editadas con dos paredes y un hueco no producen un oclusor dentro del hueco (0.8902ms)
+✔ geometría indexada y no indexada producen geometría de oclusión equivalente (0.705ms)
+✔ triángulo aislado produce una superficie interna conservadora (0.4821ms)
+✔ triángulos degenerados no pueden probar oclusión (0.2973ms)
+✔ la firma geométrica detecta cambios de coordenadas sin modificar versiones de atributos (2.3934ms)
+✔ los límites GPU se procesan por lotes sin truncar las superficies candidatas (1.3226ms)
+✔ la versión invalida horneados anteriores y la cámara verifica firma y límites (4.7664ms)
+✔ worldBounds calcula límites de una malla editada sin depender de una caja primitiva (5.7056ms)
+✔ la caché reutiliza bounds sin modificar y se invalida al subir la versión de posición (0.7714ms)
+✔ cambiar el atributo position o su buffer interleaved invalida la caché (0.6249ms)
+✔ una geometría compartida conserva límites separados por transformación mundial (0.5609ms)
+✔ sceneOcclusionInputs recopila límites reales y mantiene el nodo aunque no sea oclusor opaco (2.6449ms)
+✔ rehornéa tras editar vértices directamente aunque el atributo no incremente versión (0.818ms)
+✔ el horneado sin oclusores termina sin descartes y admite un segundo horneado (4.0471ms)
+✔ malla de límites no finitos no contamina el volumen de horneado (0.6609ms)
+✔ sceneOcclusionInputs admite malla opaca editada como oclusor y captura su superficie (1.0432ms)
+✔ ruta GPU simulada recopila la malla estática, ejecuta readback y finaliza sin ocultar falsamente (7.2221ms)
+✔ Mobility efectiva excluye descendientes de un padre Movable aunque tengan marcas antiguas (0.7242ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 331.6708
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- multi-inspector-universal-occlusion
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs multi-inspector-universal-occlusion
+
+✔ consulta la celda en tres ejes y respeta los bordes del volumen (2.103ms)
+✔ solo la movilidad efectiva fija de una malla dibujable participa (9.0185ms)
+✔ una malla Static debajo de un ancestro Movable no puede ocluir (1.8724ms)
+✔ oculta solo los candidatos válidos durante el dibujo y conserva las sombras al reentrar (5.6332ms)
+✔ la celda de oclusión opera sobre el lote activo y conserva la malla fuente (3.5599ms)
+✔ usa el estado actual de la pared, el material, la cámara y la malla (8.8279ms)
+✔ el ajuste persistente es opcional en proyectos anteriores y también se admite en Clásico (0.3319ms)
+✔ un horneado de la versión anterior no produce ocultación con la versión geométrica nueva (0.7784ms)
+✔ modificar la geometría del oclusor sin actualizar el objeto invalida el descarte (1.2427ms)
+✔ cambiar vértices del objetivo después del horneado nunca utiliza descartes antiguos (1.2774ms)
+✔ FOLD-01 · identidades semánticas no dependen de traducciones ni nombre del nodo (4.4225ms)
+✔ FOLD-02 · las secciones del nodo declaran ID estable; Prefab comparte ID en ramas excluyentes (1.1703ms)
+✔ FOLD-03 · la migración antigua de nodos es no destructiva y conserva el título histórico (1.8189ms)
+✔ FOLD-04 · no migra ni altera preferencias cuando no existe una clave antigua (3.0629ms)
+✔ FOLD-05 · dos tipos de nodo no comparten estado de plegado (2.1134ms)
+✔ FOLD-06 · editor de recursos distingue familias sin incorporar ID mutable (1.3781ms)
+✔ FOLD-07 · las preferencias ambiguas resource:* se asignan a una sola familia (1.8758ms)
+✔ FOLD-08 · pestañas Malla, Pintura y Señales no comparten estados (1.3065ms)
+✔ FOLD-09 · clic en encabezado e icono pliega sin duplicar gestores (1.57ms)
+✔ FOLD-10 · botones internos y campos no disparan plegado accidental (1.5266ms)
+✔ FOLD-11 · Enter/Espacio operan el encabezado, no los controles hijos (1.6966ms)
+✔ FOLD-12 · la acción solo escribe prefs y no cambia los datos del proyecto (1.6242ms)
+✔ FOLD-13 · sección con data-testid previo conserva identidad estable como fallback (1.2239ms)
+✔ FOLD-14 · no introduce un segundo componente, plugin de tooltips ni cambios de Player (0.5714ms)
+✔ FOLD-15 · los scripts Vue conservan sintaxis y los IDs de claves anteriores (0.2065ms)
+✔ FOLD-16 · fixture Electron exige exactamente sus 23 verificaciones reales (1.2803ms)
+✔ FOLD-17 · el contexto de Audio Mixer no se confunde con recursos generales (1.5031ms)
+✔ estado mixto y Mobility aplicado a toda la selección en un único historial (7.2343ms)
+✔ los valores coincidentes no crean operaciones de historial (3.4358ms)
+✔ los nodos bloqueados impiden cambios parciales (4.2483ms)
+✔ los nodos vinculados no se alteran (12.5951ms)
+✔ edición de un eje conserva los otros dos ejes de cada nodo (4.0267ms)
+✔ escala inválida o valor numérico no finito se rechazan antes de mutar (3.3166ms)
+✔ las primitivas enlazadas respetan escala uniforme y vínculo XZ (3.9358ms)
+✔ fallo de sincronización revierte todos los nodos sin registrar Undo (4.8044ms)
+✔ las selecciones inválidas y los campos no compartidos se rechazan (3.2968ms)
+✔ Mobility y recepción indirecta se editan independientemente y se rechazan campos retirados (3.5701ms)
+✔ apariencia compartida acepta valores válidos y preserva las diferencias ajenas (3.353ms)
+✔ los escalones compartidos de varias escaleras cambian juntos sin afectar otras primitivas (3.4545ms)
+✔ Recibe cortes conserva el estado mixto y aplica el mismo valor a primitivas compatibles (3.0637ms)
+✔ los triángulos no indexados de un cuadrilátero forman una superficie completa (1.855ms)
+✔ las mallas editadas con dos paredes y un hueco no producen un oclusor dentro del hueco (0.7225ms)
+✔ geometría indexada y no indexada producen geometría de oclusión equivalente (0.5938ms)
+✔ triángulo aislado produce una superficie interna conservadora (0.3998ms)
+✔ triángulos degenerados no pueden probar oclusión (0.3536ms)
+✔ la firma geométrica detecta cambios de coordenadas sin modificar versiones de atributos (0.7401ms)
+✔ los límites GPU se procesan por lotes sin truncar las superficies candidatas (1.2472ms)
+✔ la versión invalida horneados anteriores y la cámara verifica firma y límites (4.3487ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.438
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- node-inspector-professional-ux-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs node-inspector-professional-ux-electron
+
+✖ Inspector de nodos real: ejes, materiales, scripts, historial y responsividad (36186.9888ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36593.4881
+
+✖ failing tests:
+
+test at scripts\test-node-inspector-professional-ux-electron.mjs:3:1
+✖ Inspector de nodos real: ejes, materiales, scripts, historial y responsividad (36186.9888ms)
+  AssertionError [ERR_ASSERTION]: {
+    "result": {
+      "pass": false,
+      "stage": "check:4:Transformación X usa valor y commit existentes",
+      "checks": [
+        {
+          "name": "Identidad editable sin icono genérico",
+          "pass": true
+        },
+        {
+          "name": "Estado, grupos y capas accesibles sin bloqueo ni propiedades retiradas",
+          "pass": true
+        },
+        {
+          "name": "Posición, rotación y tamaño XYZ coloreados",
+          "pass": true
+        },
+        {
+          "name": "Transformación X usa valor y commit existentes",
+          "pass": false
+        }
+      ],
+      "error": "Error: Transformación X usa valor y commit existentes\n    at check (http://127.0.0.1:44336/scripts/fixtures/editor/node-inspector-professional-ux.html?html-proxy&index=0.js:3:127)\n    at http://127.0.0.1:44336/scripts/fixtures/editor/node-inspector-professional-ux.html?html-proxy&index=0.js:28:147"
+    },
+    "error": null,
+    "diagnostics": {
+      "exitCode": 0,
+      "stdout": "\r\n",
+      "stderr": "[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+    },
+    "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m2311\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44336\u001b[22m/\u001b[39m\n\u001b[2m6:48:20 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/nodes/index.js\u001b[22m\n\u001b[2m6:48:20 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/core/project.js\u001b[22m\n\u001b[2m6:48:20 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/core/state/history.js\u001b[22m\n\u001b[2m6:48:20 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/scene/world-settings.js\u001b[22m\n\u001b[2m6:48:20 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/nodes/lighting-environment.js\u001b[22m\n\u001b[2m6:48:20 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/core/levelpackage.js\u001b[22m\n\u001b[2m6:48:21 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/scene-graph.js\u001b[22m\n\u001b[2m6:48:21 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/radiance/session.js\u001b[22m\n\u001b[2m6:48:21 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/radiance/environment-snapshot.js\u001b[22m\n\u001b[2m6:48:21 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/radiance/environment-session.js\u001b[22m\n\u001b[2m6:48:21 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/radiance/light-snapshot.js\u001b[22m\n\u001b[2m6:48:21 PM\u001b[22m \u001b[36m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[90m\u001b[2m(client)\u001b[22m\u001b[39m \u001b[32mpage reload \u001b[39m\u001b[2msrc/engine/runtime/radiance/spatial-snapshot.js\u001b[22m\n"
+  }
+
+  false !== true
+
+      at run (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:79:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async verifyWebGL (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/qa-electron-webgl-runner.mjs:84:25)
+      at async TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE/scripts/test-node-inspector-professional-ux-electron.mjs:4:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run test:suite -- radiance-integration-electron
+
+> century@0.26.13 test:suite
+> node scripts/qa-suite.mjs radiance-integration-electron
+
+
+Interrupted while running:
+
+⚠ scripts\test-radiance-integration-electron.mjs (scripts\test-radiance-integration-electron.mjs:1:1)
+✖ scripts\test-radiance-integration-electron.mjs (15616.5647ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15629.8494
+
+✖ failing tests:
+
+test at scripts\test-radiance-integration-electron.mjs:1:1
+✖ scripts\test-radiance-integration-electron.mjs (15616.5647ms)
+  'Promise resolution is still pending but the event loop has already resolved'
+Terminate batch job (Y/N)? y
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run electron:dev
+
+> century@0.26.13 electron:dev
+> node scripts/electron-dev.mjs
+
+
+  VITE v6.4.4  ready in 1285 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+  ➜  press h + enter to show help
+
+6:52:13 PM [vite] (client) page reload vendor/century-radiance/src/lightmaps/Atlas.ts
+6:52:13 PM [vite] (client) page reload vendor/century-radiance/src/indirect/IndirectLightingCache.ts
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run electorn
+npm error Missing script: "electorn"
+npm error
+npm error Did you mean this?
+npm error   npm run electron # run the "electron" package script
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: C:\Users\Ariel GameDev\AppData\Local\npm-cache\_logs\2026-11-29T22_54_40_918Z-debug-0.log
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run electron
+
+> century@0.26.13 electron
+> node scripts/electron-start.mjs
+
+ADVERTENCIA · BUILD DESACTUALIZADA: la compilación de Century (0.26.13) no corresponde al código fuente actual (0.26.13).
+Se abrirá la versión compilada. Ejecuta npm run build para actualizarla.
+
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run build
+
+> century@0.26.13 build
+> vite build && vite build --mode runtime
+
+vite v6.4.4 building for production...
+✓ 939 modules transformed.
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.data             0.00 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.data           0.00 kB
+dist/build-started-at.txt                                        0.01 kB │ gzip:     0.03 kB
+dist/build-source-manifest.json                                  0.15 kB │ gzip:     0.14 kB
+dist/mediapipe/hands/hands.binarypb                              0.55 kB
+dist/mediapipe/pose/pose_web.binarypb                            1.01 kB
+dist/filmmaker.html                                              1.13 kB │ gzip:     0.43 kB
+dist/index.html                                                  2.29 kB │ gzip:     0.65 kB
+dist/mediapipe/pose/pose_solution_packed_assets_loader.js        8.00 kB
+dist/mediapipe/hands/hands_solution_packed_assets_loader.js      8.33 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff        22.10 kB
+dist/assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2       22.59 kB
+dist/assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff        23.88 kB
+dist/assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff        23.92 kB
+dist/assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2       24.18 kB
+dist/assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2       24.25 kB
+dist/assets/RadianceWorker-f0ZxN84G.js                          37.15 kB
+dist/assets/selawksb-D2uE_0oe.ttf                               44.19 kB
+dist/assets/selawk-C-v0f3OO.ttf                                 44.22 kB
+dist/mediapipe/hands/hands.js                                   45.58 kB
+dist/mediapipe/pose/pose.js                                     47.09 kB
+dist/assets/basis_transcoder-o4Hde_L7.js                        57.53 kB
+dist/three-decoders/basis/basis_transcoder.js                   57.53 kB
+dist/assets/draco_wasm_wrapper-fZCQGLGb.js                      58.46 kB
+dist/three-decoders/draco/draco_wasm_wrapper.js                 58.46 kB
+dist/assets/draco_wasm_wrapper-DxJM36Ib.js                      58.76 kB
+dist/assets/levelforge-splash-D7WzRX03.webp                     95.61 kB
+dist/assets/draco_decoder-Z1_iN-Ht.wasm                        192.42 kB │ gzip:    63.46 kB
+dist/three-decoders/draco/draco_decoder.wasm                   192.42 kB │ gzip:    63.46 kB
+dist/assets/JetBrainsMono-Regular-Dh36KTnx.ttf                 273.90 kB
+dist/mediapipe/pose/pose_solution_wasm_bin.js                  276.47 kB
+dist/mediapipe/hands/hands_solution_wasm_bin.js                276.47 kB
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.js             276.48 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.js           276.48 kB
+dist/assets/draco_decoder-C32yEggz.wasm                        285.75 kB │ gzip:    88.64 kB
+dist/three-decoders/draco/draco_decoder.js                     512.47 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm                     527.33 kB │ gzip:   247.62 kB
+dist/three-decoders/basis/basis_transcoder.wasm                527.33 kB │ gzip:   247.62 kB
+dist/assets/draco_decoder-fzg4nYZr.js                          719.41 kB
+dist/assets/jolt-physics.wasm-CvlHROwB.wasm                  2,021.57 kB │ gzip:   748.49 kB
+dist/mediapipe/hands/hand_landmark_lite.tflite               2,071.41 kB
+dist/mediapipe/pose/pose_landmark_lite.tflite                2,819.82 kB
+dist/mediapipe/pose/pose_solution_packed_assets.data         2,962.29 kB
+dist/mediapipe/hands/hands_solution_packed_assets.data       4,326.73 kB
+dist/mediapipe/hands/hand_landmark_full.tflite               5,478.69 kB
+dist/mediapipe/hands/hands_solution_wasm_bin.wasm            5,917.21 kB │ gzip: 1,821.46 kB
+dist/mediapipe/pose/pose_solution_wasm_bin.wasm              5,994.57 kB │ gzip: 1,843.60 kB
+dist/mediapipe/hands/hands_solution_simd_wasm_bin.wasm       6,026.26 kB │ gzip: 1,823.32 kB
+dist/mediapipe/pose/pose_solution_simd_wasm_bin.wasm         6,104.37 kB │ gzip: 1,844.97 kB
+dist/mediapipe/pose/pose_landmark_full.tflite                6,440.51 kB
+dist/assets/RtInventoryGrid-u2JAvt9g.css                         1.20 kB │ gzip:     0.55 kB
+dist/assets/film-CZ9y1kQa.css                                    1.28 kB │ gzip:     0.61 kB
+dist/assets/ColorGradePanel-D_bQF5W4.css                         1.87 kB │ gzip:     0.74 kB
+dist/assets/EngineSettingsModal-DyQL_mK1.css                     2.35 kB │ gzip:     0.82 kB
+dist/assets/ColorInput-DB6a6IPX.css                              2.66 kB │ gzip:     1.03 kB
+dist/assets/MobileCapabilities-D39Et5hP.css                      3.09 kB │ gzip:     1.15 kB
+dist/assets/styles-CqWmesK4.css                                  7.87 kB │ gzip:     2.54 kB
+dist/assets/EventEditor-s5KHN47-.css                             8.46 kB │ gzip:     2.16 kB
+dist/assets/filmmaker-C2yNSK3t.css                              15.41 kB │ gzip:     4.11 kB
+dist/assets/ShaderGraphEditor-s_RX13OW.css                      17.29 kB │ gzip:     4.08 kB
+dist/assets/ScriptEditor-DtzhE4Od.css                           18.31 kB │ gzip:     3.81 kB
+dist/assets/UiEditor-BMWJKasG.css                               22.96 kB │ gzip:     4.65 kB
+dist/assets/FilmApp-C5vm4NwB.css                                23.81 kB │ gzip:     4.96 kB
+dist/assets/AskWindows-Cy99nrqw.css                             85.50 kB │ gzip:    15.19 kB
+dist/assets/index-COoIZYjC.css                                 228.16 kB │ gzip:    43.98 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js                0.09 kB │ gzip:     0.10 kB
+dist/assets/jolt-physics.wasm-IG-a1VFR.js                        0.10 kB │ gzip:     0.11 kB
+dist/assets/editorBake-BgUfkbp0.js                               0.29 kB │ gzip:     0.23 kB
+dist/assets/web-RWEuxXVB.js                                      0.36 kB │ gzip:     0.25 kB
+dist/assets/index-1fkh1_UH.js                                    0.52 kB │ gzip:     0.33 kB
+dist/assets/styles-Te6TIL0c.js                                   0.71 kB │ gzip:     0.40 kB
+dist/assets/files-B3fdzwNz.js                                    1.32 kB │ gzip:     0.73 kB
+dist/assets/index-FsfNIM0-.js                                    1.71 kB │ gzip:     0.84 kB
+dist/assets/filmmaker-B_4kCMkt.js                                2.22 kB │ gzip:     1.05 kB
+dist/assets/tooltips-KzF_fdle.js                                 3.04 kB │ gzip:     1.24 kB
+dist/assets/tools-CZUcjVDs.js                                    4.09 kB │ gzip:     2.00 kB
+dist/assets/ColorGradePanel-CJgYeZfC.js                          4.35 kB │ gzip:     2.09 kB
+dist/assets/ColorInput-t2aoCYGM.js                               6.76 kB │ gzip:     2.96 kB
+dist/assets/occlusion-bake-CcOWSNP3.js                           7.47 kB │ gzip:     3.24 kB
+dist/assets/vscode-DtP-S1Qz.js                                   8.10 kB │ gzip:     3.46 kB
+dist/assets/index-Cm4UvZWK.js                                    8.29 kB │ gzip:     3.39 kB
+dist/assets/web-k4eDB1Es.js                                      8.97 kB │ gzip:     3.09 kB
+dist/assets/EngineSettingsModal-CWhALBla.js                      9.00 kB │ gzip:     3.72 kB
+dist/assets/session-DiRQwBcS.js                                 10.55 kB │ gzip:     3.84 kB
+dist/assets/components-D66GWISl.js                              15.05 kB │ gzip:     5.66 kB
+dist/assets/worker-client-Ce6XpM48.js                           15.66 kB │ gzip:     6.06 kB
+dist/assets/ScriptEditor-DZd8gLF1.js                            22.93 kB │ gzip:     8.19 kB
+dist/assets/MobileCapabilities-CzyzsWmT.js                      27.79 kB │ gzip:    10.51 kB
+dist/assets/EventEditor-DG7XaocF.js                             28.41 kB │ gzip:    10.70 kB
+dist/assets/ShaderGraphEditor-Cfmobjjd.js                       44.46 kB │ gzip:    15.76 kB
+dist/assets/standalone-BazYaFez.js                              77.82 kB │ gzip:    26.04 kB
+dist/assets/node-reference-D9KjfH4Q.js                          83.43 kB │ gzip:    26.30 kB
+dist/assets/jszip.min-FRb2G0DQ.js                               97.87 kB │ gzip:    30.42 kB
+dist/assets/UiEditor-Ba8dwCBR.js                               123.07 kB │ gzip:    47.95 kB
+dist/assets/tools-register-Dp2s10i5.js                         133.34 kB │ gzip:    45.25 kB
+dist/assets/html-B-qLsy26.js                                   144.92 kB │ gzip:    46.64 kB
+dist/assets/editor-BVKUcIaU.js                                 145.06 kB │ gzip:    44.70 kB
+dist/assets/postcss-_X8MqbBc.js                                150.41 kB │ gzip:    43.25 kB
+dist/assets/vue-DMHeCWcm.js                                    179.84 kB │ gzip:    67.15 kB
+dist/assets/FilmApp-MC5Lgzp4.js                                182.20 kB │ gzip:    60.15 kB
+dist/assets/public-api-DNe1aMwd.js                             191.42 kB │ gzip:    59.70 kB
+dist/assets/estree-B2JyRpo9.js                                 200.14 kB │ gzip:    57.42 kB
+dist/assets/three-ltc-ByKlWrIX.js                              247.12 kB │ gzip:   101.09 kB
+dist/assets/three-core-BJCfBLKq.js                             318.40 kB │ gzip:    87.32 kB
+dist/assets/film-Bfw7bH4d.js                                   320.86 kB │ gzip:   105.67 kB
+dist/assets/babel-q9-XJZEE.js                                  322.51 kB │ gzip:    85.05 kB
+dist/assets/three-webgl-BtI0WsjU.js                            358.45 kB │ gzip:    87.62 kB
+dist/assets/engine-geometry-50Q_6dgB.js                        417.65 kB │ gzip:   145.94 kB
+dist/assets/engine-play-C6oQyulu.js                            703.09 kB │ gzip:   229.44 kB
+dist/assets/index-BeSp0uPk.js                                  749.59 kB │ gzip:   246.25 kB
+dist/assets/jolt-physics.wasm-D96QQi3z.js                      930.87 kB │ gzip:   134.75 kB
+dist/assets/engine-scene-BU-ImHFO.js                         1,101.20 kB │ gzip:   369.88 kB
+dist/assets/AskWindows-B8qtiyhy.js                           1,116.44 kB │ gzip:   364.83 kB
+✓ built in 1m 17s
+vite v6.4.4 building for runtime...
+✓ 443 modules transformed.
+dist-runtime/runtime.html                                    1.51 kB │ gzip:   0.55 kB
+dist-runtime/assets/ngm-engine-emblem-oqbgL822.webp         34.90 kB
+dist-runtime/assets/RadianceWorker-f0ZxN84G.js              37.15 kB
+dist-runtime/assets/selawksb-D2uE_0oe.ttf                   44.19 kB
+dist-runtime/assets/selawk-C-v0f3OO.ttf                     44.22 kB
+dist-runtime/assets/basis_transcoder-o4Hde_L7.js            57.53 kB
+dist-runtime/three-decoders/basis/basis_transcoder.js       57.53 kB
+dist-runtime/assets/draco_wasm_wrapper-fZCQGLGb.js          58.46 kB
+dist-runtime/three-decoders/draco/draco_wasm_wrapper.js     58.46 kB
+dist-runtime/assets/draco_wasm_wrapper-DxJM36Ib.js          58.76 kB
+dist-runtime/assets/levelforge-splash-D7WzRX03.webp         95.61 kB
+dist-runtime/assets/draco_decoder-Z1_iN-Ht.wasm            192.42 kB │ gzip:  63.46 kB
+dist-runtime/three-decoders/draco/draco_decoder.wasm       192.42 kB │ gzip:  63.46 kB
+dist-runtime/assets/JetBrainsMono-Regular-Dh36KTnx.ttf     273.90 kB
+dist-runtime/assets/draco_decoder-C32yEggz.wasm            285.75 kB │ gzip:  88.64 kB
+dist-runtime/three-decoders/draco/draco_decoder.js         512.47 kB
+dist-runtime/assets/basis_transcoder-VXdx5NbI.wasm         527.33 kB │ gzip: 247.62 kB
+dist-runtime/three-decoders/basis/basis_transcoder.wasm    527.33 kB │ gzip: 247.62 kB
+dist-runtime/assets/draco_decoder-fzg4nYZr.js              719.41 kB
+dist-runtime/assets/jolt-physics.wasm-CvlHROwB.wasm      2,021.57 kB │ gzip: 748.49 kB
+dist-runtime/assets/runtime-pc5C_ypu.css                    15.95 kB │ gzip:   4.44 kB
+dist-runtime/assets/jolt-physics.wasm-IG-a1VFR.js            0.10 kB │ gzip:   0.11 kB
+dist-runtime/assets/worker-client-BCv-MXvn.js               15.66 kB │ gzip:   6.07 kB
+dist-runtime/assets/runtime-D8TWISRB.js                     45.66 kB │ gzip:  16.65 kB
+dist-runtime/assets/jszip.min-D6lIi_ay.js                   97.86 kB │ gzip:  30.42 kB
+dist-runtime/assets/vue-CVIspzqI.js                        179.69 kB │ gzip:  67.07 kB
+dist-runtime/assets/public-api-D_5vgAIx.js                 191.42 kB │ gzip:  59.70 kB
+dist-runtime/assets/three-ltc-Ciwu_3te.js                  247.13 kB │ gzip: 101.09 kB
+dist-runtime/assets/three-core-DaeCfvRv.js                 306.81 kB │ gzip:  84.53 kB
+dist-runtime/assets/three-webgl-CavQVaLS.js                358.44 kB │ gzip:  87.63 kB
+dist-runtime/assets/engine-geometry-wGNEVNnC.js            410.63 kB │ gzip: 143.30 kB
+dist-runtime/assets/engine-play-BJqpsqf_.js                629.70 kB │ gzip: 204.10 kB
+dist-runtime/assets/jolt-physics.wasm-DiYmL3Pd.js          930.87 kB │ gzip: 134.74 kB
+dist-runtime/assets/engine-scene-C5pbzpVH.js             1,053.81 kB │ gzip: 353.82 kB
+✓ built in 24.63s
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>npm run electron
+
+> century@0.26.13 electron
+> node scripts/electron-start.mjs
+
+
+
+C:\Users\Ariel GameDev\Desktop\CENTURY\CENTURY_ENGINE_ARCH_REALIGNMENT_S05_G001_NATIVE_COMPATIBILITY_SOURCE_BASELINE>

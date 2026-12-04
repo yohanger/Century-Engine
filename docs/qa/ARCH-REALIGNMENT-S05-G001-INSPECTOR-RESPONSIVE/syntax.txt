@@ -1,0 +1,1 @@
+Sintaxis de los dos scripts de fixture PASS; no equivale a compilación Vue

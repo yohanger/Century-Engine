@@ -1,0 +1,1 @@
+TypeScript 5.8.3 transpileModule: PASS syntax ThreeLightmapAdapter.ts, LightmapPreview.ts, main.ts, StaticDiffuse.browser.ts. No semantic consumer typecheck.

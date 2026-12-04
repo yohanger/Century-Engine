@@ -1,0 +1,166 @@
+{
+  "counts": {
+    "tests": 15,
+    "failed": 0,
+    "passed": 15,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 15,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 35.808808,
+  "cases": [
+    {
+      "name": "MENU-CORR-01: se eliminan las 5 mallas redundantes por tipo y clave, no por nombre",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 32,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.611415,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-02: se mantienen las 7 primitivas del catálogo real",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.320578,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-03: el cubo de malla (cube) coincide con la primitiva (box)",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 40,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.29562,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-04: las mallas especiales conservan su identidad y sus iconos del registro",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.233638,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-05: no hay grupo ni resultados Malla editable en Shift+A",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 47,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.053443,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-06: búsqueda encuentra exactamente cada herramienta especializada",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 52,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.908387,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-07: búsqueda de cubo, plano y esfera no presenta duplicados",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 59,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.389995,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-08: se conservan otros nodos y la creación de grupo vacío",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 66,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.133459,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-09: los modelos importados siguen fuera del registro de nodos del menú",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 70,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.145899,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-10: nuevos tipos de malla no duplicados aparecen sin otra lista de registros",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 74,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.117175,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-11: variantes con igual nombre y claves diferentes no se eliminan accidentalmente",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 79,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.395735,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-12: Shift+A crea con spec real, padre y posición existentes",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 84,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.786213,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-13: Edit Mesh sigue utilizando el catálogo completo original",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 91,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.313656,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-14: tipo interno mesh, generación y conversión existentes intactos",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 97,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.24193,
+      "error": null
+    },
+    {
+      "name": "MENU-CORR-15: búsqueda y navegación comparten el modelo de menú original",
+      "file": "/tmp/ce5/scripts/test-editor-add-menu-corr-g001.mjs",
+      "line": 103,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.530434,
+      "error": null
+    }
+  ]
+}
