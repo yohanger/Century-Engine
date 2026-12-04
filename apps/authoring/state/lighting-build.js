@@ -4,7 +4,7 @@
 import { reactive } from 'vue'
 import { store, toast } from './state.js'
 import { commit } from './history.js'
-import { LIGHTING_QUALITIES, SHADOW_PROFILES, normalizeSceneWorldSettings, lightingSettings, LIGHTING_LIMITS, isLightingRequestValue } from '../../../engine/runtime/scene/world-settings.js'
+import { LIGHTING_QUALITIES, SHADOW_PROFILES, normalizeSceneWorldSettings } from '../../../engine/runtime/scene/world-settings.js'
 
 export const lightingBuild = reactive({ running: false, progress: 0 })
 let active = null
@@ -27,16 +27,6 @@ export function setShadowProfile(profile) {
   normalizeSceneWorldSettings(scene).shadowProfile = profile
   commit('Perfil de sombras')
   store.editor?.vp.requestRender()
-}
-
-export function setLightingParameter(key, value) {
-  if(!Object.hasOwn(LIGHTING_LIMITS,key)||active||store.locked||store.play.on)return
-  if(!isLightingRequestValue(key,value)) { toast('Valor fuera de los límites de Century Radiance', 'error'); return }
-  const scene=store.project?.scenes.find(s=>s.id===store.project.activeSceneId)
-  if(!scene)return
-  const world=normalizeSceneWorldSettings(scene)
-  world.lighting=lightingSettings({...world.lighting,[key]:value})
-  commit('Presupuesto de iluminación')
 }
 
 export async function buildSceneLighting(mode = 'lighting') {

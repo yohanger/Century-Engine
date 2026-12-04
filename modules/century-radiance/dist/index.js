@@ -9,6 +9,7 @@ export { ShadowManager, shadowProfiles } from './lighting/ShadowManager.js';
 export { LightmassController } from './lightmass/LightmassController.js';
 export { bakeWorkLimits, lightingRequestLimits, lightingRequest, isLightingRequestValue } from './lightmass/WorkPolicy.js';
 export { bakePresets, bakeSettings, planBakeWork } from './lightmass/Types.js';
+export { prepareLightingBuild, prepareSceneVolume } from './lightmass/BuildPreparation.js';
 export { LightmapRegistry } from './lightmaps/LightmapRegistry.js';
 export { planAtlas, assembleAtlas, defaultLightmapSettings } from './lightmaps/Atlas.js';
 export { IndirectLightingCache } from './indirect/IndirectLightingCache.js';

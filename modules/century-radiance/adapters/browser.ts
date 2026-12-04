@@ -7,6 +7,7 @@ export { ThreeEnvironmentAdapter } from './three/ThreeEnvironmentAdapter.js';
 export { ThreeVisualAdapter, visualDisplayGradeGLSL, visualToneMapping } from './three/ThreeVisualAdapter.js';
 export { importHDRPanorama } from './three/HDRImport.js';
 export { validateCube, sampleCube, rotateCube, defaultLightmapSettings, planVolume } from '../src/index.js';
+export { prepareLightingBuild, prepareSceneVolume } from '../src/index.js';
 export const browserConsumerApiVersion = 1;
 export function createBrowserRadiance(gl: WebGL2RenderingContext): CenturyRadiance {
   return new CenturyRadiance(new WebGL2Backend(gl), {

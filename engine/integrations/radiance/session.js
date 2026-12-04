@@ -1,4 +1,3 @@
-import { lightingSettings } from '../../runtime/scene/world-settings.js'
 import { RadianceEnvironmentSession } from './environment-session.js'
 import { withCelestialLights } from './celestial-lights.js'
 import { activeSkyMap, isEnvironmentNode, captureHostEnvironment } from './environment-snapshot.js'
@@ -508,21 +507,6 @@ export class RadianceSceneSession {
     }
   }
 
-  #lightingSettings() {
-    const project=this.#graph.host.project, world=project?.scenes?.find(scene=>scene.id===project.activeSceneId)?.worldSettings
-    return lightingSettings(world?.lighting)
-  }
-
-  #volumeSettings(scene, importance = null) {
-    const config=this.#lightingSettings()
-    const bounds = []
-    if (!importance) for (const receiver of this.#receivers.values()) {
-      const box = scene.getPrimitiveBounds(receiver.id)
-      if (box) bounds.push(box)
-    }
-    return this.#api.resolveVolumeSettings({spacing:config.probeSpacing,maxProbes:config.maxProbes,maxBytes:config.volumeBytes},bounds,importance?.bounds)
-  }
-
   #installLightmaps(adapter, payload, epoch, indirect = null, volume = null) {
     this.#atlas?.dispose()
     this.#indirect?.dispose()
@@ -659,7 +643,7 @@ export class RadianceSceneSession {
         try { await instance.lightmaps.importResult(lightmaps) }
         catch(error) { this.#graph.host.log?.(error.message,'warn','Century Radiance') }
       }
-      const settings = this.#volumeSettings(instance.scene,snapshot.importance)
+      const settings = this.#api.prepareSceneVolume(instance.scene, snapshot.importance?.bounds)
       const staticRevision = instance.scene.getStaticRevision(), bakeRevision = instance.lights.getBakeRevision()
       const payload = await session.build(settings,instance.getDiagnostics().generation,gate.signal);check()
       this.#synchronizeLights()
@@ -692,6 +676,9 @@ export class RadianceSceneSession {
       previousIndirect = instance.indirect.diagnostics().published
       const lights = this.#synchronizeLights()
       if (lights.blockers.some(item => item.code !== 'cookie')) throw Error('Hay emisores con parámetros incompatibles')
+      await this.#settleOpticalTextures(() => {
+        if (controller.signal.aborted || revision !== this.#revision || epoch !== this.#spatialEpoch || !this.#current(instance)) throw Error('Preparación de iluminación obsoleta')
+      })
       await this.inspectSpatial(undefined, { stableIds: true, signal: controller.signal })
       const omitted = this.#spatial.omissions.find(item => item.code !== 'gi-off-policy')
       if (omitted) throw Error(`Lightmass no puede incluir la superficie ${omitted.id} (${omitted.code})`)
@@ -711,34 +698,42 @@ export class RadianceSceneSession {
         if (instance.scene.getStaticRevision() !== staticRevision || instance.lights.getBakeRevision() !== bakeRevision) throw Error('La escena cambió durante el horneado')
       }
       check()
+      const receivers = [...this.#receivers.values()].filter(receiver => receiver.receiveIndirect)
+      const wantsAtlas = receivers.some(receiver => receiver.mobility === 'Static')
+      const wantsIndirect = receivers.some(receiver => receiver.mobility === 'Movable')
+      const sourceUV = wantsAtlas ? adapter.sourceUV() : {}
+      const plan = this.#api.prepareLightingBuild(instance.scene, instance.lights, {
+        transport: settings,
+        atlas: wantsAtlas ? { maxTextureSize: this.#renderer.capabilities.maxTextureSize, sourceUV } : undefined,
+        indirect: wantsIndirect ? { importance: snapshot.importance?.bounds } : undefined,
+      })
+      if (!plan.lightmaps && !plan.indirect && !allowEmpty) throw Error('No hay superficies receptoras de iluminación precalculada')
+      check()
       let payload = null, volume = null, publishIndirect = null
-      const buildIndirect = [...this.#receivers.values()].some(r => r.mobility === 'Movable' && r.receiveIndirect)
-      if (buildIndirect) {
+      if (plan.indirect) {
         indirect = this.#makeIndirectAdapter(instance)
-        await instance.indirect.build(settings, this.#volumeSettings(instance.scene,snapshot.importance), {
+        await instance.indirect.build(plan.indirect.transport, plan.indirect.settings, {
           signal: controller.signal,
-          onProgress: fraction => onProgress?.(0.5 * fraction),
+          onProgress: fraction => onProgress?.(plan.lightmaps ? .5 * fraction : fraction),
           stage: (result, publishResult) => { volume = JSON.stringify(result); publishIndirect = publishResult },
         })
-      }
-      const hasAtlas = [...this.#receivers.values()].some(r => r.mobility === 'Static' && r.receiveIndirect)
-      if (!hasAtlas && !buildIndirect && !allowEmpty) throw Error('No hay superficies receptoras de iluminación precalculada')
-      if (hasAtlas) {
-        const {texelsPerEdge,maxAtlasSize,maxTexels}=this.#lightingSettings()
-        await instance.lightmaps.build(settings, {texelsPerEdge,maxAtlasSize,maxTexels}, {
-        signal: controller.signal,
-        onProgress: fraction => onProgress?.(buildIndirect ? 0.5 + 0.5 * fraction : fraction),
-        accept: result => {
-          check()
-          payload = JSON.stringify(result)
-          publish(payload, volume)
-          publishIndirect?.()
-        },
-      }, adapter.sourceUV())
-      }
-      if (!hasAtlas) {
         check()
-        publish(null, volume); publishIndirect?.(); instance.lightmaps.reset(); if (!buildIndirect) instance.indirect.reset(); adapter.dispose(); adapter = null
+      }
+      if (plan.lightmaps) {
+        await instance.lightmaps.build(plan.lightmaps.transport, plan.lightmaps.settings, {
+          signal: controller.signal,
+          onProgress: fraction => onProgress?.(plan.indirect ? .5 + .5 * fraction : fraction),
+          accept: result => {
+            check()
+            payload = JSON.stringify(result)
+            publish(payload, volume)
+            publishIndirect?.()
+          },
+        }, sourceUV)
+        if (!plan.indirect) instance.indirect.reset()
+      } else {
+        check()
+        publish(null, volume); publishIndirect?.(); instance.lightmaps.reset(); if (!plan.indirect) instance.indirect.reset(); adapter.dispose(); adapter = null
       }
       if (controller.signal.aborted || revision !== this.#revision || !this.#current(instance)) throw Error('Publicación de iluminación cancelada')
       this.#installLightmaps(adapter, payload, epoch, indirect, volume)
@@ -746,6 +741,7 @@ export class RadianceSceneSession {
       this.#environmentEpoch = -1
       adapter = null
       indirect = null
+      onProgress?.(1)
       this.#graph.vp.requestRender()
     } catch (error) {
       if (revision === this.#revision && this.#current(instance) && (previousAtlas !== instance.lightmaps.diagnostics().published || previousIndirect !== instance.indirect.diagnostics().published)) {

@@ -39,6 +39,32 @@ export function planVolume(v) {
         invalid('Indirect volume exceeds memory or probe budget');
     return { bounds: [...v.bounds], dimensions, step: extent.map((n, i) => n / (dimensions[i] - 1)), probes, cells };
 }
+/** Fit the grid to a transport limit while keeping the receiver region fixed. */
+export function prepareVolumeSettings(receiverBounds, importance, probeLimit) {
+    const initial = resolveVolumeSettings(defaultVolumeSettings, receiverBounds, importance);
+    const maxProbes = Math.min(lightingRequestLimits.maxProbes[1], probeLimit);
+    if (!isLightingRequestValue('maxProbes', maxProbes))
+        invalid('Indirect volume cannot fit the supported transport capacity');
+    const extent = initial.bounds.slice(3).map((end, i) => end - initial.bounds[i]);
+    if (extent.some(n => !Number.isFinite(n) || n <= 0))
+        invalid('Invalid indirect volume extent');
+    const probeCount = (spacing) => extent.reduce((count, axis) => count * (Math.ceil(axis / spacing) + 1), 1);
+    let spacing = initial.spacing;
+    if (probeCount(spacing) > maxProbes) {
+        let coarse = Math.max(...extent), fine = spacing;
+        for (let i = 0; i < 32; i++) {
+            const candidate = fine + (coarse - fine) / 2;
+            if (probeCount(candidate) > maxProbes)
+                fine = candidate;
+            else
+                coarse = candidate;
+        }
+        spacing = coarse;
+    }
+    const config = { ...initial, spacing, maxProbes, maxBytes: lightingRequestLimits.volumeBytes[1] };
+    const layout = planVolume(config);
+    return { ...config, maxProbes: layout.probes, maxBytes: 49 * layout.probes + layout.cells };
+}
 export function volumeTransport(settings, layout) { return planBakeWork(settings, layout.probes, 0).settings; }
 export function probeIndex(l, x, y, z) { return x + l.dimensions[0] * (y + l.dimensions[1] * z); }
 export function cellIndex(l, x, y, z) { return x + (l.dimensions[0] - 1) * (y + (l.dimensions[1] - 1) * z); }
