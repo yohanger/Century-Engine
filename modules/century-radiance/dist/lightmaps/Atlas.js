@@ -3,6 +3,7 @@ import { invalid } from '../spatial/Math.js';
 export const defaultLightmapSettings = Object.freeze({ texelsPerEdge: lightingRequestLimits.texelsPerEdge[2], maxAtlasSize: lightingRequestLimits.maxAtlasSize[2], maxTexels: lightingRequestLimits.maxTexels[2] });
 const padding = 2;
 const generated = [[0, 0], [1, 0], [0, 1]];
+const maxCharts = Math.floor(bakeWorkLimits.resultSamples / 3);
 function normalizeUV(input) {
     if (!Array.isArray(input) || input.length !== 3 || input.some(p => !Array.isArray(p) || p.length !== 2 || p.some(v => !Number.isFinite(v) || v < 0 || v > 1)))
         return null;
@@ -23,10 +24,7 @@ function barycentric(uv, x, y) {
     const clamped = [Math.max(0, u), Math.max(0, v), Math.max(0, w)], sum = clamped.reduce((n, t) => n + t, 0);
     return [clamped[0] / sum, clamped[1] / sum, clamped[2] / sum];
 }
-export function planAtlas(scene, settings = defaultLightmapSettings, sourceUV = {}) {
-    const n = settings.texelsPerEdge, limit = settings.maxAtlasSize, budget = settings.maxTexels;
-    if (!isLightingRequestValue('texelsPerEdge', n) || !isLightingRequestValue('maxAtlasSize', limit) || !isLightingRequestValue('maxTexels', budget))
-        invalid('Invalid lightmap budget');
+function collectCharts(scene, sourceUV) {
     const pending = [];
     let visited = 0;
     for (const id of scene.listPrimitiveIds().sort()) {
@@ -43,13 +41,46 @@ export function planAtlas(scene, settings = defaultLightmapSettings, sourceUV = 
                 continue;
             const uv = normalizeUV(sourceUV[id]?.[t]);
             pending.push({ primitiveId: id, triangle: t, uv: uv ?? generated, supplied: uv !== null });
-            if (pending.length > Math.floor(bakeWorkLimits.resultSamples / 3))
+            if (pending.length > maxCharts)
                 invalid('Lightmap chart result budget exceeded');
         }
     }
+    return pending;
+}
+function atlasDimensions(charts, n) {
+    const tile = n + padding * 2, cols = Math.ceil(Math.sqrt(charts));
+    return { tile, cols, width: cols * tile, height: Math.ceil(charts / cols) * tile };
+}
+/** Select a viable atlas without allocating pixels or transport targets during preparation. */
+export function prepareAtlasSettings(scene, sourceUV, textureSize, preferredSamples, minimumRaySamples) {
+    const charts = collectCharts(scene, sourceUV);
+    if (!charts.length)
+        return null;
+    const supplied = charts.filter(chart => chart.supplied).length;
+    const maxSide = Math.min(textureSize, lightingRequestLimits.maxAtlasSize[1]);
+    const [minimum] = lightingRequestLimits.texelsPerEdge;
+    for (let n = defaultLightmapSettings.texelsPerEdge; n >= minimum; n--) {
+        const { width, height } = atlasDimensions(charts.length, n);
+        const maxTexels = width * height;
+        // Generated charts cover a triangular grid. Authored charts may cover more.
+        const triangleSamples = n * (n + 1) / 2;
+        const samples = charts.length * triangleSamples + (n > minimum ? supplied * (n * n - triangleSamples) : 0);
+        const limit = n === minimum ? minimumRaySamples : preferredSamples;
+        const maxAtlasSize = Math.max(width, height, lightingRequestLimits.maxAtlasSize[0]);
+        if (maxAtlasSize <= maxSide && maxTexels <= lightingRequestLimits.maxTexels[1] && samples <= limit) {
+            return { settings: { texelsPerEdge: n, maxAtlasSize, maxTexels }, samples };
+        }
+    }
+    invalid('Lightmap charts cannot fit the supported atlas and transport capacity');
+}
+export function planAtlas(scene, settings = defaultLightmapSettings, sourceUV = {}) {
+    const n = settings.texelsPerEdge, limit = settings.maxAtlasSize, budget = settings.maxTexels;
+    if (!isLightingRequestValue('texelsPerEdge', n) || !isLightingRequestValue('maxAtlasSize', limit) || !isLightingRequestValue('maxTexels', budget))
+        invalid('Invalid lightmap budget');
+    const pending = collectCharts(scene, sourceUV);
     if (!pending.length)
         invalid('No lightmap surfaces');
-    const tile = n + padding * 2, cols = Math.ceil(Math.sqrt(pending.length)), width = cols * tile, height = Math.ceil(pending.length / cols) * tile;
+    const { tile, cols, width, height } = atlasDimensions(pending.length, n);
     if (width > limit || height > limit || width * height > budget)
         invalid('Lightmap atlas size budget exceeded');
     const charts = [], targets = [], pixels = [], owners = new Array(width * height).fill(-1);

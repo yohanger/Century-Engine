@@ -4,7 +4,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Worker } from 'node:worker_threads'
-import { SceneRegistry, LightRegistry, LightmassController, LightmapRegistry, IndirectLightingCache, RadianceWorkerClient, bakeSettings, planBakeWork } from '../modules/century-radiance/dist/index.js'
+import { SceneRegistry, LightRegistry, LightmassController, LightmapRegistry, IndirectLightingCache, RadianceWorkerClient, bakeSettings, planBakeWork, prepareLightingBuild, prepareSceneVolume, planVolume } from '../modules/century-radiance/dist/index.js'
 class Endpoint extends EventTarget {
   constructor(){super();this.worker=new Worker(new URL('../modules/century-radiance/dist/workers/RadianceNodeWorker.js',import.meta.url));this.worker.on('message',data=>this.dispatchEvent(new MessageEvent('message',{data})));this.worker.on('error',error=>{const e=new Event('error');Object.defineProperty(e,'message',{value:error.message});this.dispatchEvent(e)})}
   postMessage(message,transfer=[]){this.worker.postMessage(message,transfer)}
@@ -48,4 +48,36 @@ test('World Settings consume exactamente los límites y presets de la biblioteca
  const host=await import('../engine/runtime/scene/world-settings.js');const policy=await import('../modules/century-radiance/src/lightmass/WorkPolicy.ts');
  assert.equal(host.LIGHTING_LIMITS,policy.lightingRequestLimits);assert.equal(host.lightingSettings,policy.lightingRequest);assert.deepEqual(host.LIGHTING_QUALITIES,Object.keys(policy.bakePresets));
  assert.equal(host.isLightingRequestValue('maxTexels',1048577),false);assert.equal(host.lightingSettings({maxTexels:1048577}).maxTexels,1048577);
+})
+
+test('La preparación automática ajusta el atlas a la GPU y produce un archivo restaurable',async t=>{
+  const {scene,lights,maps}=setup(t,24)
+  const transport=bakeSettings('Medium')
+  const {lightmaps,indirect}=prepareLightingBuild(scene,lights,{transport,atlas:{maxTextureSize:32,sourceUV:{}}})
+  assert.equal(indirect,null)
+  assert.equal(lightmaps.settings.texelsPerEdge,2)
+  assert.equal(lightmaps.transport.rays,transport.rays)
+  const baked=await maps.build(lightmaps.transport,lightmaps.settings)
+  assert.equal(baked.layout.charts.length,24)
+  assert.ok(baked.layout.width<=32)
+  await maps.importResult(JSON.stringify(baked))
+  assert.equal(maps.diagnostics().valid,true)
+})
+
+test('La preparación adapta un atlas denso y un volumen extenso antes de ejecutar transporte',t=>{
+  const {scene,lights}=setup(t,2200)
+  const transport=bakeSettings('Production')
+  const importance=[-300,-25,-200,300,25,200]
+  const request={transport,atlas:{maxTextureSize:1024,sourceUV:{}},indirect:{importance}}
+  const {lightmaps,indirect}=prepareLightingBuild(scene,lights,request)
+  assert.deepEqual(prepareLightingBuild(scene,lights,request),{lightmaps,indirect})
+  assert.equal(lightmaps.settings.texelsPerEdge,2)
+  assert.ok(lightmaps.transport.rays<transport.rays)
+  assert.ok(2200*3*lightmaps.transport.rays*transport.bounces<=transport.maxRays)
+  assert.deepEqual(indirect.settings.bounds,importance)
+  assert.ok(indirect.settings.spacing>1)
+  assert.equal(indirect.transport.rays,transport.rays)
+  const probes=planVolume(indirect.settings).probes
+  assert.ok(probes*indirect.transport.rays*transport.bounces<=transport.maxRays)
+  assert.ok(planVolume(prepareSceneVolume(scene,importance)).probes>=probes)
 })

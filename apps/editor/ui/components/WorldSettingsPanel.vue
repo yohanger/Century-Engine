@@ -4,8 +4,8 @@
 // Descripcion del archivo: Panel de configuración del mundo y selección de GameMode.
 import { computed, shallowRef, watch } from 'vue'
 import { store, selectProjectResource, activeScene, assignSceneGameManager, createGameManager, openGameManagerEditor } from '../../../authoring/store.js'
-import { LIGHTING_QUALITIES, SHADOW_PROFILES, worldGameManagerSelection, lightingSettings, LIGHTING_LIMITS } from '../../../../engine/runtime/scene/world-settings.js'
-import { buildSceneLighting, cancelLightingBuild, lightingBuild, setLightingQuality, setLightingParameter, setShadowProfile } from '../../../authoring/state/lighting-build.js'
+import { LIGHTING_QUALITIES, SHADOW_PROFILES, worldGameManagerSelection } from '../../../../engine/runtime/scene/world-settings.js'
+import { buildSceneLighting, cancelLightingBuild, lightingBuild, setLightingQuality, setShadowProfile } from '../../../authoring/state/lighting-build.js'
 import Icon from './Icon.vue'
 const shadowLabels = {
   Compatibility: 'Bajo',
@@ -18,23 +18,10 @@ const qualityLabels = {
   High: 'Alta',
   Production: 'Máxima',
 }
-const advancedGroups = [
-  { title: 'Mapas de luz · mallas estáticas', fields: [
-    ['texelsPerEdge', 'Resolución por triángulo'],
-    ['maxAtlasSize', 'Lado máximo del atlas (px)'],
-    ['maxTexels', 'Límite de texels'],
-  ] },
-  { title: 'Sondas de luz · mallas móviles', fields: [
-    ['probeSpacing', 'Distancia entre sondas (m)'],
-    ['maxProbes', 'Límite de sondas'],
-    ['volumeBytes', 'Memoria máxima de sondas (bytes)'],
-  ] },
-]
 const scene = computed(() => activeScene())
 const selection = computed(() => worldGameManagerSelection(store.project))
 const locked = computed(() => store.locked || store.play?.on)
 const bakeDisabled = computed(() => locked.value || !store.editor || store.edit.on || store.paint.on)
-const lighting = computed(() => lightingSettings(scene.value?.worldSettings?.lighting))
 const diagnostics = shallowRef(null)
 function refreshLightingInfo() { diagnostics.value = store.editor?.radiance?.diagnostics?.() ?? null }
 watch([()=>scene.value?.id,()=>store.editor,()=>lightingBuild.running],refreshLightingInfo,{immediate:true})
@@ -69,19 +56,9 @@ const newManager = () => { const g = createGameManager(); assignSceneGameManager
           <button v-if="!lightingBuild.running" type="button" class="build-button" :disabled="bakeDisabled" @click="buildSceneLighting('all')">Actualizar iluminación</button>
           <template v-else>
             <progress :value="lightingBuild.progress" max="1" aria-label="Progreso de iluminación"></progress>
-            <button type="button" @click="cancelLightingBuild">Cancelar · {{ Math.round(lightingBuild.progress * 100) }}%</button>
+            <button type="button" @click="cancelLightingBuild">Cancelar · {{ lightingBuild.progress ? Math.round(lightingBuild.progress * 100) + '%' : 'Preparando escena' }}</button>
           </template>
         </div>
-        <details class="advanced" data-testid="world-lighting-advanced">
-          <summary>Ajustes avanzados <Icon class="section-arrow" name="chevron-right" :size="12" /></summary>
-          <div v-for="group in advancedGroups" :key="group.title" class="advanced-group">
-            <h5>{{ group.title }}</h5>
-            <div v-for="[key, label] in group.fields" :key="key" class="row">
-              <label :for="'lighting-'+key">{{ label }}</label>
-              <input :id="'lighting-'+key" type="number" :disabled="lightingBuild.running" :min="LIGHTING_LIMITS[key][0]" :max="Number.isFinite(LIGHTING_LIMITS[key][1]) ? LIGHTING_LIMITS[key][1] : undefined" :step="key==='probeSpacing'?0.05:1" :value="lighting[key]" @change="setLightingParameter(key,$event.target.valueAsNumber)">
-            </div>
-          </div>
-        </details>
       </details>
       <details class="scene-section" data-testid="world-game-mode">
         <summary><Icon name="script" :size="13" />GameMode <Icon class="section-arrow" name="chevron-right" :size="12" /></summary>
@@ -147,8 +124,5 @@ select, input { width:100%; min-width:0; box-sizing:border-box; }
 .bake-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:9px 0; }
 .build-button { width:100%; min-height:30px; font-weight:600; }
 .bake-actions progress { width:100%; }
-.advanced { border-top:1px solid var(--hair); }
-.advanced summary { margin:0; padding:8px 0 0; background:none; }
-.advanced-group h5 { margin:10px 0 6px; font-size:11px; color:var(--text-3); }
 .btns { display:flex; flex-wrap:wrap; gap:6px; }
 </style>

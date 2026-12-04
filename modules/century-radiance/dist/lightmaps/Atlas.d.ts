@@ -28,6 +28,15 @@ export interface AtlasPlan {
     readonly owners: readonly number[];
 }
 export declare const defaultLightmapSettings: LightmapSettings;
+/** Select a viable atlas without allocating pixels or transport targets during preparation. */
+export declare function prepareAtlasSettings(scene: SceneRegistry, sourceUV: Readonly<Record<string, readonly TriangleUV[]>>, textureSize: number, preferredSamples: number, minimumRaySamples: number): {
+    settings: {
+        texelsPerEdge: number;
+        maxAtlasSize: number;
+        maxTexels: number;
+    };
+    samples: number;
+} | null;
 export declare function planAtlas(scene: SceneRegistry, settings?: LightmapSettings, sourceUV?: Readonly<Record<string, readonly TriangleUV[]>>): AtlasPlan;
 export declare function assembleAtlas(plan: AtlasPlan, samples: readonly SurfaceSample[]): {
     direct: number[];

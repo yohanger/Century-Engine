@@ -120,10 +120,13 @@ try {
   const mesh=editor.nodes.get('cube').userData.mesh ?? editor.nodes.get('cube').getObjectByProperty('isMesh',true)
   const originalMaterial=mesh.material, originalGeometry=mesh.geometry
   setLightingQuality('Medium')
+  const buildScene=store.project.scenes.find(scene=>scene.id===store.project.activeSceneId)
+  buildScene.worldSettings.lighting={maxTexels:1,probeSpacing:.05,volumeBytes:1}
   await buildSceneLighting()
   const atlas=store.project.environment.radianceLightmaps
   const volume=store.project.environment.radianceIndirect
   check('editor Build publishes a real Lightmaps asset',typeof atlas==='string'&&JSON.parse(atlas).direct.some((v,i)=>i%4!==3&&v>0))
+  check('Build prepares atlas and probe budgets even in projects with legacy manual settings',JSON.parse(atlas).settings.maxTexels>1&&JSON.parse(volume).volume.maxBytes>1)
   check('Lightmass consumes the quality selected in World Settings',JSON.parse(atlas).transport.rays===64&&JSON.parse(atlas).transport.bounces===2)
   const baked=drawProduction(), bakedDiagnostics=editor.radiance.diagnostics().lightmaps
   compare('production-baked',lit,baked)
@@ -422,7 +425,7 @@ finally{
   cleanup('target',target);cleanup('terrain',terrain);cleanup('runtime',runtime);cleanup('packageHost',packageHost);cleanup('editor',editor)
   const cleanupChecks=[{name:'cleanup completes without GL errors',pass:cleanupErrors.length===0},{name:'all GPU deletions including cleanup belong to current generation',pass:staleGpuOperations.length===0}]
   for(const item of cleanupChecks){checks.push(item);console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:'cleanup',check:item}))}
-  const pass=!failure&&checks.length===83&&checks.every(item=>item.pass)
+  const pass=!failure&&checks.length===84&&checks.every(item=>item.pass)
   out.textContent=JSON.stringify({pass,checks,pixelTrace,staleGpuOperations,gl:glVersion,renderer:device,error:failure,cleanupErrors});out.dataset.pass=String(pass)
 }
 </script></body></html>
