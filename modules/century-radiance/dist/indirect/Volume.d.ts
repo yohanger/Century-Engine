@@ -47,6 +47,8 @@ export declare const defaultVolumeSettings: VolumeSettings;
 /** El volumen de importancia delimita receptores de sondas, no la geometría emisora u oclusora. */
 export declare function resolveVolumeSettings(config: Pick<VolumeSettings, 'spacing' | 'maxProbes' | 'maxBytes'>, receiverBounds: readonly Bounds[], importance?: Bounds | null): VolumeSettings;
 export declare function planVolume(v: VolumeSettings): VolumeLayout;
+/** Fit the grid to a transport limit while keeping the receiver region fixed. */
+export declare function prepareVolumeSettings(receiverBounds: readonly Bounds[], importance: Bounds | null | undefined, probeLimit: number): VolumeSettings;
 export declare function volumeTransport(settings: BakeSettings, layout: VolumeLayout): BakeSettings;
 export declare function probeIndex(l: VolumeLayout, x: number, y: number, z: number): number;
 export declare function cellIndex(l: VolumeLayout, x: number, y: number, z: number): number;

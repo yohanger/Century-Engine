@@ -34,6 +34,8 @@ export type { BakeOptions } from './lightmass/LightmassController.js';
 export { bakeWorkLimits, lightingRequestLimits, lightingRequest, isLightingRequestValue } from './lightmass/WorkPolicy.js';
 export type { LightingField } from './lightmass/WorkPolicy.js';
 export { bakePresets, bakeSettings, planBakeWork } from './lightmass/Types.js';
+export { prepareLightingBuild, prepareSceneVolume } from './lightmass/BuildPreparation.js';
+export type { LightingBuildRequest, LightingBuildPlan } from './lightmass/BuildPreparation.js';
 export type { BakeQuality, BakeSettings, BakeWorkPlan, BakeResult, BakeStats, SurfaceSample } from './lightmass/Types.js';
 
 export { LightmapRegistry } from './lightmaps/LightmapRegistry.js';

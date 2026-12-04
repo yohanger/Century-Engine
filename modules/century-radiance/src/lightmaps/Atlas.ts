@@ -11,6 +11,7 @@ export interface AtlasPlan { readonly layout:AtlasLayout; readonly targets:reado
 export const defaultLightmapSettings:LightmapSettings=Object.freeze({texelsPerEdge:lightingRequestLimits.texelsPerEdge[2],maxAtlasSize:lightingRequestLimits.maxAtlasSize[2],maxTexels:lightingRequestLimits.maxTexels[2]});
 const padding=2;
 const generated:TriangleUV=[[0,0],[1,0],[0,1]];
+const maxCharts=Math.floor(bakeWorkLimits.resultSamples/3);
 function normalizeUV(input:TriangleUV|undefined):TriangleUV|null {
   if(!Array.isArray(input)||input.length!==3||input.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>!Number.isFinite(v)||v<0||v>1)))return null;
   const xs=input.map(p=>p[0]),ys=input.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
@@ -26,9 +27,7 @@ function barycentric(uv:TriangleUV,x:number,y:number):Vec3|null {
   const clamped=[Math.max(0,u),Math.max(0,v),Math.max(0,w)],sum=clamped.reduce((n,t)=>n+t,0);
   return [clamped[0]!/sum,clamped[1]!/sum,clamped[2]!/sum];
 }
-export function planAtlas(scene:SceneRegistry,settings:LightmapSettings=defaultLightmapSettings,sourceUV:Readonly<Record<string,readonly TriangleUV[]>>={}):AtlasPlan {
-  const n=settings.texelsPerEdge,limit=settings.maxAtlasSize,budget=settings.maxTexels;
-  if(!isLightingRequestValue('texelsPerEdge',n)||!isLightingRequestValue('maxAtlasSize',limit)||!isLightingRequestValue('maxTexels',budget))invalid('Invalid lightmap budget');
+function collectCharts(scene:SceneRegistry,sourceUV:Readonly<Record<string,readonly TriangleUV[]>>) {
   const pending:{primitiveId:string;triangle:number;uv:TriangleUV;supplied:boolean}[]=[];
   let visited=0;
   for(const id of scene.listPrimitiveIds().sort()){
@@ -37,11 +36,43 @@ export function planAtlas(scene:SceneRegistry,settings:LightmapSettings=defaultL
       if(++visited>100000)invalid('Lightmap triangle enumeration budget exceeded');
       const area=scene.getWorldTriangle(id,t).area;if(!Number.isFinite(area))invalid('Invalid surface area');if(area<=0)continue;
       const uv=normalizeUV(sourceUV[id]?.[t]);pending.push({primitiveId:id,triangle:t,uv:uv??generated,supplied:uv!==null});
-      if(pending.length>Math.floor(bakeWorkLimits.resultSamples/3))invalid('Lightmap chart result budget exceeded');
+      if(pending.length>maxCharts)invalid('Lightmap chart result budget exceeded');
     }
   }
+  return pending;
+}
+function atlasDimensions(charts:number,n:number) {
+  const tile=n+padding*2,cols=Math.ceil(Math.sqrt(charts));
+  return {tile,cols,width:cols*tile,height:Math.ceil(charts/cols)*tile};
+}
+/** Select a viable atlas without allocating pixels or transport targets during preparation. */
+export function prepareAtlasSettings(scene:SceneRegistry,sourceUV:Readonly<Record<string,readonly TriangleUV[]>>,
+  textureSize:number,preferredSamples:number,minimumRaySamples:number) {
+  const charts=collectCharts(scene,sourceUV);
+  if(!charts.length)return null;
+  const supplied=charts.filter(chart=>chart.supplied).length;
+  const maxSide=Math.min(textureSize,lightingRequestLimits.maxAtlasSize[1]);
+  const [minimum]=lightingRequestLimits.texelsPerEdge;
+  for(let n=defaultLightmapSettings.texelsPerEdge;n>=minimum;n--){
+    const {width,height}=atlasDimensions(charts.length,n);
+    const maxTexels=width*height;
+    // Generated charts cover a triangular grid. Authored charts may cover more.
+    const triangleSamples=n*(n+1)/2;
+    const samples=charts.length*triangleSamples+(n>minimum?supplied*(n*n-triangleSamples):0);
+    const limit=n===minimum?minimumRaySamples:preferredSamples;
+    const maxAtlasSize=Math.max(width,height,lightingRequestLimits.maxAtlasSize[0]);
+    if(maxAtlasSize<=maxSide&&maxTexels<=lightingRequestLimits.maxTexels[1]&&samples<=limit){
+      return {settings:{texelsPerEdge:n,maxAtlasSize,maxTexels},samples};
+    }
+  }
+  invalid('Lightmap charts cannot fit the supported atlas and transport capacity');
+}
+export function planAtlas(scene:SceneRegistry,settings:LightmapSettings=defaultLightmapSettings,sourceUV:Readonly<Record<string,readonly TriangleUV[]>>={}):AtlasPlan {
+  const n=settings.texelsPerEdge,limit=settings.maxAtlasSize,budget=settings.maxTexels;
+  if(!isLightingRequestValue('texelsPerEdge',n)||!isLightingRequestValue('maxAtlasSize',limit)||!isLightingRequestValue('maxTexels',budget))invalid('Invalid lightmap budget');
+  const pending=collectCharts(scene,sourceUV);
   if(!pending.length)invalid('No lightmap surfaces');
-  const tile=n+padding*2,cols=Math.ceil(Math.sqrt(pending.length)),width=cols*tile,height=Math.ceil(pending.length/cols)*tile;
+  const {tile,cols,width,height}=atlasDimensions(pending.length,n);
   if(width>limit||height>limit||width*height>budget)invalid('Lightmap atlas size budget exceeded');
   const charts:Chart[]=[],targets:BakeTarget[]=[],pixels:number[]=[],owners=new Array<number>(width*height).fill(-1);
   for(const [index,entry] of pending.entries()){
