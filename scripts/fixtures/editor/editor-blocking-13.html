@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Editor #13</title></head>
+<body><div id="viewport" style="width:800px;height:500px"></div><pre id="editor-blocking-13-result">Inicializando</pre>
+<script type="module">
+import * as THREE from 'three'
+import { Editor } from '/apps/authoring/editor.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { store, createProjectData, setEditor, addObject, getObject, selectObject, removeObject, resetHistory, undo, redo, cancelPendingAutosave } from '/apps/authoring/store.js'
+import { splitProject, migrateScene } from '/apps/authoring/project.js'
+const out = document.querySelector('#editor-blocking-13-result'), checks = [], errors = []
+const check = (name, pass) => { checks.push({ name, pass: !!pass }); if (!pass) throw Error(name) }
+const json = value => JSON.stringify(value)
+const tick = () => new Promise(requestAnimationFrame)
+const errorListener = event => errors.push(String(event.error || event.message))
+window.addEventListener('error', errorListener)
+let editor, terrain
+try {
+  store.project = createProjectData('Editor #13 QA', 'empty-project', { renderer: 'compat' })
+  store.project.terrain.enabled = false; store.locked = false; store.ready = true
+  store.project.scripts = [{ id: 'quest-code', name: 'quest.js', folder: 'Assets', execution: 'node', code: '// Progreso existente\n' }]
+  editor = new Editor(document.querySelector('#viewport')); setEditor(editor)
+  terrain = new Terrain(32, 8, store.project.terrain.layers); terrain.enabled = false
+  await editor.loadScene({ terrain: terrain.serialize(), settings: store.project.settings })
+  terrain.dispose(); terrain = null; editor.syncAll()
+  const renderer = editor.vp.pipeline.renderer
+  check('WebGL2 real', renderer.capabilities.isWebGL2)
+  const logical = addObject({ type: 'node', name: 'Misiones', props: { progress: 42 }, scriptIds: ['quest-code'] })
+  const child = addObject({ type: 'mesh', kind: 'cube', name: 'Pieza existente', position: [2, 1, 0], rotation: [0, 20, 0], scale: [2, 1, 3] }, { parentId: logical.id })
+  const kept = addObject({ type: 'mesh', kind: 'sphere', name: 'Conservar', position: [9, 1, 0] })
+  const logicalJSON = json(getObject(logical.id)), scriptsJSON = json(store.project.scripts)
+  store.tool = 'select'; store.gizmo = 'translate'; store.space = 'world'
+  selectObject(logical.id); await tick()
+  check('Node conserva su esquema sin Transform', ['position', 'rotation', 'scale'].every(key => !Object.hasOwn(getObject(logical.id), key)))
+  check('Node lógico no recibe gizmos de transformación', editor._tcs().every(control => !control.object))
+  editor.tc.attach(editor.nodes.get(logical.id))
+  editor._continuousGizmoStart(editor.tc)
+  check('Un gizmo obsoleto no inicia un gesto sobre Node', !editor._continuousDrag)
+  check('Gizmo no inventa Transform ni cambia progreso', json(getObject(logical.id)) === logicalJSON)
+  editor.tc.detach()
+  store.selectedIds = [logical.id, child.id]; store.selectedId = child.id
+  editor.setSelection(child.id, [...store.selectedIds]); await tick()
+  check('Selección mixta conserva el hijo espacial como objetivo', json(editor._multiTargets()) === json([child.id]))
+  check('Gizmo de selección mixta apunta al hijo', editor.tc.object === editor.nodes.get(child.id))
+  store.selectedIds = [logical.id, child.id, kept.id]; store.selectedId = child.id
+  editor.setSelection(child.id, [...store.selectedIds]); await tick()
+  check('Selección múltiple excluye Node sin perder sus hijos seleccionados', json([...editor._multiTargets()].sort()) === json([child.id, kept.id].sort()))
+  check('Pivote múltiple pertenece únicamente a objetivos transformables', editor.tc.object === editor._multiPivot)
+  selectObject(child.id); resetHistory()
+  const beforeDrag = json(store.project.objects), camera = editor.vp.camera
+  editor.nodes.get(child.id).updateWorldMatrix(true, true)
+  const origin = editor.nodes.get(child.id).getWorldPosition(new THREE.Vector3())
+  camera.position.copy(origin).add(new THREE.Vector3(7, 6, 10)); camera.lookAt(origin); camera.updateMatrixWorld(true)
+  editor.vp.scene.updateMatrixWorld(true); renderer.render(editor.vp.scene, camera)
+  const tc = editor.tc
+  tc.axis = 'X'; tc.getHelper().updateMatrixWorld(true)
+  const pointer = (distance, button) => {
+    const ndc = origin.clone().add(new THREE.Vector3(distance, 0, 0)).project(camera)
+    return { x: ndc.x, y: ndc.y, button }
+  }
+  tc.pointerDown(pointer(.5, 0))
+  check('Arranque de TransformControls captura Transform válido', tc.dragging && editor._continuousDrag?.objects[0]?.id === child.id)
+  tc.pointerMove(pointer(2, -1)); tc.pointerUp({ button: 0 }); await tick()
+  const afterDrag = json(store.project.objects)
+  check('Gesto real mueve la malla y termina', afterDrag !== beforeDrag && !tc.dragging)
+  check('Gesto deja Transform finito', ['position', 'rotation', 'scale'].every(key => getObject(child.id)[key].every(Number.isFinite)))
+  check('Gesto conserva Node y su progreso', json(getObject(logical.id)) === logicalJSON)
+  undo(); await tick(); check('Undo restaura el movimiento completo', json(store.project.objects) === beforeDrag)
+  redo(); await tick(); check('Redo restaura el movimiento completo', json(store.project.objects) === afterDrag)
+  const seed = addObject({ type: 'light', kind: 'omni', name: 'Luz de prueba' })
+  await editor.radiance.prepareScene(true); await editor.radiance.inspectSpatial()
+  const beforeDelete = json(store.project.objects)
+  check('Eliminar árbol con Radiance preparado no lanza error', removeObject(logical.id) === true)
+  await tick()
+  check('Retira padre e hijo del estado y del render', !getObject(logical.id) && !getObject(child.id) && !editor.nodes.has(logical.id) && !editor.nodes.has(child.id))
+  check('Eliminar conserva la pieza ajena al árbol', !!getObject(kept.id) && !!editor.nodes.get(kept.id))
+  undo(); await tick(); check('Undo de eliminación recupera árbol, IDs y datos', json(store.project.objects) === beforeDelete && editor.nodes.has(child.id))
+  redo(); await tick(); check('Redo de eliminación libera el árbol otra vez', !getObject(logical.id) && !editor.nodes.has(child.id))
+  undo(); await tick()
+  const saved = splitProject(store.project, editor.snapshotTerrain())
+  const expected = json(saved.scene.objects), retained = getObject(kept.id)
+  // Reproduce syncAll después de que Undo/cambio de escena ya reemplazó la autoría.
+  store.project.objects = [retained]; editor.syncAll(); await tick()
+  check('syncAll libera el mundo anterior sin buscar padres retirados', !editor.nodes.has(logical.id) && !editor.nodes.has(child.id) && !editor.nodes.has(seed.id))
+  check('syncAll conserva el nodo vigente', editor.nodes.has(kept.id))
+  const restored = migrateScene(JSON.parse(json(saved.scene)))
+  store.project.objects = restored.objects; store.project.signalConnections = restored.signalConnections
+  editor.syncAll(); await tick(); selectObject(logical.id)
+  check('Restaurar escena conserva objetos y Transform existentes', json(store.project.objects) === expected)
+  check('Restaurar conserva el vínculo padre-hijo', getObject(child.id).parentId === logical.id)
+  check('Restaurar conserva progreso y script de Node', getObject(logical.id).props.progress === 42 && getObject(logical.id).scriptIds[0] === 'quest-code')
+  check('Recursos de scripts se conservan', json(store.project.scripts) === scriptsJSON)
+  check('Node restaurado sigue sin Transform ni gizmo', ['position', 'rotation', 'scale'].every(key => !Object.hasOwn(getObject(logical.id), key)) && editor._tcs().every(control => !control.object))
+  check('Escena sigue serializable', splitProject(store.project, editor.snapshotTerrain()).scene.objects.length === saved.scene.objects.length)
+  check('Sin errores no capturados', errors.length === 0)
+  out.dataset.pass = 'true'; out.textContent = json({ pass: true, checks })
+} catch (error) { out.dataset.pass = 'false'; out.textContent = json({ pass: false, checks, error: String(error.stack || error), errors }) }
+finally { window.removeEventListener('error', errorListener); cancelPendingAutosave(); editor?.dispose(); setEditor(null); terrain?.dispose() }
+</script></body></html>

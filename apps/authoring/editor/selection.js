@@ -6,6 +6,7 @@ import { store, getObject } from '../store.js'
 import { makeCanvas } from '../../../engine/runtime/platform.js'
 import { gizmoCategory, gizmosEnabled } from './gizmo-visibility.js'
 import { configureSelectionBoxes, makeSelectionBox } from './selection-box.js'
+import { isTransformTarget } from './transform-target.js'
 
 
 export const selectionMethods = {
@@ -112,7 +113,7 @@ export const selectionMethods = {
       ? ids.every((sid) => getDef(getObject(sid).type).scalable)
       : obj ? getDef(obj.type).scalable : true
     const node = linked?.node || (obj && this.nodes.get(obj.id))
-    if (store.tool !== 'select' || g === 'none' || !node || (linked ? linked.locked : this._lockedChain(obj.id)) || (!store.play.on && this.vp.camera !== this.vp.persp && this.vp.camera !== this.vp.ortho)) {
+    if (store.tool !== 'select' || g === 'none' || !node || (!linked && !isTransformTarget(obj)) || (linked ? linked.locked : this._lockedChain(obj.id)) || (!store.play.on && this.vp.camera !== this.vp.persp && this.vp.camera !== this.vp.ortho)) {
       for (const t of this._tcs()) { t.getHelper().visible = false; t.enabled = false }
       this._detachAll()
       this.vp.requestRender(); return
