@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import { uid } from '../../../engine/runtime/util.js'
 import { analyzeScriptEditables, validEditableValue } from '../../../engine/runtime/scene/script-editables.js'
 import { PRIMITIVES } from '../../../engine/runtime/geometry/primitives.js'
+import { MESH_FILTERS, createMeshFilter, stairFilterMesh } from '../../../engine/runtime/mesh/mesh-filter.js'
 import { makeObject, getDef } from '../../../engine/runtime/nodes/index.js'
 import { mobilityOptions, normalizeNodeMobility } from '../../../engine/runtime/nodes/mobility.js'
 import { validateNodeTree } from '../../../engine/runtime/nodes/hierarchy.js'
@@ -17,7 +18,7 @@ import { dropUrl } from './assets.js'
 import { getObject, childrenOf, descendantsOf, selectionRoots, worldMatrix, setLocalFromWorld } from './tree.js'
 import { MIME, urlCache } from './files.js'
 import { makeCanvas } from '../../../engine/runtime/platform.js'
-import { meshDataOf, linkMesh, unlinkMesh } from '../../../engine/runtime/mesh/shared-mesh.js'
+import { meshDataOf, linkMesh, unlinkMesh, writeMesh } from '../../../engine/runtime/mesh/shared-mesh.js'
 import { hasBoxFitGeometry, fitCollisionBoxFromScene } from '../../../engine/runtime/physics/box-fit-editor.js'
 import { isTriMeshSource, remapTriMeshSourceIds } from '../../../engine/runtime/physics/trimesh-source.js'
 import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../../../engine/runtime/mesh/mesh-subtract-source.js'
@@ -144,6 +145,22 @@ export function enforceLink(obj, oldScale) {
   }
 }
 
+/** Sustituye solo esta instancia y registra geometría + Transform como una operación. */
+export function setMeshFilter(id, kind) {
+  const obj = getObject(id)
+  if (!obj || !['mesh', 'primitive'].includes(obj.type) || !Object.hasOwn(MESH_FILTERS, kind) ||
+      store.locked || store.play?.on || store.playPreparing || store.edit?.on || obj.sceneInstanceOwner) return false
+  for (let node = obj; node; node = getObject(node.parentId)) if (node.locked) return false
+  const fresh = createMeshFilter(kind)
+  return updateObject(id, {
+    type: 'mesh', kind: fresh.kind, position: [0, 0, 0], rotation: [0, 0, 0], scale: fresh.scale,
+    props: { ...fresh.props, meshRef: null, meshPaint: null,
+      steps: fresh.props.steps ?? null, turn: fresh.props.turn ?? null,
+      sides: fresh.props.sides ?? null, sideHeight: fresh.props.sideHeight ?? null,
+      sideThickness: fresh.props.sideThickness ?? null },
+  }, { label: 'Cambiar Mesh Filter' })
+}
+
 /** Orden único de autoría; scriptId antiguo solo se lee hasta que la escena migra. */
 export function authoredNodeScriptIds(obj) {
   return Array.isArray(obj?.scriptIds) ? obj.scriptIds : obj?.scriptId ? [obj.scriptId] : []
@@ -232,6 +249,10 @@ export function updateObject(id, patch, { commit: doCommit = true, label } = {})
     else obj[k] = Array.isArray(v) ? [...v] : v
   }
   if (patch.scale) enforceLink(obj, oldScale)
+  if (obj.type === 'mesh' && obj.props.meshFilter === 'stairs' && patch.props &&
+      !Object.hasOwn(patch.props, 'mesh') && ['steps', 'turn', 'sides', 'sideHeight', 'sideThickness'].some(key => Object.hasOwn(patch.props, key))) {
+    writeMesh(store.project, obj, stairFilterMesh(obj.scale, obj.props))
+  }
   if (Object.hasOwn(patch, 'mobility') || patch.light?.type) normalizeNodeMobility(obj)
   if (Object.hasOwn(patch, 'mobility') && store.project.environment) store.project.environment.occlusionBake = null
   store.editor.syncObject(id)

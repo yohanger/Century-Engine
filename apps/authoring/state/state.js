@@ -73,7 +73,7 @@ export const store = reactive({
   // herramienta Rampa: 'points' = alturas del terreno en los dos puntos · 'angle' = ángulo fijo desde el inicio · lift = subir/bajar todo
   ramp: { mode: 'points', angle: -20, lift: 0 },
   rampInfo: null, // { len, dh, angle } de la rampa que se está arrastrando
-  place: { type: 'primitive', kind: 'box', modelId: null },
+  place: { type: 'mesh', kind: 'cube', modelId: null },
   audioInspector: null, // grupo/efecto seleccionado del mezclador: estado solo de interfaz
   audioPrev: null, // id del clip que se está previsualizando
   nav: { running: false, fraction: 0 },

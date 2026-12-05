@@ -14,9 +14,9 @@ test('El registro conserva los 41 tipos anteriores e incorpora AnimationTree',()
 for(const prev of before)test(`${prev.type}: identidad, categoría y fábrica de datos`,()=>{
  const def=defs.find(d=>d.type===prev.type)
  assert.equal(def.category,changes[prev.type]??prev.category)
- assert.equal(def.label,prev.label);assert.equal(def.icon,prev.icon)
- assert.equal(def.creatable!==false,prev.creatable)
- assert.deepEqual(Object.keys(def.kinds??{}),prev.kinds)
+ assert.equal(def.label,prev.type==='mesh'?'Mesh':prev.label);assert.equal(def.icon,prev.icon)
+ assert.equal(def.creatable!==false,prev.type==='primitive'?false:prev.creatable)
+ assert.deepEqual(Object.keys(def.kinds??{}),prev.type==='mesh'?[]:prev.kinds)
  assert.equal(def.subcategory,prev.type==='lightmassImportanceVolume'?'Bake':undefined)
  for(const kind of prev.kinds.length?prev.kinds:[prev.type]){
   const obj=makeObject(prev.type,kind)
@@ -32,6 +32,7 @@ test('Proyección compartida de categorías, variantes y submenú Bake',()=>{
   const item=items.find(i=>i.type===type); assert.ok(item,type)
   assert.ok(searchAddNodes(tree,item.label).some(r=>r.type===type&&r.group===category),type)
  }
- assert.equal(items.filter(i=>i.label==='Cubo').length,1)
+ assert.equal(items.filter(i=>i.type==='mesh'&&i.label==='Mesh').length,1)
+ assert.ok(!items.some(i=>i.type==='primitive'))
  assert.ok(!items.some(i=>['atmovolume','sceneInstance','model','spawn'].includes(i.type)))
 })
