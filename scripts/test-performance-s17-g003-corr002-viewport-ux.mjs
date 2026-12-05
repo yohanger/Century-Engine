@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { compileScript, compileTemplate, parse } from '@vue/compiler-sfc'
 import { diagnosticHudModel } from '../engine/runtime/viewport/diagnostic-hud-model.js'
 import { DIAGNOSTIC_HEAT_COLORS, DIAGNOSTIC_LOD_COLORS, VIEW_MODES } from '../engine/runtime/viewport/view-diagnostics-contract.js'
 
@@ -44,15 +45,20 @@ test('CORR002-05: todos los modos se representan con información corta', () => 
     assert.ok(!('details' in model) && !('legend' in model))
   }
 })
-test('CORR002-06: HUD visible sin F3, se detiene en Lit y oculta durante Play', () => {
-  const component=source('apps/editor/ui/components/ViewportDiagnosticsHud.vue')
-  const overlay=source('apps/editor/ui/components/ViewportOverlay.vue')
-  assert.match(overlay,/<ViewportDiagnosticsHud \/>/)
-  assert.match(component,/viewDiagnostics\?\.last/)
-  assert.match(component,/mode\.value !== 'lit' && !store\.play\.on/)
-  assert.match(component,/setInterval\(poll, 400\)/)
-  assert.match(component,/onBeforeUnmount\(stop\)/)
-  assert.doesNotMatch(component,/store\.view\.perf/)
+test('CORR002-06: el viewport oculta el HUD de diagnóstico en todos los modos', () => {
+  const filename = 'apps/editor/ui/components/ViewportOverlay.vue'
+  const { descriptor, errors } = parse(source(filename), { filename })
+  assert.deepEqual(errors, [])
+  const id = 'viewport-overlay'
+  const script = compileScript(descriptor, { id })
+  const template = compileTemplate({
+    filename, id, source: descriptor.template.content,
+    compilerOptions: { comments: false },
+  })
+  assert.deepEqual(template.errors, [])
+  assert.doesNotMatch(script.content, /^\s*import\s+ViewportDiagnosticsHud\b/m)
+  assert.doesNotMatch(template.code, /ViewportDiagnosticsHud/)
+  assert.match(template.code, /Iluminación pendiente de hornear/)
 })
 test('CORR002-07: Rendimiento deja la leyenda en viewport y conserva datos', () => {
   const perf=source('apps/shared/ui/PerfPanel.vue')
