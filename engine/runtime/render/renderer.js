@@ -52,7 +52,10 @@ export class Renderer {
   }
   get canvas() { return this.renderer.domElement }
   get available() { return !this.contextLost && !this.renderer.getContext().isContextLost() }
-  invalidateShadows() { this.view.requestRender() }
+  invalidateShadows() {
+    this.view.radiance?.markRasterCastersDirty()
+    this.view.requestRender()
+  }
   applyViewPolicy(fx) {
     this.look.setFx(fx)
     if (this.requestedConfig) this.configure(this.requestedConfig, true)

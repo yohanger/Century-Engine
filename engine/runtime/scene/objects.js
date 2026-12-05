@@ -19,7 +19,7 @@ function requiredNodeDef(obj) {
 export const objectsMethods = {
   _disposeNode(node, scope = this.resources) {
     this.radiance?.removeLight(node._lfNodeOwner)
-    this.radiance?.markSpatialDirty(node._lfNodeOwner, node)
+    this.radiance?.markSpatialDirty(node._lfNodeOwner, node, { removing: true })
     if (scope.closed) return
     scope.captureNode(node)
     const data = node.userData
@@ -139,7 +139,7 @@ export const objectsMethods = {
     if (node.parent !== parent) parent.add(node)
   },
 
-  syncObject(id) {
+  syncObject(id, { restorePreview = false } = {}) {
     if (this.pbrEnvironment) setPbrEnv(this.pbrEnvironment)
     if (!this._syncingAll) nodeAncestors((key) => this.host.getObject(key), id)
     const obj = this.host.getObject(id)
@@ -168,7 +168,8 @@ export const objectsMethods = {
     this._applyShadowFlags(node, obj)
     this._applyViewToNode(node)
     this.radiance?.setLight(obj, node)
-    this.radiance?.markSpatialDirty(obj, node)
+    if (restorePreview) this.radiance?.restorePreview(obj, node)
+    else this.radiance?.markSpatialDirty(obj, node)
     if (obj.type !== 'decal') this._refreshDecals()
     if (!this._syncingAll) {
       if (['mesh','primitive','collisionshape3d','node3d','sceneInstance','group','staticbody3d','rigidbody3d'].includes(obj.type)) this._refreshAutoFitBoxes()
@@ -176,7 +177,7 @@ export const objectsMethods = {
     }
     if (obj.type === 'terrain') this.applyView()
     if (obj.type === 'road') node.userData.refresh?.()
-    this.vp.invalidateShadows()
+    if (obj.type !== 'light') this.vp.invalidateShadows()
     this._clusterGraphRevision = (this._clusterGraphRevision || 0) + 1
     this._nodeSynced(obj, id)
     this._scheduleWM()

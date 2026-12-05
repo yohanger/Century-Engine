@@ -148,7 +148,7 @@ export class LightRegistry {
   hasBakedSky():boolean {this.usable();return !!this.bakedSky?.enabled&&this.bakedSky.intensity>0;}
   getSky():SkyLight|null {this.usable();return this.sky?structuredClone(this.sky):null;}
   private usable():void {if(this.disposed)throw new RadianceError('INVALID_STATE','Light registry disposed');}
-  set(d:LightDescriptor, mode:'authoring'|'runtime'='authoring'):void {
+  set(d:LightDescriptor, mode:'authoring'|'runtime'|'preview'='authoring'):void {
     this.usable();const next=normalize(d),old=this.entries.get(d.id);
     const liveChanged=!old||JSON.stringify(old)!==JSON.stringify(next);
     if(mode==='runtime'){
@@ -160,7 +160,7 @@ export class LightRegistry {
         const keys=new Set([...Object.keys(source),...Object.keys(next)] as (keyof LightDescriptor)[]);
         for(const key of keys)if(JSON.stringify(source[key])!==JSON.stringify(next[key])&&!runtimeLightPropertyAllowed(source.mobility,key))invalid(`${source.mobility} light runtime edit cannot change ${key}`);
       }
-    }else{
+    }else if(mode==='authoring'){
       const previous=this.bakedEntries.get(d.id);
       if(!liveChanged&&(previous===old||(!previous&&next.mobility==='Movable')||(previous&&JSON.stringify(previous)===JSON.stringify(next))))return;
       const previousBake=previous?transportLightDescriptor(previous):null;
@@ -178,7 +178,7 @@ export class LightRegistry {
     for(const light of this.bakedEntries.values())result.push(structuredClone(bakeLightDescriptor(light)));
     return result;
   }
-  remove(id:string,mode:'authoring'|'runtime'='authoring'):boolean {
+  remove(id:string,mode:'authoring'|'runtime'|'preview'='authoring'):boolean {
     this.usable();const old=this.entries.get(id);
     if(mode==='runtime'&&old?.mobility==='Static')invalid('Runtime Static light removal not allowed');
     const live=this.entries.delete(id),baked=mode==='authoring'&&this.bakedEntries.delete(id);

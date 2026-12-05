@@ -383,24 +383,35 @@ test('Build All excludes concurrent build and loss cancels pending publication',
 test('ordinary emitter updates do not replace the module or generation', async t => {
   const f = contextFixture(), created = []
   let releases = 0
+  let untouchedCaptures = 0
+  const observations = []
   class Adapter {
-    renderBorrowed(ids, draw) { return draw() }
+    renderBorrowed(ids, draw, generation, options) { observations.push(options.observeCasters); return draw() }
     dispose() { releases++ }
     diagnostics() { return {} }
   }
   const session = new RadianceSceneSession(f.graph, async () => ({ ...moduleApi(created, f.canvas), ThreeLightingAdapter: Adapter }))
   t.after(() => session.dispose())
   const light = native('PointLight', { isPointLight: true }), root = f.add('p', 'omni', light)
+  const other = native('PointLight', { isPointLight: true, updateWorldMatrix() { untouchedCaptures++ } })
+  const otherRoot = f.add('other', 'omni', other)
   session.setLight(f.objects[0], root)
+  session.setLight(f.objects[1], otherRoot)
   const instance = await session.prepare(), generation = instance.getDiagnostics().generation
   const draw = () => session.drawDirect(true, () => 'drawn')
   assert.equal(draw(), 'drawn')
+  assert.equal(untouchedCaptures, 1)
+  for (let frame = 0; frame < 3; frame++) draw()
+  assert.equal(untouchedCaptures, 1)
+  assert.deepEqual(observations, [true, false, false, false])
   for (const enabled of [false, true, false, true]) {
-    light.visible = enabled; assert.equal(draw(), 'drawn')
+    light.visible = enabled; session.setLight(f.objects[0], root); assert.equal(draw(), 'drawn')
     assert.equal(instance.lights.get('p').enabled, enabled)
   }
-  light.intensity = 12; draw(); assert.equal(instance.lights.get('p').intensity, 12)
-  session.removeLight(f.objects[0]); f.nodes.delete('p'); f.objects.length = 0
+  light.intensity = 12; session.setLight(f.objects[0], root); draw()
+  assert.equal(instance.lights.get('p').intensity, 12)
+  assert.equal(untouchedCaptures, 1)
+  session.removeLight(f.objects[0]); session.removeLight(f.objects[1]); f.nodes.clear(); f.objects.length = 0
   assert.equal(draw(), 'drawn'); assert.equal(instance.lights.list().length, 0)
   assert.equal(instance.getDiagnostics().generation, generation)
   assert.equal(session.diagnostics().context.losses, 0)
@@ -525,7 +536,7 @@ test('stale environmental archive keeps live SkyMap configured; movable light ed
   f.objects[1].mobility = 'Static'
   session.markSpatialDirty(f.objects[1], pointRoot)
   draw(); await settle(); draw()
-  assert.equal(imports, 2)
+  assert.equal(imports, 1, 'confirmed edits do not reimport a stale capture')
   assert.equal(session.diagnostics().environmentConfigured, true)
   assert.equal(session.diagnostics().environmentArchiveRestored, false)
   assert.equal(skyDraws, 7)
@@ -535,6 +546,60 @@ test('stale environmental archive keeps live SkyMap configured; movable light ed
   assert.equal(f.graph.vp.scene.background, 'original')
   await settle(); draw()
   assert.equal(skyDraws, 9)
+})
+
+test('light preview preserves the bake and only a successful build clears the confirmed warning', async t => {
+  const f = contextFixture(), created = [], notices = []
+  const { bakeSettings, prepareLightingBuild } = await import('../modules/century-radiance/dist/index.js')
+  f.graph.host.project.environment = { radianceLightmaps: 'saved-lightmaps' }
+  f.graph.host.onLightingBuildNeeded = value => notices.push(value)
+  f.graph.vp.pipeline.renderer.capabilities = { maxTextureSize: 4096 }
+  class Lighting {
+    renderBorrowed(ids, draw) { return draw() }
+    dispose() {}
+    diagnostics() { return {} }
+  }
+  class Atlas {
+    render(mode, generation, draw) { return draw() }
+    diagnostics() { return {} }
+    dispose() {}
+  }
+  const session = new RadianceSceneSession(f.graph, async () => ({
+    ...moduleApi(created, f.canvas), bakeSettings, prepareLightingBuild, ThreeLightingAdapter: Lighting, ThreeLightmapAdapter: Atlas,
+  }))
+  t.after(() => session.dispose())
+  const light = native('PointLight', { isPointLight: true }), root = f.add('fixed', 'omni', light, 'baked')
+  const obj = f.objects[0]
+  session.setLight(obj, root)
+  const instance = await session.prepare()
+  let imports = 0
+  instance.lightmaps.importResult = async () => { imports++ }
+  await session.prepareScene(true)
+  const draw = () => session.drawDirect(true, () => {})
+  const originalRevision = instance.lights.getBakeRevision()
+  const originalMatrix = light.matrixWorld
+
+  light.matrixWorld = matrix(7, 5, 6)
+  session.previewTransform(obj, root); draw()
+  assert.deepEqual(instance.lights.get('fixed').position, [7, 5, 6])
+  assert.equal(instance.lights.getBakeRevision(), originalRevision)
+  assert.deepEqual(notices, [])
+  light.matrixWorld = originalMatrix
+  session.restorePreview(obj, root); draw()
+  assert.equal(instance.lights.getBakeRevision(), originalRevision)
+  assert.deepEqual(notices, [])
+
+  light.matrixWorld = matrix(8, 5, 6)
+  session.markSpatialDirty(obj, root); draw(); draw()
+  assert.deepEqual(notices, [true])
+  assert.equal(imports, 1)
+  await assert.rejects(session.buildLighting({ publish() { throw Error('publication failed') } }), /publication failed/)
+  assert.equal(session.diagnostics().lightingNeedsBuild, true)
+  await session.buildLighting({ publish(payload, indirect) {
+    Object.assign(f.graph.host.project.environment, { radianceLightmaps: payload, radianceIndirect: indirect })
+  } })
+  assert.equal(session.diagnostics().lightingNeedsBuild, false)
+  assert.deepEqual(notices, [true, false])
 })
 
 

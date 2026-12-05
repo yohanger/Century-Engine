@@ -139,9 +139,9 @@ try {
   editor.vp.viewMode='lighting';editor.vp._draw();check('Lighting Only restores Radiance materials and geometry',editor.vp.viewDiagnostics.last.mode==='lighting'&&mesh.material===originalMaterial&&mesh.geometry===originalGeometry&&gl.getError()===gl.NO_ERROR)
   editor.vp.viewMode=priorMode;check('Leaving diagnostics restores baked image',compare('after-viewmodes',baked,drawProduction()))
   const probe=editor.nodes.get('probe'), probeX=probe.position.x
-  probe.position.x=99;drawProduction()
+  probe.position.x=99;editor.radiance.previewTransform(probe._lfNodeOwner,probe);drawProduction()
   check('a movable receiver outside the volume loses SH without rebuilding',editor.radiance.diagnostics().indirect?.boundMeshes===0&&module.indirect.diagnostics().builds===1)
-  probe.position.x=probeX;drawProduction()
+  probe.position.x=probeX;editor.radiance.restorePreview(probe._lfNodeOwner,probe);drawProduction()
   check('returning to coverage restores SH without rebuilding',editor.radiance.diagnostics().indirect?.boundMeshes===1&&module.indirect.diagnostics().builds===1)
   const changeAtlas=async payload=>{
     store.project.environment.radianceLightmaps=payload
@@ -331,9 +331,11 @@ try {
   check('production shadow changes actual receiver pixels without changing authored light',withShadow.some((v,i)=>i%4!==3&&v+4<noShadow[i])&&editor.nodes.get('qa-shadow-light').userData.light.castShadow&&!renderer.shadowMap.enabled)
   drawProduction();const stableShadow=editor.radiance.diagnostics().shadows
   check('stable production shadow reuses submitted map',stableShadow.submitted===shadowState.shadows.submitted&&stableShadow.entries[0].token===shadowState.shadows.entries[0].token)
-  editor.nodes.get('qa-shadow-block').position.x+=1;drawProduction();const movedShadow=editor.radiance.diagnostics().shadows
+  const shadowCaster=editor.nodes.get('qa-shadow-block')
+  shadowCaster.position.x+=1;editor.radiance.previewTransform(shadowBlock,shadowCaster)
+  drawProduction();const movedShadow=editor.radiance.diagnostics().shadows
   check('moving native caster invalidates and resubmits its map',movedShadow.submitted>stableShadow.submitted&&movedShadow.entries[0].token!==stableShadow.entries[0].token&&gl.getError()===gl.NO_ERROR)
-  editor.nodes.get('qa-shadow-block').position.x-=1
+  shadowCaster.position.x-=1;editor.radiance.restorePreview(shadowBlock,shadowCaster)
   shadowModule.shadows.setEnabled(false);drawProduction();check('disabling Shadow Manager releases native map with no equivalent provider',editor.radiance.diagnostics().shadowAdapter.shadowTargets===0&&!renderer.shadowMap.enabled&&editor.nodes.get('qa-shadow-light').userData.light.castShadow)
   pipeline.configure({...visualConfig,profile:'alto',ao:1,aoRadius:.85});drawProduction();const productionAO=editor.radiance.diagnostics().visual?.ao
   check('production ambient occlusion uses Radiance depth and PBR receivers',pipeline.look.aoActive&&productionAO?.targets===1&&productionAO?.receivers>0&&productionAO?.occluders>0&&gl.getError()===gl.NO_ERROR)
@@ -374,10 +376,12 @@ try {
   pixelTrace.push(directionalDetail)
   check('production directional map changes actual pixels within budget',directionalState.entries.length===1&&directionalState.entries[0].resolution===512&&directionalState.submitted>0&&darkerChannels>0&&directionalGL===gl.NO_ERROR,directionalDetail)
   const savedY=caster.position.y,savedX=caster.position.x
-  caster.position.y=0;const intersection=drawProduction(),intersectionState=editor.radiance.diagnostics().shadows
+  caster.position.y=0;editor.radiance.previewTransform(shadowBlock,caster)
+  const intersection=drawProduction(),intersectionState=editor.radiance.diagnostics().shadows
   check('intersecting caster invalidates directional map and changes pixels',intersectionState.submitted>directionalState.submitted&&!compare('directional-intersection',directionalOn,intersection)&&gl.getError()===gl.NO_ERROR)
   check('intersecting directional shadow is stable across identical frames',compare('directional-intersection-stable',intersection,drawProduction())&&editor.radiance.diagnostics().shadows.submitted===intersectionState.submitted)
-  caster.position.y=savedY;caster.position.x=savedX;const returned=drawProduction()
+  caster.position.y=savedY;caster.position.x=savedX;editor.radiance.restorePreview(shadowBlock,caster)
+  const returned=drawProduction()
   check('returning geometry from intersection restores directional image',compare('directional-returned',directionalOn,returned)&&gl.getError()===gl.NO_ERROR)
   const originalCasterMaterial = shadowBlock.mat
   const shadowDifference = (lit, shadowed) => lit.reduce((sum, value, i) => sum + (i % 4 === 3 ? 0 : Math.max(0, value - shadowed[i])), 0)
