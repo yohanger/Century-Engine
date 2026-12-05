@@ -93,7 +93,11 @@ export class RadianceEnvironmentSession {
             cube = this.#withBackground(() => this.adapter.captureSky(sky.center, sky.captureDistance), background, rotation)
           } else if (record?.key === captureKey) cube = this.api.validateCube(record.cube)
         }
-        this.instance.lights.setSky(sky && cube ? { enabled:true, intensity:sky.intensity, mobility:sky.mobility, source:sky.source, lowerHemisphereBlack:sky.lowerHemisphereBlack, cube } : null)
+        const previousSky = this.instance.lights.getSky()
+        const runtime = !!this.#snapshot && !!(this.graph.isPlaying || this.graph.vp?.playing) && !capture
+        const nextSky = sky && cube ? { enabled:true, intensity:sky.intensity, mobility:sky.mobility, source:sky.source, lowerHemisphereBlack:sky.lowerHemisphereBlack, cube } : null
+        // Ocultar una Sky Light Stationary durante el juego conserva su fuente de construcción.
+        this.instance.lights.setSky(runtime && !nextSky && previousSky?.mobility === 'Stationary' ? { ...previousSky, enabled:false } : nextSky, runtime ? 'runtime' : 'authoring')
         this.#oriented = oriented
         this.#captured = captureKey && cube ? { key: captureKey, cube } : null
       }

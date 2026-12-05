@@ -70,8 +70,26 @@ export class ShadowManager {
             this.rasterChanges.push([...bound]);
         this.dirty = true;
     }
+    /** Solo se descartan casters representados en el atlas cuando ningún receptor afectado necesita el mapa completo. */
+    stationaryRasterExclusions(id, channelValid, receivers, casters) {
+        const light = this.lights.get(id);
+        if (!channelValid || !light || light.mobility !== 'Stationary' || light.rasterOnly || !light.castShadow || !this.enabled || !this.lights.isEnabled() || lightPolicy(light).direct === 'none')
+            return [];
+        let covered = false;
+        for (const receiver of receivers) {
+            const bounds = receiver.primitiveId === null ? undefined : this.scene.getPrimitiveBounds(receiver.primitiveId);
+            if (bounds && !affectsBounds(light, bounds))
+                continue;
+            if (!receiver.covered || !bounds)
+                return [];
+            covered = true;
+        }
+        if (!covered)
+            return [];
+        return casters.filter(id => { const p = this.scene.getPrimitive(id); return !!p && p.mobility !== 'Movable' && p.castShadow !== false; });
+    }
     capturePlan() {
-        const candidates = this.lights.list().filter(d => d.mobility !== 'Movable' && d.castShadow && lightPolicy(d).direct !== 'none');
+        const candidates = this.lights.listBakeLights().filter(d => d.castShadow && lightPolicy(d).direct !== 'none');
         return this.allocate(candidates).assigned.map(({ light, resolution, faces, reservedTexels }) => ({ id: light.id, resolution, faces, reservedTexels, token: 0, needsUpdate: true, affectedPrimitives: 0 }));
     }
     allocate(candidates) {

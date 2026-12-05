@@ -1,5 +1,6 @@
 import { isNodeType } from '../nodes/registry.js'
 import { nodeAnimationProperty, PROPS } from '../anim/model.js'
+import { assertHostLightAnimationEdit } from '../../integrations/radiance/light-snapshot.js'
 import { getDef } from '../nodes/registry.js'
 // Timelines en el modo Jugar (cinemáticas): cámara, nodos, audio y comandos. Se mezcla en PlayMode (play.js).
 //   game.timeline.play("nombre", { speed, from, lock, skippable }) → Promise  ·  comando de evento «Reproducir timeline».
@@ -94,6 +95,7 @@ export const timelineMethods = {
       if (!node || (track.prop !== 'active' && !this._nodeEnabled(obj) && !ownsActivation) ||
           (track.prop === 'active' ? !nodeAnimationProperty(obj, 'active') : spec ? !nodeAnimationProperty(obj, track.prop) : !node.userData?.light))
         throw new Error(`Timeline: destino no disponible «${track.node}»`)
+      assertHostLightAnimationEdit(obj, node, this.project.objects, track.prop)
       const key = this._tlChannelKey(obj.id, track.prop)
       if (seen.has(key) || this._tlChannels.has(key)) throw new Error(`Timeline: canal ocupado «${track.prop}» (${obj.id})`)
       seen.add(key)
@@ -455,6 +457,7 @@ export const timelineMethods = {
         const o = byId ? self.project.objects.find(n => n.id === name) : self._find(name), node = o && self.ed.nodes.get(o.id)
         if (!node) { warn('node:' + name, `Timeline: no existe el nodo «${name}»`); return }
         if (sceneId && (sceneId !== self.project.activeSceneId || o.id !== name)) return
+        assertHostLightAnimationEdit(o, node, self.project.objects, prop)
         const custom = nodeAnimationProperty(o, prop)
         if (prop === 'active') {
           if (byId && sceneId === self.project.activeSceneId &&

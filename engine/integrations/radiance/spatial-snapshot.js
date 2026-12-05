@@ -51,7 +51,7 @@ export function captureHostSpatial(graph, maxBytes = 32 * 1024 * 1024, identity 
     mesh.updateWorldMatrix(true, false)
     const transform = mesh.matrixWorld.elements.slice()
     if (transform.length !== 16 || !finite(transform) || mesh.matrixWorld.determinant() === 0) { omit(id, 'transform'); return }
-    if (mesh.castShadow === false || mesh.receiveShadow === false) opticalLimitations.push({ id, code: 'host-shadow-flags-not-represented' })
+    const castShadow = mesh.castShadow !== false, receiveShadow = mesh.receiveShadow !== false
     let g=geometries.get(geometry),newMaterials=new Map(),newMaterialBytes=0,channels=new Set(),vertexColors=false,normalMap=false
     for(const m of new Set(slots)){
       const color=rgb(m.color),emissive=m.emissive?rgb(m.emissive).map(v=>v*m.emissiveIntensity):[0,0,0],opacity=m.opacity??1,alphaTest=m.alphaTest??0
@@ -90,9 +90,9 @@ export function captureHostSpatial(graph, maxBytes = 32 * 1024 * 1024, identity 
     bytes+=newMaterialBytes
     const materialId=materials.get(slots[0]).id
     const materialRanges=groups?.map(group=>({start:group.start/3,count:group.count/3,materialId:materials.get(slots[group.materialIndex]).id}))
-    primitives.push({id,geometryId:g.id,materialId,...(materialRanges?{materialRanges}:{}),...(pose?{deformedBounds:pose.bounds}:{}),transform,mobility,...(receiveIndirect?{}:{receiveIndirect:false})})
+    primitives.push({id,geometryId:g.id,materialId,...(materialRanges?{materialRanges}:{}),...(pose?{deformedBounds:pose.bounds}:{}),transform,mobility,...(receiveIndirect?{}:{receiveIndirect:false}),...(castShadow?{}:{castShadow:false}),...(receiveShadow?{}:{receiveShadow:false})})
     receivers.set(mesh, {
-      id, transform, mobility, receiveIndirect, geometry, material, pose, positionVersion: position.version, indexVersion: geometry.index?.version, optical:opticalDependencies(mesh),
+      id, transform, mobility, receiveIndirect, castShadow, receiveShadow, geometry, material, pose, positionVersion: position.version, indexVersion: geometry.index?.version, optical:opticalDependencies(mesh),
     })
   }
   function walk(root, id, mobility, receiveIndirect, node = root, path = '') {

@@ -95,13 +95,15 @@ export function planAtlas(scene:SceneRegistry,settings:LightmapSettings=defaultL
   }
   return {layout:{width,height,charts},targets,pixels,owners};
 }
-export function assembleAtlas(plan:AtlasPlan,samples:readonly SurfaceSample[]):{direct:number[];indirect:number[]} {
+export function assembleAtlas(plan:AtlasPlan,samples:readonly SurfaceSample[]):{direct:number[];indirect:number[];stationaryVisibility?:number[]} {
   if(samples.length!==plan.targets.length)invalid('Lightmap sample count mismatch');
   const direct=new Array<number>(plan.owners.length*4).fill(0),indirect=direct.slice();
+  const stationaryVisibility=samples[0]?.stationaryVisibility?direct.slice():undefined;
   for(const [i,target] of plan.targets.entries()){
     const s=samples[i]!;if(s.primitiveId!==target.primitiveId||s.triangle!==target.triangle||s.barycentric.some((v,k)=>Math.abs(v-target.barycentric[k]!)>1e-9))invalid('Lightmap sample identity mismatch');
     for(const v of [...s.direct,...s.indirect])if(!Number.isFinite(v)||v<0||v>65504)invalid('Lightmap energy exceeds finite HDR range');
+    if(stationaryVisibility?(!Array.isArray(s.stationaryVisibility)||s.stationaryVisibility.length!==4||s.stationaryVisibility.some(v=>v!==0&&v!==1)):s.stationaryVisibility!==undefined)invalid('Invalid stationary shadow sample');
   }
-  for(const [i,owner] of plan.owners.entries())if(owner>=0){const s=samples[owner]!;for(let k=0;k<3;k++){direct[i*4+k]=s.direct[k]!;indirect[i*4+k]=s.indirect[k]!;}direct[i*4+3]=indirect[i*4+3]=1;}
-  return {direct,indirect};
+  for(const [i,owner] of plan.owners.entries())if(owner>=0){const s=samples[owner]!;for(let k=0;k<3;k++){direct[i*4+k]=s.direct[k]!;indirect[i*4+k]=s.indirect[k]!;}direct[i*4+3]=indirect[i*4+3]=1;if(stationaryVisibility)for(let k=0;k<4;k++)stationaryVisibility[i*4+k]=s.stationaryVisibility![k]!;}
+  return {direct,indirect,...(stationaryVisibility?{stationaryVisibility}:{})};
 }

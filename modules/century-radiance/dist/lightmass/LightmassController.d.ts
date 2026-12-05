@@ -1,9 +1,10 @@
+import type { BakeWorkerOptions } from '../workers/RadianceWorkerClient.js';
 import type { SceneRegistry } from '../scene/SceneRegistry.js';
-import type { LightRegistry } from '../lighting/LightRegistry.js';
+import { type LightRegistry } from '../lighting/LightRegistry.js';
 import type { TransferDiagnosticOptions, TransferDiagnosticResult } from '../api/RadianceOptions.js';
 import { type BakeSettings, type BakeRequest, type BakeResult, type SurfaceSample, type BakeTarget } from './Types.js';
 export type BakeOptions = Pick<TransferDiagnosticOptions, 'signal' | 'timeoutMs' | 'onProgress'>;
-type BakeWorker = (request: BakeRequest, options: BakeOptions) => Promise<TransferDiagnosticResult>;
+type BakeWorker = (request: BakeRequest, options: BakeWorkerOptions) => Promise<TransferDiagnosticResult>;
 export declare class LightmassController {
     private readonly scene;
     private readonly lights;
@@ -32,7 +33,7 @@ export declare class LightmassController {
     getResult(): BakeResult | null;
     getPreviewSamples(limit?: number): SurfaceSample[];
     diagnostics(): {
-        state: "idle" | "building" | "complete" | "cancelled" | "failed";
+        state: "idle" | "failed" | "cancelled" | "building" | "complete";
         progress: number;
         builds: number;
         published: number;

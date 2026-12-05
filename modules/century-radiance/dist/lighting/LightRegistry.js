@@ -16,6 +16,8 @@ function normalize(d) {
         invalid('Invalid light flags');
     if (![d.intensity, d.range, d.innerAngle, d.outerAngle, d.shadowExtent, d.shadowBias, d.shadowNormalBias, d.priority].every(Number.isFinite) || d.intensity < 0 || d.range < 0 || d.shadowExtent <= 0 || d.innerAngle < 0 || d.outerAngle <= 0 || d.innerAngle > d.outerAngle || d.outerAngle >= Math.PI / 2 || d.shadowNormalBias < 0)
         invalid('Invalid light parameters');
+    if (d.bakeIntensity !== undefined && (!Number.isFinite(d.bakeIntensity) || d.bakeIntensity < 0))
+        invalid('Invalid bake intensity');
     if (d.shadowResolution !== undefined && (!Number.isSafeInteger(d.shadowResolution) || d.shadowResolution < 128 || d.shadowResolution > 4096 || (d.shadowResolution & (d.shadowResolution - 1)) !== 0))
         invalid('Invalid requested shadow resolution');
     if (d.decay !== undefined && d.decay !== 1 && d.decay !== 2)
@@ -32,9 +34,18 @@ function normalize(d) {
         invalid('Invalid light color');
     return { ...d, color, position: vector(d.position), direction: unit(d.direction) };
 }
+function bakeLightDescriptor({ bakeIntensity, ...light }) {
+    return { ...light, intensity: bakeIntensity ?? light.intensity };
+}
 export function transportLightDescriptor(d) {
-    const { shadowResolution: _, ...transport } = d;
+    const { shadowResolution: _, ...transport } = bakeLightDescriptor(d);
     return { ...transport, priority: 0 };
+}
+/** Las propiedades mutables de un emisor se deciden por su movilidad, no por el consumidor. */
+export function runtimeLightPropertyAllowed(mobility, property) {
+    if (property === 'id' || property === 'kind' || property === 'mobility' || property === 'bakeIntensity')
+        return false;
+    return mobility === 'Movable' || mobility === 'Stationary' && (property === 'color' || property === 'intensity' || property === 'enabled');
 }
 export function lightPolicy(d) {
     return { direct: !d.enabled || d.intensity === 0 ? 'none' : d.mobility === 'Static' ? 'preview-dynamic' : 'dynamic', bakeDirectEligible: !d.rasterOnly && d.mobility === 'Static', bakeIndirectEligible: !d.rasterOnly && d.mobility !== 'Movable' };
@@ -60,6 +71,22 @@ export function affectsBounds(d, b) {
         squared += delta * delta;
     }
     return squared <= d.range * d.range;
+}
+export function planStationaryShadows(lights) {
+    const candidates = lights.filter(l => l.mobility === 'Stationary' && !l.rasterOnly && l.castShadow).sort((a, b) => Number(b.kind === 'Directional') - Number(a.kind === 'Directional') || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    const groups = [[], [], [], []], assignments = [], fallback = [];
+    // Las esferas de influencia contienen también los conos Spot; una intersección conservadora evita compartir visibilidad entre emisores incompatibles.
+    const overlaps = (a, b) => a.kind === 'Directional' || b.kind === 'Directional' || a.range === 0 || b.range === 0 || Math.hypot(...sub(a.position, b.position)) <= a.range + b.range;
+    for (const light of candidates) {
+        const channel = groups.findIndex(group => group.every(other => !overlaps(light, other)));
+        if (channel < 0) {
+            fallback.push(light.id);
+            continue;
+        }
+        groups[channel].push(light);
+        assignments.push({ id: light.id, channel: channel });
+    }
+    return { assignments, fallback };
 }
 export function sampleDirect(d, point, normal) {
     const light = normalize(d), n = unit(normal);
@@ -87,51 +114,107 @@ export function sampleDirect(d, point, normal) {
 }
 export class LightRegistry {
     entries = new Map();
+    bakedEntries = new Map();
     revision = 0;
     bakeRevision = 0;
     disposed = false;
     enabled = true;
     sky = null;
+    bakedSky = null;
     skyRevision = 0;
     hasSky() { this.usable(); return !!this.sky?.enabled && this.sky.intensity > 0; }
     getSkyRevision() { this.usable(); return this.skyRevision; }
-    setSky(input) { this.usable(); const next = input ? validateSky(input) : null; if (JSON.stringify(next) !== JSON.stringify(this.sky)) {
-        const oldBake = this.sky?.mobility === 'Movable' ? null : this.sky;
-        const nextBake = next?.mobility === 'Movable' ? null : next;
-        this.sky = next;
-        this.skyRevision++;
-        this.revision++;
-        if (JSON.stringify(oldBake) !== JSON.stringify(nextBake))
-            this.bakeRevision++;
-    } }
-    getBakedSky() { this.usable(); return this.sky?.mobility === 'Movable' ? null : this.getSky(); }
-    hasBakedSky() { this.usable(); return this.sky?.mobility !== 'Movable' && this.hasSky(); }
+    setSky(input, mode = 'authoring') {
+        this.usable();
+        const next = input ? validateSky(input) : null, old = this.sky;
+        const liveChanged = JSON.stringify(next) !== JSON.stringify(old);
+        if (mode === 'runtime') {
+            if (!liveChanged)
+                return;
+            if ((!old && next?.mobility !== 'Movable') || (!next && old?.mobility !== 'Movable') || (old && next && ((old.mobility ?? 'Static') !== (next.mobility ?? 'Static') || (old.mobility ?? 'Static') === 'Static')))
+                invalid('Runtime sky edit not allowed');
+            if (old?.mobility === 'Stationary' && next && JSON.stringify({ ...old, intensity: next.intensity, enabled: next.enabled }) !== JSON.stringify(next))
+                invalid('Stationary sky cannot change its captured source at runtime');
+        }
+        else {
+            if (!liveChanged && (this.bakedSky === old || (old?.mobility === 'Movable' && this.bakedSky === null)))
+                return;
+            const nextBake = next?.mobility === 'Movable' ? null : next;
+            if (JSON.stringify(this.bakedSky) !== JSON.stringify(nextBake))
+                this.bakeRevision++;
+            this.bakedSky = nextBake && !liveChanged ? old : nextBake;
+        }
+        if (liveChanged) {
+            this.sky = next;
+            this.skyRevision++;
+            this.revision++;
+        }
+    }
+    getBakedSky() { this.usable(); return this.bakedSky ? structuredClone(this.bakedSky) : null; }
+    hasBakedSky() { this.usable(); return !!this.bakedSky?.enabled && this.bakedSky.intensity > 0; }
     getSky() { this.usable(); return this.sky ? structuredClone(this.sky) : null; }
     usable() { if (this.disposed)
         throw new RadianceError('INVALID_STATE', 'Light registry disposed'); }
     set(d, mode = 'authoring') {
         this.usable();
         const next = normalize(d), old = this.entries.get(d.id);
-        if (old && JSON.stringify(old) === JSON.stringify(next))
-            return;
+        const liveChanged = !old || JSON.stringify(old) !== JSON.stringify(next);
         if (mode === 'runtime') {
-            if (!old || old.kind !== next.kind || old.mobility !== next.mobility || old.mobility === 'Static')
-                invalid('Runtime light edit not allowed');
-            if (old.mobility === 'Stationary' && (old.position.some((v, i) => v !== next.position[i]) || old.direction.some((v, i) => v !== next.direction[i]) || old.range !== next.range || old.shadowNear !== next.shadowNear || old.shadowFar !== next.shadowFar || old.innerAngle !== next.innerAngle || old.outerAngle !== next.outerAngle))
-                invalid('Stationary light cannot change spatial influence at runtime');
+            if (!liveChanged)
+                return;
+            const source = old ?? this.bakedEntries.get(d.id);
+            if (!source) {
+                if (next.mobility !== 'Movable')
+                    invalid('Runtime light creation requires Movable mobility');
+            }
+            else {
+                if (source.kind !== next.kind || source.mobility !== next.mobility || source.mobility === 'Static')
+                    invalid('Runtime light edit not allowed');
+                const keys = new Set([...Object.keys(source), ...Object.keys(next)]);
+                for (const key of keys)
+                    if (JSON.stringify(source[key]) !== JSON.stringify(next[key]) && !runtimeLightPropertyAllowed(source.mobility, key))
+                        invalid(`${source.mobility} light runtime edit cannot change ${key}`);
+            }
         }
-        this.entries.set(d.id, next);
-        this.revision++;
-        const previousBake = old && old.mobility !== 'Movable' ? transportLightDescriptor(old) : null;
-        const nextBake = next.mobility !== 'Movable' ? transportLightDescriptor(next) : null;
-        if (JSON.stringify(previousBake) !== JSON.stringify(nextBake))
-            this.bakeRevision++;
+        else {
+            const previous = this.bakedEntries.get(d.id);
+            if (!liveChanged && (previous === old || (!previous && next.mobility === 'Movable') || (previous && JSON.stringify(previous) === JSON.stringify(next))))
+                return;
+            const previousBake = previous ? transportLightDescriptor(previous) : null;
+            const nextBake = next.mobility !== 'Movable' ? transportLightDescriptor(next) : null;
+            if (JSON.stringify(previousBake) !== JSON.stringify(nextBake))
+                this.bakeRevision++;
+            if (nextBake)
+                this.bakedEntries.set(d.id, !liveChanged && old ? old : next);
+            else
+                this.bakedEntries.delete(d.id);
+        }
+        if (liveChanged) {
+            this.entries.set(d.id, next);
+            this.revision++;
+        }
     }
     get(id) { this.usable(); const d = this.entries.get(id); return d ? structuredClone(d) : undefined; }
     list() { this.usable(); return [...this.entries.values()].map(d => structuredClone(d)); }
-    remove(id) { this.usable(); const old = this.entries.get(id); if (!old)
-        return false; this.entries.delete(id); this.revision++; if (old.mobility !== 'Movable')
-        this.bakeRevision++; return true; }
+    listBakeLights() {
+        this.usable();
+        const result = [];
+        for (const light of this.bakedEntries.values())
+            result.push(structuredClone(bakeLightDescriptor(light)));
+        return result;
+    }
+    remove(id, mode = 'authoring') {
+        this.usable();
+        const old = this.entries.get(id);
+        if (mode === 'runtime' && old?.mobility === 'Static')
+            invalid('Runtime Static light removal not allowed');
+        const live = this.entries.delete(id), baked = mode === 'authoring' && this.bakedEntries.delete(id);
+        if (live)
+            this.revision++;
+        if (baked)
+            this.bakeRevision++;
+        return live || baked;
+    }
     affectedPrimitives(id, scene) { const d = this.get(id); if (!this.enabled || !d || lightPolicy(d).direct === 'none')
         return []; const bounds = influenceBounds(d); return (bounds ? scene.queryBounds(bounds) : scene.listPrimitiveIds()).filter(id => { const b = scene.getPrimitiveBounds(id); return b !== undefined && affectsBounds(d, b); }).sort(); }
     setEnabled(enabled) { this.usable(); if (this.enabled !== enabled) {
@@ -147,7 +230,7 @@ export class LightRegistry {
     getBakeRevision() { this.usable(); return this.bakeRevision; }
     getRevision() { this.usable(); return this.revision; }
     diagnostics() { this.usable(); return { revision: this.revision, bakeRevision: this.bakeRevision, lights: this.entries.size, enabled: this.enabled, active: this.enabled ? [...this.entries.values()].filter(d => lightPolicy(d).direct !== 'none').length : 0 }; }
-    reset() { this.usable(); this.entries.clear(); this.sky = null; this.skyRevision++; this.enabled = true; this.revision++; this.bakeRevision++; }
+    reset() { this.usable(); this.entries.clear(); this.bakedEntries.clear(); this.sky = null; this.bakedSky = null; this.skyRevision++; this.enabled = true; this.revision++; this.bakeRevision++; }
     dispose() { if (!this.disposed) {
         this.reset();
         this.disposed = true;

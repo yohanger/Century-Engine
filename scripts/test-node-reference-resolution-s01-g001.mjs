@@ -4,10 +4,16 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import { readFileSync } from 'node:fs'
 import { resolveNodePath } from '../engine/runtime/scene/node-scripts.js'
+import { getDef } from '../engine/runtime/nodes/registry.js'
+import { nodeAnimationProperty, validatePropertyValue } from '../engine/runtime/anim/model.js'
+import { authoredMobility, mobilityOptions, mobilityResolver } from '../engine/runtime/nodes/mobility.js'
+import { assertHostLightRuntimeEdit } from '../engine/integrations/radiance/light-snapshot.js'
+import { tagOf } from '../engine/runtime/layers.js'
+import { DEG } from '../engine/runtime/util.js'
 
 const source = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
-function mixin(file, symbol, env = {}) {
-  const code = source(file).replace(/^import .*\n/gm, '').replace(new RegExp(`export const ${symbol}`), `const ${symbol}`)
+function mixin(file, symbol, env = {}, input = source(file)) {
+  const code = input.replace(/\r\n/g, '\n').replace(/^import [^\n]*\n/gm, '').replace(new RegExp(`export const ${symbol}`), `const ${symbol}`)
   const context = vm.createContext({ ...env })
   return vm.runInContext(`${code}\n${symbol}`, context, { filename: file })
 }
@@ -22,8 +28,9 @@ class V {
   copy(v){return this.set(v.x,v.y,v.z)}
 }
 function mesh(){return {position:new V(),rotation:new V(),scale:new V(1,1,1),visible:true,userData:{},updateMatrixWorld(){},getWorldPosition(v){return v.copy(this.position)}}}
-const methods = mixin('engine/runtime/events/play-nodes.js','nodesMethods',{ THREE:{Vector3:V},DEG:Math.PI/180,resolveNodePath })
-const lights = mixin('engine/runtime/events/play-light.js','lightMethods',{ THREE:{Color:class {constructor(v){this.v=v}getHexString(){return 'ffffff'}lerp(){return this} }},tagOf:(o)=>o.tag||'' })
+const nodeDependencies = { THREE:{Vector3:V},DEG,resolveNodePath,getDef,nodeAnimationProperty,validatePropertyValue,authoredMobility,mobilityOptions,mobilityResolver,assertHostLightRuntimeEdit }
+const methods = mixin('engine/runtime/events/play-nodes.js','nodesMethods',nodeDependencies)
+const lights = mixin('engine/runtime/events/play-light.js','lightMethods',{ THREE:{Color:class {constructor(v){this.v=v}getHexString(){return 'ffffff'}lerp(){return this} }},tagOf,assertHostLightRuntimeEdit })
 function world(objects){
   const project={objects,tagLayers:{}},ed={nodes:new Map(objects.map(o=>[o.id,mesh()]))}
   const p={on:true,_referenceSession:{},project,ed,tweens:[],vm:{held:new Map()},pos:new V(),vp:{requestRender(){}},
@@ -101,4 +108,19 @@ test('La solicitud de sombras de gameplay no modifica el nodo autoral ni depende
   assert.equal(h.shadow,true);h.shadow=false;assert.equal(u.rtShadow,false);assert.equal(h.shadow,false);assert.equal(a.light.shadow,true);
   h.shadow=true;u.light.castShadow=false;assert.equal(h.shadow,true);assert.equal(u.rtShadow,true);
   delete u.rtShadow;assert.equal(h.shadow,true);
+})
+
+
+test('Los mixins productivos conservan la resolución de referencias con LF y CRLF',()=>{
+  const file='engine/runtime/events/play-nodes.js',text=source(file).replace(/\r\n/g,'\n')
+  for(const input of [text,text.replace(/\n/g,'\r\n')]){
+    const p=world([obj('lf')]);Object.assign(p,mixin(file,'nodesMethods',nodeDependencies,input))
+    assert.equal(p._nodeHandle('lf').id,'lf')
+  }
+})
+
+test('La autoridad productiva de movilidad protege luces Static desde referencias',()=>{
+  const a=obj('light','Luz',null,'light');a.mobility='Static';const p=world([a]);const u=p.ed.nodes.get(a.id).userData;u.light={visible:true,intensity:1,castShadow:true};const h=p._nodeHandle(a.id).light
+  assert.throws(()=>{h.on=false},/Static light runtime edit/);assert.equal(u.light.visible,true)
+  assert.throws(()=>{h.energy=3},/Static light runtime edit/);assert.equal(u.light.intensity,1)
 })

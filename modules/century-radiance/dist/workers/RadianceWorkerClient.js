@@ -25,6 +25,11 @@ export class RadianceWorkerClient {
                 this.failChannel(new RadianceError('WORKER_FAILED', 'Invalid Worker progress'));
                 return;
             }
+            if (pending.idle && message.fraction > pending.idle.lastProgress) {
+                pending.idle.lastProgress = message.fraction;
+                clearTimeout(pending.timeout);
+                pending.timeout = this.startTimeout(pending.idle.durationMs);
+            }
             this.progressEvents += 1;
             try {
                 pending.onProgress?.(message.fraction);
@@ -90,7 +95,8 @@ export class RadianceWorkerClient {
             return Promise.reject(new RadianceError('WORKER_DISPOSED', 'Worker client is disposed'));
         if (this.channelFailed)
             return Promise.reject(new RadianceError('WORKER_FAILED', 'Worker channel failed'));
-        const timeoutMs = options.timeoutMs ?? 30_000;
+        const idleTimeoutMs = options.timeoutMs === undefined ? options.idleTimeoutMs : undefined;
+        const timeoutMs = options.timeoutMs ?? idleTimeoutMs ?? 30_000;
         const chunkBytes = options.chunkBytes ?? 64 * 1024;
         const delayMs = options.delayMs ?? 0;
         if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0 || timeoutMs > 2_147_483_647 ||
@@ -124,7 +130,8 @@ export class RadianceWorkerClient {
                 onProgress: options.onProgress,
                 signal: options.signal,
                 abort,
-                timeout: setTimeout(() => this.failChannel(new RadianceError('WORKER_FAILED', 'Worker request timed out')), timeoutMs),
+                timeout: this.startTimeout(timeoutMs),
+                idle: idleTimeoutMs === undefined ? undefined : { durationMs: idleTimeoutMs, lastProgress: 0 },
             };
             this.pending.set(requestId, pending);
             if (abort)
@@ -143,6 +150,9 @@ export class RadianceWorkerClient {
                 this.failChannel(new RadianceError('WORKER_FAILED', 'Worker request could not be posted', error));
             }
         });
+    }
+    startTimeout(durationMs) {
+        return setTimeout(() => this.failChannel(new RadianceError('WORKER_FAILED', 'Worker request timed out')), durationMs);
     }
     getDiagnostics() {
         return Object.freeze({

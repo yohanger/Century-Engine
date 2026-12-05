@@ -4,7 +4,7 @@ export { RadianceError, asRadianceError } from './core/RadianceError.js';
 export { RadianceWorkerClient } from './workers/RadianceWorkerClient.js';
 export { SceneRegistry } from './scene/SceneRegistry.js';
 export { opticalMapSlots } from './scene/OpticalMaterial.js';
-export { LightRegistry, lightPolicy, sampleDirect, influenceBounds, affectsBounds, lightShadowClip } from './lighting/LightRegistry.js';
+export { LightRegistry, lightPolicy, sampleDirect, influenceBounds, affectsBounds, lightShadowClip, planStationaryShadows, runtimeLightPropertyAllowed } from './lighting/LightRegistry.js';
 export { ShadowManager, shadowProfiles } from './lighting/ShadowManager.js';
 export { LightmassController } from './lightmass/LightmassController.js';
 export { bakeWorkLimits, lightingRequestLimits, lightingRequest, isLightingRequestValue } from './lightmass/WorkPolicy.js';

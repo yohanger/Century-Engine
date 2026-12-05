@@ -5,6 +5,7 @@ import { setPbrEnv } from '../render/pbr.js'
 import { modelSlotState, modelSlotPatch, chooseModelSlotMaterial } from '../render/model-material.js'
 import { normalizeRoad, ROAD_SLOTS } from '../geometry/road.js'
 import { authoredMobility, mobilityOptions, mobilityResolver } from '../nodes/mobility.js'
+import { assertHostLightRuntimeEdit } from '../../integrations/radiance/light-snapshot.js'
 import { requireSceneGameManager } from '../scene/world-settings.js'
 // Nodos y eventos por nombre, teletransporte y cambio de escena984 1136 host Host del intérprete: API que ven los scripts y el jugador
 import * as THREE from 'three'
@@ -295,6 +296,7 @@ export const nodesMethods = {
         const node = active()
         if (!mobilityOptions(o).includes(value)) throw Error('Movilidad no disponible para el nodo')
         if (o.mobility !== value) {
+          if (o.type === 'light') assertHostLightRuntimeEdit(o, node, self.project.objects, 'mobility')
           if (o.props?.batchStatic === true) self.ed.vp.geometryDetail?.batcher?.detach()
           o.mobility = value
           self.ed.radiance?.markSpatialDirty(o, node)
@@ -302,7 +304,7 @@ export const nodesMethods = {
         }
       },
       get rotation() { const n = active(); return [n.rotation.x / DEG, n.rotation.y / DEG, n.rotation.z / DEG] },
-      set rotation(v) { const n = active(); n.rotation.set(v[0] * DEG, v[1] * DEG, v[2] * DEG); n.updateMatrixWorld(true); self.phys?.syncNode(n) },
+      set rotation(v) { const n = active(); if (o.type === 'light') assertHostLightRuntimeEdit(o, n, self.project.objects, 'direction'); n.rotation.set(v[0] * DEG, v[1] * DEG, v[2] * DEG); n.updateMatrixWorld(true); self.phys?.syncNode(n) },
       get scale() { return nodeScaleTarget(active(), o.type).scale.toArray() },
       get worldPosition() { return active().getWorldPosition(new THREE.Vector3()).toArray() },
       // Frente mundial (-Z local), incluida la rotación heredada de los padres.
@@ -313,7 +315,7 @@ export const nodesMethods = {
       get visible() { const n = active(); return n.userData._lfRuntimeVisible ?? (o.visible !== false) },
       set visible(v) { active(); self._nodeVisible(o.id, !!v) },
       get position() { return active().position.toArray() },
-      set position(v) { const n = active(); n.position.set(v[0], v[1], v[2]); n.updateMatrixWorld(true); self.phys?.syncNode(n) },
+      set position(v) { const n = active(); if (o.type === 'light') assertHostLightRuntimeEdit(o, n, self.project.objects, 'position'); n.position.set(v[0], v[1], v[2]); n.updateMatrixWorld(true); self.phys?.syncNode(n) },
       move(pos, seconds = 1, rel = false) { active(); return self._nodeMove(o.id, { rel, pos, seconds }, o) },
       get parent() { active(); return o.parentId ? self._nodeHandle(o.parentId) || null : null },
       get children() { active(); return self.project.objects.filter((c) => c.parentId === o.id).map((c) => self._nodeHandle(c.id)).filter(Boolean) },
@@ -617,6 +619,7 @@ export const nodesMethods = {
   _nodeVisible(id, v) {
     const obj = this._find(id), node = obj && this.ed.nodes.get(obj.id)
     if (!node) throw new Error(`No existe el nodo «${id}»`)
+    if (obj.type === 'light') assertHostLightRuntimeEdit(obj, node, this.project.objects, 'enabled')
     node.userData._lfRuntimeVisible = !!v // sólo dura esta sesión Play; no escribe el proyecto
     this._nodeVisualState(obj, node)
     if (obj.type === 'terrain') this.ed.applyView()
@@ -625,12 +628,16 @@ export const nodesMethods = {
   _nodeActive(id, on) {
     const obj = this._find(id), node = obj && this.ed.nodes.get(obj.id)
     if (!node) throw new Error(`No existe el nodo «${id}»`)
-    node.userData._lfRuntimeActive = !!on
     // Sólo recorrer el subárbol afectado cuando cambia active; nunca durante cada frame.
     const descendants = this.project.objects.filter(o => {
       for (let p = o; p; p = p.parentId ? this._find(p.parentId) : null) if (p.id === obj.id) return true
       return false
     })
+    if ((node.userData._lfRuntimeActive ?? (obj.active !== false)) !== !!on) {
+      const resolve = mobilityResolver(this.project.objects)
+      for (const descendant of descendants) if (descendant.type === 'light') assertHostLightRuntimeEdit(descendant, this.ed.nodes.get(descendant.id), this.project.objects, 'enabled', resolve)
+    }
+    node.userData._lfRuntimeActive = !!on
     // Los cambios del padre deben preceder a sus hijos; el hijo decide su estado propio final.
     const depth = (o) => { let n = o, level = 0; while (n?.parentId && level < this.project.objects.length) { n = this._find(n.parentId); level++ } return level }
     descendants.sort((a, b) => depth(a) - depth(b))
@@ -658,6 +665,7 @@ export const nodesMethods = {
     const o = this._find(id)
     const node = o && this.ed.nodes.get(o.id)
     if (!node || (expectedObj && expectedObj !== o)) throw new Error(`Referencia de nodo inválida: ${id}`)
+    if (o.type === 'light') assertHostLightRuntimeEdit(o, node, this.project.objects, 'position')
     const from = node.position.clone()
     const to = rel ? from.clone().add(new THREE.Vector3(...pos)) : new THREE.Vector3(...pos)
     for (const o of this.tweens.filter((m) => m.node === node)) o.r()

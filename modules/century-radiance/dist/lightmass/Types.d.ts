@@ -49,6 +49,7 @@ export interface SurfaceSample {
     readonly direct: Vec3;
     readonly indirect: Vec3;
     readonly emission: Vec3;
+    readonly stationaryVisibility?: readonly [number, number, number, number];
 }
 export interface BakeStats {
     readonly rays: number;

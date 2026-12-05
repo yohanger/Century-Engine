@@ -88,3 +88,70 @@ test('shadow resolution and priority do not invalidate static transport fingerpr
   lights.set({...lights.get('static'),shadowResolution:1024,priority:4});
   assert.equal(lights.getBakeRevision(),revision);assert.equal(await staticLightingFingerprint(scene,lights),before);
 });
+
+
+test('Stationary runtime intensity, color and activation preserve the authored bake and fingerprint',async()=>{
+  const {scene,lights,shadows}=setup();const {staticLightingFingerprint}=await import('../dist/lightmass/SceneFingerprint.js');
+  const source=descriptor('stationary','Directional',{mobility:'Stationary',intensity:4});lights.set(source);
+  const baked=lights.listBakeLights(),revision=lights.getBakeRevision(),fingerprint=await staticLightingFingerprint(scene,lights),capture=shadows.capturePlan();
+  for(const change of [{intensity:2},{color:[0,1,0]},{enabled:false}]){
+    const before=lights.getRevision();lights.set({...lights.get(source.id),...change},'runtime');
+    assert.equal(lights.getRevision(),before+1);assert.equal(lights.getBakeRevision(),revision);
+    assert.deepEqual(lights.listBakeLights(),baked);assert.equal(await staticLightingFingerprint(scene,lights),fingerprint);
+    assert.deepEqual(shadows.capturePlan(),capture);
+  }
+  assert.equal(lights.isDirectVisible(source.id),false);assert.equal(shadows.plan().length,0);
+  const copy=lights.listBakeLights();copy[0].color[0]=9;assert.deepEqual(lights.listBakeLights(),baked);
+  for(const change of [{position:[1,0,2]},{direction:[1,0,0]},{range:5},{castShadow:false},{decay:1},{bakeIntensity:3},{rasterOnly:true}]){
+    assert.throws(()=>lights.set({...lights.get(source.id),...change},'runtime'),{code:'INVALID_ARGUMENT'});assert.equal(lights.getBakeRevision(),revision);
+  }
+  lights.set(lights.get(source.id),'authoring');assert.equal(lights.getBakeRevision(),revision+1);
+  assert.notEqual(await staticLightingFingerprint(scene,lights),fingerprint);assert.equal(lights.listBakeLights()[0].enabled,false);
+  lights.set(lights.get(source.id),'authoring');assert.equal(lights.getBakeRevision(),revision+1);
+  assert.equal(lights.remove(source.id),true);assert.equal(lights.listBakeLights().length,0);
+  lights.set(source);lights.reset();assert.equal(lights.listBakeLights().length,0);lights.dispose();scene.dispose();
+});
+
+test('Stationary runtime changes preserve explicit bake intensity and Movable edits do not affect the bake',()=>{
+  const lights=new LightRegistry(),source=descriptor('stationary','Point',{mobility:'Stationary',bakeIntensity:7});
+  lights.set(source);lights.set(descriptor('moving'));const revision=lights.getBakeRevision();
+  lights.set({...lights.get(source.id),intensity:12},'runtime');lights.set({...lights.get('moving'),position:[2,0,2]},'runtime');
+  assert.equal(lights.getBakeRevision(),revision);assert.equal(lights.listBakeLights()[0].intensity,7);assert.equal(lights.listBakeLights().length,1);
+  lights.set({...lights.get(source.id),mobility:'Movable'},'authoring');assert.equal(lights.getBakeRevision(),revision+1);assert.deepEqual(lights.listBakeLights(),[]);
+  lights.dispose();
+});
+
+test('runtime emitter lifecycle keeps authored indirect energy and accepts new Movable emitters only',()=>{
+  const lights=new LightRegistry(),stationary=descriptor('stationary','Point',{mobility:'Stationary'}),fixed=descriptor('fixed','Point',{mobility:'Static'});
+  lights.set(stationary);lights.set(fixed);const revision=lights.getBakeRevision(),baked=lights.listBakeLights();
+  lights.set(descriptor('spawned'),'runtime');assert.equal(lights.getBakeRevision(),revision);
+  assert.throws(()=>lights.set(descriptor('invalid','Point',{mobility:'Stationary'}),'runtime'),/requires Movable/);
+  assert.throws(()=>lights.remove('fixed','runtime'),/Static/);
+  assert.equal(lights.remove('stationary','runtime'),true);assert.equal(lights.get('stationary'),undefined);assert.deepEqual(lights.listBakeLights(),baked);assert.equal(lights.getBakeRevision(),revision);
+  lights.set({...stationary,intensity:8},'runtime');assert.equal(lights.get('stationary').intensity,8);assert.deepEqual(lights.listBakeLights(),baked);
+  lights.remove('spawned','runtime');lights.remove('stationary','runtime');assert.equal(lights.remove('stationary','authoring'),true);assert.equal(lights.getBakeRevision(),revision+1);
+});
+
+
+test('Stationary native partition omits only represented casters when every affected receiver has valid visibility',()=>{
+  const {scene,lights,shadows}=setup();
+  const primitive=scene.getPrimitive('door');
+  scene.setPrimitive({...primitive,id:'receiver',mobility:'Static'});
+  scene.setPrimitive({...primitive,id:'wall',mobility:'Static',transform:matrix(0,0,1)});
+  scene.setPrimitive({...primitive,id:'no-cast',mobility:'Static',castShadow:false});
+  scene.setPrimitive({...primitive,id:'remote',transform:matrix(50)});
+  const covered={primitiveId:'receiver',covered:true},mobile={primitiveId:'door',covered:false},remote={primitiveId:'remote',covered:false},unknown={primitiveId:null,covered:false};
+  const casters=['wall','door','no-cast','unknown'];
+  for(const kind of ['Directional','Point','Spot']){
+    lights.set(descriptor('stationary',kind,{mobility:'Stationary'}));
+    assert.deepEqual(shadows.stationaryRasterExclusions('stationary',true,[covered],casters),['wall']);
+    assert.deepEqual(shadows.stationaryRasterExclusions('stationary',true,[covered,mobile],casters),[]);
+    assert.deepEqual(shadows.stationaryRasterExclusions('stationary',true,[covered,unknown],casters),[]);
+    assert.deepEqual(shadows.stationaryRasterExclusions('stationary',false,[covered],casters),[]);
+    assert.deepEqual(shadows.stationaryRasterExclusions('stationary',true,[covered,remote],casters),kind==='Directional'?[]:['wall']);
+    assert.deepEqual(shadows.stationaryRasterExclusions('stationary',true,[],casters),[]);
+  }
+  lights.set(descriptor('stationary','Directional',{mobility:'Movable'}));
+  assert.deepEqual(shadows.stationaryRasterExclusions('stationary',true,[covered],casters),[]);
+  scene.dispose();lights.dispose();
+});
