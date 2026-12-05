@@ -1,6 +1,9 @@
 {
   "description": "Catálogo de pruebas por área; conserva los grupos históricos y verifica el comportamiento vigente mediante smoke.",
   "groups": {
+    "editor-blocking-13": {
+      "files": ["scripts/test-editor-blocking-13.mjs", "scripts/test-gizmo-axis-pivot-integrity.mjs", "scripts/test-radiance-integration.mjs", "scripts/test-editor-blocking-13-electron.mjs"]
+    },
     "mesh-filter": {
       "files": ["scripts/test-mesh-filter.mjs", "scripts/test-mesh-filter-state.mjs", "scripts/test-mesh-filter-electron.mjs", "scripts/test-node-catalog-classification.mjs", "scripts/test-mesh-parametric-topology.mjs", "scripts/test-mesh-edit-integration-corr-g001.mjs"]
     },

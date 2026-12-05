@@ -234,9 +234,9 @@ export function moveToCollectionGroup(ids, parentId) {
 }
 
 /** Raíces de la selección: descarta los nodos cuyo ancestro también está seleccionado. */
-export function selectionRoots() {
-  const set = new Set(store.selectedIds)
-  return store.selectedIds.filter((id) => {
+export function selectionRoots(ids = store.selectedIds) {
+  const set = new Set(ids)
+  return ids.filter((id) => {
     let o = getObject(id)
     while (o && o.parentId) { if (set.has(o.parentId)) return false; o = getObject(o.parentId) }
     return true

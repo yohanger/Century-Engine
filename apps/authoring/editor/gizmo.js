@@ -9,6 +9,7 @@ import { snapAxisValue, snapEnabled, snapStep } from './snap.js'
 import { ContinuousGrab } from './continuous-grab.js'
 import { nodeScaleTarget } from '../../../engine/runtime/nodes/three-helpers.js'
 import { win } from '../../../engine/runtime/platform.js'
+import { isTransformTarget } from './transform-target.js'
 
 export const gizmoMethods = {
   // =================== selección / gizmo ===================
@@ -144,8 +145,9 @@ export const gizmoMethods = {
     const ids = this._multiPivot && t.object === this._multiPivot ? this._multiTargets() : [this._gizmoTarget(t).obj?.id].filter(Boolean)
     const objects = ids.map((id) => {
       const o = getObject(id)
-      return o && { id, position: [...o.position], rotation: [...o.rotation], scale: [...o.scale] }
+      return isTransformTarget(o) && { id, position: [...o.position], rotation: [...o.rotation], scale: [...o.scale] }
     }).filter(Boolean)
+    if (!objects.length && !this.streamingPreview?.owns(t.object)) return
     this._continuousDrag = { control: t, objects, position: t.object.position.clone(), quaternion: t.object.quaternion.clone(), scale: t.object.scale.clone() }
     this._continuousGrab.begin(this.lastClient, ({x, y, width, height}) => {
       // TransformControls r186 interpreta pointerlock como NDC(0,0); se evita mediante su método público.
@@ -197,7 +199,7 @@ export const gizmoMethods = {
     const obj = this._gizmoTarget?.(t)?.obj
     this._snapDrag = {
       control: t, axis: t.axis, space: t.space, shifted: !!this._shiftSnapHeld, anchorRaw: pose,
-      authored: obj ? { id: obj.id, position: [...obj.position], rotation: [...obj.rotation], scale: [...obj.scale] } : null,
+      authored: obj && isTransformTarget(obj) ? { id: obj.id, position: [...obj.position], rotation: [...obj.rotation], scale: [...obj.scale] } : null,
       anchorOut: this._snapPose(t), lastValid: this._snapPose(t), raw: pose, originPosition: pose.position.clone(), angleStart: 0, angle: 0,
       parentBasis: t.object.parent?.getWorldQuaternion?.(new THREE.Quaternion()).normalize(),
       // El eje local de un objeto hijo está en mundo, no en coordenadas de su padre.
@@ -476,7 +478,8 @@ export const gizmoMethods = {
 
   /** Centra los gizmos en las raíces editables, sin incluir dos veces a los descendientes. */
   _multiTargets() {
-    return selectionRoots().filter((id) => this.nodes.has(id) && !this._lockedChain(id))
+    return selectionRoots(store.selectedIds.filter((id) =>
+      this.nodes.has(id) && isTransformTarget(getObject(id)) && !this._lockedChain(id)))
   },
 
   _makeMultiPivot(ids) {
@@ -800,6 +803,7 @@ export const gizmoMethods = {
     const t = tc.object
     if (!t) return {}
     const node = t.userData?.kind === 'object' ? t : t.parent
-    return { node, obj: node?.userData?.id ? getObject(node.userData.id) : null, isScale: tc.mode === 'scale' }
+    const obj = node?.userData?.id ? getObject(node.userData.id) : null
+    return { node, obj: obj && isTransformTarget(obj) ? obj : null, isScale: tc.mode === 'scale' }
   },
 }

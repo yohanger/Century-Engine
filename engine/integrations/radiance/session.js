@@ -7,6 +7,7 @@ import { celestialRole } from '../../runtime/render/sky-cycle.js'
 import { captureHostSpatial, createSpatialIdentity, isLightingGeometry } from './spatial-snapshot.js'
 import { readReceiverPose } from './deformed-receiver.js'
 import { opticalDependenciesChanged } from './optical-material-snapshot.js'
+import { removedNodeMobility } from './removal-mobility.js'
 
 const sameBuffer = (a, b) => a.length === b.length && a.every((value, i) => value === b[i])
 const sameOptionalBuffer=(a,b)=>!a&&!b||!!a&&!!b&&sameBuffer(a,b)
@@ -232,6 +233,8 @@ export class RadianceSceneSession {
   }
 
   #queueNodeChanges(obj, node, preview, removing = false) {
+    const removedMobility = removing ? removedNodeMobility(node, this.#receivers) : null
+    const mobility = owner => removing ? removedMobility : this.#mobility(owner)
     let affectsBake = !obj
     let rasterChanged = !obj
     let rebindIndirect = false
@@ -240,9 +243,9 @@ export class RadianceSceneSession {
       if (this.#members.has(owner?.id)) this.#lightChanges.set(owner.id, preview)
       if (!preview && isEnvironmentNode(owner)) this.#environmentInputsDirty = true
       if (isEnvironmentNode(owner) ||
-          (isLightingGeometry(owner) && (!this.#archivesChecked || this.#mobility(owner) !== 'Movable')) ||
+          (isLightingGeometry(owner) && (!this.#archivesChecked || mobility(owner) !== 'Movable')) ||
           this.#receivers.get(root)?.mobility === 'Static' ||
-          (preview && this.#members.has(owner?.id) && effectiveLightMobility(owner, root, item => this.#mobility(item)) !== 'Movable')) affectsBake = true
+          (preview && this.#members.has(owner?.id) && effectiveLightMobility(owner, root, mobility) !== 'Movable')) affectsBake = true
     }
     if (obj) markOwner(obj, node)
     const pending = node ? [{ node, owner: obj }] : []
@@ -256,7 +259,7 @@ export class RadianceSceneSession {
       if (child.isMesh && child.castShadow) rasterChanged = true
       if (checkBindings && !affectsBake && !rebindIndirect && child.isMesh &&
           !child.userData?.helper && child.userData?.isMeshBody !== false &&
-          isLightingGeometry(owner) && this.#mobility(owner) === 'Movable') {
+          isLightingGeometry(owner) && mobility(owner) === 'Movable') {
         rebindIndirect = removing || !receiver || receiver.geometry !== child.geometry || receiver.material !== child.material ||
           receiver.positionVersion !== child.geometry.attributes.position?.version || receiver.indexVersion !== child.geometry.index?.version ||
           receiver.receiveIndirect !== (owner.receiveIndirect !== false) || opticalDependenciesChanged(child, receiver.optical)

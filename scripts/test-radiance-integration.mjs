@@ -710,3 +710,40 @@ test('native shadow flags are transferred to the real scene registry without opt
   const report=captureHostSpatial(f.graph),primitive=report.primitives[0];assert.equal(primitive.castShadow,false);assert.equal(primitive.receiveShadow,false);assert.equal(report.receivers.get(mesh).castShadow,false);assert.equal(report.receivers.get(mesh).receiveShadow,false);
   assert.ok(!report.opticalLimitations.some(x=>x.code==='host-shadow-flags-not-represented'));
 });
+
+for (const mode of ['Static', 'Movable']) test(`#13: disposing a retired ${mode} subtree uses its previous receivers after the parent leaves the project`, async t => {
+  const f = hostFixture(), created = []
+  const light = f.add('seed', 'omni', native('PointLight', { isPointLight: true }), 'dynamic')
+  const parent = { id: 'retired-parent', type: 'node3d', mobility: mode }
+  f.objects.push(parent)
+  const mesh = f.addMesh('retired-child', geometry(), material())
+  const obj = f.objects.at(-1); obj.parentId = parent.id; mesh._lfNodeOwner = obj
+  const session = new RadianceSceneSession(f.graph, async () => moduleApi(created))
+  t.after(() => session.dispose())
+  session.setLight(f.objects[0], light)
+  await session.prepareScene(true)
+  await session.inspectSpatial()
+  const epoch = session.diagnostics().context.spatialEpoch
+  // El estado de autoría cambia antes de liberar los Object3D antiguos (delete/Undo/scene switch).
+  f.graph.host.project.objects = []
+  f.graph.host.project.environment = { radianceLightmaps: { retained: true } }
+  assert.doesNotThrow(() => session.markSpatialDirty(obj, mesh, { removing: true }))
+  assert.equal(session.diagnostics().lightingNeedsBuild, mode === 'Static')
+  assert.equal(session.diagnostics().context.spatialEpoch > epoch, mode === 'Static')
+  // La excepción sigue denunciando una jerarquía inválida si el nodo continúa vivo.
+  assert.throws(() => session.markSpatialDirty(obj, mesh), /Padre de movilidad inexistente/)
+})
+
+test('#13: an uncached retired subtree still invalidates a bake without resolving its missing parent', async t => {
+  const f = hostFixture(), created = []
+  const light = f.add('seed', 'omni', native('PointLight', { isPointLight: true }), 'dynamic')
+  const mesh = f.addMesh('retired', geometry(), material()), obj = f.objects.at(-1)
+  const session = new RadianceSceneSession(f.graph, async () => moduleApi(created))
+  t.after(() => session.dispose())
+  session.setLight(f.objects[0], light); await session.prepareScene(true)
+  obj.parentId = 'already-removed'
+  f.graph.host.project.objects = []
+  f.graph.host.project.environment = { radianceLightmaps: { retained: true } }
+  assert.doesNotThrow(() => session.markSpatialDirty(obj, mesh, { removing: true }))
+  assert.equal(session.diagnostics().lightingNeedsBuild, true)
+})
