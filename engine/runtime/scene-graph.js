@@ -399,7 +399,12 @@ export class SceneGraph {
         const obj = n._lfNodeOwner ?? this.host.getObject?.(id) ?? this.host.project?.objects?.find(obj => obj.id === id)
         const mode = obj && effectiveLightMobility(obj, n, resolveMobility ??= mobilityResolver(this.host.project?.objects || []))
         const intensity = mode === 'Static' ? fx.base : fx.base * lightMult(fx.style, tsec, fx.speed, fx.amount, fx.phase)
-        if (n.userData.light.intensity !== intensity) { n.userData.light.intensity = intensity; n.userData.refreshLightEffects?.(); animated = true }
+        if (n.userData.light.intensity !== intensity) {
+          n.userData.light.intensity = intensity
+          n.userData.refreshLightEffects?.()
+          if (!this.isPlaying) this.radiance.markLightPreview(obj)
+          animated = true
+        }
       }
     }
     for (const item of this._physicalWaterView?.items.values() || []) {

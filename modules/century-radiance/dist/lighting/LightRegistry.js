@@ -176,7 +176,7 @@ export class LightRegistry {
                         invalid(`${source.mobility} light runtime edit cannot change ${key}`);
             }
         }
-        else {
+        else if (mode === 'authoring') {
             const previous = this.bakedEntries.get(d.id);
             if (!liveChanged && (previous === old || (!previous && next.mobility === 'Movable') || (previous && JSON.stringify(previous) === JSON.stringify(next))))
                 return;

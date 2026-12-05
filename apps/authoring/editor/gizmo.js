@@ -78,6 +78,7 @@ export const gizmoMethods = {
         }
         else if (t.mode === 'rotate') obj.rotation = [node.rotation.x / DEG, node.rotation.y / DEG, node.rotation.z / DEG]
         else obj.position = node.position.toArray()
+        this.radiance?.previewTransform(obj, node)
         this._updateBoxes()
       })
       t.addEventListener('mouseUp', () => {
@@ -100,6 +101,7 @@ export const gizmoMethods = {
         }
         const { obj, node, isScale } = this._gizmoTarget(t)
         if (!obj) return
+        this.radiance?.finishPreview(node)
         const label = isScale ? 'Escalar' : t.mode === 'rotate' ? 'Rotar' : 'Mover'
         const field = isScale ? 'scale' : t.mode === 'rotate' ? 'rotation' : 'position'
         const value = isScale ? t.object.scale.toArray() : field === 'rotation'
@@ -110,7 +112,7 @@ export const gizmoMethods = {
           if (value.every((v, i) => Math.abs(v - initial[field][i]) < 1e-10)) return
         }
         const patch = { [field]: value }
-        if (updateObject(obj.id, patch, { label: `${label} ${obj.name}` }) === false) this.syncObject(obj.id)
+        if (updateObject(obj.id, patch, { label: `${label} ${obj.name}` }) === false) this.syncObject(obj.id, { restorePreview: true })
       })
     }
   },
@@ -171,7 +173,7 @@ export const gizmoMethods = {
       obj.position = [...item.position]
       obj.rotation = [...item.rotation]
       obj.scale = [...item.scale]
-      this.syncObject(item.id)
+      this.syncObject(item.id, { restorePreview: true })
     }
     this._multiDrag = null
     this._continuousDrag = null
@@ -518,6 +520,7 @@ export const gizmoMethods = {
     const deltaQ = pivot.quaternion.clone().multiply(drag.quaternion.clone().invert())
     for (const item of drag.items) {
       const { node } = item
+      const obj = getObject(item.id)
       // Transformar cada raíz desde el estado inicial, sin descomponer su orientación
       // mundial cuando solo se mueve o escala. Una cadena escalada puede contener shear.
       const offset = item.position.clone().sub(drag.position)
@@ -533,13 +536,13 @@ export const gizmoMethods = {
       } else node.quaternion.copy(item.localQuaternion)
       if (mode === 'scale') {
         item.scaleTarget.scale.copy(item.scale).multiply(pivot.scale)
-        const obj = getObject(item.id)
         if (obj?.type === 'primitive') {
           const preview = { type: obj.type, kind: obj.kind, scale: item.scaleTarget.scale.toArray() }
           enforceLink(preview, item.scale.toArray())
           for (const [i, a] of ['x','y','z'].entries()) item.scaleTarget.scale[a] = preview.scale[i]
         }
       }
+      if (obj) this.radiance?.previewTransform(obj, node)
 
     }
     this._updateBoxes()
@@ -553,6 +556,7 @@ export const gizmoMethods = {
     if (!drag) return
     const patches = []
     for (const { id, node, position, localQuaternion, scaleTarget, scale } of drag.items) {
+      this.radiance?.finishPreview(node)
       const obj = getObject(id)
       if (!obj) continue
       const pos = node.position.toArray()
@@ -565,7 +569,7 @@ export const gizmoMethods = {
     }
     if (!patches.length) return
     if (patches.some(({patch}) => Object.values(patch).some(v => !finiteTuple(v, 3)))) {
-      for (const item of drag.items) this.syncObject(item.id)
+      for (const item of drag.items) this.syncObject(item.id, { restorePreview: true })
       this.setSelection(store.selectedId, store.selectedIds)
       console.warn("Transformación múltiple inválida; se restauraron los nodos")
       return

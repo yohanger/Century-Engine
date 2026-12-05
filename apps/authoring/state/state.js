@@ -89,6 +89,7 @@ export const store = reactive({
   saveState: 'saved', // estado de la copia de trabajo IndexedDB
   unsavedChanges: false, // cambios desde el último guardado CONFIRMADO, no desde el autoguardado
   pendingRevision: 0, // aumenta con cada modificación, incluso durante un guardado
+  lightingNeedsBuild: false,
   recoveryPending: false, // bloqueo durante la decisión sobre copias de cierre inesperado
   closeBusy: false, // bloquea interacción mientras se resuelve Guardar/Descartar
   modal: null, // 'projects' | 'export' | 'shortcuts' | 'rename' | 'migration' | 'sceneInstance'

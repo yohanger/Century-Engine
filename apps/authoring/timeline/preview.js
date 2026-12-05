@@ -103,6 +103,7 @@ export class TimelinePreview {
         else descriptor.restore(node, record.snapshot, authored)
       }
       node.updateMatrixWorld(true)
+      if (authored) editor.radiance?.restorePreview(authored, node)
     }
     this.saved.clear()
     editor?._updateBoxes?.()
@@ -318,6 +319,7 @@ export class TimelinePreview {
         if (track.prop === 'active') target.n.userData._lfRuntimeActive = !!value
       }
       target.n.updateMatrixWorld(true)
+      this.getEditor()?.radiance?.previewTransform(target.o, target.n)
     }
     for (const {target, active, visible} of previewVisibility.values()) {
       target.n.visible = (active ?? (target.o.active !== false)) && (visible ?? (target.o.visible !== false))
@@ -329,6 +331,7 @@ export class TimelinePreview {
       if (!value || !target) continue
       this.savePose(target.o.id, target.n)
       target.n.position.fromArray(value.pos); target.n.quaternion.fromArray(value.quat); target.n.updateMatrixWorld(true)
+      this.getEditor()?.radiance?.previewTransform(target.o, target.n)
     }
     const csgTracks = (timeline.tracks || []).some(track => {
       if (track.kind !== 'node' || track.muted || track.byId !== true || track.sceneId !== this.getSceneId()) return false

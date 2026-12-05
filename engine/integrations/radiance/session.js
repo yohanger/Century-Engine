@@ -1,7 +1,9 @@
 import { RadianceEnvironmentSession } from './environment-session.js'
 import { withCelestialLights } from './celestial-lights.js'
 import { activeSkyMap, isEnvironmentNode, captureHostEnvironment } from './environment-snapshot.js'
-import { captureHostLights, isRadianceEmitter } from './light-snapshot.js'
+import { captureHostLights, effectiveLightMobility, isRadianceEmitter, liveLightInputs } from './light-snapshot.js'
+import { mobilityResolver } from '../../runtime/nodes/mobility.js'
+import { celestialRole } from '../../runtime/render/sky-cycle.js'
 import { captureHostSpatial, createSpatialIdentity, isLightingGeometry } from './spatial-snapshot.js'
 import { readReceiverPose } from './deformed-receiver.js'
 import { opticalDependenciesChanged } from './optical-material-snapshot.js'
@@ -22,6 +24,7 @@ export class RadianceSceneSession {
   #environmentError = null
   #environmentFailure = null
   #environmentMembers = new Set()
+  #environmentInputsDirty = false
   #skyMotion = null
   #skyMotionFailure = null
   #buildingAll = null
@@ -39,6 +42,17 @@ export class RadianceSceneSession {
   #members = new Map()
   #directIds = new Set()
   #lightsInitialized = false
+  #lightChanges = new Map()
+  #lightInputs = new Map()
+  #resolveMobility = null
+  #runtimeLighting = false
+  #celestialState = ''
+  #previewRoots = new Set()
+  #receiversDirty = false
+  #receiverChanges = new Set()
+  #rasterCastersDirty = true
+  #shadowProfile = null
+  #shadowLimit = null
   #lighting = null
   #atlas = null
   #atlasPayload = null
@@ -49,6 +63,9 @@ export class RadianceSceneSession {
   #restoreTask = null
   #atlasError = null
   #atlasFailure = null
+  #archivesChecked = false
+  #invalidatedArchives = null
+  #bakePending = false
   #contextCanvas = null
   #contextLost = false
   #contextLosses = 0
@@ -115,6 +132,7 @@ export class RadianceSceneSession {
     this.#atlasEpoch = -1
     this.#environmentFailure = null
     this.#atlasFailure = null
+    this.#rasterCastersDirty = true
   }
 
   #onContextRestored = () => {
@@ -148,35 +166,130 @@ export class RadianceSceneSession {
 
   resetVisualExposure() { this.#visual?.resetExposure() }
 
-  invalidateRasterShadows() { this.#instance?.shadows.invalidateRaster() }
+  markRasterCastersDirty() { this.#rasterCastersDirty = true }
+
+  invalidateRasterShadows() {
+    this.markRasterCastersDirty()
+    this.#instance?.shadows.invalidateRaster()
+  }
+
+  #isRuntime() { return !!(this.#graph.isPlaying || this.#graph.vp.playing) }
+
+  #mobility(obj) {
+    this.#resolveMobility ??= mobilityResolver(this.#graph.host.project?.objects || [])
+    return this.#resolveMobility(obj)
+  }
+
+  #setBakePending(pending) {
+    if (this.#bakePending === pending) return
+    this.#bakePending = pending
+    if (!this.#isRuntime()) this.#graph.host.onLightingBuildNeeded?.(pending)
+  }
+
+  #invalidateBake() {
+    if (!this.#archivesChecked || this.#isRuntime()) return
+    const environment = this.#graph.host.project?.environment
+    const payload = environment?.radianceLightmaps ?? null
+    const volume = environment?.radianceIndirect ?? null
+    const optical = environment?.radianceEnvironment ?? null
+    if (!payload && !volume && !optical) return
+    this.#invalidatedArchives = { payload, volume, optical }
+    this.#setBakePending(true)
+  }
+
+  #isInvalidated(payload, volume, optical) {
+    const previous = this.#invalidatedArchives
+    return !!previous && previous.payload === payload && previous.volume === volume && previous.optical === optical
+  }
 
   setLight(obj, node) {
     if (isEnvironmentNode(obj)) this.#environmentMembers.add(obj.id)
-    if (obj?.type === 'light' && isRadianceEmitter(node.userData.light)) this.#members.set(obj.id, obj)
+    if (obj?.type !== 'light') return
+    if (!this.#members.has(obj.id)) this.markRasterCastersDirty()
+    if (isRadianceEmitter(node.userData.light)) this.#members.set(obj.id, obj)
+    else this.#members.delete(obj.id)
+    this.#resolveMobility = null
+    this.#lightChanges.set(obj.id, false)
   }
 
   removeLight(obj) {
     if (obj) this.#environmentMembers.delete(obj.id)
-    if (obj && this.#members.get(obj.id) === obj) this.#members.delete(obj.id)
+    if (obj && this.#members.get(obj.id) === obj) {
+      this.#members.delete(obj.id)
+      this.#lightInputs.delete(obj.id)
+      this.#lightChanges.set(obj.id, false)
+      this.markRasterCastersDirty()
+    }
   }
 
-  clearLights() { this.#members.clear(); this.#environmentMembers.clear() }
+  clearLights() {
+    for (const id of this.#members.keys()) this.#lightChanges.set(id, false)
+    this.#members.clear()
+    this.#environmentMembers.clear()
+    this.#lightInputs.clear()
+    this.#resolveMobility = null
+    this.markRasterCastersDirty()
+  }
 
-  markSpatialDirty(obj, node) {
-    if (!obj || isLightingGeometry(obj) || isEnvironmentNode(obj)) {
-      this.#spatialEpoch++
-      return
+  #queueNodeChanges(obj, node, preview, removing = false) {
+    let affectsBake = !obj
+    let rasterChanged = !obj
+    let rebindIndirect = false
+    const checkBindings = !preview && this.#archivesChecked && !!this.#graph.host.project?.environment?.radianceIndirect
+    const markOwner = (owner, root) => {
+      if (this.#members.has(owner?.id)) this.#lightChanges.set(owner.id, preview)
+      if (!preview && isEnvironmentNode(owner)) this.#environmentInputsDirty = true
+      if (isEnvironmentNode(owner) ||
+          (isLightingGeometry(owner) && (!this.#archivesChecked || this.#mobility(owner) !== 'Movable')) ||
+          this.#receivers.get(root)?.mobility === 'Static' ||
+          (preview && this.#members.has(owner?.id) && effectiveLightMobility(owner, root, item => this.#mobility(item)) !== 'Movable')) affectsBake = true
     }
-    // Un nodo lógico afecta al entorno solo si desplaza u oculta participantes de autoría.
-    const pending = [...(node?.children ?? [])]
+    if (obj) markOwner(obj, node)
+    const pending = node ? [{ node, owner: obj }] : []
     while (pending.length) {
-      const child = pending.pop(), owner = child._lfNodeOwner
-      if (isLightingGeometry(owner) || isEnvironmentNode(owner)) {
-        this.#spatialEpoch++
-        return
+      const { node: child, owner: inherited } = pending.pop()
+      const owner = child._lfNodeOwner ?? inherited
+      if (child !== node && child._lfNodeOwner) markOwner(owner, child)
+      const receiver = this.#receivers.get(child)
+      if (receiver?.mobility === 'Static') affectsBake = true
+      if (receiver?.mobility === 'Movable') this.#receiverChanges.add(child)
+      if (child.isMesh && child.castShadow) rasterChanged = true
+      if (checkBindings && !affectsBake && !rebindIndirect && child.isMesh &&
+          !child.userData?.helper && child.userData?.isMeshBody !== false &&
+          isLightingGeometry(owner) && this.#mobility(owner) === 'Movable') {
+        rebindIndirect = removing || !receiver || receiver.geometry !== child.geometry || receiver.material !== child.material ||
+          receiver.positionVersion !== child.geometry.attributes.position?.version || receiver.indexVersion !== child.geometry.index?.version ||
+          receiver.receiveIndirect !== (owner.receiveIndirect !== false) || opticalDependenciesChanged(child, receiver.optical)
       }
-      if (child.children?.length) pending.push(...child.children)
+      for (const descendant of child.children ?? []) pending.push({ node: descendant, owner })
     }
+    if (!obj) this.#receiversDirty = true
+    if (rasterChanged) this.markRasterCastersDirty()
+    return { affectsBake, rebindIndirect }
+  }
+
+  previewTransform(obj, node) {
+    if (this.#queueNodeChanges(obj, node, true).affectsBake && node) this.#previewRoots.add(node)
+  }
+
+  finishPreview(node) { this.#previewRoots.delete(node) }
+
+  restorePreview(obj, node) {
+    this.#queueNodeChanges(obj, node, true)
+    this.finishPreview(node)
+  }
+
+  markLightPreview(obj) {
+    if (this.#members.has(obj?.id) && !this.#lightChanges.has(obj.id)) this.#lightChanges.set(obj.id, true)
+  }
+
+  markSpatialDirty(obj, node, { removing = false } = {}) {
+    this.finishPreview(node)
+    this.#resolveMobility = null
+    if (!obj) this.#environmentInputsDirty = true
+    const { affectsBake, rebindIndirect } = this.#queueNodeChanges(obj, node, false, removing)
+    if (affectsBake || rebindIndirect) this.#spatialEpoch++
+    if (affectsBake) this.#invalidateBake()
   }
 
   async settleForWorldSwitch() {
@@ -199,6 +312,7 @@ export class RadianceSceneSession {
     const instance = await this.prepare()
     if (revision !== this.#revision || !this.#current(instance)) throw Error('Preparación gráfica obsoleta')
     this.#synchronizeLights(enabled)
+    if (this.#isInvalidated(payload, volume, optical)) return
     const epoch = this.#spatialEpoch
     if (this.#buildingAll) throw Error('Construcción de iluminación en curso')
     if (hasEnvironment) this.#restoreEnvironment(optical, payload, volume)
@@ -218,7 +332,7 @@ export class RadianceSceneSession {
   #refreshSkyMotion(skyMap) {
     const environment = this.#environment, epoch = this.#spatialEpoch
     environment?.previewSkyRotation(skyMap?.rotation || null)
-    if (!environment || this.#atlasJob || this.#spatialJob || this.#buildingAll || this.#skyMotion || this.#environmentEpoch !== epoch) return
+    if (!environment || this.#atlasJob || this.#spatialJob || this.#buildingAll || this.#skyMotion || (!this.#invalidatedArchives && this.#environmentEpoch !== epoch)) return
     if (!environment.needsSkyMapUpdate(skyMap)) return
     const key = JSON.stringify([epoch, skyMap?.assetId, skyMap?.mapping])
     if (this.#skyMotionFailure === key) return
@@ -272,18 +386,26 @@ export class RadianceSceneSession {
       this.#instance.lights, this.#instance.shadows, this.#scene, this.#renderer,
       id => this.#graph.nodes.get(id)?.userData.light,
     )
-    this.#synchronizeLights(enabled, skyMap)
-    this.#updateIndirectReceivers()
-    if ((this.#atlas || this.#environment) && (this.#atlasEpoch === this.#spatialEpoch || this.#environmentEpoch === this.#spatialEpoch) && this.#changedReceivers()) this.markSpatialDirty()
-    if (!this.#buildingAll) {
-      if (hasEnvironment) this.#restoreEnvironment(optical, payload, volume)
-      else this.#restoreStoredLightmaps(payload, volume)
+    const runtime = this.#isRuntime()
+    this.#queueLiveLightChanges(runtime, skyMap)
+    this.#synchronizeLights(enabled, skyMap, false)
+    if (this.#receiversDirty || this.#receiverChanges.size || runtime) {
+      this.#updateIndirectReceivers(this.#receiversDirty || runtime)
+      this.#receiversDirty = false
+      this.#receiverChanges.clear()
     }
-    const liveAtlas = this.#atlas && this.#atlasPayload === payload && this.#atlasEpoch === this.#spatialEpoch
-    const liveIndirect = this.#indirect && this.#volumePayload === volume && this.#atlasEpoch === this.#spatialEpoch
-    return this.#lighting.renderBorrowed(this.#directIds, () => {
+    const invalidated = this.#isInvalidated(payload, volume, optical)
+    if (!this.#buildingAll && !this.#previewRoots.size) {
+      if (hasEnvironment && (!invalidated || this.#environmentInputsDirty)) this.#restoreEnvironment(optical, payload, volume, !invalidated)
+      else if (!hasEnvironment && !invalidated) this.#restoreStoredLightmaps(payload, volume)
+    }
+    const usePrecomputed = !invalidated && !this.#previewRoots.size
+    const liveAtlas = usePrecomputed && this.#atlas && this.#atlasPayload === payload && this.#atlasEpoch === this.#spatialEpoch
+    const liveIndirect = usePrecomputed && this.#indirect && this.#volumePayload === volume && this.#atlasEpoch === this.#spatialEpoch
+    const observeCasters = this.#rasterCastersDirty || runtime
+    const result = this.#lighting.renderBorrowed(this.#directIds, () => {
       const { generation } = this.#instance.getDiagnostics()
-      const drawEnvironment = () => this.#environment && this.#environmentEpoch === this.#spatialEpoch && (!this.#buildingAll || this.#environmentPayload === optical)
+      const drawEnvironment = () => this.#environment && usePrecomputed && this.#environmentEpoch === this.#spatialEpoch && (!this.#buildingAll || this.#environmentPayload === optical)
         ? this.#environment.render(generation, draw, mesh => !!((Array.isArray(mesh.material)?mesh.material.every(m=>m.lightMap):mesh.material.lightMap) && this.#instance.lightmaps.hasBakedSky()) || !!(this.#indirect?.isBound(mesh) && this.#instance.indirect.hasBakedSky())) : this.#environment ? this.#environment.renderBackground(draw) : draw()
       if (!liveAtlas && !liveIndirect) return drawEnvironment()
       const drawAtlas = () => liveAtlas ? this.#atlas.render(atlasMode, generation, drawEnvironment, () => this.#lighting.staticDiffusePlan(this.#graph.vp.camera)) : drawEnvironment()
@@ -292,39 +414,86 @@ export class RadianceSceneSession {
       spatial: this.#instance.scene,
       coverage: () => liveAtlas ? this.#atlas.stationaryShadowCoverage() : null,
       identify: mesh => this.#receivers.get(mesh)?.id,
+      observeCasters,
     })
+    this.#rasterCastersDirty = false
+    return result
   }
 
-  #synchronizeLights(enabled = this.#instance.lights.isEnabled(), skyMap = activeSkyMap(this.#graph, this.#environmentMembers)) {
-    const report = withCelestialLights(this.#graph, this.#members.values(), skyMap, () => captureHostLights(this.#graph, this.#members))
+  #queueLiveLightChanges(runtime, skyMap) {
+    const celestial = skyMap?.syncCelestial ? JSON.stringify([skyMap.rotation, skyMap.sun, skyMap.moon]) : ''
+    if (celestial !== this.#celestialState) {
+      this.#celestialState = celestial
+      for (const [id, obj] of this.#members) {
+        if (celestialRole(obj) && !this.#lightChanges.has(id)) this.#lightChanges.set(id, false)
+      }
+    }
+    if (!runtime) {
+      this.#lightInputs.clear()
+      return
+    }
+    for (const [id] of this.#members) {
+      const next = liveLightInputs(this.#graph.nodes.get(id))
+      const previous = this.#lightInputs.get(id)
+      if (!previous || !sameBuffer(next, previous)) this.#lightChanges.set(id, false)
+      this.#lightInputs.set(id, next)
+    }
+  }
+
+  #synchronizeLights(enabled = this.#instance.lights.isEnabled(), skyMap = activeSkyMap(this.#graph, this.#environmentMembers), full = true) {
     const registry = this.#instance.lights
-    const bakeRevision = registry.getBakeRevision()
-    const ids = new Set()
     registry.setEnabled(enabled)
     const project = this.#graph.host.project, world = project?.scenes?.find(scene => scene.id === project.activeSceneId)?.worldSettings
-    const profiles = this.#api.shadowProfiles
-    this.#instance.shadows.setBudget(profiles[world?.shadowProfile] ?? profiles.Compatibility)
+    const profile = world?.shadowProfile ?? 'Compatibility'
+    if (this.#shadowProfile !== profile) {
+      const profiles = this.#api.shadowProfiles
+      this.#instance.shadows.setBudget(profiles[profile] ?? profiles.Compatibility)
+      this.#shadowProfile = profile
+    }
     const textureLimit = this.#renderer.capabilities?.maxTextureSize
-    if (Number.isSafeInteger(textureLimit) && textureLimit > 0) this.#instance.shadows.setMaxTextureSize(textureLimit)
-    const runtime = !!(this.#graph.isPlaying || this.#graph.vp.playing)
+    if (this.#shadowLimit !== textureLimit && Number.isSafeInteger(textureLimit) && textureLimit > 0) {
+      this.#instance.shadows.setMaxTextureSize(textureLimit)
+      this.#shadowLimit = textureLimit
+    }
+    const runtime = this.#isRuntime()
+    full ||= !this.#lightsInitialized || runtime !== this.#runtimeLighting
+    if (!full && !this.#lightChanges.size) return
+    const changes = this.#lightChanges
+    const members = full ? this.#members : new Map()
+    if (!full) for (const [id] of changes) {
+      const obj = this.#members.get(id)
+      if (obj) members.set(id, obj)
+    }
+    const report = withCelestialLights(this.#graph, this.#members.values(), skyMap,
+      () => captureHostLights(this.#graph, members, obj => this.#mobility(obj)))
+    const bakeRevision = registry.getBakeRevision(), ids = new Set()
     for (const descriptor of report.descriptors) {
       const previous = runtime ? registry.get(descriptor.id) : undefined
       if (previous) {
         // El valor de construcción no se reescribe con la intensidad de un efecto de gameplay.
         const { bakeIntensity, ...live } = descriptor
         registry.set(previous.bakeIntensity === undefined ? live : { ...live, bakeIntensity: previous.bakeIntensity }, 'runtime')
-      } else registry.set(descriptor, runtime && this.#lightsInitialized ? 'runtime' : 'authoring')
+      } else {
+        const mode = runtime && this.#lightsInitialized ? 'runtime' : changes.get(descriptor.id) ? 'preview' : 'authoring'
+        registry.set(descriptor, mode)
+      }
       ids.add(descriptor.id)
+      this.#directIds.add(descriptor.id)
     }
-    for (const { id } of registry.list()) if (!ids.has(id)) registry.remove(id, runtime ? 'runtime' : 'authoring')
-    if (!runtime) for (const { id } of registry.listBakeLights()) if (!ids.has(id)) registry.remove(id, 'authoring')
-    this.#lightsInitialized = true
-    this.#directIds = ids
+    const removed = full ? new Set([...this.#directIds, ...registry.list().map(({ id }) => id), ...registry.listBakeLights().map(({ id }) => id)]) : changes.keys()
+    for (const id of removed) if (!ids.has(id)) {
+      registry.remove(id, runtime ? 'runtime' : changes.get(id) ? 'preview' : 'authoring')
+      this.#directIds.delete(id)
+    }
     if (registry.getBakeRevision() !== bakeRevision) {
+      if (this.#lightsInitialized) this.#invalidateBake()
       this.#atlasEpoch = -1
       this.#atlasFailure = null
       this.#environmentFailure = null
     }
+    this.#runtimeLighting = runtime
+    this.#lightsInitialized = true
+    changes.clear()
     return report
   }
 
@@ -513,9 +682,10 @@ export class RadianceSceneSession {
     return false
   }
 
-  #updateIndirectReceivers() {
-    for (const [mesh, receiver] of this.#receivers) {
-      if (receiver.mobility !== 'Movable'||mesh.geometry!==receiver.geometry||mesh.material!==receiver.material) continue
+  #updateIndirectReceivers(all) {
+    for (const mesh of all ? this.#receivers.keys() : this.#receiverChanges) {
+      const receiver = this.#receivers.get(mesh)
+      if (receiver?.mobility !== 'Movable'||mesh.geometry!==receiver.geometry||mesh.material!==receiver.material) continue
       mesh.updateWorldMatrix(true, false)
       if(receiver.pose){const pose=readReceiverPose(mesh,receiver.pose);if(pose===receiver.pose&&sameBuffer(mesh.matrixWorld.elements,receiver.transform))continue;this.#instance.scene.updateReceiverPose(receiver.id,mesh.matrixWorld.elements,pose.bounds);receiver.pose=pose;}
       else {if(sameBuffer(mesh.matrixWorld.elements,receiver.transform))continue;this.#instance.scene.updateTransform(receiver.id,mesh.matrixWorld.elements);}
@@ -532,6 +702,7 @@ export class RadianceSceneSession {
     this.#volumePayload = volume
     this.#atlasEpoch = epoch
     this.#atlasError = null
+    this.markRasterCastersDirty()
   }
 
   async #restoreLightingArchives(instance, payload, volume, epoch, signal, check) {
@@ -562,6 +733,11 @@ export class RadianceSceneSession {
       this.#installLightmaps(atlas, atlas ? payload : null, epoch, indirect, indirect ? volume : null)
       atlas = null; indirect = null
       this.#atlasError = errors.join('; ') || null
+      const invalidated = this.#invalidatedArchives
+      if (invalidated?.payload !== payload || invalidated?.volume !== volume) {
+        this.#setBakePending(errors.length > 0)
+        if (!errors.length) this.#invalidatedArchives = null
+      }
       return this.#atlasError
     } finally { atlas?.dispose(); indirect?.dispose() }
   }
@@ -581,24 +757,28 @@ export class RadianceSceneSession {
     check()
   }
 
-  #restoreEnvironment(optical, payload, volume) {
+  #restoreEnvironment(optical, payload, volume, restoreArchives = true) {
     const epoch = this.#spatialEpoch, instance = this.#instance
     const bakeRevision = instance.lights.getBakeRevision(), failure = this.#environmentFailure
-    if (this.#atlasJob || (failure?.epoch === epoch && failure.bakeRevision === bakeRevision && failure.optical === optical && failure.payload === payload && failure.volume === volume) ||
-        (epoch === this.#environmentEpoch && bakeRevision === this.#environmentBakeRevision && optical === this.#environmentPayload && payload === this.#atlasPayload && volume === this.#volumePayload)) return
+    const sameFailure = failure?.epoch === epoch && failure.bakeRevision === bakeRevision && failure.optical === optical && failure.payload === payload && failure.volume === volume
+    const sameArchives = epoch === this.#environmentEpoch && bakeRevision === this.#environmentBakeRevision && optical === this.#environmentPayload && payload === this.#atlasPayload && volume === this.#volumePayload
+    if (this.#atlasJob || (!this.#environmentInputsDirty && (sameFailure || sameArchives))) return
+    this.#archivesChecked = true
+    this.#environmentInputsDirty = false
     this.#skyMotion?.abort()
     this.#skyMotion = null
     const gate = new AbortController()
     this.#atlasJob = gate
     this.#restoreTask = (async () => {
       let atlasError = null, archiveError = null
-      const check = () => { if (gate.signal.aborted || epoch !== this.#spatialEpoch || !this.#current(instance)) throw Error('Contexto ambiental obsoleto') }
+      const check = () => { if (gate.signal.aborted || this.#previewRoots.size || epoch !== this.#spatialEpoch || !this.#current(instance)) throw Error('Contexto ambiental obsoleto') }
       const report = error => this.#graph.host.log?.(error.message, 'warn', 'Century Radiance')
       try {
         await this.#settleOpticalTextures(check)
-        await this.inspectSpatial(undefined, { stableIds: true, signal: gate.signal }); check()
+        if (restoreArchives) await this.inspectSpatial(undefined, { stableIds: true, signal: gate.signal })
+        check()
         let stored = null
-        try { stored = optical ? JSON.parse(optical) : null }
+        try { stored = restoreArchives && optical ? JSON.parse(optical) : null }
         catch (error) { archiveError = error.message; report(error) }
         if (stored && stored.schema !== 'century-native-environment/v1') {
           archiveError = 'Archivo ambiental incompatible'; report(Error(archiveError)); stored = null
@@ -612,21 +792,24 @@ export class RadianceSceneSession {
         // El fondo y la fuente ambiental configurados son independientes de la validez del archivo construido.
         this.#environmentEpoch = epoch; this.#environmentPayload = optical
         this.#environmentBakeRevision = instance.lights.getBakeRevision()
+        if (!restoreArchives) return
         atlasError = await this.#restoreLightingArchives(instance, payload, volume, epoch, gate.signal, check)
         const errors = await session.restore(archiveError ? null : stored, instance.getDiagnostics().generation, gate.signal, check)
         for (const error of errors) { archiveError = error.message; report(error) }
         check()
         this.#environmentError = archiveError
+        if (optical && archiveError) this.#setBakePending(true)
         this.#environmentBakeRevision = instance.lights.getBakeRevision()
         this.#environmentFailure = atlasError || archiveError ? { epoch, bakeRevision: this.#environmentBakeRevision, optical, payload, volume, recoverable: true } : null
       } catch(error) {
-        if (gate.signal.aborted || !this.#current(instance) || epoch !== this.#spatialEpoch) return
+        if (gate.signal.aborted || this.#previewRoots.size || !this.#current(instance) || epoch !== this.#spatialEpoch) return
         this.#environmentError = error.message
         report(error)
         this.#environmentFailure = { epoch, bakeRevision: instance.lights.getBakeRevision(), optical, payload, volume }
       } finally {
         if (this.#atlasJob === gate) {
           this.#atlasJob = null
+          this.#restoreTask = null
           if (this.#current(instance)) this.#graph.vp.requestRender()
         }
       }
@@ -635,7 +818,7 @@ export class RadianceSceneSession {
   }
 
   async buildEnvironment({signal,onProgress,publish,source,recapture=true,skyOnly=false,maps} = {}) {
-    if (this.#atlasJob || this.#spatialJob || (this.#buildingAll && this.#buildingAll.signal !== signal)) throw Error('Ya hay una operación de iluminación en curso')
+    if (this.#previewRoots.size || this.#atlasJob || this.#spatialJob || (this.#buildingAll && this.#buildingAll.signal !== signal)) throw Error('Finaliza la edición u operación de iluminación en curso')
     if (typeof publish !== 'function') throw TypeError('La construcción ambiental requiere publicación editorial')
     const gate = new AbortController(), abort = () => gate.abort()
     if (signal?.aborted) throw Error('Construcción cancelada')
@@ -643,7 +826,7 @@ export class RadianceSceneSession {
     const epoch = this.#spatialEpoch, revision = this.#revision
     try {
       const instance = await this.prepare()
-      const check = () => { if(gate.signal.aborted || revision!==this.#revision || epoch!==this.#spatialEpoch || !this.#current(instance) || this.#changedReceivers()) throw Error('La escena cambió durante la construcción ambiental') }
+      const check = () => { if(gate.signal.aborted || this.#previewRoots.size || revision!==this.#revision || epoch!==this.#spatialEpoch || !this.#current(instance) || this.#changedReceivers()) throw Error('La escena cambió durante la construcción ambiental') }
       this.#synchronizeLights()
       await this.#settleOpticalTextures(check)
       await this.inspectSpatial(undefined,{stableIds:true,signal:gate.signal}); check()
@@ -677,7 +860,7 @@ export class RadianceSceneSession {
   }
 
   async buildLighting({ quality = 'Preview', signal, onProgress, publish, environmentOverride, allowEmpty = true } = {}) {
-    if (this.#atlasJob || this.#spatialJob || (this.#buildingAll && this.#buildingAll.signal !== signal)) throw Error('Ya hay una operación de iluminación en curso')
+    if (this.#previewRoots.size || this.#atlasJob || this.#spatialJob || (this.#buildingAll && this.#buildingAll.signal !== signal)) throw Error('Finaliza la edición u operación de iluminación en curso')
     if (typeof publish !== 'function') throw TypeError('La publicación de Lightmaps requiere la escena de autoría')
     if (signal?.aborted) throw new DOMException('Horneado cancelado', 'AbortError')
     const controller = new AbortController()
@@ -708,7 +891,7 @@ export class RadianceSceneSession {
       const settings = this.#api.bakeSettings(quality, snapshot.importance ? {importance:snapshot.importance.bounds, importanceWeight:snapshot.importance.weight} : {})
       const staticRevision = instance.scene.getStaticRevision(), bakeRevision = instance.lights.getBakeRevision()
       const check = () => {
-        if (controller.signal.aborted || revision !== this.#revision || this.#spatialEpoch !== epoch || !this.#current(instance) || this.#changedReceivers()) throw Error('La escena cambió durante el horneado')
+        if (controller.signal.aborted || this.#previewRoots.size || revision !== this.#revision || this.#spatialEpoch !== epoch || !this.#current(instance) || this.#changedReceivers()) throw Error('La escena cambió durante el horneado')
         const report = this.#synchronizeLights()
         if (report.blockers.some(item => item.code !== 'cookie')) throw Error('Hay emisores con parámetros incompatibles')
         if (instance.scene.getStaticRevision() !== staticRevision || instance.lights.getBakeRevision() !== bakeRevision) throw Error('La escena cambió durante el horneado')
@@ -755,6 +938,11 @@ export class RadianceSceneSession {
       this.#installLightmaps(adapter, payload, epoch, indirect, volume)
       this.#atlasFailure = null
       this.#environmentEpoch = -1
+      if (!this.#buildingAll) {
+        this.#archivesChecked = true
+        this.#invalidatedArchives = null
+        this.#setBakePending(false)
+      }
       adapter = null
       indirect = null
       onProgress?.(1)
@@ -777,14 +965,14 @@ export class RadianceSceneSession {
   }
 
   async buildAll({quality,signal,onProgress,publish} = {}) {
-    if(this.#buildingAll || this.#atlasJob || this.#spatialJob)throw Error('Ya hay una operación de iluminación en curso')
+    if (this.#previewRoots.size || this.#buildingAll || this.#atlasJob || this.#spatialJob) throw Error('Finaliza la edición u operación de iluminación en curso')
     if(typeof publish!=='function')throw TypeError('Build All requiere publicación editorial')
     if (signal?.aborted) throw Error('Construcción cancelada')
     const controller = new AbortController(), abort = () => controller.abort()
     signal?.addEventListener('abort', abort, { once: true })
     this.#buildingAll=controller
     const epoch=this.#spatialEpoch,revision=this.#revision
-    const check=()=>{if(controller.signal.aborted || epoch!==this.#spatialEpoch || revision!==this.#revision)throw Error('La escena cambió durante Build All')}
+    const check=()=>{if(controller.signal.aborted || this.#previewRoots.size || epoch!==this.#spatialEpoch || revision!==this.#revision)throw Error('La escena cambió durante Build All')}
     let optical=null,maps=null,volume=null,stagedOptical=false,stagedMaps=false,committed=false
     try {
       const snapshot=captureHostEnvironment(this.#graph)
@@ -795,7 +983,11 @@ export class RadianceSceneSession {
       check()
       if(hasEnvironment)await this.buildEnvironment({signal:controller.signal,source:optical,maps,recapture:false,onProgress:f=>onProgress?.(.75+.25*f),publish:value=>{optical=value;stagedOptical=true}})
       check(); if(this.#changedReceivers())throw Error('La escena cambió durante Build All')
-      publish(maps,volume,optical);committed=true;onProgress?.(1)
+      publish(maps,volume,optical);committed=true
+      this.#archivesChecked = true
+      this.#invalidatedArchives = null
+      this.#setBakePending(false)
+      onProgress?.(1)
     } finally {
       signal?.removeEventListener('abort', abort)
       if (this.#buildingAll === controller) {
@@ -812,10 +1004,12 @@ export class RadianceSceneSession {
     const epoch = this.#spatialEpoch
     const failure = this.#atlasFailure
     if (this.#atlasJob || (failure?.epoch === epoch && failure.payload === payload && failure.volume === volume) || (this.#atlasEpoch === epoch && this.#atlasPayload === payload && this.#volumePayload === volume)) return
+    this.#archivesChecked = true
     if (payload == null && volume == null) {
       if(this.#atlasPayload || this.#volumePayload){this.#instance.lightmaps.reset();this.#instance.indirect.reset()}
       this.#installLightmaps(null, null, epoch)
       this.#atlasFailure = null
+      this.#setBakePending(false)
       return
     }
     const gate = new AbortController(), instance = this.#instance
@@ -823,18 +1017,19 @@ export class RadianceSceneSession {
     this.#restoreTask = (async () => {
       try {
         await this.inspectSpatial(undefined, { stableIds: true, signal: gate.signal })
-        if (gate.signal.aborted || epoch !== this.#spatialEpoch || !this.#current(instance)) return
-        const check = () => { if (gate.signal.aborted || epoch !== this.#spatialEpoch || !this.#current(instance)) throw Error('Restauración óptica obsoleta') }
+        if (gate.signal.aborted || this.#previewRoots.size || epoch !== this.#spatialEpoch || !this.#current(instance)) return
+        const check = () => { if (gate.signal.aborted || this.#previewRoots.size || epoch !== this.#spatialEpoch || !this.#current(instance)) throw Error('Restauración óptica obsoleta') }
         const error = await this.#restoreLightingArchives(instance, payload, volume, epoch, gate.signal, check)
         this.#atlasFailure = error ? { epoch, payload, volume, recoverable: true } : null
       } catch (error) {
-        if (gate.signal.aborted || epoch !== this.#spatialEpoch || !this.#current(instance)) return
+        if (gate.signal.aborted || this.#previewRoots.size || epoch !== this.#spatialEpoch || !this.#current(instance)) return
         this.#atlasFailure = { epoch, payload, volume }
         this.#atlasError = error.message
         this.#graph.host.log?.(error.message, 'warn', 'Century Radiance')
       } finally {
         if (this.#atlasJob === gate) {
           this.#atlasJob = null
+          this.#restoreTask = null
           if (this.#current(instance)) this.#graph.vp.requestRender()
         }
       }
@@ -858,9 +1053,10 @@ export class RadianceSceneSession {
       buildingAll: !!this.#buildingAll,
       environmentConfigured: !!this.#environment && this.#environmentEpoch === this.#spatialEpoch,
       environmentArchivePresent: this.#environmentPayload != null,
-      environmentArchiveRestored: this.#environmentPayload != null && !!this.#environment && this.#environmentEpoch === this.#spatialEpoch && !this.#environmentError && !this.#environmentFailure && !this.#atlasJob,
+      environmentArchiveRestored: this.#environmentPayload != null && !!this.#environment && this.#environmentEpoch === this.#spatialEpoch && !this.#invalidatedArchives && !this.#environmentError && !this.#environmentFailure && !this.#atlasJob,
       environmentError: this.#environmentError,
       lightmapPending: !!this.#atlasJob,
+      lightingNeedsBuild: this.#bakePending,
       lightmapError: this.#atlasError,
       state: this.#disposed ? 'disposed' : this.#contextLost ? 'context-lost' : this.#instance ? this.#instance.getDiagnostics().state : this.#pending ? 'initializing' : 'idle',
       module: this.#instance?.getDiagnostics() ?? null,
@@ -890,9 +1086,24 @@ export class RadianceSceneSession {
     this.#environmentBakeRevision = -1
     this.#environmentPayload = null
     this.#environmentError = null
+    this.#environmentInputsDirty = false
     this.#lighting?.dispose()
     this.#lighting = null
     this.#directIds.clear()
+    this.#lightChanges.clear()
+    this.#lightInputs.clear()
+    this.#resolveMobility = null
+    this.#runtimeLighting = false
+    this.#celestialState = ''
+    this.#previewRoots.clear()
+    this.#receiversDirty = false
+    this.#receiverChanges.clear()
+    this.#rasterCastersDirty = true
+    this.#shadowProfile = null
+    this.#shadowLimit = null
+    this.#archivesChecked = false
+    this.#invalidatedArchives = null
+    this.#setBakePending(false)
     this.#atlasJob?.abort()
     this.#atlasJob = null
     this.#restoreTask = null
