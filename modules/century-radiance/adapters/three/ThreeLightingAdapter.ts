@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { emptyMask, staticDiffuseMask, type CompositionLight, type StaticDiffuseMask } from './StaticDiffuseComposition.js';
-import { lightPolicy, lightShadowClip, type Bounds, type LightDescriptor, type LightRegistry, type ShadowManager, type ShadowPlanEntry } from '../../src/index.js';
+import { fixPointShadowFilter } from './PointShadowFilter.js';
+import type { StationaryShadowCoverage } from './ThreeLightmapAdapter.js';
+import { lightPolicy, lightShadowClip, planStationaryShadows, type Bounds, type LightDescriptor, type LightRegistry, type ShadowManager, type ShadowPlanEntry, type SceneRegistry } from '../../src/index.js';
 
 type NativeLight = THREE.DirectionalLight | THREE.PointLight | THREE.SpotLight;
 interface BorrowedState {
@@ -14,7 +16,7 @@ interface BorrowedState {
   projection: ShadowProjectionState;
 }
 interface RasterCaster { signature:string; bounds:Bounds|null; }
-interface Entry { light:NativeLight; descriptor:LightDescriptor; token:number; resolution:number; borrowed?:BorrowedState; }
+interface Entry { light:NativeLight; descriptor:LightDescriptor; token:number; resolution:number; borrowed?:BorrowedState; excludedCasters?:ReadonlySet<THREE.Mesh>; }
 
 function nativeKind(light:NativeLight):LightDescriptor['kind'] {
   return light instanceof THREE.DirectionalLight?'Directional':light instanceof THREE.PointLight?'Point':'Spot';
@@ -45,6 +47,7 @@ export function applyShadowProjection(light:NativeLight,d:LightDescriptor):void 
 }
 /** Three r186 usa PCF suave en WebGL2; PCFSoftShadowMap está deprecated. */
 export const nativeShadowFilter=THREE.PCFShadowMap;
+THREE.ShaderChunk.shadowmap_pars_fragment=fixPointShadowFilter(THREE.ShaderChunk.shadowmap_pars_fragment);
 
 // Las coordenadas de la luz direccional ya están en el volumen ortográfico [0, 1].
 // El borde del mapa pierde cobertura gradualmente aunque una pared cruce el límite.
@@ -72,6 +75,8 @@ export class ThreeLightingAdapter {
   private pending:ShadowPlanEntry[]=[];
   private revision=-1;
   private generation=-1;
+  private stationaryRevision=-1;
+  private stationaryChannels=new Map<string,0|1|2|3>();
   private readonly previousAutoUpdate:boolean;
   private readonly previousEnabled:boolean;
   private readonly previousNeedsUpdate:boolean;
@@ -81,6 +86,8 @@ export class ThreeLightingAdapter {
   private readonly observers=new Map<THREE.WebGLRenderer,Map<NativeLight,{map:THREE.RenderTarget|null;mapPass:THREE.RenderTarget|null;token:number;resolution:number}>>();
   private releases=0;
   private skippedSubmissions=0;
+  private stationaryPartitionSubmissions=0;
+  private stationaryCombinedSubmissions=0;
   constructor(private readonly registry:LightRegistry,private readonly shadows:ShadowManager,private readonly scene:THREE.Scene,private readonly renderer:THREE.WebGLRenderer,private readonly resolveNativeLight?: (id:string)=>NativeLight|undefined){
     if(!resolveNativeLight)scene.traverse(object=>{if(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight)throw new Error('Direct lights already owned by the consumer');});
     this.previousAutoUpdate=renderer.shadowMap.autoUpdate;this.previousEnabled=renderer.shadowMap.enabled;this.previousNeedsUpdate=renderer.shadowMap.needsUpdate;
@@ -89,7 +96,7 @@ export class ThreeLightingAdapter {
     this.shadows.setMaxTextureSize(renderer.capabilities.maxTextureSize);
   }
   object(id:string):NativeLight|undefined {return this.entries.get(id)?.light;}
-  renderBorrowed<T>(ids:Iterable<string>, draw:()=>T,generation=0):T {
+  renderBorrowed<T>(ids:Iterable<string>, draw:()=>T,generation=0,partition?:{spatial:SceneRegistry;coverage:()=>StationaryShadowCoverage|null;identify:(mesh:THREE.Object3D)=>string|undefined}):T {
     if(this.disposed||!this.resolveNativeLight)throw new Error('Native emitter binding is unavailable');
     this.scoped=true;
     const shadowMap=this.renderer.shadowMap;
@@ -107,7 +114,7 @@ export class ThreeLightingAdapter {
         if(id===undefined||!wanted.has(id)){light.castShadow=false;light.shadow.autoUpdate=false;light.shadow.needsUpdate=false;}
       }
       shadowMap.enabled=plan.length>0;shadowMap.autoUpdate=false;shadowMap.needsUpdate=this.pending.length>0;
-      const result=draw();
+      const result=partition?this.renderStationaryShadows(partition.spatial,partition.coverage,partition.identify,draw):draw();
       this.afterRender();
       return result;
     }finally{
@@ -115,6 +122,63 @@ export class ThreeLightingAdapter {
       shadowMap.enabled=previous.enabled;shadowMap.autoUpdate=previous.autoUpdate;shadowMap.needsUpdate=previous.needsUpdate;
       this.pending=[];
     }
+  }
+  /** Se delimita el render nativo de sombras, sin modificar el mapa ni el material de los receptores no cubiertos. */
+  renderStationaryShadows<T>(spatial:SceneRegistry,coverage:()=>StationaryShadowCoverage|null,identify:(mesh:THREE.Object3D)=>string|undefined,draw:()=>T):T {
+    if(this.disposed)throw new Error('Lighting adapter disposed');
+    if(![...this.entries.values()].some(e=>e.descriptor.mobility==='Stationary'||e.excludedCasters?.size))return draw();
+    type ShadowRenderer={render:(lights:THREE.Light[],scene:THREE.Scene,camera:THREE.Camera)=>void};
+    const shadowMap=this.renderer.shadowMap, native=shadowMap as unknown as ShadowRenderer, original=native.render;
+    if(THREE.REVISION!=='186'||typeof original!=='function')throw new Error('Unsupported native shadow partition renderer');
+    native.render=(lights,scene,camera)=>{
+      if(scene!==this.scene||!shadowMap.enabled)return original.call(native,lights,scene,camera);
+      const owned=lights.flatMap(light=>{const id=this.nativeIds.get(light as NativeLight),entry=id===undefined?undefined:this.entries.get(id);return entry?[entry]:[];});
+      if(!owned.some(e=>e.descriptor.mobility==='Stationary'||e.excludedCasters?.size))return original.call(native,lights,scene,camera);
+      const active=camera instanceof THREE.ArrayCamera||this.renderer.xr.isPresenting||shadowMap.type!==nativeShadowFilter?null:coverage();
+      const receivers:{primitiveId:string|null;covered:boolean}[]=[],casters=new Map<string,THREE.Mesh>();
+      if(active){
+        scene.traverseVisible(object=>{
+          if(!object.layers.test(camera.layers)||(!object.castShadow&&!object.receiveShadow))return;
+          const id=identify(object),p=id===undefined?undefined:spatial.getPrimitive(id);
+          // Una pose no reconciliada o un caster no representable se conserva en el mapa nativo.
+          const mesh=object instanceof THREE.Mesh?object:null;
+          const rigid=!!mesh&&!(mesh instanceof THREE.SkinnedMesh||mesh instanceof THREE.InstancedMesh||mesh instanceof THREE.BatchedMesh)&&!mesh.morphTargetInfluences?.length;
+          const matches=rigid&&!!p&&p.transform.every((v,i)=>v===object.matrixWorld.elements[i]);
+          if(object.receiveShadow&&(mesh||object instanceof THREE.Line||object instanceof THREE.Points))receivers.push({primitiveId:matches?id!:null,covered:!!matches&&active.receivers.has(object)});
+          if(!mesh||!mesh.castShadow||!matches||id===undefined||mesh.customDepthMaterial||mesh.customDistanceMaterial) return;
+          const slots=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+          if(!slots.every(m=>m instanceof THREE.MeshStandardMaterial&&m.visible&&!m.transparent&&!m.alphaHash&&m.alphaTest===0&&m.opacity===1&&!m.wireframe&&!m.displacementMap&&!m.clippingPlanes?.length))return;
+          const positions=mesh.geometry.getAttribute('position');
+          if(!positions||mesh.geometry.drawRange.start!==0||mesh.geometry.drawRange.count<(mesh.geometry.index?.count??positions.count))return;
+          casters.set(id,mesh);
+        });
+      }
+      const scopes=new Map<NativeLight,ReadonlySet<THREE.Mesh>>();
+      for(const entry of owned){
+        const id=entry.descriptor.id;
+        const exclusions=new Set(this.shadows.stationaryRasterExclusions(id,!!active?.lightIds.has(id),receivers,[...casters.keys()]).map(key=>casters.get(key)!));
+        const old=entry.excludedCasters;
+        if(exclusions.size!==(old?.size??0)||[...exclusions].some(mesh=>!old?.has(mesh))){entry.light.shadow.needsUpdate=true;shadowMap.needsUpdate=true;}
+        scopes.set(entry.light,exclusions);
+      }
+      const needs=(light:NativeLight)=>light.shadow.autoUpdate||light.shadow.needsUpdate;
+      const full=lights.filter(light=>!scopes.get(light as NativeLight)?.size);
+      const fullPending=owned.filter(e=>!scopes.get(e.light)?.size&&needs(e.light));
+      const commit=(entry:Entry,scope:ReadonlySet<THREE.Mesh>)=>{
+        if(entry.light.shadow.map&&!entry.light.shadow.needsUpdate){entry.excludedCasters=scope;if(entry.descriptor.mobility==='Stationary'){if(scope.size)this.stationaryPartitionSubmissions++;else this.stationaryCombinedSubmissions++;}}
+      };
+      try{
+        if(full.length){original.call(native,full,scene,camera);for(const entry of fullPending)commit(entry,scopes.get(entry.light)!);}
+        for(const entry of owned){
+          const scope=scopes.get(entry.light)!;if(!scope.size||!needs(entry.light))continue;
+          const saved=[...scope].map(mesh=>[mesh,mesh.castShadow] as const);
+          try{for(const [mesh] of saved)mesh.castShadow=false;shadowMap.needsUpdate=true;original.call(native,[entry.light],scene,camera);commit(entry,scope);}
+          finally{for(const [mesh,castShadow] of saved)mesh.castShadow=castShadow;}
+        }
+        shadowMap.needsUpdate=lights.some(light=>(light as NativeLight).shadow?.needsUpdate===true);
+      }catch(error){shadowMap.needsUpdate=true;throw error;}
+    };
+    try{return draw();}finally{native.render=original;}
   }
   /** Observa únicamente el estado rasterizado; no vuelve a construir geometrías de transporte. */
   private observeRasterCasters():void {
@@ -173,7 +237,7 @@ export class ThreeLightingAdapter {
     const shadow=entry.light.shadow;
     const pass=shadow as typeof shadow & {mapPass?: THREE.WebGLRenderTarget|null};
     if(shadow.map||pass.mapPass){shadow.dispose();shadow.map=null;if('mapPass' in pass)pass.mapPass=null;this.releases++;}
-    entry.token=0;entry.resolution=0;
+    entry.token=0;entry.resolution=0;delete entry.excludedCasters;
   }
   private remove(id:string):void {
     const entry=this.entries.get(id);if(!entry)return;
@@ -270,7 +334,9 @@ export class ThreeLightingAdapter {
     if(camera instanceof THREE.ArrayCamera||this.renderer.xr.isPresenting)throw new Error('Static diffuse composition requires a single camera');
     const visible:CompositionLight[]=[];
     const expected=new Set(this.registry.list().filter(d=>this.registry.isDirectVisible(d.id)&&lightPolicy(d).bakeDirectEligible).map(d=>d.id));
-    if(!expected.size)return emptyMask;
+    const bakeRevision=this.registry.getBakeRevision();
+    if(bakeRevision!==this.stationaryRevision){this.stationaryChannels=new Map(planStationaryShadows(this.registry.listBakeLights()).assignments.map(({id,channel})=>[id,channel]));this.stationaryRevision=bakeRevision;}
+    if(!expected.size&&(!this.registry.isEnabled()||!this.stationaryChannels.size))return emptyMask;
     this.scene.traverseVisible(object=>{
       if(object instanceof THREE.LOD)throw new Error('LOD visibility must be resolved before static composition');
       if(!(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight)||!object.layers.test(camera.layers))return;
@@ -279,7 +345,8 @@ export class ThreeLightingAdapter {
       const baked=ownedId!==undefined&&expected.delete(ownedId);
       const id=ownedId??object.uuid;
       if(baked&&object instanceof THREE.SpotLight&&object.map)throw new Error('Static textured Spot Light is unsupported by Lightmass');
-      visible.push({id,kind:nativeKind(object),baked,castsShadow:object.castShadow,textured:object instanceof THREE.SpotLight&&!!object.map});
+      const stationaryChannel=ownedId!==undefined?this.stationaryChannels.get(ownedId):undefined;
+      visible.push({id,kind:nativeKind(object),baked,castsShadow:object.castShadow,textured:object instanceof THREE.SpotLight&&!!object.map,...(stationaryChannel!==undefined?{stationaryChannel}:{})});
     });
     if(expected.size)throw new Error('Baked Static light excluded from native camera light list');
     return staticDiffuseMask(visible);
@@ -290,6 +357,6 @@ export class ThreeLightingAdapter {
       else this.skippedSubmissions++;
     }this.pending=[];
   }
-  diagnostics(){return {nativeLights:this.entries.size,shadowTargets:[...this.entries.values()].filter(e=>e.light.shadow.map!==null).length,releases:this.releases,skippedSubmissions:this.skippedSubmissions};}
+  diagnostics(){return {nativeLights:this.entries.size,shadowTargets:[...this.entries.values()].filter(e=>e.light.shadow.map!==null).length,releases:this.releases,skippedSubmissions:this.skippedSubmissions,stationaryPartitionedMaps:[...this.entries.values()].filter(e=>e.excludedCasters?.size).length,stationaryExcludedCasters:[...this.entries.values()].reduce((n,e)=>n+(e.excludedCasters?.size??0),0),stationaryPartitionSubmissions:this.stationaryPartitionSubmissions,stationaryCombinedSubmissions:this.stationaryCombinedSubmissions};}
   dispose():void {if(this.disposed)return;for(const id of this.entries.keys())this.remove(id);this.pending=[];this.rasterCasters.clear();for(const renderer of this.observers.keys())this.releaseObserver(renderer);if(!this.resolveNativeLight){this.renderer.shadowMap.autoUpdate=this.previousAutoUpdate;this.renderer.shadowMap.enabled=this.previousEnabled;this.renderer.shadowMap.needsUpdate=this.previousNeedsUpdate;}this.renderer.shadowMap.type=this.previousFilter;this.disposed=true;}
 }

@@ -24,8 +24,8 @@ export type { Mobility, MaterialDescriptor, PrimitiveDescriptor, RayHit, Spatial
 export type { GeometryDescriptor, GeometryData } from './spatial/Geometry.js';
 export type { Vec3, Bounds, Matrix } from './spatial/Math.js';
 
-export { LightRegistry, lightPolicy, sampleDirect, influenceBounds, affectsBounds, lightShadowClip } from './lighting/LightRegistry.js';
-export type { LightDescriptor, LightKind, LightPolicy } from './lighting/LightRegistry.js';
+export { LightRegistry, lightPolicy, sampleDirect, influenceBounds, affectsBounds, lightShadowClip, planStationaryShadows, runtimeLightPropertyAllowed } from './lighting/LightRegistry.js';
+export type { LightDescriptor, LightKind, LightPolicy, StationaryShadowPlan, StationaryShadowAssignment } from './lighting/LightRegistry.js';
 export { ShadowManager, shadowProfiles } from './lighting/ShadowManager.js';
 export type { ShadowBudget, ShadowPlanEntry, ShadowProfileName } from './lighting/ShadowManager.js';
 

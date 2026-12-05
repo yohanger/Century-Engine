@@ -26,3 +26,38 @@ test('reflection registry validates capture shape, budget, defensive copies and 
 class NodeEndpoint extends EventTarget{constructor(){super();this.worker=new Worker(new URL('../dist/workers/RadianceNodeWorker.js',import.meta.url));this.worker.on('message',data=>this.dispatchEvent(new MessageEvent('message',{data})));this.worker.on('error',error=>{const e=new Event('error');Object.defineProperty(e,'message',{value:error.message});this.dispatchEvent(e);});}postMessage(message,transfer=[]){this.worker.postMessage(message,transfer);}terminate(){void this.worker.terminate();}}
 test('real Worker sky reaches Lightmap and ILC, and sky edit invalidates both without a bake',async t=>{const scene=sceneWithPlane(),lights=new LightRegistry(),client=new RadianceWorkerClient(new NodeEndpoint()),mass=new LightmassController(scene,lights,(r,o)=>client.bakeLighting(r,o)),maps=new LightmapRegistry(scene,lights,mass),ilc=new IndirectLightingCache(scene,lights,(r,o)=>client.bakeVolume(r,o));t.after(()=>{ilc.dispose();maps.dispose();mass.dispose();client.dispose();lights.dispose();scene.dispose();});lights.setSky(sky);const m=await maps.build(settings);const v=await ilc.build(settings,{bounds:[3,3,3,4,4,4],spacing:1,maxProbes:64,maxBytes:65536});assert.ok(m.indirect.some(x=>x>1));assert.ok(v.coefficients.some(x=>x>0));assert.equal(maps.hasBakedSky(),true);assert.equal(ilc.hasBakedSky(),true);const n=client.getDiagnostics().started;lights.setSky({...sky,intensity:1});assert.equal(maps.diagnostics().valid,false);assert.equal(ilc.isValid,false);assert.equal(maps.hasBakedSky(),false);assert.equal(ilc.hasBakedSky(),false);assert.equal(client.getDiagnostics().started,n);});
 test('shader patch preserves native multiscattering specular and gates only environment diffuse',async()=>{const source=readFileSync(new URL('../adapters/three/EnvironmentComposition.ts',import.meta.url),'utf8'),{outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}),{patchEnvironment}=await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);const fragment='#include <envmap_physical_pars_fragment>\n#include <lights_physical_pars_fragment>',env='return PI * envMapColor.rgb * envMapIntensity;\nvec4 envMapColor = textureCubeUV( envMap, envMapRotation * reflectVec, roughness );',physical='vec3 indirectDiffuse = diffuse * cosineWeightedIrradiance;\nindirectSpecular += multiScattering * cosineWeightedIrradiance;';const s=patchEnvironment(fragment,env,physical);assert.ok(s.includes('indirectDiffuse *= centurySkyDiffuse'));assert.ok(s.includes('indirectSpecular += multiScattering * cosineWeightedIrradiance'));assert.ok(s.includes('centuryProjectedDirection'));assert.ok(s.includes('centuryReflectionA'));assert.throws(()=>patchEnvironment(fragment,env,'no contract'));});
+
+
+test('real Worker retains Stationary lightmap and indirect volume through runtime optical changes',async t=>{
+  const scene=sceneWithPlane(),lights=new LightRegistry(),client=new RadianceWorkerClient(new NodeEndpoint()),mass=new LightmassController(scene,lights,(r,o)=>client.bakeLighting(r,o)),maps=new LightmapRegistry(scene,lights,mass),ilc=new IndirectLightingCache(scene,lights,(r,o)=>client.bakeVolume(r,o));
+  t.after(()=>{ilc.dispose();maps.dispose();mass.dispose();client.dispose();lights.dispose();scene.dispose();});
+  scene.setGeometry('ceiling',{positions:[-2,-2,2,0,2,2,2,-2,2]});scene.setPrimitive({id:'ceiling',geometryId:'ceiling',materialId:'m',mobility:'Static',transform:matrix});
+  const light={id:'stationary',kind:'Directional',mobility:'Stationary',color:[1,.5,.25],intensity:4,position:[0,0,4],direction:[0,0,-1],range:10,innerAngle:.2,outerAngle:.5,enabled:true,castShadow:false,shadowExtent:10,shadowBias:0,shadowNormalBias:0,priority:1};
+  lights.set(light);const config={texelsPerEdge:4,maxAtlasSize:64,maxTexels:4096},volume={bounds:[-.5,-.5,.5,.5,.5,1.5],spacing:1,maxProbes:64,maxBytes:65536};
+  const atlas=await maps.build(settings,config),probes=await ilc.build(settings,volume),revision=lights.getBakeRevision(),fingerprint=await staticLightingFingerprint(scene,lights),started=client.getDiagnostics().started;
+  assert.ok(atlas.indirect.some((v,i)=>i%4!==3&&v>0));assert.ok(atlas.direct.every((v,i)=>i%4===3||v===0));assert.ok(probes.coefficients.some(v=>v>0));
+  for(const change of [{intensity:1},{color:[0,1,0]},{enabled:false}]){
+    lights.set({...lights.get(light.id),...change},'runtime');assert.equal(lights.getBakeRevision(),revision);
+    assert.equal(mass.diagnostics().valid,true);assert.equal(maps.diagnostics().valid,true);assert.equal(ilc.isValid,true);
+    assert.deepEqual(maps.getResult(),atlas);assert.deepEqual(ilc.getResult(),probes);assert.equal(await staticLightingFingerprint(scene,lights),fingerprint);
+    assert.equal(client.getDiagnostics().started,started);
+  }
+  await maps.importResult(JSON.stringify(atlas));await ilc.importResult(JSON.stringify(probes));
+  const rebuilt=await maps.build(settings,config),rebuiltVolume=await ilc.build(settings,volume);
+  assert.deepEqual(rebuilt.indirect,atlas.indirect);assert.deepEqual(rebuiltVolume.coefficients,probes.coefficients);
+  lights.set(lights.get(light.id),'authoring');assert.equal(maps.diagnostics().valid,false);assert.equal(ilc.isValid,false);
+});
+
+test('Stationary Sky Light runtime state does not replace its captured bake source',async t=>{
+  const scene=sceneWithPlane(),lights=new LightRegistry(),client=new RadianceWorkerClient(new NodeEndpoint()),mass=new LightmassController(scene,lights,(r,o)=>client.bakeLighting(r,o)),maps=new LightmapRegistry(scene,lights,mass),ilc=new IndirectLightingCache(scene,lights,(r,o)=>client.bakeVolume(r,o));
+  t.after(()=>{ilc.dispose();maps.dispose();mass.dispose();client.dispose();lights.dispose();scene.dispose();});
+  const source={...sky,mobility:'Stationary'};lights.setSky(source);const atlas=await maps.build(settings,{texelsPerEdge:4,maxAtlasSize:64,maxTexels:4096}),probes=await ilc.build(settings,{bounds:[3,3,3,4,4,4],spacing:1,maxProbes:64,maxBytes:65536}),revision=lights.getBakeRevision();
+  lights.setSky({...source,intensity:.5},'runtime');lights.setSky({...source,intensity:.5,enabled:false},'runtime');
+  assert.equal(lights.hasSky(),false);assert.equal(lights.hasBakedSky(),true);assert.equal(lights.getBakeRevision(),revision);assert.deepEqual(lights.getBakedSky(),source);
+  assert.equal(maps.hasBakedSky(),true);assert.equal(ilc.hasBakedSky(),true);assert.deepEqual(maps.getResult(),atlas);assert.deepEqual(ilc.getResult(),probes);
+  assert.throws(()=>lights.setSky({...lights.getSky(),cube:{size:1,rgb:Array(18).fill(1)}},'runtime'),{code:'INVALID_ARGUMENT'});
+  lights.setSky(lights.getSky(),'authoring');assert.equal(lights.getBakeRevision(),revision+1);assert.equal(maps.diagnostics().valid,false);assert.equal(ilc.isValid,false);
+  lights.setSky({...source,mobility:'Static'});assert.throws(()=>lights.setSky({...lights.getSky(),enabled:false},'runtime'),{code:'INVALID_ARGUMENT'});
+  lights.setSky({...source,mobility:'Movable'});const moved=lights.getBakeRevision();lights.setSky({...lights.getSky(),intensity:1},'runtime');assert.equal(lights.getBakeRevision(),moved);assert.equal(lights.getBakedSky(),null);
+  lights.reset();assert.equal(lights.getBakedSky(),null);
+});

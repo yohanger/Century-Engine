@@ -16,6 +16,8 @@ export interface PrimitiveDescriptor {
     readonly transform: Matrix;
     readonly mobility: Mobility;
     readonly receiveIndirect?: boolean;
+    readonly castShadow?: boolean;
+    readonly receiveShadow?: boolean;
     /** Límites locales de una pose dinámica, exclusivamente para receptores y selección espacial. */
     readonly deformedBounds?: Bounds;
 }
@@ -146,7 +148,7 @@ export declare class SceneRegistry {
     private ensureTree;
     private refit;
     queryBounds(bounds: Bounds): string[];
-    raycast(origin: Vec3, direction: Vec3, maxDistance?: number): RayHit | null;
+    raycast(origin: Vec3, direction: Vec3, maxDistance?: number, shadowOnly?: boolean): RayHit | null;
     queryRegion(point: Vec3, subdivide?: boolean): SpatialRegion;
     debug(maxNodes?: number): SpatialDebug;
     diagnostics(): {

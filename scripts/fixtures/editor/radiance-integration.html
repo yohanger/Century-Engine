@@ -187,6 +187,28 @@ try {
   const manager=createGameManager()
   manager.player='none'
   assignSceneGameManager(manager.id)
+  const previousPointShadows=point.light.shadow
+  point.light.shadow=true
+  const authoredRender=project.render
+  project.render=normalizeRender({look:'realista',profile:'medio',autoExposure:1,exposure:1,bloom:0,ao:0,performanceAuto:false})
+  editor.applyRender()
+  await editor.prepareSceneFrame()
+  const parityCamera=editor.vp.camera.clone()
+  parityCamera.updateMatrixWorld(true)
+  const matchedFrame=()=>{
+    const camera=editor.vp.camera
+    editor.vp.camera=parityCamera
+    try { return editor.withGamePreviewVisuals(drawProduction) }
+    finally { editor.vp.camera=camera }
+  }
+  const editFrame=matchedFrame()
+  const background=editor.vp.scene.background
+  editor.vp.scene.background=new THREE.Color('#ffffff')
+  editor.radiance.resetVisualExposure()
+  matchedFrame()
+  editor.vp.scene.background=background
+  check('Edit exposure reaches the same value after a different view',compare('edit-exposure-history',editFrame,matchedFrame()))
+  const authoredShadowSubmissions=authorSession.diagnostics().shadows.submitted
   await editor.player.start()
   check('Play mounts its own Radiance session',editor.player.on&&editor.radiance!==authorSession)
   const playSession=editor.radiance, playRadiance=await playSession.prepare()
@@ -196,7 +218,16 @@ try {
     editor.vp.pipeline.draw()
   }
   check('Play consumes published Lightmaps and SH without rebuilding',playSession.directActive&&playSession.diagnostics().lightmaps?.boundMeshes===1&&playSession.diagnostics().indirect?.boundMeshes===1&&playRadiance.lightmaps.diagnostics().builds===0&&playRadiance.indirect.diagnostics().builds===0)
+  playSession.resetVisualExposure()
+  compare('edit-play-matched-view',editFrame,matchedFrame())
+  check('Edit and Play agree on lighting and exposure with an identical camera and scene',pixelTrace.at(-1).maxDelta<=2,pixelTrace.at(-1))
   await editor.player.stop()
+  const returnedShadows=authorSession.diagnostics().shadows
+  check('Edit resubmits its cached raster shadows when Play returns the shared renderer',
+    authoredShadowSubmissions>0&&returnedShadows.submitted>authoredShadowSubmissions&&returnedShadows.assigned===1,returnedShadows)
+  point.light.shadow=previousPointShadows
+  project.render=authoredRender
+  editor.applyRender()
   check('stopping Play restores authoring and releases the Play session',editor.radiance===authorSession&&store.project.environment.radianceLightmaps===atlas&&playRadiance.getDiagnostics().state==='disposed')
   runtime.dispose();runtime=null;check('runtime disposal releases its module',other.getDiagnostics().state==='disposed')
   const cubeAsset={size:1,rgb:Array.from({length:18},(_,i)=>i%3===0?2:.1)}
@@ -425,7 +456,7 @@ finally{
   cleanup('target',target);cleanup('terrain',terrain);cleanup('runtime',runtime);cleanup('packageHost',packageHost);cleanup('editor',editor)
   const cleanupChecks=[{name:'cleanup completes without GL errors',pass:cleanupErrors.length===0},{name:'all GPU deletions including cleanup belong to current generation',pass:staleGpuOperations.length===0}]
   for(const item of cleanupChecks){checks.push(item);console.log('LF_QA_FIXTURE_PROGRESS:'+JSON.stringify({stage:'cleanup',check:item}))}
-  const pass=!failure&&checks.length===84&&checks.every(item=>item.pass)
+  const pass=!failure&&checks.length===87&&checks.every(item=>item.pass)
   out.textContent=JSON.stringify({pass,checks,pixelTrace,staleGpuOperations,gl:glVersion,renderer:device,error:failure,cleanupErrors});out.dataset.pass=String(pass)
 }
 </script></body></html>

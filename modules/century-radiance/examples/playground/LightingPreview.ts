@@ -93,6 +93,7 @@ export class LightingPreview {
   }
   afterRender(now:number,cpuMs:number):void {this.adapter.afterRender();if(this.helper instanceof THREE.CameraHelper)this.helper.update();this.sampleBenchmark(now,cpuMs);}
   private lock(value:boolean):void {for(const e of this.root.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLButtonElement>('input,select,button')){if(e.closest('#light-form')&&e.disabled&&!value)continue;e.disabled=value;}if(!value){for(const e of this.form.querySelectorAll<HTMLInputElement|HTMLButtonElement|HTMLSelectElement>('input,button,select'))e.disabled=false;this.read();}}
+  renderStationaryShadows<T>(coverage:()=>import('../../adapters/three/ThreeLightmapAdapter.js').StationaryShadowCoverage|null,draw:()=>T):T {return this.adapter.renderStationaryShadows(this.radiance.scene,coverage,mesh=>typeof mesh.userData.radiancePrimitiveId==='string'?mesh.userData.radiancePrimitiveId:undefined,draw);}
   staticDiffusePlan(camera:THREE.Camera){return this.adapter.staticDiffusePlan(camera);}
   get shadowPreview():boolean{return this.shadows.checked;}
   set shadowPreview(value:boolean){this.shadows.checked=value;}

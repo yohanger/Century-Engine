@@ -1,3 +1,4 @@
+import type { BakeWorkerOptions } from '../workers/RadianceWorkerClient.js';
 import { SceneRegistry } from '../scene/SceneRegistry.js';
 import type { LightRegistry } from '../lighting/LightRegistry.js';
 import type { BakeOptions } from '../lightmass/LightmassController.js';
@@ -11,7 +12,7 @@ export interface PublishedVolume extends VolumeResult {
 interface IndirectBuildOptions extends BakeOptions {
     readonly stage?: (result: PublishedVolume, publish: () => void) => void;
 }
-type VolumeWorker = (request: VolumeRequest, options: BakeOptions) => Promise<TransferDiagnosticResult>;
+type VolumeWorker = (request: VolumeRequest, options: BakeWorkerOptions) => Promise<TransferDiagnosticResult>;
 export declare class IndirectLightingCache {
     private readonly scene;
     private readonly lights;
@@ -55,7 +56,7 @@ export declare class IndirectLightingCache {
     release(id: string): void;
     getResult(): PublishedVolume | null;
     diagnostics(): {
-        state: "idle" | "building" | "complete" | "cancelled" | "failed";
+        state: "idle" | "failed" | "cancelled" | "building" | "complete";
         progress: number;
         builds: number;
         published: number;

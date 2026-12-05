@@ -15,6 +15,8 @@ export interface PrimitiveDescriptor {
   readonly transform: Matrix;
   readonly mobility: Mobility;
   readonly receiveIndirect?: boolean;
+  readonly castShadow?: boolean;
+  readonly receiveShadow?: boolean;
   /** Límites locales de una pose dinámica, exclusivamente para receptores y selección espacial. */
   readonly deformedBounds?: Bounds;
 }
@@ -363,12 +365,14 @@ export class SceneRegistry {
     if (!['Static', 'Stationary', 'Movable'].includes(d.mobility))
       invalid('Invalid mobility');
     if(d.receiveIndirect!==undefined&&typeof d.receiveIndirect!=='boolean')invalid('Invalid indirect reception policy');
+    if([d.castShadow,d.receiveShadow].some(v=>v!==undefined&&typeof v!=='boolean'))invalid('Invalid primitive shadow policy');
     if(d.deformedBounds){if(d.mobility!=='Movable')invalid('Deformed bounds require Movable receiver');validBounds(d.deformedBounds);}
     const matrix = [...d.transform], old = this.primitives.get(d.id);
     const unchangedTransform = old !== undefined && matrix.length === 16 && matrix.every((v, i) => v === old.descriptor.transform[i]);
     const spatialChange = !old || !unchangedTransform || old.descriptor.geometryId !== d.geometryId || !samePoseBounds(old.descriptor,d);
+    const shadowChange=!!old&&(old.descriptor.castShadow!==d.castShadow||old.descriptor.receiveShadow!==d.receiveShadow);
     const inv = unchangedTransform ? old.inverse : inverse(matrix), bounds = spatialChange ? transformBounds(matrix, d.deformedBounds??g.tree.nodes[0]!.bounds) : old!.bounds;
-    if (old && old.descriptor.geometryId === d.geometryId && old.descriptor.materialId === d.materialId && sameRanges(old.descriptor,d) && samePoseBounds(old.descriptor,d) && old.descriptor.mobility === d.mobility && old.descriptor.receiveIndirect === d.receiveIndirect && matrix.every((v, i) => v === old.descriptor.transform[i]))
+    if (old && old.descriptor.geometryId === d.geometryId && old.descriptor.materialId === d.materialId && sameRanges(old.descriptor,d) && samePoseBounds(old.descriptor,d) && old.descriptor.mobility === d.mobility && old.descriptor.receiveIndirect === d.receiveIndirect && !shadowChange && matrix.every((v, i) => v === old.descriptor.transform[i]))
       return;
     if (old)
       this.unlink(old.descriptor);
@@ -380,7 +384,7 @@ export class SceneRegistry {
       this.dirty = true;
     else if (spatialChange)
       this.refit(d.id);
-    this.changed(d.mobility !== 'Movable' || (old !== undefined && old.descriptor.mobility !== 'Movable'), spatialChange ? (old ? [old.bounds, bounds] : [bounds]) : [],[d.id],!!old&&d.mobility==='Movable'&&old.descriptor.mobility===d.mobility&&old.descriptor.geometryId===d.geometryId&&old.descriptor.materialId===d.materialId&&sameRanges(old.descriptor,d)&&old.descriptor.receiveIndirect===d.receiveIndirect&&spatialChange);
+    this.changed(d.mobility !== 'Movable' || (old !== undefined && old.descriptor.mobility !== 'Movable'), spatialChange||shadowChange ? (old ? [old.bounds, bounds] : [bounds]) : [],[d.id],!!old&&d.mobility==='Movable'&&old.descriptor.mobility===d.mobility&&old.descriptor.geometryId===d.geometryId&&old.descriptor.materialId===d.materialId&&sameRanges(old.descriptor,d)&&old.descriptor.receiveIndirect===d.receiveIndirect&&!shadowChange&&spatialChange);
   }
   updateTransform(id: string, matrix: Matrix): void {
     this.usable();
@@ -443,7 +447,7 @@ export class SceneRegistry {
     this.queryMs += performance.now() - begin;
     return out.sort();
   }
-  raycast(origin: Vec3, direction: Vec3, maxDistance = Infinity): RayHit | null {
+  raycast(origin: Vec3, direction: Vec3, maxDistance = Infinity, shadowOnly=false): RayHit | null {
     this.usable();
     if (origin.length !== 3 || direction.length !== 3 || !finite(origin) || !finite(direction) || !(maxDistance >= 0))
       invalid('Invalid ray');
@@ -456,7 +460,7 @@ export class SceneRegistry {
     let best = maxDistance, hit: RayHit | null = null;
     this.tlas.ray(origin, d, () => best, i => {
       const id = this.ids[i]!, p = this.primitive(id), g = this.geometry(p.descriptor.geometryId);
-      if (p.descriptor.deformedBounds || rayBox(p.bounds, origin, d, best) === Infinity)
+      if (p.descriptor.deformedBounds || (shadowOnly&&p.descriptor.castShadow===false) || rayBox(p.bounds, origin, d, best) === Infinity)
         return;
       const o = transform(p.inverse, origin), local = transform(p.inverse, d, 0);
       g.tree.ray(o, local, () => best, t => {

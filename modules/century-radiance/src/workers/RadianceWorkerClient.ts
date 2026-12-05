@@ -9,6 +9,11 @@ import type {
 } from '../api/RadianceOptions.js';
 import type { WorkerCommand, WorkerInput, WorkerOutput } from './RadianceWorkerProtocol.js';
 
+export interface BakeWorkerOptions extends TransferDiagnosticOptions {
+  /** Time allowed without forward progress when no explicit deadline is set. */
+  readonly idleTimeoutMs?: number;
+}
+
 interface PendingRequest {
   resolve: (result: TransferDiagnosticResult) => void;
   reject: (error: RadianceError) => void;
@@ -16,6 +21,7 @@ interface PendingRequest {
   signal: AbortSignal | undefined;
   abort: (() => void) | undefined;
   timeout: ReturnType<typeof setTimeout>;
+  idle: { durationMs: number; lastProgress: number } | undefined;
 }
 
 export class RadianceWorkerClient {
@@ -42,6 +48,11 @@ export class RadianceWorkerClient {
       if (!Number.isFinite(message.fraction) || message.fraction < 0 || message.fraction > 1) {
         this.failChannel(new RadianceError('WORKER_FAILED', 'Invalid Worker progress'));
         return;
+      }
+      if (pending.idle && message.fraction > pending.idle.lastProgress) {
+        pending.idle.lastProgress = message.fraction;
+        clearTimeout(pending.timeout);
+        pending.timeout = this.startTimeout(pending.idle.durationMs);
       }
       this.progressEvents += 1;
       try { pending.onProgress?.(message.fraction); }
@@ -93,17 +104,18 @@ export class RadianceWorkerClient {
     return this.runCommand({kind:'build-geometry',buffer}, options);
   }
 
-  bakeLighting(request: BakeRequest, options: TransferDiagnosticOptions = {}): Promise<TransferDiagnosticResult> {
+  bakeLighting(request: BakeRequest, options: BakeWorkerOptions = {}): Promise<TransferDiagnosticResult> {
     return this.runCommand({kind:'bake-lighting', request}, options);
   }
 
-  bakeVolume(request:VolumeRequest, options:TransferDiagnosticOptions={}):Promise<TransferDiagnosticResult>{return this.runCommand({kind:'bake-volume',request},options);}
+  bakeVolume(request:VolumeRequest, options:BakeWorkerOptions={}):Promise<TransferDiagnosticResult>{return this.runCommand({kind:'bake-volume',request},options);}
 
-  private runCommand(command: WorkerCommand, options: TransferDiagnosticOptions): Promise<TransferDiagnosticResult> {
+  private runCommand(command: WorkerCommand, options: BakeWorkerOptions): Promise<TransferDiagnosticResult> {
     const buffers = (command.kind === 'bake-lighting'||command.kind==='bake-volume') ? [...command.request.scene.geometries.flatMap(g => [g.geometry,g.tree,...(g.uvs??[]).flatMap(uv=>uv?[uv.buffer as ArrayBuffer]:[]),...(g.colors?[g.colors.buffer as ArrayBuffer]:[]),...(g.normals?[g.normals.buffer as ArrayBuffer]:[]),...(g.tangents?[g.tangents.buffer as ArrayBuffer]:[])]),...command.request.scene.materials.flatMap(m=>Object.values(m.descriptor.maps??{}).map(t=>t.rgba.buffer as ArrayBuffer))] : [command.buffer];
     if (this.disposed) return Promise.reject(new RadianceError('WORKER_DISPOSED', 'Worker client is disposed'));
     if (this.channelFailed) return Promise.reject(new RadianceError('WORKER_FAILED', 'Worker channel failed'));
-    const timeoutMs = options.timeoutMs ?? 30_000;
+    const idleTimeoutMs = options.timeoutMs === undefined ? options.idleTimeoutMs : undefined;
+    const timeoutMs = options.timeoutMs ?? idleTimeoutMs ?? 30_000;
     const chunkBytes = options.chunkBytes ?? 64 * 1024;
     const delayMs = options.delayMs ?? 0;
     if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0 || timeoutMs > 2_147_483_647 ||
@@ -132,7 +144,8 @@ export class RadianceWorkerClient {
         onProgress: options.onProgress,
         signal: options.signal,
         abort,
-        timeout: setTimeout(() => this.failChannel(new RadianceError('WORKER_FAILED', 'Worker request timed out')), timeoutMs),
+        timeout: this.startTimeout(timeoutMs),
+        idle: idleTimeoutMs === undefined ? undefined : { durationMs: idleTimeoutMs, lastProgress: 0 },
       };
       this.pending.set(requestId, pending);
       if (abort) options.signal?.addEventListener('abort', abort, { once: true });
@@ -149,6 +162,10 @@ export class RadianceWorkerClient {
         this.failChannel(new RadianceError('WORKER_FAILED', 'Worker request could not be posted', error));
       }
     });
+  }
+
+  private startTimeout(durationMs: number): ReturnType<typeof setTimeout> {
+    return setTimeout(() => this.failChannel(new RadianceError('WORKER_FAILED', 'Worker request timed out')), durationMs);
   }
 
   getDiagnostics(): WorkerDiagnostics {

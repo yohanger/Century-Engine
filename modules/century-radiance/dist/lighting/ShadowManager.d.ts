@@ -18,6 +18,10 @@ export interface ShadowPlanEntry {
     readonly needsUpdate: boolean;
     readonly affectedPrimitives: number;
 }
+export interface ShadowRasterReceiver {
+    readonly primitiveId: string | null;
+    readonly covered: boolean;
+}
 export declare class ShadowManager {
     private readonly lights;
     private readonly scene;
@@ -50,6 +54,8 @@ export declare class ShadowManager {
     invalidate(): void;
     /** Los casters rasterizados pueden cambiar sin modificar el BLAS de transporte. */
     invalidateRaster(bounds?: readonly Bounds[]): void;
+    /** Solo se descartan casters representados en el atlas cuando ningún receptor afectado necesita el mapa completo. */
+    stationaryRasterExclusions(id: string, channelValid: boolean, receivers: readonly ShadowRasterReceiver[], casters: readonly string[]): readonly string[];
     capturePlan(): readonly ShadowPlanEntry[];
     private allocate;
     plan(): readonly ShadowPlanEntry[];

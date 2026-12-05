@@ -10,6 +10,7 @@ export const shadowProfiles: Readonly<Record<ShadowProfileName,ShadowBudget>>=Ob
   Quality:Object.freeze({resolution:2048,maxLights:4,maxFaces:10,maxTexels:12*2048**2}),
 });
 export interface ShadowPlanEntry {readonly id:string;readonly resolution:number;readonly faces:number;readonly reservedTexels:number;readonly token:number;readonly needsUpdate:boolean;readonly affectedPrimitives:number;}
+export interface ShadowRasterReceiver {readonly primitiveId:string|null;readonly covered:boolean;}
 interface ShadowState {signature:string;token:number;submitted:number;affected:Set<string>;}
 function signature(d:LightDescriptor,resolution:number):string {
   return JSON.stringify([d.kind,d.position,d.direction,d.range,d.outerAngle,d.shadowExtent,d.shadowBias,d.shadowNormalBias,lightShadowClip(d),resolution]);
@@ -50,8 +51,22 @@ export class ShadowManager {
     for(const bound of bounds)validBounds(bound);
     for(const bound of bounds)this.rasterChanges.push([...bound] as Bounds);this.dirty=true;
   }
+  /** Solo se descartan casters representados en el atlas cuando ningún receptor afectado necesita el mapa completo. */
+  stationaryRasterExclusions(id:string,channelValid:boolean,receivers:readonly ShadowRasterReceiver[],casters:readonly string[]):readonly string[] {
+    const light=this.lights.get(id);
+    if(!channelValid||!light||light.mobility!=='Stationary'||light.rasterOnly||!light.castShadow||!this.enabled||!this.lights.isEnabled()||lightPolicy(light).direct==='none')return [];
+    let covered=false;
+    for(const receiver of receivers){
+      const bounds=receiver.primitiveId===null?undefined:this.scene.getPrimitiveBounds(receiver.primitiveId);
+      if(bounds&&!affectsBounds(light,bounds))continue;
+      if(!receiver.covered||!bounds)return [];
+      covered=true;
+    }
+    if(!covered)return [];
+    return casters.filter(id=>{const p=this.scene.getPrimitive(id);return !!p&&p.mobility!=='Movable'&&p.castShadow!==false;});
+  }
   capturePlan():readonly ShadowPlanEntry[] {
-    const candidates=this.lights.list().filter(d=>d.mobility!=='Movable'&&d.castShadow&&lightPolicy(d).direct!=='none');
+    const candidates=this.lights.listBakeLights().filter(d=>d.castShadow&&lightPolicy(d).direct!=='none');
     return this.allocate(candidates).assigned.map(({light,resolution,faces,reservedTexels})=>({id:light.id,resolution,faces,reservedTexels,token:0,needsUpdate:true,affectedPrimitives:0}));
   }
   private allocate(candidates:LightDescriptor[]) {

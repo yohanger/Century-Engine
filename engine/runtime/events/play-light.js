@@ -2,6 +2,7 @@
 // Los cambios son de la partida (no tocan el proyecto). Se mezcla en PlayMode.prototype.
 import * as THREE from 'three'
 import { tagOf } from '../layers.js'
+import { assertHostLightRuntimeEdit } from '../../integrations/radiance/light-snapshot.js'
 
 const PI = Math.PI
 const hex = (c) => '#' + new THREE.Color(c).getHexString()
@@ -28,8 +29,10 @@ export const lightMethods = {
     const l = () => node()?.userData.light
     const u = () => node()?.userData
     const dir = obj.light.type === 'directional' || obj.light.type === 'area'
-    const setOn = (v) => { const n = node(); if (!n) return; n.userData.rtOff = !v; n.userData.light.visible = !!v && self._lightsShown(); n.userData.refreshLightEffects?.(); self.vp.requestRender() }
+    const assertEdit = property => assertHostLightRuntimeEdit(obj, node(), self.project.objects, property)
+    const setOn = (v) => { assertEdit('enabled'); const n = node(); if (!n) return; n.userData.rtOff = !v; n.userData.light.visible = !!v && self._lightsShown(); n.userData.refreshLightEffects?.(); self.vp.requestRender() }
     const setEnergy = (e) => {
+      assertEdit('intensity')
       self._tlAssertWritable?.(obj.id, 'light.energy')
       const x = u()
       const energy = Math.max(0, +e || 0)
@@ -40,13 +43,16 @@ export const lightMethods = {
       x.refreshLightEffects?.()
       self.vp.requestRender()
     }
-    const setColor = (c) => { self._tlAssertWritable?.(obj.id, 'light.color'); const n = node(); if (!n) return; n.userData.rtColor = hex(c); n.userData.light.color.set(c); n.userData.iconMat?.color.set(c); n.userData.refreshLightColor?.(); n.userData.refreshLightEffects?.(); self.vp.requestRender() }
+    const setColor = (c) => { assertEdit('color'); self._tlAssertWritable?.(obj.id, 'light.color'); const n = node(); if (!n) return; n.userData.rtColor = hex(c); n.userData.light.color.set(c); n.userData.iconMat?.color.set(c); n.userData.refreshLightColor?.(); n.userData.refreshLightEffects?.(); self.vp.requestRender() }
     const getEnergy = () => {
       const x = u()
       return (x.fx?.base ?? x.light.intensity) / PI
     }
     const cancel = () => { for (const f of self._lightFades.filter((f) => f.id === obj.id)) f.r(); self._lightFades = self._lightFades.filter((f) => f.id !== obj.id) }
     const fade = (to, seconds = 1, then) => {
+      if (to.energy != null) assertEdit('intensity')
+      if (to.color != null) assertEdit('color')
+      if (to.range != null && !dir) assertEdit('range')
       if (to.energy != null) self._tlAssertWritable?.(obj.id, 'light.energy')
       if (to.color != null) self._tlAssertWritable?.(obj.id, 'light.color')
       cancel()
@@ -66,23 +72,23 @@ export const lightMethods = {
     }
     let nominal = null // energía «encendida» mientras la luz está apagada con fundido
     const h = {
-      get on() { return !node()?.userData.rtOff && !!l()?.visible }, set on(v) { cancel(); setOn(!!v) },
-      toggle() { cancel(); setOn(!h.on); return h.on },
+      get on() { return !node()?.userData.rtOff && !!l()?.visible }, set on(v) { assertEdit('enabled'); cancel(); setOn(!!v) },
+      toggle() { assertEdit('enabled'); cancel(); setOn(!h.on); return h.on },
       /** '#rrggbb' */
-      get color() { return u()?.rtColor ?? obj.color }, set color(c) { cancel(); setColor(c) },
+      get color() { return u()?.rtColor ?? obj.color }, set color(c) { assertEdit('color'); cancel(); setColor(c) },
       /** En unidades de energía (la intensidad de three es π · energía). */
-      get energy() { return getEnergy() }, set energy(e) { cancel(); setEnergy(e) },
-      get range() { return dir ? 0 : l()?.distance ?? obj.light.range }, set range(v) { if (!dir && l()) { l().distance = Math.max(0.1, +v || 0.1); self.vp.requestRender() } },
+      get energy() { return getEnergy() }, set energy(e) { assertEdit('intensity'); cancel(); setEnergy(e) },
+      get range() { return dir ? 0 : l()?.distance ?? obj.light.range }, set range(v) { if (!dir && l()) { assertEdit('range'); l().distance = Math.max(0.1, +v || 0.1); self.vp.requestRender() } },
       /** Solo focos, en grados. */
-      get angle() { return obj.light.type === 'spot' ? (l()?.angle ?? 0) * 180 / PI : 0 }, set angle(v) { if (obj.light.type === 'spot' && l()) { l().angle = Math.min(89, Math.max(1, +v || 1)) * PI / 180; self.vp.requestRender() } },
-      get shadow() { const x = u(); return obj.light.type !== 'area' && (x.rtShadow ?? !!obj.light.shadow) }, set shadow(v) { if (obj.light.type === 'area') return; const x = u(); if (x.light) { x.rtShadow = !!v; x.light.castShadow = x.rtShadow; self.vp.recompileMaterials?.(); self.vp.requestRender() } },
+      get angle() { return obj.light.type === 'spot' ? (l()?.angle ?? 0) * 180 / PI : 0 }, set angle(v) { if (obj.light.type === 'spot' && l()) { assertEdit('outerAngle'); l().angle = Math.min(89, Math.max(1, +v || 1)) * PI / 180; self.vp.requestRender() } },
+      get shadow() { const x = u(); return obj.light.type !== 'area' && (x.rtShadow ?? !!obj.light.shadow) }, set shadow(v) { if (obj.light.type === 'area') return; assertEdit('castShadow'); const x = u(); if (x.light) { x.rtShadow = !!v; x.light.castShadow = x.rtShadow; self.vp.recompileMaterials?.(); self.vp.requestRender() } },
       get type() { return obj.light.type },
       /** Mezcla energía, color y/o rango en `seconds`. */
       fadeTo: (to = {}, seconds = 1) => fade(to, seconds),
       /** Enciende (con fundido opcional). */
-      turnOn: (seconds = 0, to = {}) => { self._tlAssertWritable?.(obj.id, 'light.energy'); const target = to.energy ?? nominal ?? getEnergy() ?? obj.light.energy; nominal = null; cancel(); if (!h.on) { setEnergy(0); setOn(true) } return fade({ ...to, energy: target }, seconds) },
+      turnOn: (seconds = 0, to = {}) => { assertEdit('enabled'); assertEdit('intensity'); if (to.color != null) assertEdit('color'); if (to.range != null && !dir) assertEdit('range'); self._tlAssertWritable?.(obj.id, 'light.energy'); const target = to.energy ?? nominal ?? getEnergy() ?? obj.light.energy; nominal = null; cancel(); if (!h.on) { setEnergy(0); setOn(true) } return fade({ ...to, energy: target }, seconds) },
       /** Apaga (con fundido opcional); al acabar la luz queda apagada y recuerda su energía para turnOn(). */
-      turnOff: (seconds = 0) => { self._tlAssertWritable?.(obj.id, 'light.energy'); if (nominal == null) nominal = getEnergy(); const e0 = nominal; return fade({ energy: 0 }, seconds, () => { setOn(false); setEnergy(e0) }) },
+      turnOff: (seconds = 0) => { assertEdit('enabled'); assertEdit('intensity'); self._tlAssertWritable?.(obj.id, 'light.energy'); if (nominal == null) nominal = getEnergy(); const e0 = nominal; return fade({ energy: 0 }, seconds, () => { setOn(false); setEnergy(e0) }) },
     }
     this._lightH.set(obj, h)
     return h

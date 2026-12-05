@@ -38,6 +38,7 @@ export class RadianceSceneSession {
   #scene = null
   #members = new Map()
   #directIds = new Set()
+  #lightsInitialized = false
   #lighting = null
   #atlas = null
   #atlasPayload = null
@@ -146,6 +147,8 @@ export class RadianceSceneSession {
   isBakedReceiver(mesh) { return !!this.#indirect?.isBound(mesh) }
 
   resetVisualExposure() { this.#visual?.resetExposure() }
+
+  invalidateRasterShadows() { this.#instance?.shadows.invalidateRaster() }
 
   setLight(obj, node) {
     if (isEnvironmentNode(obj)) this.#environmentMembers.add(obj.id)
@@ -285,7 +288,11 @@ export class RadianceSceneSession {
       if (!liveAtlas && !liveIndirect) return drawEnvironment()
       const drawAtlas = () => liveAtlas ? this.#atlas.render(atlasMode, generation, drawEnvironment, () => this.#lighting.staticDiffusePlan(this.#graph.vp.camera)) : drawEnvironment()
       return liveIndirect ? this.#indirect.render(generation, drawAtlas) : drawAtlas()
-    }, this.#instance.getDiagnostics().generation)
+    }, this.#instance.getDiagnostics().generation, {
+      spatial: this.#instance.scene,
+      coverage: () => liveAtlas ? this.#atlas.stationaryShadowCoverage() : null,
+      identify: mesh => this.#receivers.get(mesh)?.id,
+    })
   }
 
   #synchronizeLights(enabled = this.#instance.lights.isEnabled(), skyMap = activeSkyMap(this.#graph, this.#environmentMembers)) {
@@ -299,11 +306,19 @@ export class RadianceSceneSession {
     this.#instance.shadows.setBudget(profiles[world?.shadowProfile] ?? profiles.Compatibility)
     const textureLimit = this.#renderer.capabilities?.maxTextureSize
     if (Number.isSafeInteger(textureLimit) && textureLimit > 0) this.#instance.shadows.setMaxTextureSize(textureLimit)
+    const runtime = !!(this.#graph.isPlaying || this.#graph.vp.playing)
     for (const descriptor of report.descriptors) {
-      registry.set(descriptor)
+      const previous = runtime ? registry.get(descriptor.id) : undefined
+      if (previous) {
+        // El valor de construcción no se reescribe con la intensidad de un efecto de gameplay.
+        const { bakeIntensity, ...live } = descriptor
+        registry.set(previous.bakeIntensity === undefined ? live : { ...live, bakeIntensity: previous.bakeIntensity }, 'runtime')
+      } else registry.set(descriptor, runtime && this.#lightsInitialized ? 'runtime' : 'authoring')
       ids.add(descriptor.id)
     }
-    for (const { id } of registry.list()) if (!ids.has(id)) registry.remove(id)
+    for (const { id } of registry.list()) if (!ids.has(id)) registry.remove(id, runtime ? 'runtime' : 'authoring')
+    if (!runtime) for (const { id } of registry.listBakeLights()) if (!ids.has(id)) registry.remove(id, 'authoring')
+    this.#lightsInitialized = true
     this.#directIds = ids
     if (registry.getBakeRevision() !== bakeRevision) {
       this.#atlasEpoch = -1
@@ -491,6 +506,7 @@ export class RadianceSceneSession {
       if (geometry !== snapshot.geometry || mesh.material !== snapshot.material ||
           geometry.attributes.position?.version !== snapshot.positionVersion || geometry.index?.version !== snapshot.indexVersion || opticalDependenciesChanged(mesh,snapshot.optical)) return true
       if(snapshot.mobility!=='Static')continue
+      if ((mesh.castShadow !== false) !== snapshot.castShadow || (mesh.receiveShadow !== false) !== snapshot.receiveShadow) return true
       mesh.updateWorldMatrix(true, false)
       if (!sameBuffer(mesh.matrixWorld.elements, snapshot.transform)) return true
     }
@@ -900,6 +916,7 @@ export class RadianceSceneSession {
     this.#pending = null
     const instance = this.#instance
     this.#instance = null
+    this.#lightsInitialized = false
     this.#api = null
     this.#report = null
     this.#error = null

@@ -1,4 +1,5 @@
 import { RadianceError } from '../core/RadianceError.js';
+import type { BakeWorkerOptions } from '../workers/RadianceWorkerClient.js';
 import { SceneRegistry } from '../scene/SceneRegistry.js';
 import type { LightRegistry } from '../lighting/LightRegistry.js';
 import type { BakeOptions } from '../lightmass/LightmassController.js';
@@ -12,7 +13,7 @@ interface IndirectBuildOptions extends BakeOptions {
   readonly stage?: (result: PublishedVolume, publish: () => void) => void;
 }
 type PackedVolume=Omit<PublishedVolume,'coefficients'|'usable'|'cells'>&{coefficients:Float32Array;usable:Uint8Array;cells:Uint8Array};
-type VolumeWorker=(request:VolumeRequest,options:BakeOptions)=>Promise<TransferDiagnosticResult>;
+type VolumeWorker=(request:VolumeRequest,options:BakeWorkerOptions)=>Promise<TransferDiagnosticResult>;
 export class IndirectLightingCache {
   private result:PackedVolume|null=null;
   private job:AbortController|null=null;
@@ -55,8 +56,8 @@ export class IndirectLightingCache {
   }
   async build(input:BakeSettings,volume:VolumeSettings,options:IndirectBuildOptions={}):Promise<PublishedVolume>{
     return this.execute(options,async(job,s,l)=>{this.builds++;const config=structuredClone(volume),layout=planVolume(config),settings=volumeTransport(input,layout),fingerprint=await staticLightingFingerprint(this.scene,this.lights);this.check(job,s,l);
-      const sky=this.lights.getBakedSky();const request:VolumeRequest={...(sky?{sky}:{}),scene:this.scene.createStaticSnapshot(),lights:this.lights.list().filter(l=>l.mobility!=='Movable'),lightRevision:l,settings,volume:config};
-      const response=await this.worker(request,{signal:job.signal,timeoutMs:options.timeoutMs??120000,onProgress:f=>{if(this.job===job){this.progress=Math.max(this.progress,Math.min(.99,f));options.onProgress?.(this.progress);}}});this.check(job,s,l);
+      const sky=this.lights.getBakedSky();const request:VolumeRequest={...(sky?{sky}:{}),scene:this.scene.createStaticSnapshot(),lights:this.lights.listBakeLights(),lightRevision:l,settings,volume:config};
+      const response=await this.worker(request,{signal:job.signal,idleTimeoutMs:120_000,...(options.timeoutMs!==undefined?{timeoutMs:options.timeoutMs}:{}),onProgress:f=>{if(this.job===job){this.progress=Math.max(this.progress,Math.min(.99,f));options.onProgress?.(this.progress);}}});this.check(job,s,l);
       if(response.bytes!==response.buffer.byteLength||response.bytes>16*1024*1024)invalid('Invalid volume response size');const r=JSON.parse(new TextDecoder().decode(response.buffer)) as VolumeResult;
       if(r.sceneRevision!==s||r.lightRevision!==l||JSON.stringify(r.settings)!==JSON.stringify(settings)||JSON.stringify(r.volume)!==JSON.stringify(config))invalid('Invalid volume response identity');this.validate(r);return {...r,fingerprint};});
   }

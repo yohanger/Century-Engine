@@ -133,6 +133,7 @@ export function assembleAtlas(plan, samples) {
     if (samples.length !== plan.targets.length)
         invalid('Lightmap sample count mismatch');
     const direct = new Array(plan.owners.length * 4).fill(0), indirect = direct.slice();
+    const stationaryVisibility = samples[0]?.stationaryVisibility ? direct.slice() : undefined;
     for (const [i, target] of plan.targets.entries()) {
         const s = samples[i];
         if (s.primitiveId !== target.primitiveId || s.triangle !== target.triangle || s.barycentric.some((v, k) => Math.abs(v - target.barycentric[k]) > 1e-9))
@@ -140,6 +141,8 @@ export function assembleAtlas(plan, samples) {
         for (const v of [...s.direct, ...s.indirect])
             if (!Number.isFinite(v) || v < 0 || v > 65504)
                 invalid('Lightmap energy exceeds finite HDR range');
+        if (stationaryVisibility ? (!Array.isArray(s.stationaryVisibility) || s.stationaryVisibility.length !== 4 || s.stationaryVisibility.some(v => v !== 0 && v !== 1)) : s.stationaryVisibility !== undefined)
+            invalid('Invalid stationary shadow sample');
     }
     for (const [i, owner] of plan.owners.entries())
         if (owner >= 0) {
@@ -149,7 +152,10 @@ export function assembleAtlas(plan, samples) {
                 indirect[i * 4 + k] = s.indirect[k];
             }
             direct[i * 4 + 3] = indirect[i * 4 + 3] = 1;
+            if (stationaryVisibility)
+                for (let k = 0; k < 4; k++)
+                    stationaryVisibility[i * 4 + k] = s.stationaryVisibility[k];
         }
-    return { direct, indirect };
+    return { direct, indirect, ...(stationaryVisibility ? { stationaryVisibility } : {}) };
 }
 //# sourceMappingURL=Atlas.js.map

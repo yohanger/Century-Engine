@@ -1,3 +1,4 @@
+import { planStationaryShadows } from '../lighting/LightRegistry.js';
 import { planBakeWork } from '../lightmass/Types.js';
 import { RadianceError } from '../core/RadianceError.js';
 import { invalid } from '../spatial/Math.js';
@@ -66,7 +67,8 @@ export class LightmapRegistry {
             const assemblyStart = performance.now();
             const maps = assembleAtlas(plan, samples.samples);
             this.assemblyMs = performance.now() - assemblyStart;
-            const result = { schema: 'century-lightmaps/v1', fingerprint, sceneRevision, lightRevision, settings: config, transport: actual, sourceUV: uv, layout: plan.layout, coveredTexels: plan.targets.length, ...maps };
+            const stationaryShadows = planStationaryShadows(this.lights.listBakeLights());
+            const result = { schema: 'century-lightmaps/v1', fingerprint, sceneRevision, lightRevision, settings: config, transport: actual, sourceUV: uv, layout: plan.layout, coveredTexels: plan.targets.length, ...maps, ...(stationaryShadows.assignments.length || stationaryShadows.fallback.length ? { stationaryShadows } : {}) };
             this.checkJob(job, sceneRevision, lightRevision);
             const output = structuredClone(result);
             options.accept?.(output);
@@ -112,6 +114,21 @@ export class LightmapRegistry {
             if (r.fingerprint !== fingerprint || JSON.stringify(r.layout) !== JSON.stringify(plan.layout) || r.coveredTexels !== plan.targets.length || r.transport.samples !== plan.targets.length)
                 invalid('Lightmap import scene or layout mismatch');
             planBakeWork(r.transport, plan.targets.length);
+            const expected = planStationaryShadows(this.lights.listBakeLights()), hasShadows = expected.assignments.length > 0;
+            if (JSON.stringify(r.stationaryShadows) !== JSON.stringify(hasShadows || expected.fallback.length ? expected : undefined))
+                invalid('Lightmap stationary shadow assignment mismatch; rebuild required');
+            const mask = r.stationaryVisibility;
+            if (hasShadows) {
+                if (!Array.isArray(mask) || mask.length !== plan.owners.length * 4)
+                    invalid('Invalid stationary shadow texture size');
+                for (let i = 0; i < mask.length; i++) {
+                    const owner = plan.owners[i >>> 2], v = mask[i];
+                    if ((v !== 0 && v !== 1) || (owner < 0 ? v !== 0 : v !== mask[plan.pixels[owner] * 4 + i % 4]))
+                        invalid('Invalid stationary shadow texture value or dilation');
+                }
+            }
+            else if (mask !== undefined)
+                invalid('Unexpected stationary shadow texture');
             for (const map of [r.direct, r.indirect]) {
                 if (!Array.isArray(map) || map.length !== plan.owners.length * 4)
                     invalid('Invalid lightmap texture size');
@@ -144,7 +161,7 @@ export class LightmapRegistry {
     }
     getResult() { this.usable(); return this.result ? structuredClone(this.result) : null; }
     hasBakedSky() { this.usable(); return !!this.result && this.current(this.result) && this.result.transport.bounces > 0 && this.lights.hasBakedSky(); }
-    diagnostics() { this.usable(); const r = this.result; return { state: this.status, progress: this.progress, builds: this.builds, published: this.published, valid: !!r && this.current(r), width: r?.layout.width ?? 0, height: r?.layout.height ?? 0, charts: r?.layout.charts.length ?? 0, coveredTexels: r?.coveredTexels ?? 0, rgba16fBytes: r ? r.layout.width * r.layout.height * 8 * 2 : 0, totalMs: this.totalMs, planMs: this.planMs, fingerprintMs: this.fingerprintMs, transportWallMs: this.transportWallMs, assemblyMs: this.assemblyMs, lastError: this.error }; }
+    diagnostics() { this.usable(); const r = this.result; return { state: this.status, progress: this.progress, builds: this.builds, published: this.published, valid: !!r && this.current(r), width: r?.layout.width ?? 0, height: r?.layout.height ?? 0, charts: r?.layout.charts.length ?? 0, coveredTexels: r?.coveredTexels ?? 0, rgba16fBytes: r ? r.layout.width * r.layout.height * 8 * 2 : 0, stationaryShadowBytes: r?.stationaryVisibility ? r.layout.width * r.layout.height * 4 : 0, stationaryShadowChannels: structuredClone(r?.stationaryShadows?.assignments ?? []), stationaryShadowFallback: [...(r?.stationaryShadows?.fallback ?? [])], totalMs: this.totalMs, planMs: this.planMs, fingerprintMs: this.fingerprintMs, transportWallMs: this.transportWallMs, assemblyMs: this.assemblyMs, lastError: this.error }; }
     cancel() { this.usable(); this.job?.abort(); }
     reset() { this.usable(); this.job?.abort(); this.job = null; this.result = null; this.status = 'idle'; this.progress = 0; this.error = null; this.totalMs = this.planMs = this.fingerprintMs = this.transportWallMs = this.assemblyMs = 0; }
     dispose() { if (!this.disposed) {

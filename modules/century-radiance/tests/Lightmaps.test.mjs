@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Worker } from 'node:worker_threads';
-import { SceneRegistry, LightRegistry, RadianceWorkerClient, LightmassController, LightmapRegistry, planAtlas, assembleAtlas, bakeSettings } from '../dist/index.js';
+import { SceneRegistry, LightRegistry, RadianceWorkerClient, LightmassController, LightmapRegistry, planAtlas, assembleAtlas, bakeSettings, planStationaryShadows } from '../dist/index.js';
 const transform=(x=0)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,0,0,1];
 const light={id:'sun',kind:'Directional',mobility:'Static',enabled:true,castShadow:false,color:[1,.5,.25],intensity:2,position:[0,0,5],direction:[0,0,-1],range:10,innerAngle:.2,outerAngle:.5,shadowExtent:10,shadowBias:0,shadowNormalBias:0,priority:1};
 const quality=bakeSettings('Preview',{rays:1,bounces:0});
@@ -24,4 +24,55 @@ test('disabling indirect reception keeps static geometry as a ray occluder but e
  const {scene}=sceneSetup();scene.setPrimitive({...scene.getPrimitive('a'),receiveIndirect:false});
  const p=planAtlas(scene,config);assert.deepEqual(p.layout.charts.map(c=>c.primitiveId),['b']);
  assert.equal(scene.raycast([.2,.2,1],[0,0,-1]).primitiveId,'a');assert.ok(scene.createStaticSnapshot().primitives.some(p=>p.id==='a'));scene.dispose();
+});
+
+
+test('Stationary channels are deterministic, conservative and independent of live intensity',()=>{
+  const point=(id,x)=>({...light,id,kind:'Point',mobility:'Stationary',castShadow:true,range:2,position:[x,0,3]});
+  const global={...light,id:'global',mobility:'Stationary',castShadow:true,enabled:false,intensity:0};
+  const lights=[point('a',0),point('b',0),point('c',0),point('d',0),point('e',10),global,{...point('raster',0),rasterOnly:true},{...point('moving',0),mobility:'Movable'}];
+  const plan=planStationaryShadows(lights);
+  assert.deepEqual(plan,{assignments:[{id:'global',channel:0},{id:'a',channel:1},{id:'b',channel:2},{id:'c',channel:3},{id:'e',channel:1}],fallback:['d']});
+  assert.deepEqual(planStationaryShadows(lights.reverse().map(l=>({...l,intensity:0,enabled:false}))),plan);
+});
+test('real Worker bakes Stationary visibility for disabled lights, excludes movable occluders and validates persistence',async t=>{
+  const {scene,lights,maps,lightmass}=setup(t);
+  const source={...light,id:'stationary',mobility:'Stationary',castShadow:true,enabled:false,intensity:0};
+  lights.set(source);
+  scene.setGeometry('occluder',{positions:[-1,-1,1,0,4,1,2,-1,1]});
+  scene.setPrimitive({id:'occluder',geometryId:'occluder',materialId:'m',mobility:'Static',receiveIndirect:false,transform:transform()});
+  const r=await maps.build(quality,config);
+  assert.deepEqual(r.stationaryShadows,{assignments:[{id:'stationary',channel:0}],fallback:[]});
+  const samples=lightmass.getResult().samples;
+  assert.ok(samples.filter(s=>s.primitiveId==='a').every(s=>s.stationaryVisibility[0]===0));
+  assert.ok(samples.filter(s=>s.primitiveId==='b').every(s=>s.stationaryVisibility[0]===1));
+  assert.ok(samples.every(s=>s.stationaryVisibility.slice(1).every(v=>v===1)));
+  const plan=planAtlas(scene,config);
+  for(const [i,owner] of plan.owners.entries())assert.deepEqual(r.stationaryVisibility.slice(i*4,i*4+4),owner<0?[0,0,0,0]:samples[owner].stationaryVisibility);
+  assert.equal(maps.diagnostics().stationaryShadowBytes,r.layout.width*r.layout.height*4);
+  lights.set({...source,enabled:true,intensity:5},'runtime');
+  assert.equal(maps.diagnostics().valid,true);await maps.importResult(JSON.stringify(r));assert.deepEqual(maps.getResult().stationaryVisibility,r.stationaryVisibility);
+  const malformed=structuredClone(r);malformed.stationaryVisibility[0]=.5;
+  await assert.rejects(maps.importResult(JSON.stringify(malformed)),/stationary shadow texture/);
+  const legacy=structuredClone(r);delete legacy.stationaryShadows;delete legacy.stationaryVisibility;
+  await assert.rejects(maps.importResult(JSON.stringify(legacy)),/assignment mismatch/);
+  scene.setPrimitive({...scene.getPrimitive('occluder'),mobility:'Movable'});
+  assert.equal(maps.diagnostics().valid,false);
+  const moved=await maps.build(quality,config);
+  assert.ok(lightmass.getResult().samples.every(s=>s.stationaryVisibility[0]===1));
+  assert.notDeepEqual(moved.stationaryVisibility,r.stationaryVisibility);
+});
+
+test('Stationary visibility uses authored caster and receiver flags without altering geometric raycasts',async t=>{
+ const {scene,lights,maps,lightmass}=setup(t);
+ lights.set({...light,id:'stationary',mobility:'Stationary',castShadow:true});
+ scene.setGeometry('blocker',{positions:[-1,-1,1,0,4,1,2,-1,1]});
+ scene.setPrimitive({id:'blocker',geometryId:'blocker',materialId:'m',mobility:'Static',receiveIndirect:false,castShadow:false,transform:transform()});
+ assert.equal(scene.raycast([.2,.2,.1],[0,0,1]).primitiveId,'blocker');
+ assert.equal(scene.raycast([.2,.2,.1],[0,0,1],Infinity,true),null);
+ await maps.build(quality,config);assert.ok(lightmass.getResult().samples.every(s=>s.stationaryVisibility[0]===1));
+ scene.setPrimitive({...scene.getPrimitive('blocker'),castShadow:true});assert.equal(maps.diagnostics().valid,false);
+ await maps.build(quality,config);assert.ok(lightmass.getResult().samples.filter(s=>s.primitiveId==='a').every(s=>s.stationaryVisibility[0]===0));
+ scene.setPrimitive({...scene.getPrimitive('a'),receiveShadow:false});assert.equal(maps.diagnostics().valid,false);
+ await maps.build(quality,config);assert.ok(lightmass.getResult().samples.every(s=>s.stationaryVisibility[0]===1));
 });

@@ -41,5 +41,6 @@ export declare function planAtlas(scene: SceneRegistry, settings?: LightmapSetti
 export declare function assembleAtlas(plan: AtlasPlan, samples: readonly SurfaceSample[]): {
     direct: number[];
     indirect: number[];
+    stationaryVisibility?: number[];
 };
 //# sourceMappingURL=Atlas.d.ts.map

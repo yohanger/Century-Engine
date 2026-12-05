@@ -174,7 +174,29 @@ export class ThreeEnvironmentAdapter {
   dispose():void{this.releaseGPU();this.rawCaptures=[];this.rawDepths.clear();this.captureKey='';this.visibility=null;this.visibilityEpoch++;}
   private copyLights(target:THREE.Scene,lights:(THREE.DirectionalLight|THREE.PointLight|THREE.SpotLight)[]):void{
     const assigned=new Map(this.radiance.shadows.capturePlan().map(p=>[p.id,p]));
-    this.scene.traverseVisible(object=>{if(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight){const id=this.identifyLight?.(object)??object.userData.radianceLightId;const descriptor=typeof id==='string'?this.radiance.lights.get(id):undefined;if(!descriptor||descriptor.mobility==='Movable'||!descriptor.enabled)return;const l=object.clone();l.position.copy(object.getWorldPosition(new THREE.Vector3()));const plan=assigned.get(id);applyShadowProjection(l,descriptor);l.castShadow=!!plan;l.shadow.autoUpdate=false;l.shadow.needsUpdate=!!plan;if(plan)l.shadow.mapSize.set(plan.resolution,plan.resolution);if(l instanceof THREE.DirectionalLight||l instanceof THREE.SpotLight){const original=object as THREE.DirectionalLight|THREE.SpotLight;l.target.position.copy(original.target.getWorldPosition(new THREE.Vector3()));target.add(l.target);}lights.push(l);target.add(l);}});
+    const baked=new Map(this.radiance.lights.listBakeLights().map(light=>[light.id,light]));
+    this.scene.traverseVisible(object=>{
+      if(!(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight))return;
+      const id=this.identifyLight?.(object)??object.userData.radianceLightId;
+      const descriptor=typeof id==='string'?baked.get(id):undefined;
+      if(!descriptor?.enabled)return;
+      const light=object.clone();
+      light.intensity=descriptor.intensity;
+      light.position.copy(object.getWorldPosition(new THREE.Vector3()));
+      const plan=assigned.get(descriptor.id);
+      applyShadowProjection(light,descriptor);
+      light.castShadow=!!plan;
+      light.shadow.autoUpdate=false;
+      light.shadow.needsUpdate=!!plan;
+      if(plan)light.shadow.mapSize.set(plan.resolution,plan.resolution);
+      if(light instanceof THREE.DirectionalLight||light instanceof THREE.SpotLight){
+        const original=object as THREE.DirectionalLight|THREE.SpotLight;
+        light.target.position.copy(original.target.getWorldPosition(new THREE.Vector3()));
+        target.add(light.target);
+      }
+      lights.push(light);
+      target.add(light);
+    });
   }
   private populateAuxiliary(target:THREE.Scene,meshes:Mesh[],materials:THREE.Material[],lights:(THREE.DirectionalLight|THREE.PointLight|THREE.SpotLight)[]):void{
     this.scene.updateMatrixWorld(true);
