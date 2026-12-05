@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { allDefs, makeObject, getDef } from '../engine/runtime/nodes/index.js'
-import { MESH_FILTERS, createMeshFilter, meshFilterKind } from '../engine/runtime/mesh/mesh-filter.js'
+import { MESH_FILTERS, createMeshFilter, meshFilterKind, stairFilterMesh } from '../engine/runtime/mesh/mesh-filter.js'
+import { finiteMeshRecord } from '../engine/runtime/numeric-integrity.js'
 import { shiftANodeCatalog } from '../apps/authoring/add-menu-catalog.js'
 import { PolyMesh } from '../engine/runtime/mesh/polymesh.js'
 
@@ -49,4 +50,16 @@ test('Restablecer la misma forma invalida la geometría aunque rev se haya reuti
   assert.ok(root.userData.meshBody.geometry.getAttribute('position').count > 24)
   root.userData.meshBody.geometry.dispose()
   root.userData.mat.dispose()
+})
+
+for (const scale of [[0, 3, 6], [3, 0, 6], [3, 3, 0], [NaN, 3, 6], [3, Infinity, 6]]) {
+  test(`Escalera rechaza escala no regenerable ${scale}`, () => {
+    assert.equal(stairFilterMesh(scale, { steps: 12 }), null)
+  })
+}
+
+test('Escalera regenerada con escala no uniforme o reflejada conserva datos finitos', () => {
+  for (const scale of [[3, 3, 6], [2, 4, 7], [-3, 3, 6]]) {
+    assert.ok(finiteMeshRecord(stairFilterMesh(scale, { steps: 12 })))
+  }
 })

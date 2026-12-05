@@ -74,6 +74,32 @@ try {
   await change('stairs'); const faces = meshDataOf(getObject(id)).f.length
   updateObject(id, { props: { steps: 12 } }); await tick()
   check('Escalera conserva parámetros funcionales', meshDataOf(getObject(id)).f.length !== faces)
+  const stairTwin = linkedDuplicateSelected()[0]; selectObject(id); await tick()
+  const indices = nodeId => editor.nodes.get(nodeId).userData.meshBody.geometry.index.count
+  const linkedBefore = snapshot({ objects: store.project.objects, meshes: store.project.meshes })
+  const twinBefore = indices(stairTwin.id)
+  check('Regeneración vinculada aceptada', updateObject(id, { props: { steps: 16, sides: 'both', sideHeight: 2 } }) === true)
+  await tick()
+  check('Regeneración actualiza ambas geometrías visibles', indices(stairTwin.id) !== twinBefore && indices(id) === indices(stairTwin.id))
+  check('Parámetros vinculados coherentes', getObject(stairTwin.id).props.steps === 16 && getObject(stairTwin.id).props.sides === 'both' && getObject(stairTwin.id).props.sideHeight === 2)
+  check('Se conserva el recurso común', getObject(id).props.meshRef === getObject(stairTwin.id).props.meshRef)
+  const linkedAfter = snapshot({ objects: store.project.objects, meshes: store.project.meshes })
+  undo(); await tick()
+  check('Undo restaura recurso y parámetros de todas las instancias', snapshot({ objects: store.project.objects, meshes: store.project.meshes }) === linkedBefore && indices(stairTwin.id) === twinBefore)
+  redo(); await tick()
+  check('Redo restaura todas las instancias', snapshot({ objects: store.project.objects, meshes: store.project.meshes }) === linkedAfter && indices(id) === indices(stairTwin.id))
+  for (const axis of [0, 1, 2]) {
+    const scale = [3, 3, 6]; scale[axis] = 0
+    check('Escala cero rechazada antes de modificar eje ' + axis, updateObject(id, { position: [9, 8, 7], scale, props: { steps: 20 } }) === false && snapshot({ objects: store.project.objects, meshes: store.project.meshes }) === linkedAfter)
+  }
+  undo(); await tick()
+  check('Rechazos no agregan entradas al historial', snapshot({ objects: store.project.objects, meshes: store.project.meshes }) === linkedBefore)
+  redo(); await tick()
+  updateObject(id, { scale: [0, 3, 6] }); await tick()
+  const zeroBefore = snapshot(splitProject(store.project, editor.snapshotTerrain()))
+  check('Escena con eje cero rechaza regeneración sin contaminar guardado', updateObject(id, { props: { steps: 20 } }) === false && snapshot(splitProject(store.project, editor.snapshotTerrain())) === zeroBefore)
+  check('Escalera vuelve a regenerar al corregir escala', updateObject(id, { scale: [3, 3, 6], props: { steps: 20 } }) === true)
+  await tick()
   const legacy = addObject({ type: 'primitive', kind: 'ramp', position: [2, 3, 4] }); await tick()
   check('Primitiva antigua conserva selector', !!filter())
   await change('cube'); check('Filtro convierte primitiva antigua a mesh', getObject(legacy.id).type === 'mesh')

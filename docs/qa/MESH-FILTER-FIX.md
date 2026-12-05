@@ -17,11 +17,22 @@ a `mesh` al elegir un filtro. No se regeneran escenas anteriores durante la carg
 AnimationTree conserva su inspector y su selección de recurso independiente.
 Los parámetros de escalera continúan regenerando su geometría editable.
 
+## Correcciones de la revisión
+
+Al regenerar una escalera vinculada se actualizan los parámetros y los buffers de
+todos los consumidores del recurso, conservando sus transformaciones. El historial
+registra una sola operación para el conjunto; Undo/Redo restaura también el recurso.
+
+La regeneración valida la escala y la geometría antes de modificar el estado.
+Los ejes cero, valores no finitos y recursos vinculados ausentes rechazan la operación
+completa, sin cambios parciales ni entrada de historial. La escena conserva su
+geometría serializable y puede regenerarse al corregir la escala.
+
 ## Validación
 
-- `node --test scripts/test-mesh-filter.mjs scripts/test-node-catalog-classification.mjs scripts/test-mesh-parametric-topology.mjs`: 72 pruebas aprobadas.
+- `node --test scripts/test-mesh-filter.mjs scripts/test-mesh-filter-state.mjs scripts/test-node-catalog-classification.mjs scripts/test-mesh-parametric-topology.mjs`: 83 pruebas aprobadas. Las regresiones de ambos hallazgos fallan con la implementación anterior y pasan con la corrección.
 - `node --test scripts/test-mesh-edit-integration-corr-g001.mjs`: 12 pruebas aprobadas, incluida pintura y Undo/Redo de Edit Mesh.
-- `node --test scripts/test-mesh-filter-electron.mjs`: aprobado; 27 verificaciones con Editor, Inspector Vue, menú, EditSession y WebGL reales.
+- `node --test scripts/test-mesh-filter-electron.mjs`: aprobado; 39 verificaciones con Editor, Inspector Vue, menú, EditSession y WebGL reales. Incluye regeneración de instancias vinculadas, coherencia de parámetros, Undo/Redo y rechazo de escala cero sin contaminar el guardado.
 - `npm run build`: editor y runtime compilados correctamente. Avisos de chunks circulares y tamaño de bundles.
 - `git diff --check`: sin errores.
 
