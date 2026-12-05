@@ -17,6 +17,18 @@ interface BorrowedState {
 }
 interface RasterCaster { signature:string; bounds:Bounds|null; }
 interface Entry { light:NativeLight; descriptor:LightDescriptor; token:number; resolution:number; borrowed?:BorrowedState; excludedCasters?:ReadonlySet<THREE.Mesh>; }
+interface StationaryRasterScene {
+  layerMask: number;
+  spatialRevision: number;
+  coverage: StationaryShadowCoverage;
+  receivers: {primitiveId:string|null;covered:boolean}[];
+  casters: Map<string,THREE.Mesh>;
+}
+
+function visibleInHierarchy(object:THREE.Object3D):boolean {
+  for(let parent:THREE.Object3D|null=object;parent;parent=parent.parent)if(!parent.visible)return false;
+  return true;
+}
 
 function nativeKind(light:NativeLight):LightDescriptor['kind'] {
   return light instanceof THREE.DirectionalLight?'Directional':light instanceof THREE.PointLight?'Point':'Spot';
@@ -71,6 +83,10 @@ if(!THREE.ShaderChunk.shadowmap_pars_fragment.includes('centuryDirectionalCovera
 export class ThreeLightingAdapter {
   private readonly entries=new Map<string,Entry>();
   private rasterCasters=new Map<THREE.Mesh,RasterCaster>();
+  private scopedLights:NativeLight[]|null=null;
+  private scopedLods:THREE.LOD[]=[];
+  private stationaryRasterScene:StationaryRasterScene|null=null;
+  private observingCasters=false;
   private readonly nativeIds=new Map<NativeLight,string>();
   private pending:ShadowPlanEntry[]=[];
   private revision=-1;
@@ -96,25 +112,42 @@ export class ThreeLightingAdapter {
     this.shadows.setMaxTextureSize(renderer.capabilities.maxTextureSize);
   }
   object(id:string):NativeLight|undefined {return this.entries.get(id)?.light;}
-  renderBorrowed<T>(ids:Iterable<string>, draw:()=>T,generation=0,partition?:{spatial:SceneRegistry;coverage:()=>StationaryShadowCoverage|null;identify:(mesh:THREE.Object3D)=>string|undefined}):T {
+  renderBorrowed<T>(ids:Iterable<string>, draw:()=>T,generation=0,partition?:{spatial:SceneRegistry;coverage:()=>StationaryShadowCoverage|null;identify:(mesh:THREE.Object3D)=>string|undefined;observeCasters?:boolean}):T {
     if(this.disposed||!this.resolveNativeLight)throw new Error('Native emitter binding is unavailable');
     this.scoped=true;
     const shadowMap=this.renderer.shadowMap;
     const previous={enabled:shadowMap.enabled,autoUpdate:shadowMap.autoUpdate,needsUpdate:shadowMap.needsUpdate};
     const states=new Map<NativeLight,{visible:boolean;castShadow:boolean;autoUpdate:boolean;needsUpdate:boolean}>();
-    const save=(light:NativeLight)=>states.set(light,{visible:light.visible,castShadow:light.castShadow,autoUpdate:light.shadow.autoUpdate,needsUpdate:light.shadow.needsUpdate});
-    this.scene.traverse(object=>{if(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight)save(object);});
-    const wanted=new Set(ids);
+    const refresh=partition?.observeCasters!==false||!this.scopedLights||generation!==this.generation;
+    if(refresh){
+      const lights:NativeLight[]=[];
+      const lods:THREE.LOD[]=[];
+      this.scene.traverse(object=>{
+        if(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight)lights.push(object);
+        else if(object instanceof THREE.LOD)lods.push(object);
+      });
+      this.scopedLights=lights;
+      this.scopedLods=lods;
+      this.stationaryRasterScene=null;
+    }
+    for(const light of this.scopedLights??[])states.set(light,{visible:light.visible,castShadow:light.castShadow,autoUpdate:light.shadow.autoUpdate,needsUpdate:light.shadow.needsUpdate});
+    const wanted=ids instanceof Set?ids:new Set(ids);
     try{
-      if(this.registry.isEnabled()&&this.shadows.isEnabled()&&this.registry.list().some(d=>d.castShadow&&lightPolicy(d).direct!=='none'))this.observeRasterCasters();else this.rasterCasters.clear();
-      this.sync(generation);
       const plan=this.shadows.plan();
+      if(plan.length){
+        if(refresh||!this.observingCasters)this.observeRasterCasters();
+        this.observingCasters=true;
+      }else{
+        this.rasterCasters.clear();
+        this.observingCasters=false;
+      }
+      this.sync(generation,refresh);
       for(const light of states.keys()){
         const id=this.nativeIds.get(light);
         if(id===undefined||!wanted.has(id)){light.castShadow=false;light.shadow.autoUpdate=false;light.shadow.needsUpdate=false;}
       }
       shadowMap.enabled=plan.length>0;shadowMap.autoUpdate=false;shadowMap.needsUpdate=this.pending.length>0;
-      const result=partition?this.renderStationaryShadows(partition.spatial,partition.coverage,partition.identify,draw):draw();
+      const result=partition?this.renderStationaryShadows(partition.spatial,partition.coverage,partition.identify,draw,partition.observeCasters!==undefined):draw();
       this.afterRender();
       return result;
     }finally{
@@ -124,7 +157,7 @@ export class ThreeLightingAdapter {
     }
   }
   /** Se delimita el render nativo de sombras, sin modificar el mapa ni el material de los receptores no cubiertos. */
-  renderStationaryShadows<T>(spatial:SceneRegistry,coverage:()=>StationaryShadowCoverage|null,identify:(mesh:THREE.Object3D)=>string|undefined,draw:()=>T):T {
+  renderStationaryShadows<T>(spatial:SceneRegistry,coverage:()=>StationaryShadowCoverage|null,identify:(mesh:THREE.Object3D)=>string|undefined,draw:()=>T,cacheScene=false):T {
     if(this.disposed)throw new Error('Lighting adapter disposed');
     if(![...this.entries.values()].some(e=>e.descriptor.mobility==='Stationary'||e.excludedCasters?.size))return draw();
     type ShadowRenderer={render:(lights:THREE.Light[],scene:THREE.Scene,camera:THREE.Camera)=>void};
@@ -135,8 +168,13 @@ export class ThreeLightingAdapter {
       const owned=lights.flatMap(light=>{const id=this.nativeIds.get(light as NativeLight),entry=id===undefined?undefined:this.entries.get(id);return entry?[entry]:[];});
       if(!owned.some(e=>e.descriptor.mobility==='Stationary'||e.excludedCasters?.size))return original.call(native,lights,scene,camera);
       const active=camera instanceof THREE.ArrayCamera||this.renderer.xr.isPresenting||shadowMap.type!==nativeShadowFilter?null:coverage();
-      const receivers:{primitiveId:string|null;covered:boolean}[]=[],casters=new Map<string,THREE.Mesh>();
-      if(active){
+      const cached=cacheScene?this.stationaryRasterScene:null;
+      const spatialRevision=spatial.getRevision();
+      const reuse=!!active&&!!cached&&cached.layerMask===camera.layers.mask&&cached.spatialRevision===spatialRevision&&
+        cached.coverage.lightIds===active.lightIds&&cached.coverage.receivers.size===active.receivers.size&&
+        [...active.receivers].every(receiver=>cached.coverage.receivers.has(receiver));
+      const receivers=reuse?cached.receivers:[],casters=reuse?cached.casters:new Map<string,THREE.Mesh>();
+      if(active&&!reuse){
         scene.traverseVisible(object=>{
           if(!object.layers.test(camera.layers)||(!object.castShadow&&!object.receiveShadow))return;
           const id=identify(object),p=id===undefined?undefined:spatial.getPrimitive(id);
@@ -152,6 +190,7 @@ export class ThreeLightingAdapter {
           if(!positions||mesh.geometry.drawRange.start!==0||mesh.geometry.drawRange.count<(mesh.geometry.index?.count??positions.count))return;
           casters.set(id,mesh);
         });
+        if(cacheScene)this.stationaryRasterScene={layerMask:camera.layers.mask,spatialRevision,coverage:active,receivers,casters};
       }
       const scopes=new Map<NativeLight,ReadonlySet<THREE.Mesh>>();
       for(const entry of owned){
@@ -288,12 +327,12 @@ export class ThreeLightingAdapter {
       if(light instanceof THREE.SpotLight){light.angle=d.outerAngle;light.penumbra=1-d.innerAngle/d.outerAngle;light.target.position.copy(light.position).add(new THREE.Vector3(...d.direction));}
     }
   }
-  sync(generation:number):void {
+  sync(generation:number,refreshBindings=true):void {
     if(this.disposed)throw new Error('Lighting adapter disposed');
     if(generation!==this.generation){this.shadows.setMaxTextureSize(this.renderer.capabilities.maxTextureSize);for(const entry of this.entries.values())this.release(entry);this.shadows.invalidate();this.generation=generation;}
     this.renderer.shadowMap.type=nativeShadowFilter;
     const revision=this.registry.getRevision();
-    if(revision!==this.revision||this.resolveNativeLight){
+    if(revision!==this.revision||(this.resolveNativeLight&&refreshBindings)){
       const descriptors=this.registry.list();
       const desired=new Map(descriptors.map(d=>[d.id,d]));
       const adopted=new Map<string,NativeLight>();
@@ -310,7 +349,7 @@ export class ThreeLightingAdapter {
       }
       for(const d of descriptors)this.apply(this.entries.get(d.id)??this.create(d,adopted.get(d.id)),d);
       this.revision=revision;
-    }
+    }else if(this.resolveNativeLight)for(const entry of this.entries.values())entry.light.visible=this.registry.isEnabled()&&lightPolicy(entry.descriptor).direct!=='none';
     const plan=this.shadows.plan(),assigned=new Map(plan.map(e=>[e.id,e]));this.pending=[];
     for(const [id,entry] of this.entries){
       const light=entry.light,shadow=light.shadow,p=assigned.get(id);
@@ -333,11 +372,12 @@ export class ThreeLightingAdapter {
     if(THREE.REVISION!=='186')throw new Error('Static diffuse composition requires Three.js r186');
     if(camera instanceof THREE.ArrayCamera||this.renderer.xr.isPresenting)throw new Error('Static diffuse composition requires a single camera');
     const visible:CompositionLight[]=[];
-    const expected=new Set(this.registry.list().filter(d=>this.registry.isDirectVisible(d.id)&&lightPolicy(d).bakeDirectEligible).map(d=>d.id));
+    const expected=new Set<string>();
+    for(const {descriptor} of this.entries.values())if(this.registry.isDirectVisible(descriptor.id)&&lightPolicy(descriptor).bakeDirectEligible)expected.add(descriptor.id);
     const bakeRevision=this.registry.getBakeRevision();
     if(bakeRevision!==this.stationaryRevision){this.stationaryChannels=new Map(planStationaryShadows(this.registry.listBakeLights()).assignments.map(({id,channel})=>[id,channel]));this.stationaryRevision=bakeRevision;}
     if(!expected.size&&(!this.registry.isEnabled()||!this.stationaryChannels.size))return emptyMask;
-    this.scene.traverseVisible(object=>{
+    const visit=(object:THREE.Object3D)=>{
       if(object instanceof THREE.LOD)throw new Error('LOD visibility must be resolved before static composition');
       if(!(object instanceof THREE.DirectionalLight||object instanceof THREE.PointLight||object instanceof THREE.SpotLight)||!object.layers.test(camera.layers))return;
       const ownedId=this.nativeIds.get(object);
@@ -347,7 +387,11 @@ export class ThreeLightingAdapter {
       if(baked&&object instanceof THREE.SpotLight&&object.map)throw new Error('Static textured Spot Light is unsupported by Lightmass');
       const stationaryChannel=ownedId!==undefined?this.stationaryChannels.get(ownedId):undefined;
       visible.push({id,kind:nativeKind(object),baked,castsShadow:object.castShadow,textured:object instanceof THREE.SpotLight&&!!object.map,...(stationaryChannel!==undefined?{stationaryChannel}:{})});
-    });
+    };
+    if(this.scopedLights){
+      if(this.scopedLods.some(visibleInHierarchy))throw new Error('LOD visibility must be resolved before static composition');
+      for(const light of this.scopedLights)if(visibleInHierarchy(light))visit(light);
+    }else this.scene.traverseVisible(visit);
     if(expected.size)throw new Error('Baked Static light excluded from native camera light list');
     return staticDiffuseMask(visible);
   }
@@ -358,5 +402,5 @@ export class ThreeLightingAdapter {
     }this.pending=[];
   }
   diagnostics(){return {nativeLights:this.entries.size,shadowTargets:[...this.entries.values()].filter(e=>e.light.shadow.map!==null).length,releases:this.releases,skippedSubmissions:this.skippedSubmissions,stationaryPartitionedMaps:[...this.entries.values()].filter(e=>e.excludedCasters?.size).length,stationaryExcludedCasters:[...this.entries.values()].reduce((n,e)=>n+(e.excludedCasters?.size??0),0),stationaryPartitionSubmissions:this.stationaryPartitionSubmissions,stationaryCombinedSubmissions:this.stationaryCombinedSubmissions};}
-  dispose():void {if(this.disposed)return;for(const id of this.entries.keys())this.remove(id);this.pending=[];this.rasterCasters.clear();for(const renderer of this.observers.keys())this.releaseObserver(renderer);if(!this.resolveNativeLight){this.renderer.shadowMap.autoUpdate=this.previousAutoUpdate;this.renderer.shadowMap.enabled=this.previousEnabled;this.renderer.shadowMap.needsUpdate=this.previousNeedsUpdate;}this.renderer.shadowMap.type=this.previousFilter;this.disposed=true;}
+  dispose():void {if(this.disposed)return;for(const id of this.entries.keys())this.remove(id);this.pending=[];this.rasterCasters.clear();this.scopedLights=null;this.scopedLods=[];this.stationaryRasterScene=null;for(const renderer of this.observers.keys())this.releaseObserver(renderer);if(!this.resolveNativeLight){this.renderer.shadowMap.autoUpdate=this.previousAutoUpdate;this.renderer.shadowMap.enabled=this.previousEnabled;this.renderer.shadowMap.needsUpdate=this.previousNeedsUpdate;}this.renderer.shadowMap.type=this.previousFilter;this.disposed=true;}
 }

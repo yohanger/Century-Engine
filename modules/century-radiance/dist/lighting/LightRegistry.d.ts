@@ -69,11 +69,11 @@ export declare class LightRegistry {
     hasBakedSky(): boolean;
     getSky(): SkyLight | null;
     private usable;
-    set(d: LightDescriptor, mode?: 'authoring' | 'runtime'): void;
+    set(d: LightDescriptor, mode?: 'authoring' | 'runtime' | 'preview'): void;
     get(id: string): LightDescriptor | undefined;
     list(): LightDescriptor[];
     listBakeLights(): LightDescriptor[];
-    remove(id: string, mode?: 'authoring' | 'runtime'): boolean;
+    remove(id: string, mode?: 'authoring' | 'runtime' | 'preview'): boolean;
     affectedPrimitives(id: string, scene: SceneRegistry): string[];
     setEnabled(enabled: boolean): void;
     isEnabled(): boolean;

@@ -36,8 +36,7 @@ export function isRadianceEmitter(light) {
 }
 
 /** Read effective native values without modifying the emitter, scene, authoring record or shadow settings. */
-export function captureHostLights(graph, members = null) {
-  const mobility = mobilityResolver(graph.host.project?.objects || [])
+export function captureHostLights(graph, members = null, mobility = mobilityResolver(graph.host.project?.objects || [])) {
   const descriptors = [], exclusions = [], blockers = [], owned = new Set(), ids = new Set()
   const issue = (id, code, detail) => blockers.push({ id, code, detail })
   for (const obj of members ? members.values() : graph.host.project?.objects || []) {
@@ -100,4 +99,21 @@ export function captureHostLights(graph, members = null) {
     exclusions.push({ id: object.uuid, code: 'auxiliary-light', type: object.type, visible: visible(object) })
   })
   return { descriptors, exclusions, blockers }
+}
+
+// Play Mode also moves native nodes through physics and animation. Compare the
+// effective inputs before normalizing a descriptor and reconciling its registry entry.
+export function liveLightInputs(root) {
+  const data = root?.userData, light = data?.light
+  if (!light) return []
+  light.updateWorldMatrix(true, false)
+  light.target?.updateWorldMatrix(true, false)
+  const position = light.matrixWorld.elements, target = light.target?.matrixWorld.elements
+  return [
+    light, position[12], position[13], position[14], target?.[12], target?.[13], target?.[14],
+    light.color.r, light.color.g, light.color.b, light.intensity, visible(light),
+    light.distance, light.decay, light.angle, light.penumbra, light.map,
+    data.rtOff, data.rtShadow, data.fx?.base, data.skyControlled,
+    data.timelineLight && JSON.stringify(data.timelineLight),
+  ]
 }

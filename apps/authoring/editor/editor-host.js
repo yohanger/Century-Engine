@@ -37,6 +37,7 @@ export const EDITOR_HOST = {
     return world ? world.readScene(id, sceneId => loadScene(projectId, sceneId)) : loadScene(projectId, id)
   },
   foliageCounts: (c) => { store.foliageCounts = c },
+  onLightingBuildNeeded: (pending) => { store.lightingNeedsBuild = pending },
   log: (msg, kind = 'log', context = '') => {
     store.log.push({ id: uid('t'), msg: String(msg).slice(0, 8000), kind, context, time: Date.now() })
     if (store.log.length > 300) store.log.splice(0, store.log.length - 300)
