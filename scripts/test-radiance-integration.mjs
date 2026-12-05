@@ -4,7 +4,7 @@ import { Worker } from 'node:worker_threads'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { CenturyRadiance, LightRegistry, shadowProfiles } from '../modules/century-radiance/dist/index.js'
+import { CenturyRadiance, LightRegistry, lightPolicy, shadowProfiles } from '../modules/century-radiance/dist/index.js'
 import { RadianceSceneSession } from '../engine/integrations/radiance/session.js'
 import { captureHostLights } from '../engine/integrations/radiance/light-snapshot.js'
 import { normalizeNodeMobility, mobilityResolver } from '../engine/runtime/nodes/mobility.js'
@@ -51,12 +51,31 @@ test('effective light inspection maps host mobility, linear color, world pose an
   assert.deepEqual(report.descriptors[0].position,[4,5,6]);assert.deepEqual(report.descriptors[0].color,[0.2,0.4,0.8]);assert.equal(report.descriptors[0].mobility,'Stationary')
   assert.equal(report.descriptors[1].mobility,'Static');assert.deepEqual(report.descriptors[1].direction,[0,0,-1]);assert.equal(point.intensity,4);assert.equal(point.castShadow,true)
 })
-test('native attenuation and unbounded range are preserved; invalid lights and old masks remain blockers; area remains complementary',()=>{
+test('native attenuation and unbounded range are preserved; invalid lights remain blockers; area remains complementary',()=>{
   const f=hostFixture();f.add('old','omni',native('PointLight',{isPointLight:true,decay:1}));f.add('infinite','omni',native('PointLight',{isPointLight:true,distance:0,shadow:{bias:-0.001,normalBias:0.04,camera:{near:0.1,far:12}}}));Object.assign(f.objects.at(-1).light,{shadowNear:0.1,shadowFar:12});
   f.add('invalid','omni',native('PointLight',{isPointLight:true,decay:3}));f.add('no-clip','omni',native('PointLight',{isPointLight:true,distance:0}));f.objects.at(-1).light.shadowFar=0;
-  f.add('masked','omni',native('PointLight',{isPointLight:true}),'baked').userData.bakedOff=true
   f.add('rect','area',native('RectAreaLight',{isRectAreaLight:true}));f.all.push(native('HemisphereLight',{uuid:'hemi'}))
-  const d=captureHostLights(f.graph);assert.deepEqual(d.blockers.map(x=>x.code),['attenuation','shadow-clip','legacy-bake-mask']);assert.deepEqual(d.exclusions.map(x=>x.code),['complementary-area','auxiliary-light']);assert.equal(d.descriptors.length,2);assert.equal(d.descriptors[0].decay,1);assert.equal(d.descriptors[1].range,0);assert.equal(d.descriptors[1].shadowFar,12);const registry=new LightRegistry();for(const descriptor of d.descriptors)registry.set(descriptor);assert.equal(registry.get('old').decay,1);assert.equal(registry.get('infinite').shadowNear,0.1)
+  const d=captureHostLights(f.graph);assert.deepEqual(d.blockers.map(x=>x.code),['attenuation','shadow-clip']);assert.deepEqual(d.exclusions.map(x=>x.code),['complementary-area','auxiliary-light']);assert.equal(d.descriptors.length,2);assert.equal(d.descriptors[0].decay,1);assert.equal(d.descriptors[1].range,0);assert.equal(d.descriptors[1].shadowFar,12);const registry=new LightRegistry();for(const descriptor of d.descriptors)registry.set(descriptor);assert.equal(registry.get('old').decay,1);assert.equal(registry.get('infinite').shadowNear,0.1)
+})
+
+test('a stale native bake mask does not suppress a Static light in Radiance', () => {
+  const f = hostFixture()
+  const light = native('PointLight', { isPointLight: true })
+  const root = f.add('static-light', 'omni', light, 'baked')
+  root.userData.bakedOff = true
+  const members = new Map(f.objects.map(obj => [obj.id, obj]))
+  const { blockers, descriptors } = captureHostLights(f.graph, members)
+  assert.deepEqual(blockers, [])
+  assert.equal(descriptors.length, 1)
+  const registry = new LightRegistry()
+  registry.set(descriptors[0])
+  const baked = registry.get('static-light')
+  assert.ok(baked)
+  assert.equal(baked.mobility, 'Static')
+  assert.equal(baked.enabled, true)
+  assert.equal(baked.intensity, light.intensity)
+  assert.equal(lightPolicy(baked).bakeDirectEligible, true)
+  assert.equal(lightPolicy(baked).bakeIndirectEligible, true)
 })
 test('spatial snapshot shares geometry and material, excludes nested authored roots and records unsupported surfaces',()=>{
   const f=hostFixture(),g=geometry(),m=material();const a=f.addMesh('a',g,m),b=f.addMesh('b',g,m,'probes',5);a.children.push(b)
