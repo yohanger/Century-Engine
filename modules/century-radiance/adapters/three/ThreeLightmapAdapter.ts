@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { hasStaticDiffuse, patchStaticDiffuse, type StaticDiffuseMask } from './StaticDiffuseComposition.js';
+import { hasStaticDiffuse, hasStationaryVisibility, patchStaticDiffuse, type StaticDiffuseMask } from './StaticDiffuseComposition.js';
 import type { LightmapRegistry, LightmapResult, TriangleUV } from '../../src/index.js';
 
 import { materialsOf, mapSlots, disposeSlots, type PBRMesh as Mesh, type PBRSlots } from './MaterialSlots.js';
 interface Binding { mesh:Mesh; originalGeometry:THREE.BufferGeometry; originalMaterial:PBRSlots; geometry:THREE.BufferGeometry; material:PBRSlots }
+export interface StationaryShadowCoverage {readonly lightIds:ReadonlySet<string>;readonly receivers:ReadonlySet<THREE.Object3D>;}
 export type LightmapView = 'off'|'indirect'|'hybrid'|'direct-debug'|'indirect-debug';
 
 const sourceMaterials=new WeakMap<THREE.MeshStandardMaterial,THREE.MeshStandardMaterial>();
@@ -17,6 +18,8 @@ export class ThreeLightmapAdapter {
   private bindings:Binding[]=[];
   private texture:THREE.DataTexture|null=null;
   private directTexture:THREE.DataTexture|null=null;
+  private stationaryTexture:THREE.DataTexture|null=null;
+  private stationaryLightIds=new Set<string>();
   private composition='off';
   private key='';
   private error:string|null=null;
@@ -31,7 +34,7 @@ export class ThreeLightmapAdapter {
   private clear():void {
     this.detach();
     for(const b of this.bindings){b.geometry.dispose();disposeSlots(b.material);}
-    this.bindings=[];this.texture?.dispose();this.texture=null;this.directTexture?.dispose();this.directTexture=null;this.composition='off';
+    this.bindings=[];this.texture?.dispose();this.texture=null;this.directTexture?.dispose();this.directTexture=null;this.stationaryTexture?.dispose();this.stationaryTexture=null;this.stationaryLightIds.clear();this.composition='off';
   }
   render<T>(mode:LightmapView,generation:number,draw:()=>T,plan?:()=>StaticDiffuseMask):T {
     if(this.bindings.some(({mesh,originalGeometry,originalMaterial})=>mesh.geometry!==originalGeometry||mesh.material!==originalMaterial)){
@@ -54,7 +57,7 @@ export class ThreeLightmapAdapter {
   sync(mode:LightmapView,generation:number,plan?:()=>StaticDiffuseMask):void {
     const d=this.registry.diagnostics();let mask:StaticDiffuseMask|undefined,planError:string|null=null;
     if(mode==='hybrid'&&d.valid){try{if(!plan)throw new Error('Static diffuse plan unavailable');mask=plan();}catch(e){planError=e instanceof Error?e.message:String(e);}}
-    const hybrid=mask!==undefined&&hasStaticDiffuse(mask);
+    const hybrid=mask!==undefined&&hasStaticDiffuse(mask),stationary=mask!==undefined&&hasStationaryVisibility(mask);
     const key=JSON.stringify([mode,generation,d.published,d.valid,mask,planError]);
     if(key===this.key)return;this.key=key;this.clear();this.error=planError;
     if(mode==='off'||!d.valid)return;
@@ -66,11 +69,17 @@ export class ThreeLightmapAdapter {
       const intensity=/\bPI\b/.test(expression)?1/Math.PI:1;
       const channel=[1,2,3].find(n=>this.meshes.every(m=>!m.geometry.getAttribute(`uv${n}`)&&!materialsOf(m.material).some(material=>Object.values(material).some(v=>v instanceof THREE.Texture&&v.channel===n))));
       if(channel===undefined)throw new Error('No unused UV channel for the lightmap atlas');
-      if(hybrid){
+      if(hybrid||stationary){
         // Preflight the actual installed ShaderChunk before allocating consumer bindings.
         patchStaticDiffuse(THREE.ShaderLib.standard.fragmentShader,THREE.ShaderChunk.lights_fragment_begin,mask!);
         if(!/RE_IndirectDiffuse_Physical/.test(THREE.ShaderChunk.lights_physical_pars_fragment))throw new Error('Unsupported Three.js diffuse response');
-        this.directTexture=this.createTexture(result,'direct-debug',channel);
+        if(hybrid)this.directTexture=this.createTexture(result,'direct-debug',channel);
+        if(stationary){
+          if(!result.stationaryVisibility||!result.stationaryShadows)throw new Error('Stationary visibility archive is unavailable');
+          this.stationaryLightIds=new Set(result.stationaryShadows.assignments.map(a=>a.id));
+          this.stationaryTexture=new THREE.DataTexture(Uint8Array.from(result.stationaryVisibility,v=>v*255),result.layout.width,result.layout.height,THREE.RGBAFormat,THREE.UnsignedByteType);
+          this.stationaryTexture.colorSpace=THREE.NoColorSpace;this.stationaryTexture.flipY=false;this.stationaryTexture.generateMipmaps=false;this.stationaryTexture.minFilter=this.stationaryTexture.magFilter=THREE.LinearFilter;this.stationaryTexture.needsUpdate=true;
+        }
       }
       this.texture=this.createTexture(result,mode,channel);
       const chartsByMesh=new Map<string,typeof result.layout.charts[number][]>();
@@ -80,7 +89,7 @@ export class ThreeLightmapAdapter {
         if(materialsOf(mesh.material).some(m=>!['MeshStandardMaterial','MeshPhysicalMaterial'].includes(m.type)||m.lightMap))throw new Error('Lightmap requires PBR slots without external lightmaps');
         const originalGeometry=mesh.geometry,originalMaterial=mesh.material,geometry=originalGeometry.index?originalGeometry.toNonIndexed():originalGeometry.clone();
         const count=geometry.getAttribute('position').count,uv=new Float32Array(count*2);
-        if(hybrid&&charts.length*3!==count){geometry.dispose();throw new Error('Incomplete triangle coverage for Static diffuse composition');}
+        if((hybrid||stationary)&&charts.length*3!==count){geometry.dispose();throw new Error('Incomplete triangle coverage for Static diffuse composition');}
         for(const chart of charts){if(chart.triangle*3+2>=count){geometry.dispose();throw new Error('Atlas geometry mismatch');}for(let k=0;k<3;k++)uv.set(chart.uv[k]!,chart.triangle*6+k*2);}
         geometry.setAttribute(`uv${channel}`,new THREE.BufferAttribute(uv,2));
         const material=mapSlots(originalMaterial,originalMaterial=>{const material=originalMaterial.clone();
@@ -92,14 +101,16 @@ export class ThreeLightmapAdapter {
         material.onBeforeCompile=(shader,renderer)=>compile.call(material,shader,renderer);
         material.onBeforeRender=originalMaterial.onBeforeRender;
         material.customProgramCacheKey=()=>baseKey;
-        if(hybrid){
-          const directTexture=this.directTexture!,staticMask=mask!;
+        if(hybrid||stationary){
+          const directTexture=this.directTexture,stationaryTexture=this.stationaryTexture,staticMask=mask!;
           material.onBeforeCompile=(shader,renderer)=>{
             compile.call(material,shader,renderer);
-            shader.uniforms.radianceStaticAtlas={value:directTexture};
-            shader.fragmentShader='uniform sampler2D radianceStaticAtlas;\n'+patchStaticDiffuse(shader.fragmentShader,THREE.ShaderChunk.lights_fragment_begin,staticMask);
+            let declarations='';
+            if(hybrid){shader.uniforms.radianceStaticAtlas={value:directTexture};declarations+='uniform sampler2D radianceStaticAtlas;\n';}
+            if(stationary){shader.uniforms.radianceStationaryAtlas={value:stationaryTexture};declarations+='uniform sampler2D radianceStationaryAtlas;\n';}
+            shader.fragmentShader=declarations+patchStaticDiffuse(shader.fragmentShader,THREE.ShaderChunk.lights_fragment_begin,staticMask);
           };
-          material.customProgramCacheKey=()=>`${baseKey}|radiance-static-diffuse:${JSON.stringify(staticMask)}`;
+          material.customProgramCacheKey=()=>`${baseKey}|radiance-precomputed-direct:${JSON.stringify(staticMask)}`;
         }else if(mode.endsWith('-debug')){
           // Isolated irradiance visualization, not a second provider of PBR lighting.
           material.onBeforeCompile=(shader,renderer)=>{
@@ -112,8 +123,17 @@ export class ThreeLightmapAdapter {
         this.bindings.push({mesh,originalGeometry,originalMaterial,geometry,material});
       }
       if(this.bindings.length!==chartsByMesh.size)throw new Error('Missing consumer lightmap primitive');
-      this.composition=hybrid?'static-diffuse-baked; indirect-baked; native specular and dynamic direct retained':mode.endsWith('-debug')?'debug': 'indirect-only; native direct retained';
+      this.composition=mode.endsWith('-debug')?'debug':`${hybrid?'static-direct-baked; indirect-baked':'indirect-only; native direct retained'}${stationary?'; stationary-static-visibility; native shadow scope per receiver coverage':''}`;
     }catch(e){this.clear();this.error=e instanceof Error?e.message:String(e);}
+  }
+  stationaryShadowCoverage():StationaryShadowCoverage|null {
+    if(!this.stationaryTexture||!this.texture||!this.registry.diagnostics().valid)return null;
+    const receivers=new Set<THREE.Object3D>();
+    for(const b of this.bindings){
+      if(b.mesh.geometry!==b.geometry)continue;
+      if(materialsOf(b.mesh.material).every(m=>m.lightMap===this.texture&&m.customProgramCacheKey().includes('|radiance-precomputed-direct:')))receivers.add(b.mesh);
+    }
+    return receivers.size?{lightIds:this.stationaryLightIds,receivers}:null;
   }
   sourceUV():Record<string,TriangleUV[]> {
     const result:Record<string,TriangleUV[]>={};
@@ -122,7 +142,7 @@ export class ThreeLightmapAdapter {
       const triangles:TriangleUV[]=[];for(let i=0;i<count;i+=3){const ids=[0,1,2].map(k=>g.index?g.index.getX(i+k):i+k);triangles.push(ids.map(id=>[a.getX(id),a.getY(id)]) as unknown as TriangleUV);}result[this.identity(mesh)]=triangles;
     }return result;
   }
-  diagnostics(){return {boundMeshes:this.bindings.length,textureResident:!!this.texture,allocatedBytes:[this.texture,this.directTexture].reduce((n,t)=>n+(t?t.image.width*t.image.height*8:0),0),staticDirectTextureResident:!!this.directTexture,composition:this.composition,lastError:this.error};}
+  diagnostics(){return {boundMeshes:this.bindings.length,textureResident:!!this.texture,allocatedBytes:[this.texture,this.directTexture].reduce((n,t)=>n+(t?t.image.width*t.image.height*8:0),0)+(this.stationaryTexture?this.stationaryTexture.image.width*this.stationaryTexture.image.height*4:0),staticDirectTextureResident:!!this.directTexture,stationaryShadowTextureResident:!!this.stationaryTexture,stationaryShadowBytes:this.stationaryTexture?this.stationaryTexture.image.width*this.stationaryTexture.image.height*4:0,composition:this.composition,lastError:this.error};}
   contextLost():void{this.dispose();}
   dispose():void{this.clear();this.key='';}
 }

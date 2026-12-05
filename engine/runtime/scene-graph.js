@@ -17,6 +17,8 @@ import { setPbrEnv } from './render/pbr.js'
 import { LeafFX } from './geometry/leaves.js'
 import { CritterSystem } from './critters/system.js'
 import { RadianceSceneSession } from '../integrations/radiance/session.js'
+import { effectiveLightMobility } from '../integrations/radiance/light-snapshot.js'
+import { mobilityResolver } from './nodes/mobility.js'
 import { objectsMethods } from './scene/objects.js'
 import { NodeLifecycle } from './scene/node-lifecycle.js'
 import { validateNodeTree } from './nodes/hierarchy.js'
@@ -146,6 +148,8 @@ export class SceneGraph {
     try {
       vp.scene = saved.scene; vp.world = saved.world
       this.radiance = vp.radiance = saved.radiance
+      // El mundo estacionado vuelve al mismo renderer después de que Play usó sus pases de sombra.
+      this.radiance.invalidateRasterShadows()
       this.objectsGroup = saved.objectsGroup
       this.nodes = saved.nodes; this.terrains = saved.terrains; this._activeId = saved.activeId
       this.streamedTerrains = saved.streamedTerrains; this._retainedNodes = saved.retainedNodes; this._persistRetainIds = saved.persistRetainIds
@@ -387,10 +391,16 @@ export class SceneGraph {
       if(this._spectralWater.update(dt))animated=true
     }else if(this._spectralWater){this._spectralWater.dispose();this._spectralWater=null}
     const tsec = performance.now() / 1000
-    for (const n of this.nodes.values()) {
+    let resolveMobility
+    for (const [id, n] of this.nodes) {
       n.userData?.updateFlareCamera?.(this.vp.camera)
       const fx = n.userData?.fx
-      if (fx && fx.style && n.userData.light?.visible !== false) { n.userData.light.intensity = fx.base * lightMult(fx.style, tsec, fx.speed, fx.amount, fx.phase); n.userData.refreshLightEffects?.(); animated = true }
+      if (fx && fx.style && n.userData.light?.visible !== false) {
+        const obj = n._lfNodeOwner ?? this.host.getObject?.(id) ?? this.host.project?.objects?.find(obj => obj.id === id)
+        const mode = obj && effectiveLightMobility(obj, n, resolveMobility ??= mobilityResolver(this.host.project?.objects || []))
+        const intensity = mode === 'Static' ? fx.base : fx.base * lightMult(fx.style, tsec, fx.speed, fx.amount, fx.phase)
+        if (n.userData.light.intensity !== intensity) { n.userData.light.intensity = intensity; n.userData.refreshLightEffects?.(); animated = true }
+      }
     }
     for (const item of this._physicalWaterView?.items.values() || []) {
       item.u.rtTime.value = tsec

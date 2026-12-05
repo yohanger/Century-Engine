@@ -1231,7 +1231,7 @@
       ]
     },
     "radiance-standalone-electron": {
-      "files": ["scripts/test-radiance-standalone-electron.mjs"]
+      "files": ["scripts/test-radiance-runtime-navigation.mjs", "scripts/test-radiance-standalone-electron.mjs"]
     },
     "radiance-batching-history": {
       "files": ["scripts/test-three-s05.mjs"]
@@ -1259,6 +1259,12 @@
     "radiance-library-environment-electron": {
       "files": [
         "scripts/test-radiance-library-environment-electron.mjs"
+      ]
+    },
+    "radiance-runtime-mobility": {
+      "files": [
+        "scripts/test-node-reference-resolution-s01-g001.mjs",
+        "scripts/test-timeline-property-animation-s13-g008-g007-runtime.mjs"
       ]
     }
   },
@@ -2033,6 +2039,115 @@
       "coverageGaps": [
         "CONT-002: grafos anidados, composición de autoridad Timeline/FilmMaker, filtros y sincronización de todas las pistas, editor y preview exhaustivos, locomoción gráfica exhaustiva, IntelliSense interactivo, distribución autónoma y hardware objetivo pendientes.",
         "Radiance: reproducción con The Room actual no disponible; coste físico GPU/VRAM y validación de configuraciones que superan el presupuesto total real pendientes."
+      ]
+    },
+    "radiance-mobility": {
+      "name": "radiance-mobility",
+      "tasks": [
+        {
+          "id": "radiance-build",
+          "objective": "Compilación de la biblioteca",
+          "action": "radiance-build"
+        },
+        {
+          "id": "radiance-library-node",
+          "objective": "Regresión productiva de la biblioteca",
+          "group": "radiance-library-node",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-integration",
+          "objective": "Regresión de consumidores",
+          "group": "radiance-integration",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-runtime-mobility",
+          "objective": "Regresión de referencias, Events y canales de Timeline",
+          "group": "radiance-runtime-mobility",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-work-budget",
+          "objective": "Lightmass y transporte",
+          "group": "radiance-work-budget",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-parity-node",
+          "objective": "Identidad y archivos",
+          "group": "radiance-parity-node",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-library-environment-electron",
+          "objective": "Contribución óptica de la biblioteca",
+          "group": "radiance-library-environment-electron",
+          "backend": "swiftshader",
+          "requires": [
+            "radiance-build"
+          ]
+        },
+        {
+          "id": "radiance-parity-electron",
+          "objective": "Contribución y persistencia óptica",
+          "group": "radiance-parity-electron",
+          "requires": [
+            "radiance-build"
+          ],
+          "backend": "swiftshader"
+        },
+        {
+          "id": "radiance-integration-electron",
+          "objective": "Regresión gráfica extensa",
+          "group": "radiance-integration-electron",
+          "requires": [
+            "radiance-build"
+          ],
+          "backend": "swiftshader"
+        },
+        {
+          "id": "three-context-ownership-patch",
+          "objective": "Regresión de addons Three.js",
+          "group": "three-context-ownership-patch"
+        },
+        {
+          "id": "radiance-lensflare-electron",
+          "objective": "Continuidad del destello y preservación de iluminación intencionada",
+          "group": "radiance-lensflare-electron",
+          "backend": "swiftshader",
+          "requires": [
+            "three-context-ownership-patch"
+          ]
+        },
+        {
+          "id": "host-build",
+          "objective": "Compilación Editor y Runtime",
+          "action": "host-build"
+        },
+        {
+          "id": "radiance-standalone-electron",
+          "objective": "Contribución óptica en Runtime autónomo compilado",
+          "group": "radiance-standalone-electron",
+          "backend": "swiftshader",
+          "requires": [
+            "radiance-build",
+            "host-build"
+          ]
+        }
+      ],
+      "coverageGaps": [
+        "QA gráfica de la separación por cobertura de receptores, causa raíz del fallo de navegación autónoma si persiste, rendimiento GPU/VRAM y matriz de materiales/pipelines en hardware del usuario."
       ]
     },
     "radiance-parity": {

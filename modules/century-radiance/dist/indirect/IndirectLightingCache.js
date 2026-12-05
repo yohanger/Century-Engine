@@ -96,8 +96,8 @@ export class IndirectLightingCache {
             const config = structuredClone(volume), layout = planVolume(config), settings = volumeTransport(input, layout), fingerprint = await staticLightingFingerprint(this.scene, this.lights);
             this.check(job, s, l);
             const sky = this.lights.getBakedSky();
-            const request = { ...(sky ? { sky } : {}), scene: this.scene.createStaticSnapshot(), lights: this.lights.list().filter(l => l.mobility !== 'Movable'), lightRevision: l, settings, volume: config };
-            const response = await this.worker(request, { signal: job.signal, timeoutMs: options.timeoutMs ?? 120000, onProgress: f => { if (this.job === job) {
+            const request = { ...(sky ? { sky } : {}), scene: this.scene.createStaticSnapshot(), lights: this.lights.listBakeLights(), lightRevision: l, settings, volume: config };
+            const response = await this.worker(request, { signal: job.signal, idleTimeoutMs: 120_000, ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}), onProgress: f => { if (this.job === job) {
                     this.progress = Math.max(this.progress, Math.min(.99, f));
                     options.onProgress?.(this.progress);
                 } } });

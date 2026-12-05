@@ -22,7 +22,7 @@ export interface LightingBuildPlan {
 /** Prepare bounded work using the optical scene and the same light policy as the worker. */
 export function prepareLightingBuild(scene:SceneRegistry, lights:LightRegistry, request:LightingBuildRequest):LightingBuildPlan {
   const input=request.transport;
-  const emitters=lights.list().filter(light=>light.enabled&&light.intensity>0&&lightPolicy(light).bakeIndirectEligible);
+  const emitters=lights.listBakeLights().filter(light=>light.enabled&&light.intensity>0&&lightPolicy(light).bakeIndirectEligible);
   const direct=emitters.filter(light=>lightPolicy(light).bakeDirectEligible);
   const shadowLights=emitters.filter(light=>light.castShadow).length;
   const directShadows=direct.filter(light=>light.castShadow).length;

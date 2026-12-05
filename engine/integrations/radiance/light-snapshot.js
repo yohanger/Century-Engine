@@ -1,6 +1,28 @@
 import { normalizeLight } from '../../runtime/render/lightlib.js'
 
 import { mobilityResolver } from '../../runtime/nodes/mobility.js'
+import { runtimeLightPropertyAllowed } from '../../../modules/century-radiance/dist/index.js'
+
+export function effectiveLightMobility(obj, root, resolve) {
+  return root?.userData?.skyControlled ? 'Movable' : resolve(obj)
+}
+export function assertHostLightRuntimeEdit(obj, root, objects, property, resolve = mobilityResolver(objects)) {
+  if (obj.type !== 'light') return
+  const mode = effectiveLightMobility(obj, root, resolve)
+  if (!runtimeLightPropertyAllowed(mode, property)) throw Error(`${mode} light runtime edit cannot change ${property}: ${obj.id}`)
+}
+
+const runtimeAnimationLightFields = Object.freeze({
+  position:'position', rotation:'direction', scale:'position', active:'enabled', visible:'enabled',
+  'light.energy':'intensity', 'light.color':'color', 'light.temperature':'color', 'light.range':'range',
+  'light.spotAngle':'outerAngle', 'light.penumbra':'innerAngle', 'light.shadowDistance':'shadowExtent',
+  'light.shadowBias':'shadowBias', 'light.shadowNormalBias':'shadowNormalBias',
+  'light.style':'intensity', 'light.speed':'intensity', 'light.amount':'intensity',
+})
+export function assertHostLightAnimationEdit(obj, root, objects, channel) {
+  const field = runtimeAnimationLightFields[channel]
+  if (obj?.type === 'light' && field) assertHostLightRuntimeEdit(obj, root, objects, field)
+}
 const kind = Object.freeze({ omni: 'Point', spot: 'Spot', directional: 'Directional' })
 const visible = object => {
   for (let current = object; current; current = current.parent) if (current.visible === false) return false
@@ -55,7 +77,8 @@ export function captureHostLights(graph, members = null) {
       issue(obj.id, 'shadow-clip', 'Native shadow clipping planes outside the lighting contract'); continue
     }
     const descriptor = {
-      id: obj.id, kind: kind[type], mobility: root.userData.skyControlled ? 'Movable' : mobility(obj), color, intensity: light.intensity,
+      id: obj.id, kind: kind[type], mobility: effectiveLightMobility(obj, root, mobility), color, intensity: light.intensity,
+      ...(root.userData.fx?.style ? { bakeIntensity: root.userData.fx.base } : {}),
       position, direction, range: type === 'directional' ? 1 : light.distance,
       ...(type !== 'directional' && light.decay === 1 ? { decay: 1 } : {}),
       ...(near !== undefined ? { shadowNear: near } : {}), ...(far !== undefined ? { shadowFar: far } : {}),

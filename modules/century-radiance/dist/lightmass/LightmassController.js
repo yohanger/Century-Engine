@@ -2,6 +2,7 @@ import { opticalGeometryBytes } from '../spatial/Geometry.js';
 import { opticalMaterialBytes } from '../scene/OpticalMaterial.js';
 import { bakeWorkLimits } from './WorkPolicy.js';
 import { RadianceError } from '../core/RadianceError.js';
+import { planStationaryShadows } from '../lighting/LightRegistry.js';
 import { finite, invalid } from '../spatial/Math.js';
 import { bakeSettings, planBakeWork } from './Types.js';
 export class LightmassController {
@@ -52,7 +53,7 @@ export class LightmassController {
         this.snapshotBytes = this.snapshotMs = this.workerWallMs = this.publicationMs = this.totalMs = 0;
         const begin = performance.now();
         try {
-            const scene = this.scene.createStaticSnapshot(), lights = this.lights.list().filter(l => l.mobility !== 'Movable'), lightRevision = this.lights.getBakeRevision();
+            const scene = this.scene.createStaticSnapshot(), lights = this.lights.listBakeLights(), lightRevision = this.lights.getBakeRevision();
             if (lights.length > 256)
                 invalid('Bake light count exceeds 256');
             const expected = targets ? structuredClone(targets) : undefined;
@@ -62,7 +63,7 @@ export class LightmassController {
             this.snapshotBytes = scene.geometries.reduce((n, g) => n + g.geometry.byteLength + g.tree.byteLength + opticalGeometryBytes(g), 0) + scene.materials.reduce((n, m) => n + opticalMaterialBytes(m.descriptor), 0);
             this.snapshotMs = performance.now() - begin;
             const workerBegin = performance.now();
-            const response = await this.worker(request, { timeoutMs: options.timeoutMs ?? 120_000, signal: controller.signal, onProgress: f => { if (this.job === controller) {
+            const response = await this.worker(request, { idleTimeoutMs: 120_000, ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}), signal: controller.signal, onProgress: f => { if (this.job === controller) {
                     this.progress = Math.max(this.progress, Math.min(f, 0.99));
                     options.onProgress?.(this.progress);
                 } } });
@@ -75,6 +76,7 @@ export class LightmassController {
             const result = JSON.parse(new TextDecoder().decode(response.buffer));
             if (result.schema !== 'century-lightmass/v1' || result.sceneRevision !== scene.revision || result.lightRevision !== lightRevision || JSON.stringify(result.settings) !== JSON.stringify(settings) || result.samples.length !== settings.samples)
                 invalid('Invalid Lightmass result identity');
+            const shadowChannels = expected ? planStationaryShadows(lights).assignments.length : 0;
             const stats = result.stats;
             if (!Object.values(stats).every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0) || stats.rays > settings.maxRays || stats.lightTests > settings.maxLightTests || stats.hits > stats.rays || stats.occluded > stats.hits || stats.importanceSamples > settings.samples || stats.trajectories !== (settings.bounces ? settings.samples * settings.rays : 0))
                 invalid('Invalid Lightmass result counters');
@@ -82,6 +84,9 @@ export class LightmassController {
                 const target = expected?.[i];
                 if (target && (sample.primitiveId !== target.primitiveId || sample.triangle !== target.triangle || sample.barycentric.some((v, k) => Math.abs(v - target.barycentric[k]) > 1e-9)))
                     invalid('Invalid explicit bake result target');
+                const visibility = sample.stationaryVisibility;
+                if (shadowChannels ? (!Array.isArray(visibility) || visibility.length !== 4 || visibility.some(v => v !== 0 && v !== 1)) : visibility !== undefined)
+                    invalid('Invalid Lightmass stationary visibility');
                 const count = ids.get(sample.primitiveId);
                 if (count === undefined || !Number.isSafeInteger(sample.triangle) || sample.triangle < 0 || sample.triangle >= count)
                     invalid('Invalid Lightmass surface identity');

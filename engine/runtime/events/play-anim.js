@@ -4,6 +4,7 @@
 //  · comandos «Reproducir animación» / «Detener animación»; los eventos del clip lanzan comandos y game.on("animationEvent").
 import * as THREE from 'three'
 import { AnimRunner } from '../anim/eval.js'
+import { assertHostLightAnimationEdit } from '../../integrations/radiance/light-snapshot.js'
 import { findClip, PROPS, nodeAnimationProperty } from '../anim/model.js'
 import { DEG } from '../util.js'
 import { ModelRunner, findModelClip, describeClips, resetPose } from '../anim/modelclips.js'
@@ -121,18 +122,19 @@ export const animMethods = {
         if (!t?.node) { warn(tr.path + tr.prop, `Animación «${clipName}»: no se encuentra «${tr.path || 'el nodo'}»`); return }
         const n = t.node
         if (t.obj && self._tlChannelOwner?.(t.obj.id, tr.prop)) return // Clip independiente sigue en sus demás canales.
+        assertHostLightAnimationEdit(t.obj, n, self.project.objects, tr.prop)
         const moved = () => { n.updateMatrixWorld(true); if (!t.slot) self.phys?.syncNode(n) }
         if (tr.prop === 'visible') { if (t.slot) n.visible = !!v; else if ((n.userData._lfRuntimeVisible ?? (t.obj.visible !== false)) !== !!v) self._nodeVisible(t.obj.id, !!v); return }
         if (tr.prop === 'active' && t.obj) { if ((n.userData._lfRuntimeActive ?? (t.obj.active !== false)) !== !!v) self._nodeActive(t.obj.id, !!v); return }
         if (tr.prop === 'position') { if (!t.slot && !self._animKin.has(n)) { self._animKin.add(n); self.phys?.makeKinematic(n) } n.position.set(v[0], v[1], v[2]); moved() }
         else if (tr.prop === 'rotation') { if (!t.slot && !self._animKin.has(n)) { self._animKin.add(n); self.phys?.makeKinematic(n) } n.rotation.order = 'YXZ'; n.rotation.set(v[0] * DEG, v[1] * DEG, v[2] * DEG); moved() }
         else if (tr.prop === 'scale') { (t.slot ? n : n.userData.visual || n).scale.set(v[0], v[1], v[2]); n.updateMatrixWorld(true) }
+        else if (tr.prop === 'light.energy') { const L = t.obj && self._lightHandle(t.obj); if (L) L.energy = v }
+        else if (tr.prop === 'light.color') { const L = t.obj && self._lightHandle(t.obj); if (L) L.color = v }
         else if (t.obj) {
           const custom = nodeAnimationProperty(t.obj, tr.prop)
           if (custom?.ownerType) custom.apply(n, v, t.obj)
         }
-        else if (tr.prop === 'light.energy') { const L = t.obj && self._lightHandle(t.obj); if (L) L.energy = v }
-        else if (tr.prop === 'light.color') { const L = t.obj && self._lightHandle(t.obj); if (L) L.color = v }
         self.vp.requestRender()
       },
       event(ev) {

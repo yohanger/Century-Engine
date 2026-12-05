@@ -6,7 +6,7 @@ export async function staticLightingFingerprint(scene, lights) {
     const materials = await Promise.all(snap.materials.map(async (m) => { const { maps, ...base } = m.descriptor; return { id: m.id, descriptor: { ...base, ...(maps ? { maps: Object.fromEntries(await Promise.all(Object.entries(maps).map(async ([slot, t]) => { const { rgba, ...metadata } = t; return [slot, { ...metadata, sha256: await digest(rgba.buffer) }]; }))) } : {}) } }; }));
     const byId = (v) => v.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     const sky = lights.getBakedSky();
-    const descriptor = { ...(sky ? { sky } : {}), geometries: byId(geometries), materials: byId(materials), primitives: byId([...snap.primitives]), lights: byId(lights.list().filter(l => l.mobility !== 'Movable').map(transportLightDescriptor)) };
+    const descriptor = { ...(sky ? { sky } : {}), geometries: byId(geometries), materials: byId(materials), primitives: byId([...snap.primitives]), lights: byId(lights.listBakeLights().map(transportLightDescriptor)) };
     return digest(new TextEncoder().encode(JSON.stringify(descriptor)).buffer);
 }
 //# sourceMappingURL=SceneFingerprint.js.map

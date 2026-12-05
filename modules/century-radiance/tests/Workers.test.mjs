@@ -95,6 +95,38 @@ test('silent endpoint times out and invalid limits are rejected before transfer'
   client.dispose();
 });
 
+test('bakes stay active on forward progress while stalls and explicit deadlines time out', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const request = { scene: { geometries: [], materials: [] } };
+  const send = (endpoint, message) => endpoint.dispatchEvent(new MessageEvent('message', {
+    data: { requestId: 1, ...message },
+  }));
+  const endpoint = new SilentEndpoint();
+  const client = new RadianceWorkerClient(endpoint);
+  const bake = client.bakeVolume(request, { idleTimeoutMs: 100 });
+  t.mock.timers.tick(70);
+  send(endpoint, { kind: 'progress', fraction: 0.4 });
+  t.mock.timers.tick(60);
+  const result = { buffer: new ArrayBuffer(2), bytes: 2, checksum: 0 };
+  send(endpoint, { kind: 'success', result });
+  assert.equal(await bake, result);
+  client.dispose();
+
+  for (const options of [{ idleTimeoutMs: 100 }, { idleTimeoutMs: 100, timeoutMs: 90 }]) {
+    const stalled = new SilentEndpoint();
+    const client = new RadianceWorkerClient(stalled);
+    const check = assert.rejects(client.bakeVolume(request, options), { code: 'WORKER_FAILED' });
+    t.mock.timers.tick(70);
+    send(stalled, { kind: 'progress', fraction: 0.4 });
+    t.mock.timers.tick(10);
+    send(stalled, { kind: 'progress', fraction: 0.4 });
+    t.mock.timers.tick(options.timeoutMs ? 20 : 91);
+    await check;
+    assert.equal(stalled.terminated, 1);
+    client.dispose();
+  }
+});
+
 test('dispose settles pending requests and failed post marks the channel terminal', async () => {
   const endpoint = new SilentEndpoint();
   const client = new RadianceWorkerClient(endpoint);

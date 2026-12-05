@@ -59,6 +59,7 @@ export interface BakeRequest { readonly sky?:SkyLight; readonly targets?: readon
 export interface SurfaceSample {
   readonly primitiveId: string; readonly triangle: number; readonly barycentric: Vec3;
   readonly point: Vec3; readonly normal: Vec3; readonly direct: Vec3; readonly indirect: Vec3; readonly emission: Vec3;
+  readonly stationaryVisibility?:readonly [number,number,number,number];
 }
 export interface BakeStats {
   readonly rays: number; readonly hits: number; readonly occluded: number; readonly lightTests: number;

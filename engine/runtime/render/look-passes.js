@@ -62,6 +62,9 @@ export class RadianceVisualPass extends Pass {
     this.owner = owner
     const c = this.look.cfg
     const adapter = owner.visualAdapter(r => new ThreeVisualAdapter(r))
+    // El visor de autoría dibuja a demanda. Cada vista muestra la exposición de
+    // equilibrio del mismo encuadre con el que se inicializa la exposición de Play.
+    if (!this.look.view.playing && c.autoExposure > 0) adapter.resetExposure()
     adapter.composeHDR(readBuffer, writeBuffer, {
       exposure:c.exposure, autoExposure:c.autoExposure, adaptationSpeed:c.aeSpeedUp,
       bloomStrength:c.bloom, bloomThreshold:c.bloomThreshold, saturation:1, contrast:1, aoStrength:0, aoRadius:c.aoRadius,

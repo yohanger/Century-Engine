@@ -81,3 +81,31 @@ test('La preparación adapta un atlas denso y un volumen extenso antes de ejecut
   assert.ok(probes*indirect.transport.rays*transport.bounces<=transport.maxRays)
   assert.ok(planVolume(prepareSceneVolume(scene,importance)).probes>=probes)
 })
+
+test('El parpadeo de una luz Stationary conserva el atlas y las sondas durante el trabajo real',async t=>{
+  const {maps,volume,lights}=setup(t)
+  const candle={id:'candle',kind:'Point',mobility:'Stationary',color:[1,.6,.25],intensity:1,bakeIntensity:2,
+    position:[.2,1,.2],direction:[0,0,-1],range:5,innerAngle:0,outerAngle:.5,enabled:true,
+    castShadow:true,shadowExtent:9,shadowBias:0,shadowNormalBias:0,priority:0}
+  lights.set(candle)
+  const revision=lights.getBakeRevision()
+  let ticks=0
+  const animate=()=>{ lights.set({...candle,intensity:++ticks%2?0:3}) }
+  const settings=bakeSettings('Preview')
+  const atlas=await maps.build(settings,undefined,{onProgress:animate})
+  assert.ok(ticks>0)
+  const beforeVolume=ticks
+  const indirect=await volume.build(settings,{bounds:[0,1,0,1,2,1],spacing:1,maxProbes:8,maxBytes:512},{onProgress:animate})
+  assert.ok(ticks>beforeVolume)
+  assert.equal(lights.getBakeRevision(),revision)
+  assert.equal(lights.get('candle').intensity,ticks%2?0:3)
+  assert.equal(lights.listBakeLights()[0].intensity,2)
+  animate()
+  await maps.importResult(JSON.stringify(atlas))
+  await volume.importResult(JSON.stringify(indirect))
+  assert.equal(maps.diagnostics().valid,true)
+  assert.equal(volume.diagnostics().valid,true)
+  lights.set({...candle,bakeIntensity:4})
+  assert.equal(maps.diagnostics().valid,false)
+  assert.equal(volume.diagnostics().valid,false)
+})

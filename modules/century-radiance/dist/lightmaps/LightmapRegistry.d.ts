@@ -1,5 +1,5 @@
 import type { SceneRegistry } from '../scene/SceneRegistry.js';
-import type { LightRegistry } from '../lighting/LightRegistry.js';
+import { type StationaryShadowPlan, type LightRegistry } from '../lighting/LightRegistry.js';
 import type { LightmassController, BakeOptions } from '../lightmass/LightmassController.js';
 import { type BakeSettings } from '../lightmass/Types.js';
 import { type LightmapSettings, type AtlasLayout, type TriangleUV } from './Atlas.js';
@@ -15,6 +15,8 @@ export interface LightmapResult {
     readonly direct: readonly number[];
     readonly indirect: readonly number[];
     readonly coveredTexels: number;
+    readonly stationaryShadows?: StationaryShadowPlan;
+    readonly stationaryVisibility?: readonly number[];
 }
 interface LightmapBuildOptions extends BakeOptions {
     readonly accept?: (result: LightmapResult) => void;
@@ -47,7 +49,7 @@ export declare class LightmapRegistry {
     getResult(): LightmapResult | null;
     hasBakedSky(): boolean;
     diagnostics(): {
-        state: "idle" | "building" | "complete" | "cancelled" | "failed";
+        state: "idle" | "failed" | "cancelled" | "building" | "complete";
         progress: number;
         builds: number;
         published: number;
@@ -57,6 +59,9 @@ export declare class LightmapRegistry {
         charts: number;
         coveredTexels: number;
         rgba16fBytes: number;
+        stationaryShadowBytes: number;
+        stationaryShadowChannels: readonly import("../lighting/LightRegistry.js").StationaryShadowAssignment[];
+        stationaryShadowFallback: string[];
         totalMs: number;
         planMs: number;
         fingerprintMs: number;

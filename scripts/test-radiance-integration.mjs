@@ -4,13 +4,28 @@ import { Worker } from 'node:worker_threads'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { ShaderChunk } from 'three'
 import { CenturyRadiance, LightRegistry, shadowProfiles } from '../modules/century-radiance/dist/index.js'
 import { RadianceSceneSession } from '../engine/integrations/radiance/session.js'
 import { captureHostLights } from '../engine/integrations/radiance/light-snapshot.js'
+import { lightMethods } from '../engine/runtime/events/play-light.js'
+import { PointLight } from 'three'
 import { normalizeNodeMobility, mobilityResolver } from '../engine/runtime/nodes/mobility.js'
 import { captureHostSpatial } from '../engine/integrations/radiance/spatial-snapshot.js'
 import { editorSourceFingerprint } from './editor-build-fingerprint.mjs'
 import { PerfMonitor } from '../engine/runtime/render/perf.js'
+import { fixPointShadowFilter } from '../modules/century-radiance/adapters/three/PointShadowFilter.ts'
+
+test('point PCF uses per-tap depth in the actual bundled WebGL shader', () => {
+  const source = ShaderChunk.shadowmap_pars_fragment
+  const fixed = fixPointShadowFilter(source)
+  const basic = source.indexOf('float getPointShadow( samplerCube shadowMap')
+  assert.ok(basic > 0)
+  assert.notEqual(fixed, source)
+  assert.match(fixed, /texture\( shadowMap, vec4\( direction, referenceDepth \) \)/)
+  assert.equal(fixed.slice(fixed.indexOf('float getPointShadow( samplerCube shadowMap')), source.slice(basic))
+  assert.equal(fixPointShadowFilter(fixed), fixed)
+})
 
 class WorkerEndpoint extends EventTarget {
   constructor() {
@@ -374,6 +389,35 @@ test('ordinary emitter updates do not replace the module or generation', async t
 })
 
 
+test('gameplay synchronization preserves the Stationary bake and rejects incompatible native edits', async t => {
+  const f = contextFixture(), created = []
+  class Adapter { renderBorrowed(ids, draw) { return draw() } dispose() {} diagnostics() { return {} } }
+  const session = new RadianceSceneSession(f.graph, async () => ({ ...moduleApi(created, f.canvas), ThreeLightingAdapter: Adapter }))
+  t.after(() => session.dispose())
+  const light = native('PointLight', { isPointLight: true }), root = f.add('stationary', 'omni', light, 'mixed')
+  root.userData.fx = { style: 1, base: 4 }
+  session.setLight(f.objects[0], root)
+  const instance = await session.prepare(), draw = () => session.drawDirect(true, () => 'drawn')
+  assert.equal(draw(), 'drawn')
+  const before = instance.lights.listBakeLights(), revision = instance.lights.getBakeRevision()
+  f.graph.isPlaying = true
+  light.intensity = 8; root.userData.fx.base = 8; light.color.r = .8
+  assert.equal(draw(), 'drawn')
+  assert.equal(instance.lights.get('stationary').intensity, 8)
+  assert.deepEqual(instance.lights.listBakeLights(), before)
+  assert.equal(instance.lights.getBakeRevision(), revision)
+  light.visible = false; assert.equal(draw(), 'drawn')
+  assert.equal(instance.lights.get('stationary').enabled, false)
+  assert.equal(instance.lights.getBakeRevision(), revision)
+  light.distance = 20
+  assert.throws(draw, /Stationary light runtime edit/)
+  assert.equal(instance.lights.get('stationary').range, 10)
+  assert.deepEqual(instance.lights.listBakeLights(), before)
+  light.distance = 10; f.graph.isPlaying = false
+  assert.equal(draw(), 'drawn')
+  assert.ok(instance.lights.getBakeRevision() > revision)
+})
+
 test('GPU profiler discards queries of the lost context and reacquires the extension after restoration', () => {
   const oldExtension = { TIME_ELAPSED_EXT: 1 }, newExtension = { TIME_ELAPSED_EXT: 2 }
   let extension = oldExtension, invalidCalls = 0, lost = false, created = 0
@@ -566,3 +610,19 @@ test('celestial override is scoped, uses world rotation and ignores missing and 
   assert.equal(captureHostLights(graph).descriptors[0].mobility, 'Static')
   assert.equal(withCelestialLights(graph, [], scope, () => true), true)
 })
+
+test('Events reject immutable mobility before touching native lights or queuing fades',()=>{
+  const obj={id:'lamp',type:'light',mobility:'Static',light:{type:'omni',energy:2,range:10},color:'#ffffff'};
+  const emitter=new PointLight('#ffffff',2*Math.PI,10),node={_lfNodeOwner:obj,userData:{light:emitter}};
+  const world={...lightMethods,on:true,project:{objects:[obj]},ed:{nodes:new Map([[obj.id,node]])},vp:{requestRender(){}}};world._lightInit();
+  const h=world._lightHandle(obj);assert.throws(()=>{h.energy=3},/Static light runtime edit/);assert.throws(()=>{h.on=false},/Static light runtime edit/);assert.throws(()=>h.fadeTo({energy:3},1),/Static light runtime edit/);assert.equal(emitter.intensity,2*Math.PI);assert.equal(world._lightFades.length,0);
+  obj.mobility='Stationary';h.energy=3;h.color='#ff0000';h.on=false;assert.equal(emitter.intensity,3*Math.PI);assert.equal(emitter.visible,false);
+  assert.throws(()=>{h.range=20},/Stationary light runtime edit/);assert.throws(()=>{h.shadow=true},/Stationary light runtime edit/);assert.throws(()=>h.fadeTo({range:20},1),/Stationary light runtime edit/);assert.equal(emitter.distance,10);assert.equal(world._lightFades.length,0);
+  obj.mobility='Movable';h.range=20;assert.equal(emitter.distance,20);
+});
+
+test('native shadow flags are transferred to the real scene registry without optical omissions',()=>{
+  const f=hostFixture(),mesh=f.addMesh('no-shadow',geometry(),material());mesh.castShadow=false;mesh.receiveShadow=false;
+  const report=captureHostSpatial(f.graph),primitive=report.primitives[0];assert.equal(primitive.castShadow,false);assert.equal(primitive.receiveShadow,false);assert.equal(report.receivers.get(mesh).castShadow,false);assert.equal(report.receivers.get(mesh).receiveShadow,false);
+  assert.ok(!report.opticalLimitations.some(x=>x.code==='host-shadow-flags-not-represented'));
+});
