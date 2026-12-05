@@ -39,6 +39,7 @@ try {
   const id = store.selectedId; check('Menú crea nodo tipo mesh', getObject(id)?.type === 'mesh')
   const filter = () => document.querySelector('[data-testid="mesh-filter"]')
   check('Inspector muestra Mesh Filter', !!filter())
+  check('Mesh Filter no ofrece un botón de restauración manual', !document.querySelector('[data-fold-id="mesh-filter"] button'))
   check('Selector contiene todas las formas', filter().options.length === Object.keys(MESH_FILTERS).length)
   const change = async kind => { filter().value = kind; filter().dispatchEvent(new Event('change', { bubbles: true })); await tick() }
   const parent = addObject({ type: 'node3d', position: [8, 4, 2] }, { select: false })
@@ -64,9 +65,9 @@ try {
   check('Undo restaura geometría editada y Transform en un paso', snapshot(getObject(id)) === before)
   redo(); await tick(); check('Redo restaura el filtro y Transform', snapshot(getObject(id)) === after)
   getObject(id).props.mesh.v[0] += 10; updateObject(id, { position: [9, 8, 7] }); await tick()
-  document.querySelector('[data-fold-id="mesh-filter"] button').click(); await tick()
-  check('Restablecer misma forma descarta vértice personalizado', meshDataOf(getObject(id)).v[0] < 10)
-  check('Restablecer misma forma reinicia Transform', snapshot(getObject(id).position) === '[0,0,0]')
+  await change('cone')
+  check('Cambiar el selector reemplaza automáticamente la geometría editada', getObject(id).props.meshFilter === 'cone' && meshDataOf(getObject(id)).v[0] < 10)
+  check('Cambiar el selector reinicia automáticamente Transform', snapshot(getObject(id).position) === '[0,0,0]')
   const duplicate = linkedDuplicateSelected()[0], shared = getObject(id).props.meshRef
   selectObject(id); const resource = snapshot(store.project.meshes.find(item => item.id === shared)); await tick(); await change('torus')
   check('Filtro desvincula solo la instancia seleccionada', !getObject(id).props.meshRef && getObject(duplicate.id).props.meshRef === shared)

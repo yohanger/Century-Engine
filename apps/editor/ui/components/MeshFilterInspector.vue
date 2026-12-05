@@ -23,8 +23,7 @@ const disabled = computed(() => {
           <option v-for="(filter, kind) in MESH_FILTERS" :key="kind" :value="kind">{{ filter.label }}</option>
         </select>
       </div>
-      <button class="wide" type="button" :disabled="disabled" @click="setMeshFilter(obj.id, value)">Restablecer forma</button>
-      <p class="hint lf-help">Cambiar o restablecer la forma reinicia su posición, rotación, escala y ediciones de malla. Puedes deshacer con Ctrl+Z.</p>
+      <p class="hint lf-help">Cambiar la forma reinicia automáticamente su posición, rotación, escala y ediciones de malla. Puedes deshacer con Ctrl+Z.</p>
     </div>
   </section>
 </template>
