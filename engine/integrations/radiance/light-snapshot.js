@@ -57,7 +57,6 @@ export function captureHostLights(graph, members = null) {
       issue(obj.id, 'cookie', 'Lightmass cannot sample the texture of this emitter')
       if (!members) continue
     }
-    if (root.userData.bakedOff) { issue(obj.id, 'legacy-bake-mask', 'Native emitter is masked by the existing bake'); continue }
     light.updateWorldMatrix(true, false)
     const position = vector(light.matrixWorld)
     let direction = [0, 0, -1]
