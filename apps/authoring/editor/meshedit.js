@@ -18,11 +18,12 @@ export const mesheditMethods = {
     const carved = this.nodes.get(obj.id)?.userData.carvedPolys // con huecos de brushes sustractivos: la malla ya nace recortada
     const poly = carved?.length ? fromCarved(carved, obj.scale) : fromPrimitive(obj.kind, obj.scale, obj.props)
     const stairs = obj.kind === 'stairs' || !!carved?.length
+    const meshFilter = obj.kind === 'box' ? 'cube' : obj.kind
     const kindMap = { cylinder: 'cylinder', cone: 'cone', sphere: 'sphere' }
     obj.type = 'mesh'
     obj.kind = kindMap[obj.kind] || 'cube'
     obj.scale = [1, 1, 1]
-    obj.props = { mesh: poly.toJSON(), collider: stairs ? 'trimesh' : 'convex' }
+    obj.props = { meshFilter, mesh: poly.toJSON(), collider: stairs ? 'trimesh' : 'convex' }
     this.syncObject(obj.id)
   },
 

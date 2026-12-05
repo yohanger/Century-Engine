@@ -3,7 +3,7 @@ import { makePbrMaterial, syncPbrMaterial, applyShadowMats } from '../render/pbr
 import { registerNode } from './registry.js'
 import { makeRoot, applyBase } from './three-helpers.js'
 import { PolyMesh } from '../mesh/polymesh.js'
-import { make, MESH_KINDS } from '../mesh/generators.js'
+import { createMeshFilter } from '../mesh/mesh-filter.js'
 import { polyBuffers } from '../mesh/buffers.js'
 import { ensurePaintWeights, meshPaintConfig } from '../mesh/vertex-paint.js'
 import { syncMeshPaintMaterial } from '../mesh/vertex-paint-material.js'
@@ -46,7 +46,7 @@ export function geometryOf(poly, painted = false, metricScale = null) {
 
 export default registerNode({
   type: 'mesh',
-  label: 'Malla editable',
+  label: 'Mesh',
   icon: 'mesh',
   category: 'Herramientas de modelado',
   scalable: true,
@@ -57,10 +57,9 @@ export default registerNode({
     metallic: { scope: 'object', label: 'Metálico', kind: 'number', def: 0, min: 0, max: 1, read: obj => effectiveMaterialObject(obj, PBR_ENV.materials).metallic },
     opacity: { scope: 'object', label: 'Opacidad', kind: 'number', def: 1, min: 0.05, max: 1, read: obj => effectiveMaterialObject(obj, PBR_ENV.materials).opacity },
   },
-  kinds: MESH_KINDS,
   create(kind) {
-    const poly = make(kind)
-    return { name: MESH_KINDS[kind]?.label || 'Malla', color: '#9aa4b5', props: { mesh: poly.toJSON(), collider: 'trimesh' } }
+    const { scale, props } = createMeshFilter(kind)
+    return { name: 'Mesh', color: '#9aa4b5', scale, props }
   },
 
   build(obj) {
@@ -79,7 +78,8 @@ export default registerNode({
     applyBase(root, obj, true)
     const body = root.userData.meshBody
     const sourceId = obj.props.meshRef || ''
-    const rev = meshDataOf(obj, PBR_ENV.meshes)?.rev
+    const source = meshDataOf(obj, PBR_ENV.meshes)
+    const rev = source?.rev
     const effective = effectiveMaterialObject(obj, PBR_ENV.materials)
     const materialOverrides = root.userData.timelineVisualFields?.object
     // El material renderizado pertenece a esta instancia; el recurso de Assets no se altera.
@@ -88,13 +88,14 @@ export default registerNode({
     const metricScale = blockout ? obj.scale : null
     const metricSignature = blockout ? JSON.stringify(obj.scale) : ''
     const painted = !!meshPaintConfig(obj.props?.meshPaint)
-    if ((root.userData.rev !== rev || root.userData.sourceId !== sourceId || root.userData.paintEnabled !== painted || root.userData.metricSignature !== metricSignature) && !root.userData.liveEdit) {
+    if ((root.userData.meshSource !== source || root.userData.rev !== rev || root.userData.sourceId !== sourceId || root.userData.paintEnabled !== painted || root.userData.metricSignature !== metricSignature) && !root.userData.liveEdit) {
       body.geometry.dispose()
       const poly = polyOf(obj)
       if (meshPaintConfig(obj.props?.meshPaint)) ensurePaintWeights(poly)
       body.geometry = geometryOf(poly, !!meshPaintConfig(obj.props?.meshPaint), metricScale)
       root.userData.metricSignature = metricSignature
       root.userData.rev = rev
+      root.userData.meshSource = source
       root.userData.sourceId = sourceId
       root.userData.paintEnabled = painted
     }

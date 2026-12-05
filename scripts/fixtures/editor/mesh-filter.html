@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Mesh Filter QA</title></head>
+<body><div id="viewport" style="width:600px;height:350px"></div><div id="inspector" style="width:296px"></div><div id="menu"></div><pre id="mesh-filter-result">Inicializando</pre>
+<script type="module">
+import { createApp, nextTick } from 'vue'
+import { Editor } from '/apps/authoring/editor.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { store, createProjectData, setEditor, resetHistory, cancelPendingAutosave, addObject, getObject, updateObject, setMeshFilter, selectObject, undo, redo, commit, linkedDuplicateSelected } from '/apps/authoring/store.js'
+import { splitProject, migrateScene } from '/apps/authoring/project.js'
+import { meshDataOf } from '/engine/runtime/mesh/shared-mesh.js'
+import { MESH_FILTERS } from '/engine/runtime/mesh/mesh-filter.js'
+import { openAddMenu } from '/apps/authoring/commands.js'
+import { registerTools } from '/apps/authoring/tools.js'
+import { EditSession } from '/apps/authoring/mesh/session.js'
+import Inspector from '/apps/editor/ui/components/Inspector.vue'
+import AddModal from '/apps/editor/ui/components/AddModal.vue'
+import '/apps/shared/ui/styles.css'
+
+const out = document.querySelector('#mesh-filter-result'), checks = []
+const check = (name, pass) => { checks.push({ name, pass: !!pass }); if (!pass) throw Error(name) }
+const tick = async () => { await nextTick(); await new Promise(requestAnimationFrame); await nextTick() }
+const snapshot = value => JSON.stringify(value)
+let app, menu, editor, terrain
+try {
+  registerTools({ mesh: { EditSession } })
+  store.project = createProjectData('Mesh Filter QA', 'empty-project', { renderer: 'compat' })
+  store.project.terrain.enabled = false; store.locked = false; store.ready = true
+  editor = new Editor(document.querySelector('#viewport')); setEditor(editor)
+  terrain = new Terrain(32, 8, store.project.terrain.layers); terrain.enabled = false
+  await editor.loadScene({ terrain: terrain.serialize(), settings: store.project.settings })
+  terrain.dispose(); terrain = null; editor.syncAll(); resetHistory()
+  app = createApp(Inspector); app.mount('#inspector'); menu = createApp(AddModal); menu.mount('#menu')
+  store.selectedId = null; store.selectedIds = []; editor.lastClient = { x: 120, y: 80 }
+  openAddMenu({ x: 120, y: 80 }); await tick()
+  const search = document.querySelector('.am-search input'); search.value = 'Mesh'; search.dispatchEvent(new Event('input', { bubbles: true })); await tick()
+  const rows = [...document.querySelectorAll('.am-root .am-item')].filter(row => row.querySelector('.am-label')?.textContent === 'Mesh')
+  check('Una entrada Mesh en el menú real', rows.length === 1)
+  rows[0].click(); await tick()
+  const id = store.selectedId; check('Menú crea nodo tipo mesh', getObject(id)?.type === 'mesh')
+  const filter = () => document.querySelector('[data-testid="mesh-filter"]')
+  check('Inspector muestra Mesh Filter', !!filter())
+  check('Selector contiene todas las formas', filter().options.length === Object.keys(MESH_FILTERS).length)
+  const change = async kind => { filter().value = kind; filter().dispatchEvent(new Event('change', { bubbles: true })); await tick() }
+  const parent = addObject({ type: 'node3d', position: [8, 4, 2] }, { select: false })
+  updateObject(id, { parentId: parent.id, position: [3, 5, 7], rotation: [10, 20, 30], scale: [2, 3, 4] })
+  getObject(id).materialId = 'material-preserved'; getObject(id).scriptIds = ['script-preserved']
+  editor.enterEdit(id); await tick()
+  check('Edit Mesh conserva el tipo mesh', getObject(id).type === 'mesh' && !!editor.edit)
+  check('Filtro bloqueado durante Edit Mesh', filter().disabled)
+  check('Operación rechaza reemplazo durante Edit Mesh', setMeshFilter(id, 'sphere') === false)
+  const initialVertex = meshDataOf(getObject(id)).v[0]
+  editor.edit.poly.v[0][0] += 5; editor.edit.dirty = true; editor.edit.flush(); editor.exitEditMode(); commit('Modificar vértice QA'); await tick()
+  check('Modificación de Edit Mesh guardada en la malla', meshDataOf(getObject(id)).v[0] === initialVertex + 5)
+  const before = snapshot(getObject(id)), children = snapshot(store.project.objects.filter(node => node.parentId === id))
+  await change('sphere')
+  check('Cambio regenera esfera', getObject(id).props.meshFilter === 'sphere' && meshDataOf(getObject(id)).v.length > 100)
+  check('Posición reiniciada', snapshot(getObject(id).position) === '[0,0,0]')
+  check('Rotación reiniciada', snapshot(getObject(id).rotation) === '[0,0,0]')
+  check('Escala reiniciada', snapshot(getObject(id).scale) === '[1,1,1]')
+  check('Conserva el padre', getObject(id).parentId === parent.id)
+  check('Conserva material y scripts', getObject(id).materialId === 'material-preserved' && getObject(id).scriptIds[0] === 'script-preserved')
+  check('Conserva hijos', snapshot(store.project.objects.filter(node => node.parentId === id)) === children)
+  const after = snapshot(getObject(id)); undo(); await tick()
+  check('Undo restaura geometría editada y Transform en un paso', snapshot(getObject(id)) === before)
+  redo(); await tick(); check('Redo restaura el filtro y Transform', snapshot(getObject(id)) === after)
+  getObject(id).props.mesh.v[0] += 10; updateObject(id, { position: [9, 8, 7] }); await tick()
+  document.querySelector('[data-fold-id="mesh-filter"] button').click(); await tick()
+  check('Restablecer misma forma descarta vértice personalizado', meshDataOf(getObject(id)).v[0] < 10)
+  check('Restablecer misma forma reinicia Transform', snapshot(getObject(id).position) === '[0,0,0]')
+  const duplicate = linkedDuplicateSelected()[0], shared = getObject(id).props.meshRef
+  selectObject(id); const resource = snapshot(store.project.meshes.find(item => item.id === shared)); await tick(); await change('torus')
+  check('Filtro desvincula solo la instancia seleccionada', !getObject(id).props.meshRef && getObject(duplicate.id).props.meshRef === shared)
+  check('Recurso compartido intacto', snapshot(store.project.meshes.find(item => item.id === shared)) === resource)
+  await change('stairs'); const faces = meshDataOf(getObject(id)).f.length
+  updateObject(id, { props: { steps: 12 } }); await tick()
+  check('Escalera conserva parámetros funcionales', meshDataOf(getObject(id)).f.length !== faces)
+  const stairTwin = linkedDuplicateSelected()[0]; selectObject(id); await tick()
+  const indices = nodeId => editor.nodes.get(nodeId).userData.meshBody.geometry.index.count
+  const linkedBefore = snapshot({ objects: store.project.objects, meshes: store.project.meshes })
+  const twinBefore = indices(stairTwin.id)
+  check('Regeneración vinculada aceptada', updateObject(id, { props: { steps: 16, sides: 'both', sideHeight: 2 } }) === true)
+  await tick()
+  check('Regeneración actualiza ambas geometrías visibles', indices(stairTwin.id) !== twinBefore && indices(id) === indices(stairTwin.id))
+  check('Parámetros vinculados coherentes', getObject(stairTwin.id).props.steps === 16 && getObject(stairTwin.id).props.sides === 'both' && getObject(stairTwin.id).props.sideHeight === 2)
+  check('Se conserva el recurso común', getObject(id).props.meshRef === getObject(stairTwin.id).props.meshRef)
+  const linkedAfter = snapshot({ objects: store.project.objects, meshes: store.project.meshes })
+  undo(); await tick()
+  check('Undo restaura recurso y parámetros de todas las instancias', snapshot({ objects: store.project.objects, meshes: store.project.meshes }) === linkedBefore && indices(stairTwin.id) === twinBefore)
+  redo(); await tick()
+  check('Redo restaura todas las instancias', snapshot({ objects: store.project.objects, meshes: store.project.meshes }) === linkedAfter && indices(id) === indices(stairTwin.id))
+  for (const axis of [0, 1, 2]) {
+    const scale = [3, 3, 6]; scale[axis] = 0
+    check('Escala cero rechazada antes de modificar eje ' + axis, updateObject(id, { position: [9, 8, 7], scale, props: { steps: 20 } }) === false && snapshot({ objects: store.project.objects, meshes: store.project.meshes }) === linkedAfter)
+  }
+  undo(); await tick()
+  check('Rechazos no agregan entradas al historial', snapshot({ objects: store.project.objects, meshes: store.project.meshes }) === linkedBefore)
+  redo(); await tick()
+  updateObject(id, { scale: [0, 3, 6] }); await tick()
+  const zeroBefore = snapshot(splitProject(store.project, editor.snapshotTerrain()))
+  check('Escena con eje cero rechaza regeneración sin contaminar guardado', updateObject(id, { props: { steps: 20 } }) === false && snapshot(splitProject(store.project, editor.snapshotTerrain())) === zeroBefore)
+  check('Escalera vuelve a regenerar al corregir escala', updateObject(id, { scale: [3, 3, 6], props: { steps: 20 } }) === true)
+  await tick()
+  const legacy = addObject({ type: 'primitive', kind: 'ramp', position: [2, 3, 4] }); await tick()
+  check('Primitiva antigua conserva selector', !!filter())
+  await change('cube'); check('Filtro convierte primitiva antigua a mesh', getObject(legacy.id).type === 'mesh')
+  const animation = addObject({ type: 'animationtree' }); await tick()
+  check('AnimationTree conserva su inspector propio', !filter() && !!document.querySelector('[data-fold-id="animation-tree"]'))
+  selectObject(id); await tick()
+  const saved = splitProject(store.project, editor.snapshotTerrain())
+  const loaded = migrateScene(JSON.parse(JSON.stringify(saved.scene)))
+  check('Datos del filtro persisten al serializar el proyecto', snapshot(loaded.objects.find(node => node.id === id)?.props.mesh) === snapshot(getObject(id).props.mesh))
+  check('GPU contiene geometría actual', editor.nodes.get(id)?.userData.meshBody?.geometry.getAttribute('position').count > 0)
+  out.dataset.pass = 'true'; out.textContent = JSON.stringify({ pass: true, checks })
+} catch (error) { out.dataset.pass = 'false'; out.textContent = JSON.stringify({ pass: false, checks, error: String(error.stack || error) }) }
+finally { app?.unmount(); menu?.unmount(); cancelPendingAutosave(); editor?.dispose(); setEditor(null); terrain?.dispose() }
+</script></body></html>

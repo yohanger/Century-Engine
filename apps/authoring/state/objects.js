@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import { uid } from '../../../engine/runtime/util.js'
 import { analyzeScriptEditables, validEditableValue } from '../../../engine/runtime/scene/script-editables.js'
 import { PRIMITIVES } from '../../../engine/runtime/geometry/primitives.js'
+import { MESH_FILTERS, STAIR_FILTER_FIELDS, createMeshFilter, stairFilterMesh } from '../../../engine/runtime/mesh/mesh-filter.js'
 import { makeObject, getDef } from '../../../engine/runtime/nodes/index.js'
 import { mobilityOptions, normalizeNodeMobility } from '../../../engine/runtime/nodes/mobility.js'
 import { validateNodeTree } from '../../../engine/runtime/nodes/hierarchy.js'
@@ -17,7 +18,7 @@ import { dropUrl } from './assets.js'
 import { getObject, childrenOf, descendantsOf, selectionRoots, worldMatrix, setLocalFromWorld } from './tree.js'
 import { MIME, urlCache } from './files.js'
 import { makeCanvas } from '../../../engine/runtime/platform.js'
-import { meshDataOf, linkMesh, unlinkMesh } from '../../../engine/runtime/mesh/shared-mesh.js'
+import { meshDataOf, linkMesh, unlinkMesh, writeMesh, meshConsumers } from '../../../engine/runtime/mesh/shared-mesh.js'
 import { hasBoxFitGeometry, fitCollisionBoxFromScene } from '../../../engine/runtime/physics/box-fit-editor.js'
 import { isTriMeshSource, remapTriMeshSourceIds } from '../../../engine/runtime/physics/trimesh-source.js'
 import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../../../engine/runtime/mesh/mesh-subtract-source.js'
@@ -144,6 +145,22 @@ export function enforceLink(obj, oldScale) {
   }
 }
 
+/** Sustituye solo esta instancia y registra geometría + Transform como una operación. */
+export function setMeshFilter(id, kind) {
+  const obj = getObject(id)
+  if (!obj || !['mesh', 'primitive'].includes(obj.type) || !Object.hasOwn(MESH_FILTERS, kind) ||
+      store.locked || store.play?.on || store.playPreparing || store.edit?.on || obj.sceneInstanceOwner) return false
+  for (let node = obj; node; node = getObject(node.parentId)) if (node.locked) return false
+  const fresh = createMeshFilter(kind)
+  return updateObject(id, {
+    type: 'mesh', kind: fresh.kind, position: [0, 0, 0], rotation: [0, 0, 0], scale: fresh.scale,
+    props: { ...fresh.props, meshRef: null, meshPaint: null,
+      steps: fresh.props.steps ?? null, turn: fresh.props.turn ?? null,
+      sides: fresh.props.sides ?? null, sideHeight: fresh.props.sideHeight ?? null,
+      sideThickness: fresh.props.sideThickness ?? null },
+  }, { label: 'Cambiar Mesh Filter' })
+}
+
 /** Orden único de autoría; scriptId antiguo solo se lee hasta que la escena migra. */
 export function authoredNodeScriptIds(obj) {
   return Array.isArray(obj?.scriptIds) ? obj.scriptIds : obj?.scriptId ? [obj.scriptId] : []
@@ -226,15 +243,33 @@ export function updateObject(id, patch, { commit: doCommit = true, label } = {})
       (patch.props?.shape && patch.props.shape.size && JSON.stringify(patch.props.shape.size) !== JSON.stringify(obj.props.shape.size)))) {
     patch = { ...patch, props: { ...patch.props, shape: { ...obj.props.shape, ...(patch.props?.shape || {}), autoFit: false } } }
   }
+  // Preparar y validar antes de modificar Transform, parámetros o recursos compartidos.
+  let stairMesh = null, stairTargets = [], stairParams = null
+  const next = { ...obj, ...patch, props: { ...obj.props, ...patch.props } }
+  if (next.type === 'mesh' && next.props.meshFilter === 'stairs' && patch.props &&
+      !Object.hasOwn(patch.props, 'mesh') && STAIR_FILTER_FIELDS.some(key => Object.hasOwn(patch.props, key))) {
+    stairParams = Object.fromEntries(STAIR_FILTER_FIELDS.map(key => [key, next.props[key] ?? PRIMITIVES.stairs.defaults.props[key]]))
+    stairMesh = stairFilterMesh(next.scale, stairParams)
+    if (!stairMesh) { toast('No se puede regenerar la escalera con esta escala', 'error'); return false }
+    if (next.props.meshRef && !meshDataOf(next, store.project.meshes)) {
+      toast('El recurso de malla vinculado no está disponible', 'error'); return false
+    }
+    stairTargets = next.props.meshRef ? meshConsumers(store.project, next.props.meshRef).filter(node => node.id !== id) : []
+  }
   const oldScale = obj.scale ? [...obj.scale] : null
   for (const [k, v] of Object.entries(patch)) {
     if (v && typeof v === 'object' && !Array.isArray(v) && obj[k] && typeof obj[k] === 'object') Object.assign(obj[k], v)
     else obj[k] = Array.isArray(v) ? [...v] : v
   }
   if (patch.scale) enforceLink(obj, oldScale)
+  if (stairMesh) {
+    writeMesh(store.project, obj, stairMesh)
+    for (const target of [obj, ...stairTargets]) Object.assign(target.props, stairParams)
+  }
   if (Object.hasOwn(patch, 'mobility') || patch.light?.type) normalizeNodeMobility(obj)
   if (Object.hasOwn(patch, 'mobility') && store.project.environment) store.project.environment.occlusionBake = null
   store.editor.syncObject(id)
+  for (const target of stairTargets) store.editor.syncObject(target.id)
   if (doCommit) commit(label || `Editar ${obj.name}`)
   return true
 }

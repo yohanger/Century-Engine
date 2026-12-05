@@ -2,6 +2,7 @@
 import FluidContainerPanel from './FluidContainerPanel.vue'
 import { isNodeType } from '../../../../engine/runtime/nodes/registry.js'
 import AnimationTreeInspector from './AnimationTreeInspector.vue'
+import MeshFilterInspector from './MeshFilterInspector.vue'
 import { ROLE_OPTIONS, SYSTEM_ROLE, systemCode } from '../../../../engine/runtime/ui/system.js'
 import { computed, ref, watch, inject } from 'vue'
 import SkyMapCycle from './SkyMapCycle.vue'
@@ -458,6 +459,8 @@ const setBodyParam = (key, value, commit = false) => upd({ props: { [key]: value
           <p v-if="obj.type === 'group'" class="hint lf-help">Los grupos solo llevan posición y rotación; sus hijos conservan su propio tamaño.</p>
         </div>
       </section>
+
+      <MeshFilterInspector v-if="obj.type === 'mesh' || obj.type === 'primitive'" :key="obj.id" :obj="obj" />
 
       <section v-if="obj.kind === 'stairs'" class="sect" :data-primitive-section="meshInspector ? 'stairs' : null" data-fold-id="stairs">
         <header><Icon name="stairs" :size="13" /> Escalera</header>
