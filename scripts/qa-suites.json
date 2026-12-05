@@ -1,6 +1,9 @@
 {
   "description": "Catálogo de pruebas por área; conserva los grupos históricos y verifica el comportamiento vigente mediante smoke.",
   "groups": {
+    "mesh-filter": {
+      "files": ["scripts/test-mesh-filter.mjs", "scripts/test-mesh-filter-state.mjs", "scripts/test-mesh-filter-electron.mjs", "scripts/test-node-catalog-classification.mjs", "scripts/test-mesh-parametric-topology.mjs", "scripts/test-mesh-edit-integration-corr-g001.mjs"]
+    },
     "postprocess-behavior-unit": {
       "files": ["scripts/test-post-volume-behavior.mjs"]
     },

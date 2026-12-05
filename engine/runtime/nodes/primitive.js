@@ -15,6 +15,7 @@ export default registerNode({
   label: 'Primitiva',
   icon: 'box',
   category: 'Primitivas',
+  creatable: false, // Compatibilidad de escenas anteriores; las altas usan Mesh Filter.
   scalable: true,
   scriptVisualFields: true,
   visualAnimationFields: {
