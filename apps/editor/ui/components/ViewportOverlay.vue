@@ -1,7 +1,7 @@
 <script setup>
 import { store } from '../../../authoring/store.js'
 import OrientGizmo from './OrientGizmo.vue'
-import ViewportDiagnosticsHud from './ViewportDiagnosticsHud.vue'
+// import ViewportDiagnosticsHud from './ViewportDiagnosticsHud.vue'
 </script>
 
 <template>
@@ -15,7 +15,9 @@ import ViewportDiagnosticsHud from './ViewportDiagnosticsHud.vue'
     Iluminación pendiente de hornear
   </div>
   <OrientGizmo v-if="store.prefs.orientGizmo" />
+  <!-- HUD de diagnóstico desactivado en todos los modos de vista.
   <ViewportDiagnosticsHud v-if="!store.edit.localView" />
+  -->
 </template>
 
 <style scoped>
