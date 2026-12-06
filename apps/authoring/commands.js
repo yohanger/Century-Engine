@@ -101,6 +101,8 @@ function define() {
   add('edit.delete', 'Eliminar', { group: 'Editar', icon: 'trash', keys: 'Supr', run: removeSelected, disabled: () => !hasSel() && !store.terrainSel })
   add('edit.rename', 'Renombrar', { group: 'Editar', keys: 'F2', run: () => { store.prefs.leftOpen = true; store.renameId = store.selectedId }, disabled: () => !store.selectedId })
   add('edit.selectAll', 'Seleccionar todo', { group: 'Editar', keys: 'Ctrl A', run: () => selectObject(null, { range: store.project.objects.map((o) => o.id) }) })
+  add('edit.hierarchyUp', 'Seleccionar padre', { group: 'Editar', keys: 'Shift Esc', run: () => store.editor?.navigateHierarchy?.('up'), disabled: () => !store.editor?.canNavigateHierarchy?.() })
+  add('edit.hierarchyDown', 'Regresar al hijo recorrido', { group: 'Editar', keys: 'Shift Alt Esc', run: () => store.editor?.navigateHierarchy?.('down'), disabled: () => !store.editor?.canNavigateHierarchy?.() })
   add('edit.focus', 'Enfocar selección', { group: 'Editar', icon: 'frame', keys: 'F', run: () => store.editor.focus() })
   add('camera.toSelected', 'Mover cámara al nodo seleccionado', { group: 'Ver', icon: 'camera', run: () => store.editor.moveViewToSelected(), disabled: () => !hasSel() })
   add('camera.alignSelected', 'Alinear nodo con la vista', { group: 'Ver', icon: 'camera', run: () => store.editor.alignSelectedToView(), disabled: () => store.selectedIds.length !== 1 })

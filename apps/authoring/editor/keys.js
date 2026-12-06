@@ -9,6 +9,7 @@ import { getAudio } from '../../../engine/runtime/audio/engine.js'
 import { win, doc } from '../../../engine/runtime/platform.js'
 import { releasePropertyFocusOnEscape } from './property-focus.js'
 import { isLocalMeshShortcut } from './local-mesh-view.js'
+import { createHierarchyNavigation } from './hierarchy-navigation.js'
 
 export const keysMethods = {
   /** Radio máximo del pincel: crece con el tamaño del terreno. */
@@ -35,6 +36,19 @@ export const keysMethods = {
       default: return false
     }
     return true
+  },
+
+  canNavigateHierarchy() {
+    return !!store.project && !store.locked && !store.playPreparing && !store.play.on && !store.gameView.on &&
+      !this.edit && !store.edit?.on && !this.vp.isFlying && !this.paint && !store.paint?.on && !store.mapPick && !store.roadPaint.active && store.tool === 'select' &&
+      !this._dragging && !this._terrainEdgeDrag && !this._colliderDrag && !this._roadDrag && !this._roadPaintStroke && !this.stroke &&
+      !store.sceneSel && !store.terrainSel && !store.projSel && !store.audioInspector && !store.temporalSelection && !store.chunkSelection && !!store.selectedId
+  },
+
+  navigateHierarchy(direction) {
+    if (!this.canNavigateHierarchy() || store.modal || store.palette || store.menu || store.addModal) return false
+    this._hierarchyNavigation ??= createHierarchyNavigation({ store, getObject, selectObject, watch })
+    return this._hierarchyNavigation.move(direction)
   },
 
   // =================== teclado ===================
@@ -100,6 +114,12 @@ export const keysMethods = {
       }
       if (this.edit && k === 'escape') return
       if (store.roadPaint.active && k === 'escape') { e.preventDefault(); this._roadPaintEnd(true); store.roadPaint.active = false; return }
+      if (k === 'escape' && e.shiftKey && !mod) {
+        if (e.isComposing || store.play.on || store.gameView.on || store.menu || store.addModal || t?.closest?.('.cm-editor, [contenteditable="true"]')) return
+        e.preventDefault(); e.stopPropagation()
+        if (!e.repeat) this.navigateHierarchy(e.altKey ? 'down' : 'up')
+        return
+      }
       // Ctrl+C/V son de objetos, no del Edit Mesh: impedir que copien el nodo entero al editar vértices.
       if (this.edit && mod && (k === 'c' || k === 'v')) { e.preventDefault(); return }
       if (mod && k === 'z') { e.preventDefault(); try { e.shiftKey ? redo() : undo() } catch (error) { toast(error.message || String(error), 'error', 5000) }; return }
@@ -150,6 +170,8 @@ export const keysMethods = {
     }
     win.addEventListener('keydown', onKeyDown)
     this._keyCleanup = () => {
+      this._hierarchyNavigation?.reset()
+      this._hierarchyNavigation = null
       win.removeEventListener('keydown', onKeyDown)
       win.removeEventListener('keydown', onShiftDown, true)
       win.removeEventListener('keyup', onShiftUp, true)

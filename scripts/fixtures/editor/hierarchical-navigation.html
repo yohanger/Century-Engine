@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Navegación jerárquica</title>
+<style>body{margin:0;background:#181818;color:#eee}#workspace{display:flex;height:560px}#viewport{position:relative;flex:1;min-width:400px}#tree{width:250px;display:flex;flex-direction:column;min-height:0}#inspector{width:300px;overflow:auto}pre{white-space:pre-wrap}</style>
+</head><body><div id="workspace"><div id="tree"></div><div id="viewport" tabindex="0"></div><div id="inspector" class="idock"></div></div><pre id="hierarchical-navigation-result">Cargando…</pre>
+<script>
+// @author: ArielByx
+// Fecha: 05/12/2026
+// Descripcion del archivo: Verifica navegación jerárquica con teclado nativo, Editor, Jerarquía e Inspector.
+window.__lfNativeKeyReady = new Promise(resolve => { window.__hierarchyReady = resolve })
+</script>
+<script type="module">
+const out = document.querySelector('#hierarchical-navigation-result'), checks = []
+let S, editor, treeApp, inspectorApp, record, ready = false
+const check = (name, pass) => { checks.push({ name, pass: !!pass }); out.dataset.checks = String(checks.length); if (!pass) throw Error(name) }
+const finish = (pass, error) => { out.dataset.pass = String(pass); out.textContent = JSON.stringify({ pass, checks, gl: 'Editor real / Vue / Three.js / teclado nativo', ...(error ? {error: String(error.stack || error)} : {}) }, null, 2) }
+let doneResolve, doneReject
+const done = new Promise((resolve,reject) => { doneResolve=resolve; doneReject=reject })
+try {
+ await import('/apps/shared/ui/styles.css')
+ const {createApp,nextTick} = await import('vue'), {Editor} = await import('/apps/authoring/editor.js')
+ const {default:SceneTree} = await import('/apps/editor/ui/components/SceneTree.vue'), {default:Inspector} = await import('/apps/editor/ui/components/Inspector.vue')
+ const {default:ColorInput} = await import('/apps/editor/ui/components/ColorInput.vue')
+ const commands = await import('/apps/authoring/commands.js'), {registerTools}=await import('/apps/authoring/tools.js'), {EditSession}=await import('/apps/authoring/mesh/session.js')
+ registerTools({mesh:{EditSession},commands})
+ S=await import('/apps/authoring/store.js'); const {store}=S, {splitProject}=await import('/apps/authoring/project.js'), {makeObject}=await import('/engine/runtime/nodes/index.js'), {Terrain}=await import('/engine/runtime/geometry/terrain.js'), db=await import('/apps/authoring/db.js')
+ const frame=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
+ const p=S.createProjectData('QA navegación','empty-project',{renderer:'compat'});p.id='qa-hierarchy-navigation'
+ const node=(id,parentId=null,type='node3d')=>makeObject(type,type==='primitive'?'box':type,{id,name:id,parentId})
+ p.objects=[node('root'),node('a','root'),node('a1','a','primitive'),node('b','root'),node('b1','b'),node('leaf','b1','primitive'),node('other')]
+ const terrain=new Terrain(32,8,p.terrain.layers);terrain.enabled=false;const serialized=terrain.serialize();terrain.dispose();const {meta,scene}=splitProject(p,serialized);await db.saveScene(p.id,p.activeSceneId,scene);await db.saveProject(meta);await db.confirmProject(p.id)
+ editor=new Editor(document.querySelector('#viewport'));S.setEditor(editor);store.ready=true;check('Proyecto real',await S.openProject(p.id));await frame();S.cancelPendingAutosave()
+ store.tool='select';store.gizmo='translate';store.prefs.selectionStyle='box';store.prefs.rightTab='object'
+ treeApp=createApp(SceneTree);treeApp.mount('#tree');inspectorApp=createApp(Inspector);inspectorApp.component('ColorInput',ColorInput);inspectorApp.mount('#inspector')
+ S.selectObject('leaf');await frame();store.treeState.rootOpen=false;await frame()
+ const baseline=JSON.stringify(store.project.objects), revision=store.pendingRevision, canUndo=store.canUndo
+ const events=[];record=e=>{if(e.key==='Escape')events.push({trusted:e.isTrusted,shift:e.shiftKey,alt:e.altKey,target:e.target.tagName})};document.addEventListener('keydown',record,true)
+ const key=(expected,modifiers=8,focus='#viewport',note='',after=null,inspect=true)=>({key:'Escape',code:'Escape',keyCode:27,modifiers,focus,expected,note,after,inspect})
+ const tree='[role="tree"]', inspector='#inspector [aria-label="Nombre del nodo"]'
+ const assertSelected=async(id,visual=true)=>{
+   await frame();check('Selección única '+id,store.selectedId===id&&store.selectedIds.length===1&&store.selectedIds[0]===id)
+   if(visual){
+     check('Jerarquía revela '+id,document.querySelector(`#tree [data-id="${id}"]`)?.getAttribute('aria-selected')==='true')
+     check('Inspector refleja '+id,document.querySelector(inspector)?.value===S.getObject(id).name)
+     check('Gizmo corresponde a '+id,editor.tc.object===editor.nodes.get(id)&&editor.tc.getHelper().visible)
+   }
+ }
+ const steps=[
+  key('b1',8,'#viewport','Ascenso desde viewport; abre raíz'), key('b',8,tree,'Ascenso desde Jerarquía'), key('root',8,tree,'Raíz de la rama'), key('root',8,tree,'Límite superior'),
+  key('b',9,tree,'Retorno a rama B'),key('b1',9,tree,'Retorno a hijo exacto'),key('b',8,'#viewport','Alternancia'),key('b1',9,tree,'Alternancia inversa'),key('leaf',9,tree,'Retorno al nodo origen'),key('leaf',9,tree,'Límite inferior',async()=>{
+   check('Navegar no altera datos',JSON.stringify(store.project.objects)===baseline);check('Navegar no crea historial',store.pendingRevision===revision&&store.canUndo===canUndo)
+   S.selectObject('leaf');S.selectObject('a1',{additive:true});await frame()
+  }),
+  key('a',8,tree,'Multiselección usa nodo activo',async()=>{S.selectObject('b1');S.selectObject('a');await frame()}),
+  key('a',9,tree,'Selección externa invalida recorrido',async()=>{S.selectObject('leaf');await frame()}),
+  key('b1',8,tree,'Nueva ruta',async()=>{check('Reparentado productivo',S.reparent('leaf','a'));await frame()}),
+  key('b1',9,tree,'Reparentado invalida',async()=>{S.undo();await frame();S.selectObject('leaf');await frame()}),
+  key('b1',8,tree,'Ruta restablecida tras Undo',async()=>{S.selectObject('leaf');await frame();S.selectObject('b1');await frame()}),
+  key('b1',9,tree,'Cambio externo de selección descarta ruta',async()=>{S.selectObject('leaf');await frame()}),
+  key('leaf',8,inspector,'Campo editable conserva prioridad',null,true),
+  key('b1',8,'#viewport','Navegación recuperada tras campo editable',async()=>{S.removeObject('leaf');await frame()}),
+  key('b1',9,tree,'Eliminación del hijo invalida recorrido'),
+  key(null,0,tree,'Escape simple deselecciona',null,false)
+ ]
+ window.__lfNativeKeySteps=steps.map(({key,code,keyCode,modifiers,focus})=>({key,code,keyCode,modifiers,focus}))
+ window.__lfNativeKeyAfter=async i=>{
+   const step=steps[i]
+   try {
+     const ev=events.at(-1);check('Tecla nativa '+step.note,events.length===i+1&&ev?.trusted&&ev.shift===!!(step.modifiers&8)&&ev.alt===!!(step.modifiers&1))
+     if(step.expected!==null) await assertSelected(step.expected,step.inspect)
+     else { await frame();check('Escape simple limpia selección',store.selectedId===null&&store.selectedIds.length===0) }
+     if(step.after)await step.after()
+     if(i===steps.length-1)doneResolve()
+     return {ok:true}
+   }catch(error){doneReject(error);return {ok:false,error:String(error.stack||error),checks}}
+ }
+ ready=true;window.__hierarchyReady();await done;finish(true)
+}catch(error){finish(false,error)}finally{
+ if(!ready)window.__hierarchyReady()
+ if(record)document.removeEventListener('keydown',record,true)
+ try{inspectorApp?.unmount();treeApp?.unmount();S?.cancelPendingAutosave?.();editor?.dispose();S?.setEditor(null)}catch(error){finish(false,error)}
+}
+</script></body></html>

@@ -1,0 +1,75 @@
+{
+  "scope": "10 source and QA files; docs and evidence separately inventoried by SHA256SUMS.txt",
+  "changes": [
+    {
+      "path": "apps/authoring/commands.js",
+      "action": "modified",
+      "before": "342a7e3c7a4cc3b9b7cc18bd9ff163426e0bf13b8235416eb7459b515b728ff2",
+      "after": "03583de004cf120c1bce7585b43520136763626c15bd4b80b7c70ae28124ed3d",
+      "bytes": 40987
+    },
+    {
+      "path": "apps/authoring/editor/hierarchy-navigation.js",
+      "action": "new",
+      "before": null,
+      "after": "424dec716ca441a33b3ea306e9253a633bd5b9d035e8de4928314416265ad2b8",
+      "bytes": 2979
+    },
+    {
+      "path": "apps/authoring/editor/keys.js",
+      "action": "modified",
+      "before": "af0eb42209af7080c12d447574f5827f9668d961624a28cf5f58c526070d8530",
+      "after": "72dd501efe79ac0168ff9f0f7f0179bf452de43ff463306d0108d6bc01dbcde3",
+      "bytes": 15972
+    },
+    {
+      "path": "apps/editor/ui/components/SceneTree.vue",
+      "action": "modified",
+      "before": "e82989a271a141a7ba8a82d18ac2b17f0841a048abdbf61a776695c22a0d0470",
+      "after": "0452b95aff0b22315761fd2147f10878018a9e6c91af76d81ed626dfd99827c9",
+      "bytes": 31583
+    },
+    {
+      "path": "apps/editor/ui/components/ShortcutsModal.vue",
+      "action": "modified",
+      "before": "cffcf616c5684154104f8da58454e7e392017dc0b65ae2be1966c0d3d5601819",
+      "after": "96649fde29507036df1f25a30011f1e46712dfdeb38314be2e3f6b418cbe380a",
+      "bytes": 4577
+    },
+    {
+      "path": "scripts/fixtures/editor/hierarchical-navigation.html",
+      "action": "new",
+      "before": null,
+      "after": "91976a1d502b5806dcbd92115dbccfdeb4391ccdbe1a7d1b02bbd31d18e26fa4",
+      "bytes": 7650
+    },
+    {
+      "path": "scripts/qa-suites.json",
+      "action": "modified",
+      "before": "956e362e59129c95b7b990b64fd3a07520b597285e09e54cf87fa7be8ef7e191",
+      "after": "ae016b9eb04865a200ea989076023121051c9a7c849fe2d8b1aa8006bb2ee61c",
+      "bytes": 84063
+    },
+    {
+      "path": "scripts/test-hierarchical-navigation-electron.mjs",
+      "action": "new",
+      "before": null,
+      "after": "157580c312f84b212097aaf737f0fb300849c0386a1093fb1bc7149878a17261",
+      "bytes": 585
+    },
+    {
+      "path": "scripts/test-hierarchical-navigation.mjs",
+      "action": "new",
+      "before": null,
+      "after": "87f0028344c6b56b94eb1b240a3c780d1728194ed2e692aaa36bb65df9c3a64b",
+      "bytes": 11354
+    },
+    {
+      "path": "scripts/test-selection-independent-fly-navigation.mjs",
+      "action": "modified",
+      "before": "2ef8ed1bfe652b5d73b7268d8fa4a0107c380206037eb104b9414a0115e517f4",
+      "after": "7e4cc0f8a80e82ab860e99eeee5f483813b09f9fbded6025866bf5b5236c250b",
+      "bytes": 7969
+    }
+  ]
+}

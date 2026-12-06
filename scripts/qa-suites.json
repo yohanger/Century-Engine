@@ -1,6 +1,15 @@
 {
   "description": "Catálogo de pruebas por área; conserva los grupos históricos y verifica el comportamiento vigente mediante smoke.",
   "groups": {
+    "editor-s04-navigation": {
+      "files": ["scripts/test-hierarchical-navigation.mjs"]
+    },
+    "editor-s04-focus-regression": {
+      "files": ["scripts/test-editor-escape-property-focus.mjs"]
+    },
+    "editor-s04-navigation-electron": {
+      "files": ["scripts/test-hierarchical-navigation-electron.mjs"]
+    },
     "editor-s03-integrity": {
       "files": ["scripts/test-mesh-linked-instance-g001.mjs", "scripts/test-trimesh-reference-integrity.mjs", "scripts/test-node-signals-editor-s06-g004.mjs", "scripts/test-mesh-workflow-integration-qa-g001.mjs"]
     },
@@ -1281,6 +1290,19 @@
     }
   },
   "profiles": {
+    "editor-s04": {
+      "name": "editor-s04",
+      "tasks": [
+        {"id":"editor-s04-navigation","objective":"Recorrido reversible, límites y contexto de selección","group":"editor-s04-navigation"},
+        {"id":"hierarchical-viewport-selection","objective":"Regresión de selección jerárquica por puntero","group":"hierarchical-viewport-selection"},
+        {"id":"editor-s04-focus-regression","objective":"Prioridades de Escape y foco editable","group":"editor-s04-focus-regression"},
+        {"id":"selection-independent-fly-navigation","objective":"Regresión de vuelo y captura de puntero","group":"selection-independent-fly-navigation"},
+        {"id":"history-scene-graph-synchronization","objective":"Regresión de Undo/Redo y sincronización editorial","group":"history-scene-graph-synchronization"},
+        {"id":"camera-aligned-placement","objective":"Regresión de los comandos y portapapeles aprobados en S03","group":"camera-aligned-placement"},
+        {"id":"editor-s04-navigation-electron","objective":"Teclado nativo, Jerarquía, Inspector y gizmos reales","group":"editor-s04-navigation-electron","backend":"swiftshader","requires":["editor-s04-navigation","hierarchical-viewport-selection","editor-s04-focus-regression","selection-independent-fly-navigation","history-scene-graph-synchronization","camera-aligned-placement"]},
+        {"id":"host-build","objective":"Compilación Editor y Runtime","action":"host-build","requires":["editor-s04-navigation-electron"]}
+      ]
+    },
     "editor-s03": {
       "name": "editor-s03",
       "tasks": [
