@@ -14,63 +14,15 @@ const shape = (id = 'shape', sourceId = 'mesh', parentId = 'body') => ({ id, typ
 const clone = (value) => JSON.parse(JSON.stringify(value))
 let counter = 0
 
+import { fixture as sceneFixture, histFixture } from './fixtures/editor/scene-operation-harness.mjs'
 function fixture(objects = [body(), mesh(), shape()], selectedIds = ['mesh']) {
-  const log = []
-  const editor = {
-    duplicateWorldOffset: () => [0, 0, -2],
-    removeObject(id) { log.push(['remove', id]) },
-    setSelection(id, ids) { log.push(['selection', id, [...ids]]) },
-    syncAll() { log.push(['syncAll']) },
-    snapshotTerrain: () => ({ layers: [], foliage: [] }),
-    restoreTerrain() {}, restoreEdit() {}, syncEnvironment() {}, afterUndo() {}, applyView() {},
-    syncObject() {},
-  }
-  const store = {
-    project: { id: 'project', objects: clone(objects), signalConnections: [], environment: {}, terrain: { enabled: false, layers: [], foliage: [] } },
-    selectedIds: [...selectedIds], selectedId: selectedIds.at(-1) || null, filmMode: false,
-    terrainSel: false, roadPoint: null, editor,
-    locked: false, disk: { state: 'saved' }, saveState: 'saved', pendingRevision: 0,
-  }
-  const getObject = (id) => store.project.objects.find((o) => o.id === id) || null
-  const childrenOf = (id) => store.project.objects.filter((o) => o.parentId === id)
-  const descendantsOf = (id) => {
-    const out = []
-    const visit = (key) => { for (const child of childrenOf(key)) { out.push(child); visit(child.id) } }
-    visit(id)
-    return out
-  }
-  const selectionRoots = () => store.selectedIds.filter((id) => {
-    for (let obj = getObject(id); obj?.parentId; obj = getObject(obj.parentId)) if (store.selectedIds.includes(obj.parentId)) return false
-    return true
-  })
-  const uniqueName = (name) => name
-  const commit = (name) => log.push(['commit', name])
-  const env = { store, getObject, childrenOf, descendantsOf, selectionRoots, validateNodeTree,
-    isTriMeshSource, remapTriMeshSourceIds, remapMeshSubtractSourceIds, toast: (message) => log.push(['toast', message]),
-    commit, filmBlocked: () => {}, hooks: {}, uid: () => `new${++counter}`,
-    uniqueName, unlinkMesh: () => {}, remapSignalConnections: () => [], JSON, Set, Map }
-  const deletion = source.slice(source.indexOf('function planNodeRemoval('), source.indexOf('export function removeRoadPoint()'))
-  const selection = source.slice(source.indexOf('export function removeSelected()'), source.indexOf('function cloneSubtree('))
-  const duplicate = source.slice(source.indexOf('function cloneSubtree('), source.indexOf('export const duplicateObject'))
-  const methods = runInNewContext(`${deletion}\n${selection}\n${duplicate}\n;({removeObject,removeSelected,canRemoveObjects,duplicateSelected})`.replaceAll('export function ', 'function '), env)
-  return { store, log, ...methods }
+  const f=sceneFixture(objects,selectedIds)
+  return {...f,log:f.logs}
 }
-
 function historyFixture(objects = [body(), mesh(), shape()]) {
-  const f = fixture(objects, ['mesh'])
-  const env = {
-    store: f.store,
-    toRaw: (v) => v,
-    authoredSceneTree: (p) => ({ objects: p.objects, signalConnections: p.signalConnections || [] }),
-    nextNativeRevision: () => 'next',
-    validateNodeTree,
-    debounce: () => () => {},
-    JSON, Set, Map, Object,
-  }
-  const code = historySource.replace(/^import\s+[^\n]+\n/gm, '').replace(/\bexport\s+(?=(?:async\s+)?(?:function|const|let|class)\b)/g, '')
-  const history = runInNewContext(`${code}\n;({resetHistory,commit,undo,redo})`, env)
-  history.resetHistory()
-  return { ...f, history }
+  const f=histFixture(fixture(objects).store.project)
+  f.hist.resetHistory()
+  return {...f,history:f.hist}
 }
 
 test('eliminar la fuente de un TriMesh activo se bloquea sin alterar datos, selección ni historial', () => {

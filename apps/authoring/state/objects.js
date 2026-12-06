@@ -10,7 +10,7 @@ import { MESH_FILTERS, STAIR_FILTER_FIELDS, createMeshFilter, stairFilterMesh } 
 import { makeObject, getDef } from '../../../engine/runtime/nodes/index.js'
 import { mobilityOptions, normalizeNodeMobility } from '../../../engine/runtime/nodes/mobility.js'
 import { validateNodeTree } from '../../../engine/runtime/nodes/hierarchy.js'
-import { addFolderChain, uniqueFileName, extOf, sanitizeName, remapSignalConnections } from '../project.js'
+import { addFolderChain, uniqueFileName, extOf, sanitizeName, validateSignalConnections, remapSignalConnections } from '../project.js'
 import { hooks } from './hooks.js'
 import { store, setTreeNodeOpen, treeNodeOpen, toast } from './state.js'
 import { markDirty, commit } from './history.js'
@@ -27,8 +27,7 @@ import { remapMeshSubtractSourceIds, shouldAlignMeshSubtractToParent } from '../
 let sceneClipboard = null
 
 // ---------- altas, bajas y duplicados ----------
-export function uniqueName(base) {
-  const names = new Set(store.project.objects.map((o) => o.name))
+export function uniqueName(base, names = new Set(store.project.objects.map((o) => o.name))) {
   if (!names.has(base)) return base
   let i = 2
   while (names.has(`${base} ${i}`)) i++
@@ -442,120 +441,211 @@ export function removeSelected() {
   return removeObjects(roots, { label: roots.length > 1 ? `Eliminar ${roots.length} nodos` : `Eliminar ${name}` })
 }
 
-function cloneSubtree(id, newParentId, offset, linked = false, idMap = new Map()) {
-  const src = getObject(id)
-  const copy = JSON.parse(JSON.stringify(src))
-  // Ctrl+D siempre es independiente; Alt+D comparte solo los datos de malla.
-  if (isNodeType(copy.type, 'mesh') && !linked && copy.props?.meshRef) unlinkMesh(store.project, copy)
-  copy.id = uid()
-  idMap.set(src.id, copy.id)
-  copy.parentId = newParentId
-  if (offset && src.position) copy.position = translatedLocalPosition(src, offset)
-  copy.name = uniqueName(src.name.replace(/ \d+$/, ''))
-  store.project.objects.push(copy)
-  for (const c of childrenOf(id).filter((o) => o.id !== copy.id && !o.sceneInstanceOwner)) cloneSubtree(c.id, copy.id, null, linked, idMap)
-  return copy
+/** Resuelve el destino sin reutilizar el padre histórico ni escribir datos de escena. */
+function operationParent() {
+  if (!store.selectedIds.length) return null
+  const id = store.selectedId
+  if (!id || !store.selectedIds.includes(id)) throw new Error('Selección editorial inconsistente')
+  const visited = new Set()
+  for (let current = id; current;) {
+    if (visited.has(current)) throw new Error('Ciclo en el destino jerárquico')
+    visited.add(current)
+    const node = getObject(current)
+    if (!node) throw new Error('El destino jerárquico ya no existe')
+    if (node.locked || node.sceneInstanceOwner || node.sceneRuntimeOnly || node.type === 'sceneInstance' || node.prefabId || node.type === 'terrain') {
+      throw new Error(`Destino no editable: ${node.name || node.id}`)
+    }
+    current = node.parentId
+  }
+  const matrix = worldMatrix(id)
+  if (!matrix.elements.every(Number.isFinite) || Math.abs(matrix.determinant()) < 1e-10) throw new Error('Transform del padre no invertible')
+  return id
 }
 
-/** Convierte un vector mundial al espacio del padre sin descomponer el Transform. */
-function translatedLocalPosition(src, offset) {
-  let local = offset
-  if (src.parentId) {
-    const parent = worldMatrix(src.parentId)
-    if (Math.abs(parent.determinant()) < 1e-10) throw new Error('Transform del padre no invertible')
-    const m = parent.invert().elements
-    local = [0, 1, 2].map(i => m[i] * offset[0] + m[i + 4] * offset[1] + m[i + 8] * offset[2])
+/** Captura una sola vez las relaciones de autoría; nunca visita las copias recién creadas. */
+function operationSources(roots) {
+  const byParent = new Map()
+  for (const node of store.project.objects) {
+    if (node.sceneInstanceOwner || node.sceneRuntimeOnly) continue
+    const children = byParent.get(node.parentId) || []
+    children.push(node); byParent.set(node.parentId, children)
   }
-  const position = src.position.map((v, i) => v + local[i])
+  const sources = [], seen = new Set()
+  const pending = roots.map(getObject).reverse()
+  while (pending.length) {
+    const node = pending.pop()
+    if (!node || seen.has(node.id)) throw new Error('Subárbol de origen inválido')
+    if (node.type === 'terrain' || node.sceneInstanceOwner || node.sceneRuntimeOnly) throw new Error(`Nodo no duplicable: ${node.name || node.id}`)
+    seen.add(node.id); sources.push(node)
+    const children = byParent.get(node.id) || []
+    for (let i = children.length - 1; i >= 0; i--) pending.push(children[i])
+  }
+  return sources
+}
+
+/** Captura los primeros nodos espaciales de cada rama, incluidos los que cuelgan de Node. */
+function captureOperation(roots, sources, linked = false) {
+  const rootSet = new Set(roots), spatial = new Set(), frames = [], objects = [], center = [0, 0, 0]
+  for (const id of roots) {
+    const matrix = worldMatrix(id), m = matrix.elements
+    if (!m.every(Number.isFinite) || Math.abs(matrix.determinant()) < 1e-10) throw new Error('Transform mundial del origen no invertible')
+    for (let i = 0; i < 3; i++) center[i] += m[12 + i] / roots.length
+  }
+  for (const src of sources) {
+    const copy = JSON.parse(JSON.stringify(src))
+    if (!linked && isNodeType(copy.type, 'mesh') && copy.props?.meshRef && !unlinkMesh(store.project, copy)) throw new Error('Geometría vinculada no disponible')
+    objects.push(copy)
+    const inherited = !rootSet.has(src.id) && spatial.has(src.parentId)
+    if (inherited) spatial.add(src.id)
+    else if (getDef(src.type)?.base !== 'Node') {
+      spatial.add(src.id)
+      const matrix = worldMatrix(src.id)
+      if (!matrix.elements.every(Number.isFinite) || Math.abs(matrix.determinant()) < 1e-10) throw new Error('Transform mundial del origen no invertible')
+      frames.push({ id: src.id, world: matrix.toArray(), parentWorld: worldMatrix(src.parentId).toArray() })
+    }
+  }
+  const included = new Set(objects.map(o => o.id))
+  const signalConnections = (store.project.signalConnections || []).filter(c => included.has(c.emitterId) && included.has(c.receiverId))
+  return { projectId: store.project.id, objects, roots: [...roots], frames, center,
+    bounds: store.editor.operationBounds(roots), signalConnections: JSON.parse(JSON.stringify(signalConnections)) }
+}
+
+/** Convierte la traslación común sin redondear los ejes cuando las bases coinciden. */
+function translatedLocalPosition(world, parent) {
+  const m = parent.clone().invert().elements
+  const position = [0, 1, 2].map(i => m[i] * world[12] + m[i + 4] * world[13] + m[i + 8] * world[14] + m[i + 12])
   if (!position.every(Number.isFinite)) throw new Error('Transform local inválido')
   return position
 }
 
-export function duplicateSelected() {
-  const roots = selectionRoots()
-  if (!roots.length || roots.some(id => getObject(id)?.sceneInstanceOwner)) return false
-  const originalCount = store.project.objects.length
-  const ids = new Map()
-  let made
-  try {
-    const offset = store.editor?.duplicateWorldOffset?.()
-    if (!offset) return false
-    made = roots.map((id) => cloneSubtree(id, getObject(id).parentId || null, offset, false, ids))
-    const copies = store.project.objects.slice(originalCount)
-    remapTriMeshSourceIds(copies, ids)
-    remapMeshSubtractSourceIds(copies, ids)
-    validateNodeTree(store.project.objects)
-  } catch (error) {
-    store.project.objects.splice(originalCount)
-    toast(error.message, 'error')
-    return false
+/** Materialización común de clipboard y duplicación, validada antes de publicarse. */
+function cloneSubtree(clip, parentId, delta, duplicate = false) {
+  const ids = new Map(clip.objects.map(o => [o.id, uid()]))
+  const roots = new Set(clip.roots), names = new Set(store.project.objects.map(o => o.name))
+  const made = clip.objects.map(src => {
+    const copy = JSON.parse(JSON.stringify(src))
+    copy.id = ids.get(src.id)
+    copy.parentId = roots.has(src.id) ? parentId : ids.get(src.parentId)
+    if (copy.parentId === undefined) throw new Error('Padre interno ausente en la copia')
+    copy.name = uniqueName(duplicate ? src.name.replace(/ \d+$/, '') : src.name, names)
+    names.add(copy.name)
+    if (copy.type === 'decal' && ids.has(copy.props?.targetId)) copy.props.targetId = ids.get(copy.props.targetId)
+    return copy
+  })
+  const bySource = new Map(clip.objects.map((src, i) => [src.id, made[i]]))
+  const parentWorld = worldMatrix(parentId)
+  if (!parentWorld.elements.every(Number.isFinite) || Math.abs(parentWorld.determinant()) < 1e-10) throw new Error('Transform del padre no invertible')
+  for (const frame of clip.frames) {
+    const copy = bySource.get(frame.id)
+    const world = [...frame.world]
+    for (let i = 0; i < 3; i++) world[12 + i] += delta[i]
+    if (!world.every(Number.isFinite)) throw new Error('Transform mundial inválido')
+    const sameBasis = [0,1,2,4,5,6,8,9,10].every(i => Math.abs(parentWorld.elements[i] - frame.parentWorld[i]) <= 1e-10)
+    if (sameBasis) copy.position = translatedLocalPosition(world, parentWorld)
+    else setLocalFromWorld(copy, parentId, parentWorld.clone().fromArray(world))
   }
-  store.project.signalConnections ||= []
-  if (store.project.signalConnections.length) store.project.signalConnections.push(...remapSignalConnections(store.project.signalConnections, ids))
-  store.editor.syncAll()
-  store.selectedIds = made.map((m) => m.id)
-  store.selectedId = made.at(-1).id
-  store.editor.setSelection(store.selectedId, store.selectedIds)
-  commit(roots.length > 1 ? `Duplicar ${roots.length} nodos` : `Duplicar ${made[0].name}`)
-  return true
+  remapTriMeshSourceIds(made, ids)
+  remapMeshSubtractSourceIds(made, ids)
+  const byId = validateNodeTree([...store.project.objects, ...made])
+  for (const node of made) {
+    if (node.type === 'collisionshape3d' && node.props?.shape?.type === 'TriMeshShape3D' && node.props.shape.sourceId &&
+        !isTriMeshSource(byId, node, byId.get(node.props.shape.sourceId))) throw new Error('TriMeshShape3D: origen fuera de StaticBody3D o inexistente')
+    if (node.type === 'meshSubtract' && shouldAlignMeshSubtractToParent(node, byId, node.parentId) &&
+        node.position?.some(v => Math.abs(v) > 1e-5)) throw new Error('Mesh Subtract automático requiere el origen local de su fuente')
+  }
+  const selected = clip.roots.map(id => bySource.get(id))
+  const connections = remapSignalConnections(clip.signalConnections, ids)
+  validateSignalConnections([...(store.project.signalConnections || []), ...connections])
+  return { made, selected, connections }
 }
-export const duplicateObject = (id) => { selectObject(id); duplicateSelected() }
 
-/** Alt+D: crea objetos distintos que comparten exclusivamente la geometría. */
-export function linkedDuplicateSelected() {
-  if (store.play?.on || store.editor?.edit) return false
-  const roots = selectionRoots()
-  if (!roots.length || roots.some(id => getObject(id)?.sceneInstanceOwner)) return false
-  const offset = store.editor?.duplicateWorldOffset?.()
-  if (!offset) return false
-  const sources = roots.flatMap((id) => [getObject(id), ...descendantsOf(id).filter(o => !o.sceneInstanceOwner)])
-  const eligible = sources.filter((o) => isNodeType(o?.type, 'mesh') || o?.type === 'primitive')
-  if (!eligible.length) return false
-  // Validar ANTES de modificar; si una primitiva no se puede convertir no se crea un vínculo parcial.
-  if (eligible.some((o) => isNodeType(o.type, 'mesh') && !meshDataOf(o, store.project.meshes))) return false
-  if (eligible.some((o) => o.type === 'primitive' && !store.editor?._convertToMesh)) return false
-  // Si falla la conversión de alguna primitiva, se restaura todo el grupo sin dejar medios vínculos.
-  const before = eligible.map((o) => ({ id: o.id, value: JSON.parse(JSON.stringify(o)) }))
-  const existingIds = new Set(store.project.objects.map((o) => o.id))
-  const meshCount = store.project.meshes?.length || 0
-  const oldSelection = [...store.selectedIds], oldActive = store.selectedId
-  const originalConnections = JSON.parse(JSON.stringify(store.project.signalConnections || []))
+/** Guarda solo datos que la publicación o el autoajuste geométrico pueden modificar. */
+function copyOperationState(eligible = []) {
+  const project = store.project
+  const changed = new Set([...eligible, ...project.objects.filter(o => o.type === 'collisionshape3d' && o.props?.shape?.autoFit === true)])
+  return { objects: [...project.objects], meshes: project.meshes?.slice(), connections: project.signalConnections,
+    selection: [...store.selectedIds], active: store.selectedId, treeOpen: store.treeState?.open,
+    changed: [...changed].map(node => ({ node, value: JSON.parse(JSON.stringify(node)) })) }
+}
+
+/** Conserva la escena previa si la publicación o conversión geométrica falla. */
+function publishCopies(clip, parentId, delta, label, before = null) {
+  const project = store.project
+  const previous = before || copyOperationState()
+  let published = !!before
   try {
-    for (const obj of eligible) {
-      if (obj.type === 'primitive') store.editor._convertToMesh(obj)
-      if (!linkMesh(store.project, obj, uid('mesh'))) throw new Error('Geometría inválida')
-    }
-    const ids = new Map()
-    const made = roots.map((id) => cloneSubtree(id, getObject(id).parentId || null, offset, true, ids))
-    const copyIds = new Set(ids.values())
-    remapTriMeshSourceIds(store.project.objects.filter((node) => copyIds.has(node.id)), ids)
-    remapMeshSubtractSourceIds(store.project.objects.filter((node) => copyIds.has(node.id)), ids)
-    validateNodeTree(store.project.objects)
-    store.project.signalConnections ||= []
-    if (store.project.signalConnections.length) store.project.signalConnections.push(...remapSignalConnections(store.project.signalConnections, ids))
+    const { made, selected, connections } = cloneSubtree(clip, parentId, delta, label !== 'Pegar')
+    published = true
+    project.objects = [...project.objects, ...made]
+    project.signalConnections = [...(project.signalConnections || []), ...connections]
     store.editor.syncAll()
-    store.selectedIds = made.map((o) => o.id)
-    store.selectedId = made.at(-1).id
+    store.selectedIds = selected.map(o => o.id); store.selectedId = store.selectedIds.at(-1) || null
     store.editor.setSelection(store.selectedId, store.selectedIds)
-    commit(roots.length === 1 ? 'Duplicar malla vinculada' : `Duplicar ${roots.length} nodos vinculados`)
-    return made
+    if (parentId) setTreeNodeOpen(getObject(parentId), true)
+    if (commit(`${label} ${selected.length === 1 ? selected[0].name : selected.length + ' nodos'}`) === false) throw new Error('No se pudo registrar el historial')
+    return { made, selected }
   } catch (error) {
-    store.project.objects = store.project.objects.filter((o) => existingIds.has(o.id))
-    for (const { id, value } of before) {
-      const obj = getObject(id)
-      if (!obj) continue
-      for (const key of Object.keys(obj)) if (!(key in value)) delete obj[key]
-      Object.assign(obj, value)
-    }
-    if (store.project.meshes) store.project.meshes.length = meshCount
-    store.project.signalConnections = originalConnections
-    store.selectedIds = oldSelection; store.selectedId = oldActive
-    store.editor.syncAll()
-    store.editor.setSelection(store.selectedId, store.selectedIds)
-    toast(`No se pudo crear la instancia vinculada: ${error.message}`, 'error')
-    return false
+    if (published) restoreCopyOperation(previous, error)
+    throw error
   }
 }
+
+function restoreCopyOperation(previous, originalError) {
+  for (const { node, value } of previous.changed) {
+    for (const key of Object.keys(node)) if (!Object.hasOwn(value, key)) delete node[key]
+    Object.assign(node, value)
+  }
+  store.project.objects = previous.objects
+  if (previous.meshes === undefined) delete store.project.meshes
+  else store.project.meshes = previous.meshes
+  if (previous.connections === undefined) delete store.project.signalConnections
+  else store.project.signalConnections = previous.connections
+  store.selectedIds = previous.selection; store.selectedId = previous.active
+  if (store.treeState && previous.treeOpen) store.treeState.open = previous.treeOpen
+  try {
+    store.editor.syncAll()
+    store.editor.setSelection(store.selectedId, store.selectedIds)
+  } catch (cleanup) {
+    throw new AggregateError([originalError, cleanup], `${originalError.message}; no se pudo restaurar el editor: ${cleanup.message}`)
+  }
+}
+
+function duplicateOperation(linked) {
+  if (!store.project || !store.editor || store.locked || store.play?.on || store.editor.edit) return false
+  const roots = selectionRoots()
+  if (!roots.length) return false
+  let before = null
+  try {
+    const parentId = operationParent(), sources = operationSources(roots)
+    if (linked) {
+      const eligible = sources.filter(o => isNodeType(o.type, 'mesh') || o.type === 'primitive')
+      if (!eligible.length) return false
+      if (eligible.some(o => isNodeType(o.type, 'mesh') && !meshDataOf(o, store.project.meshes))) throw new Error('Geometría inválida')
+      if (eligible.some(o => o.type === 'primitive') && !store.editor._convertToMesh) throw new Error('Conversión de primitiva no disponible')
+      before = copyOperationState(eligible)
+      for (const obj of eligible) {
+        if (obj.type === 'primitive') store.editor._convertToMesh(obj)
+        if (!linkMesh(store.project, obj, uid('mesh'))) throw new Error('Geometría inválida')
+      }
+    }
+    const clip = captureOperation(roots, sources, linked)
+    const delta = store.editor.lateralPlacement(clip.center, clip.bounds, clip.center, clip.bounds)
+    const transaction = before; before = null
+    const { selected } = publishCopies(clip, parentId, delta, linked ? 'Duplicar malla vinculada' : 'Duplicar', transaction)
+    return linked ? selected : true
+  } catch (error) {
+    if (before) {
+      try { restoreCopyOperation(before, error) } catch (cleanup) { toast(cleanup.message, 'error'); return false }
+    }
+    toast(error.message, 'error'); return false
+  }
+}
+
+export function duplicateSelected() { return duplicateOperation(false) }
+export const duplicateObject = (id) => { selectObject(id); return duplicateSelected() }
+
+/** Alt+D comparte exclusivamente los datos geométricos. */
+export function linkedDuplicateSelected() { return duplicateOperation(true) }
 
 /** El objeto elegido deja de compartir la malla. No elimina el recurso de los demás. */
 export function makeMeshIndependent() {
@@ -568,116 +658,30 @@ export function makeMeshIndependent() {
   return true
 }
 
-/** Guarda instantáneas independientes de las raíces elegidas y sus hijos; no modifica la escena. */
+/** Guarda una instantánea independiente sin alterar la escena ni su historial. */
 export function copySelected() {
-  if (!store.project || store.editor?.edit) return false
-  const roots = selectionRoots().filter((id) => getObject(id) && !getObject(id).sceneInstanceOwner)
+  if (!store.project || !store.editor || store.play?.on || store.editor.edit) return false
+  const roots = selectionRoots().filter(id => getObject(id) && !getObject(id).sceneInstanceOwner)
   if (!roots.length) return false
-  const objects = []
-  const snapshots = []
-  for (const id of roots) {
-    const src = getObject(id)
-    const subtree = [src, ...descendantsOf(id).filter(o => !o.sceneInstanceOwner)]
-    objects.push(...subtree.map((o) => {
-      const snap = JSON.parse(JSON.stringify(o))
-      if (isNodeType(snap.type, 'mesh') && snap.props?.meshRef) unlinkMesh(store.project, snap)
-      return snap
-    }))
-    snapshots.push({ id, parentId: src.parentId || null, world: worldMatrix(id).toArray() })
-  }
-  const center = [0, 0, 0]
-  for (const root of snapshots) {
-    center[0] += root.world[12]; center[1] += root.world[13]; center[2] += root.world[14]
-  }
-  for (let i = 0; i < 3; i++) center[i] /= snapshots.length
-  const included = new Set(objects.map((o) => o.id))
-  const signalConnections = (store.project.signalConnections || []).filter((c) => included.has(c.emitterId) && included.has(c.receiverId))
-  sceneClipboard = { projectId: store.project.id, objects, roots: snapshots, center, signalConnections: JSON.parse(JSON.stringify(signalConnections)) }
-  return true
+  try { sceneClipboard = captureOperation(roots, operationSources(roots)); return true }
+  catch (error) { toast(error.message, 'error'); return false }
 }
 
-/** Solo se pega dentro del proyecto que posee las referencias a modelos, materiales y Assets. */
+/** Solo se pega dentro del proyecto que posee las referencias a los recursos. */
 export function canPasteSelected() {
-  return !!(sceneClipboard?.objects.length && store.project?.id === sceneClipboard.projectId && !store.play?.on && store.editor && !store.editor.edit)
+  return !!(sceneClipboard?.objects.length && store.project?.id === sceneClipboard.projectId && !store.play?.on && !store.locked && store.editor && !store.editor.edit)
 }
 
-/** Copia independiente: IDs nuevos para nodos, mismos IDs para recursos compartidos. */
-export function pasteSelected(worldPoint = null) {
+export function pasteSelected() {
   if (!canPasteSelected()) return false
   const clip = sceneClipboard
-  const target = Array.isArray(worldPoint) && worldPoint.length === 3 && worldPoint.every(Number.isFinite)
-    ? worldPoint : clip.center
-  const delta = target.map((v, i) => v - clip.center[i])
-  const map = new Map(clip.objects.map((o) => [o.id, uid()]))
-  const roots = new Map(clip.roots.map((r) => [r.id, r]))
-  const made = clip.objects.map((src) => {
-    const copy = JSON.parse(JSON.stringify(src))
-    copy.id = map.get(src.id)
-    if (map.has(src.parentId)) copy.parentId = map.get(src.parentId)
-    else if (roots.has(src.id)) {
-      // Conservar padre externo únicamente si continúa existiendo y no es una instancia de prefab.
-      let parent = src.parentId ? getObject(src.parentId) : null
-      let inPrefab = false
-      for (let p = parent; p; p = p.parentId ? getObject(p.parentId) : null) {
-        if (p.prefabId) { inPrefab = true; break }
-      }
-      copy.parentId = parent && !inPrefab ? parent.id : null
-    } else copy.parentId = null
-    // Referencias internas a nodos de la selección se redirigen; recursos/Assets no se remapean.
-    if (copy.type === 'decal' && map.has(copy.props?.targetId)) copy.props.targetId = map.get(copy.props.targetId)
-    if (copy.type === 'collisionshape3d') remapTriMeshSourceIds([copy], map)
-    if (copy.type === 'meshSubtract') remapMeshSubtractSourceIds([copy], map)
-    copy.name = uniqueName(copy.name)
-    store.project.objects.push(copy)
-    return copy
-  })
-  const parentsToOpen = new Set()
   try {
-    for (const [oldId, root] of roots) {
-      const copy = made.find((o) => o.id === map.get(oldId))
-      if (!copy) continue
-      const world = worldMatrixFromClipboard(root.world, delta)
-      if (getDef(copy.type)?.base !== 'Node') {
-        const current = worldMatrix(copy.id)
-        const sameBasis = [0, 1, 2, 4, 5, 6, 8, 9, 10].every(i => Math.abs(current.elements[i] - world.elements[i]) <= 1e-10)
-        if (sameBasis) {
-          const translation = [12, 13, 14].map(i => world.elements[i] - current.elements[i])
-          copy.position = translatedLocalPosition(copy, translation)
-        } else setLocalFromWorld(copy, copy.parentId, world)
-      }
-      if (copy.parentId) parentsToOpen.add(copy.parentId)
-    }
-    const byId = new Map(store.project.objects.map((node) => [node.id, node]))
-    const invalid = made.find((node) => node.type === 'collisionshape3d' &&
-      node.props?.shape?.type === 'TriMeshShape3D' && node.props.shape.sourceId &&
-      !isTriMeshSource(byId, node, byId.get(node.props.shape.sourceId)))
-    if (invalid) throw new Error('TriMeshShape3D: origen fuera de StaticBody3D o inexistente')
-    store.project.signalConnections ||= []
-    if (clip.signalConnections?.length) store.project.signalConnections.push(...remapSignalConnections(clip.signalConnections, map))
-  } catch (error) {
-    const newIds = new Set(map.values())
-    store.project.objects = store.project.objects.filter((node) => !newIds.has(node.id))
-    toast(error.message, 'error')
-    return false
-  }
-  for (const parentId of parentsToOpen) {
-    const parent = getObject(parentId)
-    if (parent) setTreeNodeOpen(parent, true)
-  }
-  store.editor.syncAll()
-  const selectedIds = clip.roots.map((r) => map.get(r.id))
-  store.selectedIds = selectedIds
-  store.selectedId = selectedIds.at(-1) || null
-  store.editor.setSelection(store.selectedId, store.selectedIds)
-  commit(selectedIds.length === 1 ? `Pegar ${getObject(selectedIds[0])?.name || 'nodo'}` : `Pegar ${selectedIds.length} nodos`)
-  return made
-}
-
-/** Traslada una matriz mundial guardada; respeta la orientación de la raíz y su jerarquía. */
-function worldMatrixFromClipboard(elements, delta) {
-  const m = worldMatrix(null).fromArray(elements)
-  m.elements[12] += delta[0]; m.elements[13] += delta[1]; m.elements[14] += delta[2]
-  return m
+    const parentId = operationParent()
+    const referenceCenter = parentId ? worldMatrix(parentId).elements.slice(12, 15) : clip.center
+    const referenceBounds = parentId ? store.editor.operationBounds([parentId]) : clip.bounds
+    const delta = store.editor.lateralPlacement(clip.center, clip.bounds, referenceCenter, referenceBounds)
+    return publishCopies(clip, parentId, delta, 'Pegar').made
+  } catch (error) { toast(error.message, 'error'); return false }
 }
 
 /**

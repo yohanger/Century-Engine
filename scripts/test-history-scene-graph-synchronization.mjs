@@ -4,6 +4,10 @@ import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { PolyMesh } from '../engine/runtime/mesh/polymesh.js'
 import { strictJson } from '../engine/runtime/numeric-integrity.js'
+import { activePlayWorld, PlayWorld } from '../apps/authoring/editor/play-world.js'
+import { authoredSceneTree } from '../engine/runtime/scene/instance-tree.js'
+import { validateNodeTree, nodeAncestors, nodeActive } from '../engine/runtime/nodes/hierarchy.js'
+import { textureImportKey } from '../engine/runtime/render/texture-import.js'
 import { meshDataOf } from '../engine/runtime/mesh/shared-mesh.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
@@ -51,11 +55,13 @@ function setup() {
   const getObject = id => store.project.objects.find(o => o.id === id)
   const getDef = type => defs[type]
   const env = load('engine/runtime/scene/environment.js', 'environmentMethods', { getDef })
-  const graph = load('engine/runtime/scene/objects.js', 'objectsMethods', { getDef, signature:sig, nodeAncestors:noop, nodeActive:()=>true })
+  const graph = load('engine/runtime/scene/objects.js', 'objectsMethods', { getDef, signature:sig, nodeAncestors, nodeActive })
   const keys = load('apps/authoring/editor/keys.js', 'keysMethods', { store, watch, getObject, GIZMO_CATEGORIES:[], syncPlayerSceneVisuals:()=>events.push('player'), getAudio:()=>({configure:noop}) })
   const visual = obj => ({userData:{sig:sig(obj), mat:{isMeshPhysicalMaterial:true,userData:{}}, ...(obj.type==='mesh'?{meshBody:{geometry:new Geometry()},rev:-1}:{}), type:obj.type}})
   const editor = { ...keys, nodes:new Map([['cube',visual(raw.objects[0])]]), host:{project:store.project,getObject,view:store.view}, terrains:[],
-    vp:{requestRender:noop,invalidateShadows:noop,setShaderGraphDocs:noop,setRender:cfg=>events.push('render:'+cfg.exposure)},
+    resources:{captureNode:noop},
+    vp:{requestRender:noop,invalidateShadows:noop,setViewOptions:noop,pipeline:{setShaderGraphDocs:noop,configure:cfg=>events.push('render:'+cfg.exposure)}},
+    gameplayView:env.gameplayView,
     baseRender:()=>store.project.render,_syncViewDiagnosticLod:noop,syncPsxModels:noop,_loadLut:noop,_renderApplied:noop,
     applyRender:env.applyRender,refreshMaterials(){events.push('refresh:'+getObject('cube').type+'/'+this.nodes.get('cube').userData.type);env.refreshMaterials.call(this)},
     syncObject:graph.syncObject,_rebuild(obj){events.push('rebuild:'+obj.type);const n=visual(obj);this.nodes.set(obj.id,n);getDef(obj.type).update(n,obj);return n},
@@ -63,7 +69,7 @@ function setup() {
     snapshotTerrain:()=>terrain, syncAll(){events.push('sync');this.syncObject('cube')},syncEnvironment(){events.push('environment')},setSelection:noop,applyView:noop,
   }
   store.editor=editor;editor._bindWatchers()
-  const history=load('apps/authoring/state/history.js','{resetHistory,commit,undo,redo}',{store,strictJson,toRaw:x=>x,authoredSceneTree:p=>({objects:p.objects,signalConnections:[]}),validateNodeTree:noop,debounce:()=>noop,nextNativeRevision:()=>1})
+  const history=load('apps/authoring/state/history.js','{resetHistory,commit,undo,redo}',{store,strictJson,toRaw:x=>x,authoredSceneTree,validateNodeTree,activePlayWorld,textureImportKey,debounce:()=>noop,nextNativeRevision:()=>1})
   history.resetHistory()
   function convert(type, exposure=2){ raw.objects=[makeNode(type)]; editor.syncObject('cube'); store.project.render={exposure};history.commit('Convertir');events.length=0 }
   return {store,editor,history,events,convert,raw}
@@ -123,4 +129,20 @@ test('Si también falla la recuperación del historial se conservan ambas excepc
   assert.throws(()=>history.undo(),error=>error.name==='AggregateError'&&error.errors.length===2&&error.errors[0].message==='sincronización 1'&&error.errors[1].message==='sincronización 2')
   assert.equal(store.canUndo,true);assert.equal(store.canRedo,false)
   assert.equal(editor._historySceneObservers,null)
+})
+
+test('PlayWorld activo impide modificar el historial y al cerrar restablece la autoridad editorial',()=>{
+  const {store,history,convert}=setup()
+  convert('mesh')
+  const before=JSON.stringify(store.project.objects), canUndo=store.canUndo, canRedo=store.canRedo
+  const world=new PlayWorld(store.project, {layers:[],foliage:[]})
+  try {
+    assert.equal(activePlayWorld(),world)
+    for (const operation of [history.resetHistory, history.commit, history.undo, history.redo]) assert.equal(operation(),false)
+    assert.equal(JSON.stringify(store.project.objects),before)
+    assert.equal(store.canUndo,canUndo);assert.equal(store.canRedo,canRedo)
+  } finally { world.close() }
+  assert.equal(activePlayWorld(),null)
+  history.undo();assert.equal(store.project.objects[0].type,'primitive')
+  history.redo();assert.equal(store.project.objects[0].type,'mesh')
 })

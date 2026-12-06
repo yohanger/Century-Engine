@@ -1,6 +1,9 @@
 {
   "description": "Catálogo de pruebas por área; conserva los grupos históricos y verifica el comportamiento vigente mediante smoke.",
   "groups": {
+    "editor-s03-integrity": {
+      "files": ["scripts/test-mesh-linked-instance-g001.mjs", "scripts/test-trimesh-reference-integrity.mjs", "scripts/test-node-signals-editor-s06-g004.mjs", "scripts/test-mesh-workflow-integration-qa-g001.mjs"]
+    },
     "local-child-transform-electron": {
       "files": ["scripts/test-local-child-transform-electron.mjs"]
     },
@@ -1278,6 +1281,16 @@
     }
   },
   "profiles": {
+    "editor-s03": {
+      "name": "editor-s03",
+      "tasks": [
+        {"id":"camera-aligned-placement","objective":"Colocación lateral, destino y captura de árboles","group":"camera-aligned-placement"},
+        {"id":"editor-s03-integrity","objective":"Referencias, geometría vinculada y Signals","group":"editor-s03-integrity"},
+        {"id":"history-scene-graph-synchronization","objective":"Regresión de historial y representación editorial","group":"history-scene-graph-synchronization"},
+        {"id":"camera-aligned-placement-electron","objective":"Árboles y matrices reales en el Editor","group":"camera-aligned-placement-electron","backend":"swiftshader","requires":["camera-aligned-placement"]},
+        {"id":"host-build","objective":"Compilación Editor y Runtime","action":"host-build","requires":["camera-aligned-placement-electron"]}
+      ]
+    },
     "editor-s02": {
       "name": "editor-s02",
       "tasks": [

@@ -15,10 +15,10 @@ const getBlock = (source, begin, end) => {
   assert.ok(a >= 0 && b > a, `No aparece bloque ${begin}`)
   return source.slice(a, b).replaceAll('export function', 'function')
 }
-const block = getBlock(project, 'export function validateSignalConnections(', 'export function migrateScene(')
-let sequence = 0
-const ctx = vm.createContext({ uid: () => `sig_${++sequence}`, Map, Set, JSON, Error })
-const { validateSignalConnections, remapSignalConnections, migrateNodeScripts } = vm.runInContext(block + '\n({validateSignalConnections,remapSignalConnections,migrateNodeScripts})', ctx)
+import { validateSignalConnections, remapSignalConnections, migrateNodeScripts, materializePrefab } from '../engine/project/schema/prefab.js'
+import { TIMELINE_REF_FIELDS, normalizeTimeline, isFilmMakerTimeline } from '../apps/authoring/timeline/model.js'
+import { fixture, mesh } from './fixtures/editor/scene-operation-harness.mjs'
+let sequence=0
 const conn = (id, a = 'a', b = 'b') => ({ id, emitterId:a, receiverId:b, signal:'alerta', method:'recibir' })
 const plain = (value) => JSON.parse(JSON.stringify(value))
 test('FINAL-01 · remapeo de ambos extremos y nueva identidad', () => {
@@ -38,37 +38,41 @@ test('FINAL-04 · ID duplicado no se acepta antes de copiar', () => {
  assert.throws(()=>remapSignalConnections([conn('x'),conn('x')],new Map([['a','x'],['b','y']])))
 })
 test('FINAL-05 · duplicación comparte un único mapa para múltiples raíces', () => {
- assert.match(objects,/const ids = new Map\(\)[\s\S]*?roots\.map\(\(id\) => cloneSubtree\(id,[^\n]*ids\)/)
- assert.match(objects,/store\.project\.signalConnections\.push\(\.\.\.remapSignalConnections\(store\.project\.signalConnections, ids\)\)/)
+ const f=fixture([mesh('a'),mesh('b'),mesh('outside')],['a','b']); f.store.project.signalConnections=[conn('internal'),conn('external','a','outside')]
+ assert.equal(f.duplicateSelected(),true)
+ const [a,b]=f.store.selectedIds,links=f.store.project.signalConnections.slice(2)
+ assert.equal(links.length,1);assert.equal(links[0].emitterId,a);assert.equal(links[0].receiverId,b);assert.notEqual(links[0].id,'internal')
 })
 test('FINAL-06 · Alt+D remapea conexiones sin alterar política de malla', () => {
- assert.match(objects,/cloneSubtree\(id, getObject\(id\)\.parentId \|\| null, offset, true, ids\)/)
- assert.match(objects,/store\.project\.signalConnections = originalConnections/)
+ const f=fixture([mesh('a'),mesh('b')],['a','b']);f.store.project.signalConnections=[conn('old')]
+ const copies=f.linkedDuplicateSelected();assert.equal(copies.length,2)
+ assert.equal(copies[0].props.meshRef,f.getObject('a').props.meshRef)
+ assert.equal(copies[1].props.meshRef,f.getObject('b').props.meshRef)
+ assert.equal(f.store.project.signalConnections[1].emitterId,copies[0].id);assert.equal(f.store.project.signalConnections[1].receiverId,copies[1].id)
 })
 test('FINAL-07 · portapapeles captura solo conexiones de la selección', () => {
- assert.match(objects,/included\.has\(c\.emitterId\) && included\.has\(c\.receiverId\)/)
- assert.match(objects,/signalConnections: JSON\.parse\(JSON\.stringify\(signalConnections\)\)/)
+ const f=fixture([mesh('a'),mesh('b'),mesh('outside')],['a','b']);f.store.project.signalConnections=[conn('old'),conn('external','a','outside')]
+ assert.equal(f.copySelected(),true);f.store.project.signalConnections=[];f.select()
+ const [a,b]=f.pasteSelected();assert.equal(f.store.project.signalConnections.length,1)
+ assert.equal(f.store.project.signalConnections[0].emitterId,a.id);assert.equal(f.store.project.signalConnections[0].receiverId,b.id)
 })
 test('FINAL-08 · cada pegado crea IDs distintos para los nodos y enlaces', () => {
- assert.match(objects,/const map = new Map\(clip\.objects\.map\(\(o\) => \[o\.id, uid\(\)\]\)\)/)
- assert.match(objects,/remapSignalConnections\(clip\.signalConnections, map\)/)
- const mapping = new Map([['a','copy-a'],['b','copy-b']])
- assert.notEqual(remapSignalConnections([conn('copy')],mapping)[0].id,remapSignalConnections([conn('copy')],mapping)[0].id)
+ const f=fixture([mesh('a'),mesh('b')],['a','b']);f.store.project.signalConnections=[conn('old')];assert.equal(f.copySelected(),true);f.select()
+ const first=f.pasteSelected();f.select();const second=f.pasteSelected()
+ assert.equal(new Set([...first,...second].map(o=>o.id)).size,4)
+ const links=f.store.project.signalConnections;assert.equal(new Set(links.map(c=>c.id)).size,3);assert.equal(links[2].receiverId,second[1].id)
 })
 test('FINAL-09 · eliminar nodos retira conexiones recuperables por historial', () => {
  assert.match(objects,/store\.project\.signalConnections = \(store\.project\.signalConnections \|\| \[\]\)\.filter\(\(c\) => !doomed\.has\(c\.emitterId\) && !doomed\.has\(c\.receiverId\)\)/)
- const h=read('apps/authoring/state/history.js');assert.match(h,/signalConnections: JSON\.stringify/);assert.match(h,/p\.signalConnections = JSON\.parse/)
+ const h=read('apps/authoring/state/history.js');assert.match(h,/signalConnections: strictJson/);assert.match(h,/p\.signalConnections = JSON\.parse/)
 })
 test('FINAL-10 · recurso Prefab incluye sus conexiones internas', () => {
  assert.match(prefabs,/const pf = \{ id: uid\('pf'\), name: fname, folder, rev: 1, objects: data, signalConnections:/)
  assert.match(prefabs,/const \{ objects: objs, connections \} = materialize\(pf, parentId\)/)
 })
 test('FINAL-11 · materialización de Prefab remapea ambos extremos por instancia', () => {
- const extract=getBlock(prefabs,'function materialize(pf, parentId) {','/** Instancia un prefab')
- const c=vm.createContext({ uid:()=>`obj_${++sequence}`,stripMarks:(o)=>o,remapSignalConnections,migrateNodeScripts,Map,JSON })
- const materialize=vm.runInContext(extract+'\nmaterialize',c)
- const pf={objects:[{id:'a',parentId:null},{id:'b',parentId:'a'}],signalConnections:[conn('old')]}
- const first=materialize(pf,null),second=materialize(pf,null)
+ const pf={objects:[mesh('a'),mesh('b',{parentId:'a'})],signalConnections:[conn('old')]}
+ const first=materializePrefab(pf,null),second=materializePrefab(pf,null)
  assert.equal(first.connections[0].emitterId,first.objects[0].id)
  assert.equal(first.connections[0].receiverId,first.objects[1].id)
  assert.notEqual(first.connections[0].receiverId,second.connections[0].receiverId)
@@ -83,7 +87,7 @@ test('FINAL-13 · Apply, Revert y Unpack respetan autoría de escena', () => {
  assert.match(prefabs,/export function unpackInstance\(/)
 })
 test('FINAL-14 · .lfproj serializa y lee conexiones de Prefabs', () => {
- assert.match(lfproj,/JSON\.stringify\(\{ objects: e\.ref\.objects \|\| \[\], signalConnections: e\.ref\.signalConnections \|\| \[\] \}\)/)
+ assert.match(lfproj,/strictJson\(\{ objects: e\.ref\.objects \|\| \[\], signalConnections: e\.ref\.signalConnections \|\| \[\] \}, e\.file\)/)
  assert.match(lfproj,/e\.ref\.signalConnections = prefab\.signalConnections \|\| \[\]/)
  assert.match(lfproj,/objects, signalConnections, \.\.\.rest/)
 })
@@ -110,6 +114,7 @@ const loadImporter = () => {
  const scope=vm.createContext({Map,Set,JSON,Object,Error,Uint8Array,
    allEntries:()=>[],ROOT_FOLDER:'Assets',sanitizeName:(n)=>n,
    validateSignalConnections,remapSignalConnections,migrateNodeScripts,
+   TIMELINE_REF_FIELDS,normalizeTimeline,isFilmMakerTimeline,
    normalizeMaterial:x=>x,normalizeLiquid:x=>x,validateVfxResource:x=>x,
    isSystemUiPath:()=>false,LEVELPACKAGE_FORMAT:'levelforge-package',LEVELPACKAGE_VERSION:1})
  return vm.runInContext(compiled+'\n({planLevelPackageImport})',scope).planLevelPackageImport

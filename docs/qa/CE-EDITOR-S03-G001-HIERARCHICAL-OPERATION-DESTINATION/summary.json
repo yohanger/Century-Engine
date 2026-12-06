@@ -1,0 +1,699 @@
+{
+  "gate": "CE-EDITOR-S03-G001-HIERARCHICAL-OPERATION-DESTINATION",
+  "status": "IMPLEMENTATION_CANDIDATE_QA_PENDING",
+  "node": "22.16.0",
+  "baseline": {
+    "placement": {
+      "total": 40,
+      "pass": 15,
+      "fail": 25
+    },
+    "regressions": {
+      "total": 49,
+      "pass": 13,
+      "fail": 36
+    },
+    "note": "Las suites se detuvieron parcialmente por errores de harness; los totales no son directamente comparables."
+  },
+  "directed": {
+    "runner": "node --test --test-concurrency=1 (siete archivos)",
+    "total": 129,
+    "pass": 120,
+    "fail": 9,
+    "duration_ms": 1165.458136,
+    "cases": [
+      {
+        "case": "Dirección lateral +X",
+        "status": "PASS",
+        "duration_ms": 1.320337
+      },
+      {
+        "case": "Dirección lateral -X",
+        "status": "PASS",
+        "duration_ms": 0.139993
+      },
+      {
+        "case": "Dirección lateral +Z",
+        "status": "PASS",
+        "duration_ms": 0.160384
+      },
+      {
+        "case": "Dirección lateral -Z",
+        "status": "PASS",
+        "duration_ms": 0.13369
+      },
+      {
+        "case": "Dirección lateral diagonal",
+        "status": "PASS",
+        "duration_ms": 0.377997
+      },
+      {
+        "case": "Eje derecho vertical: respaldo horizontal del eje de cámara",
+        "status": "PASS",
+        "duration_ms": 1.092454
+      },
+      {
+        "case": "Cámara sin orientación válida rechaza la operación",
+        "status": "PASS",
+        "duration_ms": 0.902203
+      },
+      {
+        "case": "Sin geometría usa 2 m desde el nodo, conservando la altura de referencia",
+        "status": "PASS",
+        "duration_ms": 0.264707
+      },
+      {
+        "case": "El tamaño pequeño no recibe la distancia universal de dos metros",
+        "status": "PASS",
+        "duration_ms": 0.821444
+      },
+      {
+        "case": "Árbol de gran tamaño conserva la separación de 0.10 m",
+        "status": "PASS",
+        "duration_ms": 0.542122
+      },
+      {
+        "case": "Pegado se ancla a los límites del destino, no a la cámara",
+        "status": "PASS",
+        "duration_ms": 0.630218
+      },
+      {
+        "case": "Mover la cámara sin rotarla no altera la colocación",
+        "status": "PASS",
+        "duration_ms": 0.17882
+      },
+      {
+        "case": "Proyección diagonal conserva 0.10 m de separación",
+        "status": "PASS",
+        "duration_ms": 0.111356
+      },
+      {
+        "case": "Duplicación consecutiva respeta destino activo y no multiplica el subárbol",
+        "status": "PASS",
+        "duration_ms": 10.405586
+      },
+      {
+        "case": "Raíces múltiples y padre-hijo: una captura, un desplazamiento y una confirmación",
+        "status": "PASS",
+        "duration_ms": 4.065695
+      },
+      {
+        "case": "Padre singular rechaza antes de publicar",
+        "status": "PASS",
+        "duration_ms": 5.848057
+      },
+      {
+        "case": "Alt+D conserva geometría compartida y padre activo",
+        "status": "PASS",
+        "duration_ms": 5.28337
+      },
+      {
+        "case": "Redo de primitiva a malla actualiza materiales sobre la representación reconstruida",
+        "status": "FAIL",
+        "duration_ms": 9.955288
+      },
+      {
+        "case": "Undo de malla a primitiva conserva correspondencia antes del refresco",
+        "status": "FAIL",
+        "duration_ms": 5.061215
+      },
+      {
+        "case": "Deshacer y rehacer cambios del render sin cambiar el tipo no reconstruye el objeto",
+        "status": "FAIL",
+        "duration_ms": 4.880934
+      },
+      {
+        "case": "Cambio editorial de render fuera del historial continúa siendo inmediato",
+        "status": "FAIL",
+        "duration_ms": 4.561621
+      },
+      {
+        "case": "Una sincronización fallida descarta observadores intermedios y la restauración anterior los reactiva",
+        "status": "FAIL",
+        "duration_ms": 5.32275
+      },
+      {
+        "case": "Los cambios de render intermedios se consolidan antes de publicar el estado final",
+        "status": "FAIL",
+        "duration_ms": 5.428091
+      },
+      {
+        "case": "Si también falla la recuperación del historial se conservan ambas excepciones",
+        "status": "FAIL",
+        "duration_ms": 4.047694
+      },
+      {
+        "case": "LI-01 recurso único para primer Alt+D y dos objetos vinculados",
+        "status": "PASS",
+        "duration_ms": 9.86876
+      },
+      {
+        "case": "LI-02 Alt+D repetido reutiliza el recurso, no crea geometrías duplicadas",
+        "status": "PASS",
+        "duration_ms": 3.210404
+      },
+      {
+        "case": "LI-03 cada instancia mantiene posición, rotación, escala y material propios",
+        "status": "PASS",
+        "duration_ms": 3.757578
+      },
+      {
+        "case": "LI-04 escribir geometría desde una instancia actualiza a los demás consumidores",
+        "status": "PASS",
+        "duration_ms": 3.819305
+      },
+      {
+        "case": "LI-05 caché PolyMesh invalida geometría al reemplazar recurso compartido",
+        "status": "PASS",
+        "duration_ms": 4.272657
+      },
+      {
+        "case": "LI-06 Ctrl+D sobre linked crea PolyMesh independiente y mantiene el original",
+        "status": "PASS",
+        "duration_ms": 3.661762
+      },
+      {
+        "case": "LI-07 Ctrl+C extrae una instantánea independiente de una malla vinculada",
+        "status": "PASS",
+        "duration_ms": 3.72706
+      },
+      {
+        "case": "LI-08 Hacer independiente conserva geometría y elimina solo una referencia",
+        "status": "PASS",
+        "duration_ms": 2.933938
+      },
+      {
+        "case": "LI-09 eliminar el origen no destruye el recurso de sus instancias",
+        "status": "PASS",
+        "duration_ms": 3.623833
+      },
+      {
+        "case": "LI-10 las mallas originales sin vincular siguen funcionando sin campo meshes",
+        "status": "PASS",
+        "duration_ms": 0.419959
+      },
+      {
+        "case": "LI-11 rechaza vínculo a recurso inexistente y evita cambios destructivos",
+        "status": "PASS",
+        "duration_ms": 2.59895
+      },
+      {
+        "case": "LI-12 no se ejecuta Alt+D en Play/Edit/bloqueo ni sin selección",
+        "status": "PASS",
+        "duration_ms": 3.339752
+      },
+      {
+        "case": "LI-13 crea la geometría vinculada a partir de una primitiva mediante conversión real",
+        "status": "PASS",
+        "duration_ms": 2.938538
+      },
+      {
+        "case": "LI-14 Ctrl+D después de convertir una primitiva sigue siendo independiente",
+        "status": "PASS",
+        "duration_ms": 2.902839
+      },
+      {
+        "case": "LI-15 grupo vinculado replica hijos sin compartir las transformaciones",
+        "status": "PASS",
+        "duration_ms": 2.537994
+      },
+      {
+        "case": "LI-16 undo/redo restaura juntos objetos, geometría y referencias",
+        "status": "PASS",
+        "duration_ms": 6.693829
+      },
+      {
+        "case": "LI-17 guardar y reabrir conserva vínculo entre escenas mediante datos globales",
+        "status": "PASS",
+        "duration_ms": 2.645094
+      },
+      {
+        "case": "LI-18 reusar el recurso no duplica los vértices serializados en cada objeto",
+        "status": "PASS",
+        "duration_ms": 2.494728
+      },
+      {
+        "case": "LI-19 una sola entrada de Undo por cada Alt+D, Ctrl+D o hacer independiente",
+        "status": "PASS",
+        "duration_ms": 2.759574
+      },
+      {
+        "case": "LI-20 la geometría del recurso conserva UV, color y pesos sin alterar al clonar",
+        "status": "PASS",
+        "duration_ms": 2.619867
+      },
+      {
+        "case": "LI-21 el atajo Alt+D se encuentra fuera del modo Edit Mesh, sin pisar Shift+D",
+        "status": "PASS",
+        "duration_ms": 0.580234
+      },
+      {
+        "case": "LI-22 menús y botones incluyen operación vinculada e independiente",
+        "status": "PASS",
+        "duration_ms": 1.306968
+      },
+      {
+        "case": "LI-23 renderizado conoce la fuente compartida y sus revisiones",
+        "status": "PASS",
+        "duration_ms": 0.329879
+      },
+      {
+        "case": "LI-24 runtime exportado incluye registro compartido en su manifest",
+        "status": "PASS",
+        "duration_ms": 0.247198
+      },
+      {
+        "case": "LI-25 .levelpackage extrae geometría independiente para importar entre proyectos",
+        "status": "PASS",
+        "duration_ms": 3.90516
+      },
+      {
+        "case": "LI-26 .levelpackage rechaza referencias faltantes sin inventar datos",
+        "status": "PASS",
+        "duration_ms": 0.993215
+      },
+      {
+        "case": "LI-27 no puede convertir con error de geometría antigua a vínculo inconsistente",
+        "status": "PASS",
+        "duration_ms": 3.243469
+      },
+      {
+        "case": "LI-28 la duplicación vinculada no toca recursos externos ni materiales",
+        "status": "PASS",
+        "duration_ms": 2.42108
+      },
+      {
+        "case": "LI-29 fallo de conversión restaura geometría, objetos e historial sin residuos",
+        "status": "PASS",
+        "duration_ms": 2.715242
+      },
+      {
+        "case": "WF-01 · cubo → Loop Cut → edición numérica exacta → guardar y cargar",
+        "status": "PASS",
+        "duration_ms": 14.914492
+      },
+      {
+        "case": "WF-02 · Loop Cut + Alt+D + edición numérica propaga malla pero no transforms",
+        "status": "PASS",
+        "duration_ms": 11.655956
+      },
+      {
+        "case": "WF-03 · Alt+D → Ctrl+D: la copia no hereda el enlace y admite nueva operación de corte",
+        "status": "PASS",
+        "duration_ms": 9.12807
+      },
+      {
+        "case": "WF-04 · Alt+D → Ctrl+C/V: pegar crea malla independiente con geometría original",
+        "status": "PASS",
+        "duration_ms": 9.176921
+      },
+      {
+        "case": "WF-05 · Alt+D → romper vínculo → cambiar malla: instancia permanece independiente",
+        "status": "PASS",
+        "duration_ms": 5.157573
+      },
+      {
+        "case": "WF-06 · cambios encadenados mantienen Undo/Redo de malla y referencias",
+        "status": "PASS",
+        "duration_ms": 8.684254
+      },
+      {
+        "case": "WF-07 · exportación de escena materializa geometría para proyectos sin registro",
+        "status": "PASS",
+        "duration_ms": 6.571872
+      },
+      {
+        "case": "WF-08 · varias escenas consumen un recurso y sobreviven a eliminar origen",
+        "status": "PASS",
+        "duration_ms": 9.712559
+      },
+      {
+        "case": "WF-09 · render/collider usan datos finitos tras cortes y transformación",
+        "status": "PASS",
+        "duration_ms": 7.726974
+      },
+      {
+        "case": "WF-10 · Edit Mode, clipboard y Alt+D conservan atajos separados",
+        "status": "PASS",
+        "duration_ms": 0.836894
+      },
+      {
+        "case": "WF-11 · referencias compartidas entre escenas y materiales no alteran transforms independientes",
+        "status": "PASS",
+        "duration_ms": 5.376334
+      },
+      {
+        "case": "WF-12 · transformar cara posterior al corte conserva topología y mapeado UV",
+        "status": "PASS",
+        "duration_ms": 8.937677
+      },
+      {
+        "case": "WF-13 · colores y pesos continúan válidos al cortar y mover geometría vinculada",
+        "status": "PASS",
+        "duration_ms": 5.797674
+      },
+      {
+        "case": "WF-14 · portapapeles de instancia es una instantánea incluso si se elimina el origen",
+        "status": "PASS",
+        "duration_ms": 5.456326
+      },
+      {
+        "case": "WF-15 · Undo/Redo de desvinculación mantiene valores geométricos del recurso",
+        "status": "PASS",
+        "duration_ms": 5.646768
+      },
+      {
+        "case": "WF-16 · datos heredados sin meshes mantienen Edit Mesh y Loop Cut",
+        "status": "PASS",
+        "duration_ms": 0.370505
+      },
+      {
+        "case": "FINAL-01 · remapeo de ambos extremos y nueva identidad",
+        "status": "PASS",
+        "duration_ms": 1.330834
+      },
+      {
+        "case": "FINAL-02 · copia solo conexiones completamente internas",
+        "status": "PASS",
+        "duration_ms": 0.168699
+      },
+      {
+        "case": "FINAL-03 · conexiones múltiples conservan sus argumentos editoriales",
+        "status": "PASS",
+        "duration_ms": 0.331277
+      },
+      {
+        "case": "FINAL-04 · ID duplicado no se acepta antes de copiar",
+        "status": "PASS",
+        "duration_ms": 0.301119
+      },
+      {
+        "case": "FINAL-05 · duplicación comparte un único mapa para múltiples raíces",
+        "status": "PASS",
+        "duration_ms": 7.09384
+      },
+      {
+        "case": "FINAL-06 · Alt+D remapea conexiones sin alterar política de malla",
+        "status": "PASS",
+        "duration_ms": 4.27561
+      },
+      {
+        "case": "FINAL-07 · portapapeles captura solo conexiones de la selección",
+        "status": "PASS",
+        "duration_ms": 3.53658
+      },
+      {
+        "case": "FINAL-08 · cada pegado crea IDs distintos para los nodos y enlaces",
+        "status": "PASS",
+        "duration_ms": 3.729428
+      },
+      {
+        "case": "FINAL-09 · eliminar nodos retira conexiones recuperables por historial",
+        "status": "PASS",
+        "duration_ms": 0.60583
+      },
+      {
+        "case": "FINAL-10 · recurso Prefab incluye sus conexiones internas",
+        "status": "PASS",
+        "duration_ms": 0.987976
+      },
+      {
+        "case": "FINAL-11 · materialización de Prefab remapea ambos extremos por instancia",
+        "status": "PASS",
+        "duration_ms": 1.281387
+      },
+      {
+        "case": "FINAL-12 · refresco de Prefab no redirige enlaces externos sin equivalencia",
+        "status": "PASS",
+        "duration_ms": 0.158936
+      },
+      {
+        "case": "FINAL-13 · Apply, Revert y Unpack respetan autoría de escena",
+        "status": "PASS",
+        "duration_ms": 0.291873
+      },
+      {
+        "case": "FINAL-14 · .lfproj serializa y lee conexiones de Prefabs",
+        "status": "PASS",
+        "duration_ms": 0.118047
+      },
+      {
+        "case": "FINAL-15 · .levelpackage conserva conexiones y remapea IDs al importar",
+        "status": "PASS",
+        "duration_ms": 0.115673
+      },
+      {
+        "case": "FINAL-16 · export Godot bloqueado de modo preventivo para todas las escenas",
+        "status": "PASS",
+        "duration_ms": 0.73335
+      },
+      {
+        "case": "FINAL-17 · Player conserva la serialización de conexiones y Jolt",
+        "status": "PASS",
+        "duration_ms": 1.422137
+      },
+      {
+        "case": "FINAL-18 · no hay despachador adicional por fotograma en los cambios",
+        "status": "PASS",
+        "duration_ms": 0.300727
+      },
+      {
+        "case": "FINAL-19 · importación real de .levelpackage remapea nodos, padre y conexiones",
+        "status": "FAIL",
+        "duration_ms": 3.438181
+      },
+      {
+        "case": "FINAL-20 · importación real rechaza conexión con receptor externo sin perderla",
+        "status": "FAIL",
+        "duration_ms": 2.374931
+      },
+      {
+        "case": "SC-01 · Ctrl+C crea instantánea sin modificar escena ni Undo",
+        "status": "PASS",
+        "duration_ms": 9.117575
+      },
+      {
+        "case": "SC-02 · Ctrl+V crea nuevos IDs, misma geometría pero objetos independientes",
+        "status": "PASS",
+        "duration_ms": 6.601678
+      },
+      {
+        "case": "SC-03 · pegar varias raíces conserva offsets mundiales",
+        "status": "PASS",
+        "duration_ms": 3.164146
+      },
+      {
+        "case": "SC-04 · subárbol conserva jerarquía y transformaciones locales de hijos",
+        "status": "PASS",
+        "duration_ms": 3.42866
+      },
+      {
+        "case": "SC-05 · el padre seleccionado al pegar sustituye al padre de origen",
+        "status": "PASS",
+        "duration_ms": 4.243836
+      },
+      {
+        "case": "SC-06 · padres externos eliminados no dejan IDs huérfanos",
+        "status": "PASS",
+        "duration_ms": 3.691293
+      },
+      {
+        "case": "SC-07 · un padre dentro de prefab no absorbe la copia",
+        "status": "PASS",
+        "duration_ms": 4.630631
+      },
+      {
+        "case": "SC-08 · decal dirigido a nodo copiado reescribe la referencia interna",
+        "status": "PASS",
+        "duration_ms": 3.010726
+      },
+      {
+        "case": "SC-09 · materiales/modelos/assets preservan IDs como recursos, sin crear datos enlazados de malla",
+        "status": "PASS",
+        "duration_ms": 3.620703
+      },
+      {
+        "case": "SC-10 · clipboard es una instantánea y no sigue posteriores cambios en el origen",
+        "status": "PASS",
+        "duration_ms": 3.637689
+      },
+      {
+        "case": "SC-11 · pegar repetidamente genera distintos IDs y nombre único",
+        "status": "PASS",
+        "duration_ms": 3.35716
+      },
+      {
+        "case": "SC-12 · no permite pegar en otro proyecto (referencias a recursos)",
+        "status": "PASS",
+        "duration_ms": 3.712021
+      },
+      {
+        "case": "SC-13 · bloquea operaciones en Play/Edit Mesh o proyecto bloqueado",
+        "status": "PASS",
+        "duration_ms": 3.686335
+      },
+      {
+        "case": "SC-14 · sin selección Copy no sobrescribe el clipboard previo",
+        "status": "PASS",
+        "duration_ms": 3.528686
+      },
+      {
+        "case": "SC-15 · Ctrl+C/V están conectados y respetan campos editables",
+        "status": "PASS",
+        "duration_ms": 0.23069
+      },
+      {
+        "case": "SC-16 · Ctrl+D sigue duplicando y Edit Mesh conserva Shift+D",
+        "status": "PASS",
+        "duration_ms": 0.17204
+      },
+      {
+        "case": "SC-17 · menús y paleta comparten el mismo Copy/Paste, sin ramas paralelas",
+        "status": "PASS",
+        "duration_ms": 0.123139
+      },
+      {
+        "case": "SC-18 · colocación lateral no utiliza FOV, cursor ni posición de cámara",
+        "status": "PASS",
+        "duration_ms": 0.081594
+      },
+      {
+        "case": "SC-19 · pegar con orientación inválida rechaza sin alterar la escena",
+        "status": "PASS",
+        "duration_ms": 2.834307
+      },
+      {
+        "case": "SC-20 · selección final contiene solo raíces nuevas y una única confirmación",
+        "status": "PASS",
+        "duration_ms": 3.019448
+      },
+      {
+        "case": "SC-21 · en reproducción el portapapeles no modifica la escena",
+        "status": "PASS",
+        "duration_ms": 2.95755
+      },
+      {
+        "case": "SC-22 · sin selección el origen espacial capturado permanece aunque se mueva la cámara",
+        "status": "PASS",
+        "duration_ms": 2.408578
+      },
+      {
+        "case": "SC-23 · pegar un StaticBody3D con TriMesh redirige el origen a la malla copiada",
+        "status": "PASS",
+        "duration_ms": 3.160768
+      },
+      {
+        "case": "SC-24 · si falta el origen TriMesh al pegar se rechaza sin insertar parcialmente la copia",
+        "status": "PASS",
+        "duration_ms": 2.611997
+      },
+      {
+        "case": "SC-25 · pegar sin cambio de base conserva exactamente rotación y escala locales",
+        "status": "PASS",
+        "duration_ms": 3.492397
+      },
+      {
+        "case": "SC-26 · duplicación congela un árbol y remapea conexiones internas",
+        "status": "PASS",
+        "duration_ms": 3.143432
+      },
+      {
+        "case": "SC-27 · fallo al sincronizar revierte objetos, selección, señales e historial",
+        "status": "PASS",
+        "duration_ms": 3.358871
+      },
+      {
+        "case": "SC-28 · nodo activo bloqueado o bajo ancestro bloqueado no recibe copias",
+        "status": "PASS",
+        "duration_ms": 2.284073
+      },
+      {
+        "case": "SC-29 · Node sin Transform desplaza su primera rama espacial sin añadirle Transform",
+        "status": "PASS",
+        "duration_ms": 3.393149
+      },
+      {
+        "case": "eliminar la fuente de un TriMesh activo se bloquea sin alterar datos, selección ni historial",
+        "status": "PASS",
+        "duration_ms": 8.007148
+      },
+      {
+        "case": "eliminar el cuerpo físico completo elimina colisión y fuente conjuntamente",
+        "status": "PASS",
+        "duration_ms": 4.132163
+      },
+      {
+        "case": "selección múltiple de malla y colisión se elimina atómicamente",
+        "status": "PASS",
+        "duration_ms": 2.940424
+      },
+      {
+        "case": "selección múltiple con malla referenciada externa se bloquea completa",
+        "status": "PASS",
+        "duration_ms": 3.614608
+      },
+      {
+        "case": "eliminar únicamente la colisión permite preservar la malla",
+        "status": "PASS",
+        "duration_ms": 3.326016
+      },
+      {
+        "case": "duplicar un StaticBody3D redirige sourceId al nuevo mesh y conserva el original",
+        "status": "PASS",
+        "duration_ms": 6.705581
+      },
+      {
+        "case": "reparentado de fuente TriMesh fuera de su cuerpo se rechaza antes de mutar",
+        "status": "PASS",
+        "duration_ms": 0.916643
+      },
+      {
+        "case": "Ctrl+Z y Ctrl+Y conservan los IDs y restauran la relación sourceId",
+        "status": "PASS",
+        "duration_ms": 5.984365
+      },
+      {
+        "case": "Undo/Redo rechaza snapshot físico inválido sin reemplazar objetos ni mover índice",
+        "status": "PASS",
+        "duration_ms": 5.680621
+      },
+      {
+        "case": "serializar escena restaurada mantiene fuente y jerarquía de TriMesh",
+        "status": "PASS",
+        "duration_ms": 0.615609
+      },
+      {
+        "case": "el remapeo por ID solo altera referencias de TriMesh incluidas en la copia",
+        "status": "PASS",
+        "duration_ms": 0.309819
+      }
+    ]
+  },
+  "core": {
+    "total": 46,
+    "pass": 46,
+    "fail": 0,
+    "scope": "lógica aislada; no Electron"
+  },
+  "syntax": {
+    "status": "PASS",
+    "files": 14
+  },
+  "profile_list": {
+    "status": "PASS"
+  },
+  "profile": {
+    "status": "ENVIRONMENT",
+    "reason": "ENOENT public/ al inventariar fuentes"
+  },
+  "electron": {
+    "status": "BLOCKED",
+    "reason": "checkout incompleto y dependencias no instaladas"
+  },
+  "build": {
+    "status": "BLOCKED",
+    "reason": "checkout incompleto y dependencias no instaladas"
+  },
+  "approval": "PENDING",
+  "closure": "OPEN"
+}
