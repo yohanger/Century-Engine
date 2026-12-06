@@ -1,4 +1,0 @@
-# Propiedad GPU y addons — corrección del fixture
-30/11/2026. Continuación del mismo Gate autorizado; objetivo secuencial 01. Baseline ADDONS_BLOCKED y Ledger recibido: SHA-256 verificado. Árbol local completo no disponible.
-
-QA local 17/18, test-three-context-ownership-patch.mjs:87. El fixture fabrica un estado v1 sobre fuentes que ya contienen v2. La duplicación de callbacks del diff es reproducible en ese fixture, no prueba duplicación en node_modules. La aplicación original, v1 válido y v2 válido produce resultados idénticos. Corregir exclusivamente la construcción del fixture y endurecer la validación de la secuencia de invalidación en patchBundle; conservar aserciones y verificar rechazo de duplicación. No cambiar algoritmos WebGL, addons, Radiance ni otros sistemas. Aceptación: 18/18 en paquete local, sin omisiones; luego build y QA GPU previstos Intel y SwiftShader. No cerrar el bloque ni el Gate antes de evidencia y aprobación.

@@ -1,9 +1,0 @@
-scripts/test-asset-iconography-toolbar.mjs
-scripts/test-audio-mixer-fader-gain-s14-g001-corr001.mjs
-scripts/test-editor-numeric-field-commit.mjs
-scripts/test-editor-numeric-pointer-integrity.mjs
-scripts/test-scene-fixture-diagnostics.mjs
-scripts/test-script-editor-core-s06-corr004.mjs
-scripts/test-script-intellisense-jsdoc-s06-corr002-qa-corr001.mjs
-scripts/test-timeline-audio-mixer-routing-s11-g004-corr001.mjs
-scripts/test-timeline-library-picker-ux-s12-g005-corr001.mjs

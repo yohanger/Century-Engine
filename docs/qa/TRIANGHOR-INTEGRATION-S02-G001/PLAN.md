@@ -1,3 +1,0 @@
-# Gate S02-G001 — Plan y criterios
-
-Objetivo: integrar TriangHor 0.0.2 sin alterar su autoridad interna. Alcance R01–R20 de CE-TH-CA-002. Exclusiones: deformación animada no soportada, algoritmos biblioteca, integración de otros subsistemas ajenos, View Modes nuevos. QA base antes de producción; perfil secuencial `trianghor-mesh-consumer`. Medir índices fuente/efectivos y coste de procesamiento/reutilización; medir GPU/VRAM solo con instrumentos fiables. Preservar pruebas antiguas y actualizar expectativas de versión conforme a contrato. Usar componentes reales. Cualquier cobertura no acreditada permanece pendiente. Estado inicial: autorizado, no implementado, QA pendiente.

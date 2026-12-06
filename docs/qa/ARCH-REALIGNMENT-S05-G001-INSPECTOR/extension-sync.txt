@@ -1,4 +1,0 @@
-3f6e51054f4115b9bf7a2b00f60cc0360f29ecbd42ad5eddd519ba45ad166d3e  src/core/events/game-api.d.ts
-3f6e51054f4115b9bf7a2b00f60cc0360f29ecbd42ad5eddd519ba45ad166d3e  vscode-extension/media/game-api.d.ts
-6e45f57be44591998eafea4a7f358395450a15bb6003fb547de6ea26f0e0c8f6  src/core/events/apiParse.js
-6e45f57be44591998eafea4a7f358395450a15bb6003fb547de6ea26f0e0c8f6  vscode-extension/lib/apiParse.mjs

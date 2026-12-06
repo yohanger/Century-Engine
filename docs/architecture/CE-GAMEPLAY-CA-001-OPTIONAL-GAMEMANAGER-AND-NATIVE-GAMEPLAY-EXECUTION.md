@@ -1,2 +1,0 @@
-# CE-GAMEPLAY-CA-001
-Ratificado 30/11/2026, declaración integral cláusulas 8–23, 153–157. Sustituye exclusivamente obligatoriedad de CR-CA-024. Ausencia de asignación válida; referencia explícita inválida rechazada. GameMode conserva autoridad y reglas por instancia, sin recurso global ni persistencia automática. Reutilizar normalización de reglas y decisión de identidad nativa. Validar Play, transiciones, partidas y paquetes. Declaración íntegra: CENTURY-ENGINE-RENDER-STABILITY-S01-G001-CORR-002_INTEGRAL_RATIFIED.md.

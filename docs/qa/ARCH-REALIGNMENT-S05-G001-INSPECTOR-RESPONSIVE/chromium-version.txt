@@ -1,1 +1,0 @@
-Chromium 144.0.7559.96 built on Debian GNU/Linux 13 (trixie)
