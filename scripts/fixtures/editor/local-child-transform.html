@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- @author: ArielByx
+Fecha: 05/12/2026
+Descripcion del archivo: Verifica creación de hijos, transformaciones locales y colocación espacial con el Editor productivo. -->
+<html lang="es">
+<head><meta charset="utf-8"><title>Transformación inicial de hijos</title></head>
+<body>
+<div id="viewport" style="width:680px;height:380px;position:relative"></div>
+<div id="menu"></div><pre id="local-child-transform-result">Inicializando…</pre>
+<script type="module">
+import * as THREE from 'three'
+import { createApp, nextTick } from 'vue'
+import { Editor } from '/apps/authoring/editor.js'
+import { registerTools } from '/apps/authoring/tools.js'
+import { EditSession } from '/apps/authoring/mesh/session.js'
+import { Terrain } from '/engine/runtime/geometry/terrain.js'
+import { makeObject } from '/engine/runtime/nodes/index.js'
+import { store, createProjectData, setEditor, resetHistory, cancelPendingAutosave, addObject, getObject, selectObject, undo, redo, worldMatrix } from '/apps/authoring/store.js'
+import { openAddMenu, nodeMenu } from '/apps/authoring/commands.js'
+import AddModal from '/apps/editor/ui/components/AddModal.vue'
+import '/apps/shared/ui/styles.css'
+
+const out = document.querySelector('#local-child-transform-result'), checks = []
+const check = (name, pass) => {
+  checks.push({ name, pass: !!pass }); out.dataset.checks = String(checks.length)
+  if (!pass) throw new Error(name)
+}
+const near = (a,b,tolerance=1e-6) => a.length === b.length && a.every((v,i) => Math.abs(v-b[i]) <= tolerance)
+const origin = [0,0,0], unit = [1,1,1]
+const frame = async () => { await nextTick(); await new Promise(requestAnimationFrame); await nextTick() }
+const snapshot = o => JSON.stringify([o.position,o.rotation,o.scale,o.parentId])
+let editor, app, terrain
+const previousAddAsChild = store.prefs.addAsChild
+try {
+  registerTools({ mesh: { EditSession } })
+  store.project = createProjectData('Transformación local QA', 'empty-project', { renderer: 'compat' })
+  store.project.terrain.enabled = false; store.locked = false; store.ready = true
+  store.prefs.addAsChild = false
+  editor = new Editor(document.querySelector('#viewport')); setEditor(editor)
+  terrain = new Terrain(32, 8, store.project.terrain.layers); terrain.enabled = false
+  await editor.loadScene({ terrain: terrain.serialize(), settings: store.project.settings })
+  terrain.dispose(); terrain = null; editor.syncAll(); resetHistory()
+  app = createApp(AddModal); app.mount('#menu')
+
+  const parent = addObject({type:'node3d', name:'Padre transformado', position:[12,3,-7], rotation:[10,37,-15], scale:[2,3,4]})
+  const nested = addObject({type:'node3d', name:'Padre anidado', position:[2,-1,3], rotation:[15,-22,8], scale:[0.5,2,1.5]}, {parentId:parent.id})
+  const savedParent = snapshot(parent), savedNested = snapshot(nested)
+  const authoredWorld = id => new THREE.Vector3().setFromMatrixPosition(worldMatrix(id)).toArray()
+  const renderedWorld = id => editor.nodes.get(id).getWorldPosition(new THREE.Vector3()).toArray()
+  const renderedParent = (child, owner) => editor.nodes.get(child.id).parent === editor.nodes.get(owner.id)
+  const choose = async (query, label) => {
+    await frame()
+    const field = document.querySelector('.am-search input')
+    check('Buscador de Añadir disponible: '+label, !!field)
+    field.value = query; field.dispatchEvent(new Event('input', {bubbles:true})); await frame()
+    const row = [...document.querySelectorAll('.am-root .am-item')].find(el => el.querySelector('.am-label')?.textContent === label)
+    check('Entrada de catálogo: '+label, !!row)
+    const count = store.project.objects.length
+    row.click(); await frame()
+    check('Añade exactamente un nodo: '+label, store.project.objects.length === count+1)
+    return getObject(store.selectedId)
+  }
+
+  // Se aleja deliberadamente la cámara del padre: el origen local no depende del raycast.
+  const camera = editor.vp.camera
+  camera.position.set(90,40,70); editor.vp.controls.target.set(88,37,66)
+  camera.lookAt(editor.vp.controls.target); camera.updateMatrixWorld(true)
+  selectObject(nested.id); openAddMenu({x:130,y:90})
+  const mesh = await choose('Mesh','Mesh')
+  check('Mesh conserva padre anidado', mesh.type === 'mesh' && mesh.parentId === nested.id)
+  check('Mesh nace en origen local', near(mesh.position,origin) && near(mesh.rotation,origin) && near(mesh.scale,unit))
+  check('Posición mundial autorada coincide con el padre', near(authoredWorld(mesh.id),authoredWorld(nested.id)))
+  check('Objeto Three.js adjunto al padre real', renderedParent(mesh,nested))
+  check('Posición mundial visible coincide con el padre', near(renderedWorld(mesh.id),renderedWorld(nested.id)))
+
+  const action = nodeMenu(parent.id).find(entry => entry.label === 'Añadir hijo…')
+  check('Acción contextual original disponible', !!action)
+  action.run()
+  const child = await choose('Node3D','Node3D')
+  check('Añadir hijo crea un Node3D en el padre correcto', child.type === 'node3d' && child.parentId === parent.id)
+  check('Transform local de Node3D es identidad', near(child.position,origin) && near(child.rotation,origin) && near(child.scale,unit))
+  check('El Node3D real coincide con el origen mundial del padre', renderedParent(child,parent) && near(renderedWorld(child.id),renderedWorld(parent.id)))
+  const childId = child.id
+  undo(); await frame(); check('Undo retira únicamente el hijo recién creado', !getObject(childId) && !!getObject(mesh.id) && !!getObject(parent.id))
+  redo(); await frame(); check('Redo recupera parentesco y origen local', getObject(childId)?.parentId === parent.id && near(getObject(childId).position,origin))
+  check('Redo recupera la posición mundial visible', near(renderedWorld(childId),renderedWorld(parent.id)))
+
+  const light = addObject({type:'light', kind:'omni'}, {parentId:nested.id})
+  check('Alta directa sin posición no introduce la altura mundial predeterminada de luz', near(light.position,origin) && near(renderedWorld(light.id),renderedWorld(nested.id)))
+  const explicit = addObject({type:'node3d',position:[1,2,3],rotation:[5,12,8],scale:[2,1,1]}, {parentId:nested.id})
+  check('Transform local explícito se conserva', near(explicit.position,[1,2,3]) && near(explicit.rotation,[5,12,8]) && near(explicit.scale,[2,1,1]))
+  const logical = addObject({type:'node'}, {parentId:nested.id})
+  check('Node lógico no recibe propiedades Transform', !Object.hasOwn(logical,'position') && !Object.hasOwn(logical,'rotation') && !Object.hasOwn(logical,'scale'))
+
+  // La ruta de colocación explícita sigue usando coordenadas mundiales.
+  const target = [27,8,-19]
+  const placed = editor.addAt({point:new THREE.Vector3(...target),free:true}, {type:'mesh',kind:'cube'}, {parentId:nested.id})
+  check('Colocación mundial conserva el parentesco', !!placed && placed.parentId === nested.id)
+  check('Colocación mundial convierte a local', near(authoredWorld(placed.id),target,0.002) && !near(placed.position,origin))
+  check('La posición visible respeta el punto mundial', near(renderedWorld(placed.id),target,0.002))
+  const root = editor.addAt({point:new THREE.Vector3(4,5,6),free:true}, {type:'node3d',kind:'node3d'})
+  check('Colocación en raíz conserva coordenadas mundiales', root.parentId == null && near(root.position,[4,5,6]))
+  const volume = editor.addAt(null,{type:'postvolume',kind:'postvolume'},{parentId:parent.id,localOrigin:true})
+  check('Volumen conserva sus dimensiones productivas', near(volume.position,origin) && near(volume.scale,makeObject('postvolume','postvolume').scale))
+  check('Los padres no fueron modificados', snapshot(getObject(parent.id)) === savedParent && snapshot(getObject(nested.id)) === savedNested)
+  check('Las preferencias de destino existentes no cambiaron', store.prefs.addAsChild === false)
+  await frame()
+  out.dataset.pass='true'; out.textContent=JSON.stringify({pass:true,checks,gl:'Editor real / Vue / Three.js / WebGL'},null,2)
+} catch(error) {
+  out.dataset.pass='false'; out.textContent=JSON.stringify({pass:false,checks,error:String(error.stack||error)},null,2)
+} finally {
+  app?.unmount(); cancelPendingAutosave(); editor?.dispose(); setEditor(null); terrain?.dispose(); store.prefs.addAsChild=previousAddAsChild
+}
+</script>
+</body></html>
