@@ -14,39 +14,8 @@ import { meshDataOf, linkMesh, unlinkMesh, writeMesh, meshConsumers } from '../e
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 const clone = (v) => JSON.parse(JSON.stringify(v))
 const pos = (a) => Array.from(a)
-const mesh = (id, extra = {}) => ({ id, name:id, kind:'cube', type:'mesh', parentId:null, position:[0,0,0], rotation:[0,0,0],scale:[1,1,1], color:'#ffffff',materialId:'mat_1',props:{mesh:make('cube').toJSON()},...extra })
-let next = 0
-function fixture(objects=[mesh('a')], selected=['a']) {
-  const logs=[]
-  const store={project:{id:'proj1',objects:clone(objects),meshes:[],environment:{},terrain:{enabled:false,layers:[],foliage:[]},materials:[],profiles:[],gameManagers:[]},selectedIds:[...selected],selectedId:selected.at(-1),filmMode:false,play:{on:false}}
-  const getObject=(id)=>store.project.objects.find(o=>o.id===id)||null
-  const childrenOf=(id)=>store.project.objects.filter(o=>o.parentId===id)
-  const descendantsOf=(id)=>{ const list=[]; const add=(id)=>{for(const child of childrenOf(id)){list.push(child);add(child.id)}};add(id);return list }
-  const selectionRoots=()=>{const ids=new Set(store.selectedIds);return store.selectedIds.filter(id=>{let o=getObject(id);while(o?.parentId){if(ids.has(o.parentId))return false;o=getObject(o.parentId)}return true})}
-  const editor={edit:null,duplicateWorldOffset:()=>[0,0,-2],syncObject(id){logs.push(['sync',id])},removeObject(id){logs.push(['remove',id])},syncAll(){logs.push(['syncAll'])},setSelection(id,ids){logs.push(['selection',id,[...ids]])},nodes:new Map(),_convertToMesh:null}
-  store.editor=editor
-  const msSource=read('apps/authoring/editor/meshedit.js').replace(/^import[^\n]*\n/gm,'').replace(/^export\s+/gm,'')
-  const ms=runInNewContext(msSource+'\n;mesheditMethods', {store,getObject,fromPrimitive,fromCarved,MESH_KINDS,toast:()=>{},polyOf:()=>null,THREE:{},writeMesh,meshConsumers})
-  editor._convertToMesh=function(obj){return ms._convertToMesh.call(editor,obj)}
-  const src=read('apps/authoring/state/objects.js').replace(/^import[^\n]*\n/gm,'').replace(/^export\s+/gm,'')
-  const ops=runInNewContext(src+'\n;({linkedDuplicateSelected,makeMeshIndependent,duplicateSelected,copySelected,pasteSelected,canPasteSelected,removeObject,updateObject})', {
-    store,getObject,childrenOf,descendantsOf,selectionRoots,validateNodeTree,remapTriMeshSourceIds,remapMeshSubtractSourceIds,finiteTuple,uid:(prefix='n')=>prefix+(++next),linkMesh,unlinkMesh,meshDataOf,
-    commit:(label)=>logs.push(['commit',label]),filmBlocked:()=>{},toast:(msg)=>logs.push(['toast',msg]),setLocalFromWorld:()=>{},worldMatrix:()=>({elements:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],toArray(){return [...this.elements]},fromArray(v){this.elements=[...v];return this}}),setTreeNodeOpen:()=>{},
-  })
-  return {store,logs,getObject,...ops,editor}
-}
-function polyFixture(o,resources) {
-  const body = read('engine/runtime/nodes/mesh.js').slice(read('engine/runtime/nodes/mesh.js').indexOf('const cache = new Map()'),read('engine/runtime/nodes/mesh.js').indexOf('export function geometryOf'))
-  const f=runInNewContext(body.replace(/^export /gm,'')+'\n;({polyOf,clearPolyCache})',{PolyMesh,meshDataOf,PBR_ENV:{meshes:resources},Map})
-  return f.polyOf(o)
-}
-function histFixture(project){
- const editor={ snapshotTerrain:()=>({layers:[],foliage:[]}),restoreTerrain(){},syncAll(){},syncEnvironment(){},setSelection(){},applyView(){},restoreEdit(){},afterUndo(){} }
- const store={project,editor,selectedIds:[],selectedId:null,disk:{state:'saved'},saveState:'saved'}
- const body=read('apps/authoring/state/history.js').replace(/^import[^\n]*\n/gm,'').replace(/^export\s+/gm,'')
- const hist=runInNewContext(body+'\n;({resetHistory,commit,undo,redo})',{store,toRaw:v=>v,debounce:()=>()=>{},JSON,Set,Object})
- return {store,hist}
-}
+import { validateSignalConnections } from '../engine/project/schema/prefab.js'
+import { fixture, mesh, polyFixture, histFixture } from './fixtures/editor/scene-operation-harness.mjs'
 
 test('LI-01 recurso único para primer Alt+D y dos objetos vinculados',()=>{
  const f=fixture(),res=f.linkedDuplicateSelected();assert.equal(res.length,1)
@@ -107,7 +76,7 @@ test('LI-08 Hacer independiente conserva geometría y elimina solo una referenci
  assert.notEqual(b.props.mesh.v[0],3)
 })
 test('LI-09 eliminar el origen no destruye el recurso de sus instancias',()=>{
- const f=fixture();const b=f.linkedDuplicateSelected()[0];f.removeObject('a')
+ const f=fixture();const b=f.linkedDuplicateSelected()[0];b.parentId=null;f.removeObject('a');assert.ok(f.getObject(b.id))
  assert.ok(meshDataOf(b,f.store.project.meshes))
  assert.equal(f.store.project.meshes.length,1)
 })
@@ -122,11 +91,11 @@ test('LI-11 rechaza vínculo a recurso inexistente y evita cambios destructivos'
  assert.equal(f.store.project.objects.length,1)
  assert.equal(f.store.project.meshes.length,0)
 })
-test('LI-12 no se ejecuta Alt+D en Play/Edit/Film ni sin selección',()=>{
+test('LI-12 no se ejecuta Alt+D en Play/Edit/bloqueo ni sin selección',()=>{
  const f=fixture();f.store.editor.edit={};assert.equal(f.linkedDuplicateSelected(),false)
  f.store.editor.edit=null;f.store.play.on=true;assert.equal(f.linkedDuplicateSelected(),false)
- f.store.play.on=false;f.store.filmMode=true;assert.equal(f.linkedDuplicateSelected(),false)
- f.store.filmMode=false;f.store.selectedIds=[];assert.equal(f.linkedDuplicateSelected(),false)
+ f.store.play.on=false;f.store.locked=true;assert.equal(f.linkedDuplicateSelected(),false)
+ f.store.locked=false;f.store.selectedIds=[];assert.equal(f.linkedDuplicateSelected(),false)
 })
 test('LI-13 crea la geometría vinculada a partir de una primitiva mediante conversión real',()=>{
  const o=mesh('prim',{type:'primitive',kind:'box',props:{},scale:[1,1,1]})
@@ -143,8 +112,8 @@ test('LI-15 grupo vinculado replica hijos sin compartir las transformaciones',()
  const group=mesh('g',{type:'group',props:{},position:[2,0,0]});const child=mesh('child',{parentId:'g',position:[3,0,0]})
  const f=fixture([group,child],['g']);const [newRoot]=f.linkedDuplicateSelected()
  const newChild=f.store.project.objects.find(o=>o.parentId===newRoot.id)
- assert.ok(newChild);assert.equal(newChild.props.meshRef,f.getObject('child').props.meshRef)
- assert.deepEqual(pos(newChild.position),[3,0,0]);assert.deepEqual(pos(newRoot.position),[2,0,-2])
+ assert.ok(newChild);assert.equal(newRoot.parentId,'g');assert.equal(newChild.props.meshRef,f.getObject('child').props.meshRef)
+ assert.deepEqual(pos(newChild.position),[3,0,0]);assert.deepEqual(pos(newRoot.position),[0,0,-2])
 })
 test('LI-16 undo/redo restaura juntos objetos, geometría y referencias',()=>{
  const f=fixture(),h=histFixture(f.store.project);h.hist.resetHistory();f.linkedDuplicateSelected();h.hist.commit('Alt D')
@@ -203,8 +172,8 @@ test('LI-24 runtime exportado incluye registro compartido en su manifest',()=>{
  assert.match(p,/meta\.meshes = Array\.isArray\(meta\.meshes\)/)
 })
 test('LI-25 .levelpackage extrae geometría independiente para importar entre proyectos',()=>{
- const src=read('apps/authoring/levelpackage.js'),expr=src.match(/function payloadOf\([\s\S]*?\n}\n/)[0]
- const payload=runInNewContext(expr+'\n;payloadOf',{toPlain:clone,Error})
+ const src=read('apps/authoring/levelpackage.js').replace(/\r\n/g,'\n'),expr=src.match(/function payloadOf\([\s\S]*?\n}\n/)[0]
+ const payload=runInNewContext(expr+'\n;payloadOf',{toPlain:clone,Error,validateSignalConnections})
  const f=fixture();const b=f.linkedDuplicateSelected()[0]
  const scene={objects:[clone(b)]},meta={meshes:clone(f.store.project.meshes)}
  const exported=payload({kind:'scene',id:'s'},new Map([['s',scene]]),meta)
@@ -213,8 +182,8 @@ test('LI-25 .levelpackage extrae geometría independiente para importar entre pr
  assert.equal(scene.objects[0].props.meshRef,b.props.meshRef)
 })
 test('LI-26 .levelpackage rechaza referencias faltantes sin inventar datos',()=>{
- const src=read('apps/authoring/levelpackage.js'),expr=src.match(/function payloadOf\([\s\S]*?\n}\n/)[0]
- const payload=runInNewContext(expr+'\n;payloadOf',{toPlain:clone,Error})
+ const src=read('apps/authoring/levelpackage.js').replace(/\r\n/g,'\n'),expr=src.match(/function payloadOf\([\s\S]*?\n}\n/)[0]
+ const payload=runInNewContext(expr+'\n;payloadOf',{toPlain:clone,Error,validateSignalConnections})
  assert.throws(()=>payload({kind:'scene',id:'s'},new Map([['s',{objects:[mesh('x',{props:{meshRef:'missing'}})]}]]),{meshes:[]}))
 })
 test('LI-27 no puede convertir con error de geometría antigua a vínculo inconsistente',()=>{

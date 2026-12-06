@@ -92,7 +92,7 @@ function define() {
   add('edit.undo', 'Deshacer', { group: 'Editar', icon: 'undo', keys: 'Ctrl Z', run: undo, disabled: () => !store.canUndo })
   add('edit.redo', 'Rehacer', { group: 'Editar', icon: 'redo', keys: 'Ctrl Shift Z', run: redo, disabled: () => !store.canRedo })
   add('edit.copy', 'Copiar nodos', { group: 'Editar', icon: 'copy', keys: 'Ctrl C', run: copySelected, disabled: () => !hasSel() || !!store.editor?.edit })
-  add('edit.paste', 'Pegar delante de la cámara', { group: 'Editar', icon: 'copy', keys: 'Ctrl V', run: () => pasteSelected(store.editor?.clipboardPlacePoint()), disabled: () => !canPasteSelected() })
+  add('edit.paste', 'Pegar', { group: 'Editar', icon: 'copy', keys: 'Ctrl V', run: () => pasteSelected(), disabled: () => !canPasteSelected() })
   add('edit.duplicate', 'Duplicar', { group: 'Editar', icon: 'copy', keys: 'Ctrl D', run: duplicateSelected, disabled: () => !hasSel() })
   add('edit.linkedDuplicate', 'Duplicar malla vinculada', { group: 'Editar', icon: 'copy', keys: 'Alt D', run: linkedDuplicateSelected, disabled: () => !hasSel() || !!store.editor?.edit })
   add('edit.makeMeshIndependent', 'Hacer malla independiente', { group: 'Editar', icon: 'mesh', run: makeMeshIndependent, disabled: () => !store.selectedIds.some((id) => getObject(id)?.props?.meshRef) || !!store.editor?.edit })
@@ -424,7 +424,7 @@ export function nodeMenu(id) {
     { label: 'Desagrupar', keys: 'Ctrl Shift G', run: () => ungroup(id), disabled: !isGroup },
     { sep: true },
     { label: 'Copiar', icon: 'copy', keys: 'Ctrl C', run: copySelected },
-    { label: 'Pegar delante de la cámara', icon: 'copy', keys: 'Ctrl V', run: () => pasteSelected(store.editor?.clipboardPlacePoint()), disabled: !canPasteSelected() },
+    { label: 'Pegar', icon: 'copy', keys: 'Ctrl V', run: () => pasteSelected(), disabled: !canPasteSelected() },
     { label: 'Duplicar', icon: 'copy', keys: 'Ctrl D', run: duplicateSelected },
     { label: 'Duplicar malla vinculada', icon: 'copy', keys: 'Alt D', run: linkedDuplicateSelected },
     { label: 'Hacer malla independiente', icon: 'mesh', run: makeMeshIndependent, disabled: !o?.props?.meshRef },

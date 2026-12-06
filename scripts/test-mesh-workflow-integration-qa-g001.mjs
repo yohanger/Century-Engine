@@ -13,29 +13,21 @@ import { polyBuffers, trimeshPoints } from '../engine/runtime/mesh/buffers.js'
 import { validateNodeTree } from '../engine/runtime/nodes/hierarchy.js'
 import { remapTriMeshSourceIds } from '../engine/runtime/physics/trimesh-source.js'
 import { remapMeshSubtractSourceIds } from '../engine/runtime/mesh/mesh-subtract-source.js'
-import { finiteTuple } from '../engine/runtime/numeric-integrity.js'
+import { finiteTuple, finiteFloat32 } from '../engine/runtime/numeric-integrity.js'
 import { meshDataOf, linkMesh, unlinkMesh, writeMesh, meshConsumers } from '../engine/runtime/mesh/shared-mesh.js'
-const read = p => readFileSync(new URL('../'+p, import.meta.url),'utf8')
+const read = p => readFileSync(new URL('../'+p, import.meta.url),'utf8').replace(/\r\n/g,'\n')
 const clone = x => JSON.parse(JSON.stringify(x))
 const close = (a,b,e=1e-6) => assert.ok(Math.abs(a-b)<=e, `${a} ≠ ${b}`)
 
 // Conservar las fixtures verificadas en los Gates previos; no crear un modelo falso de la aplicación.
-function linkedHarness(){
-  const s=read('scripts/test-mesh-linked-instance-g001.mjs')
-  const source=s.slice(s.indexOf('const read ='),s.indexOf("test('LI-01")).replace(/^const read =[^\n]*\n/, '')
-  return runInNewContext(source+'\n;({fixture,histFixture,mesh,polyFixture})',{
-    read,readFileSync,runInNewContext,make,fromPrimitive,fromCarved,MESH_KINDS,PolyMesh,
-    meshDataOf,linkMesh,unlinkMesh,writeMesh,meshConsumers,validateNodeTree,remapTriMeshSourceIds,remapMeshSubtractSourceIds,finiteTuple,JSON,Set,Map,Array,Object
-  },{filename:'linked-fixture',timeout:5000})
-}
+import { fixture as linkedFixture, histFixture, mesh as meshFixture, polyFixture } from './fixtures/editor/scene-operation-harness.mjs'
 function numericHarness(){
   const s=read('scripts/test-mesh-transform-numeric-g001.mjs')
   const source=s.slice(s.indexOf('const source ='),s.indexOf("test('NT-01")).replace(/^const source =[^\n]*\n/, '')
   return runInNewContext(source+'\n;({fixture})',{
-    source:read,readFileSync,runInNewContext,make,PolyMesh,Sel,normalize,assert,JSON,Set,Map,Array,Object
+    source:read,readFileSync,runInNewContext,make,PolyMesh,Sel,normalize,assert,finiteFloat32,JSON,Set,Map,Array,Object
   },{filename:'numeric-fixture',timeout:5000})
 }
-const { fixture: linkedFixture, histFixture, mesh: meshFixture, polyFixture }=linkedHarness()
 const { fixture: numericFixture }=numericHarness()
 function entry(){
  const f=linkedFixture();f.store.project.materials=[{id:'mat_1',name:'Default',color:'#ddd'}]
@@ -124,8 +116,7 @@ test('WF-04 · Alt+D → Ctrl+C/V: pegar crea malla independiente con geometría
  const {f}=linkWithCut(2)
  const [linked]=f.linkedDuplicateSelected()
  assert.equal(f.copySelected(),true)
- const target=[8,3,12]
- const [copy]=f.pasteSelected(target)
+ const [copy]=f.pasteSelected()
  assert.equal(copy.props.meshRef,undefined)
  const base=clone(meshDataOf(linked,f.store.project.meshes))
  assert.deepEqual(clone(copy.props.mesh),base)
@@ -178,6 +169,8 @@ test('WF-07 · exportación de escena materializa geometría para proyectos sin 
 test('WF-08 · varias escenas consumen un recurso y sobreviven a eliminar origen',()=>{
  const {f}=linkWithCut(3)
  const [b]=f.linkedDuplicateSelected()
+ // Separar el consumidor del subárbol que se eliminará.
+ b.parentId=null
  f.removeObject('a')
  const saved=clone(f.store.project)
  assert.equal(saved.meshes.length,1)
@@ -251,7 +244,10 @@ test('WF-14 · portapapeles de instancia es una instantánea incluso si se elimi
  const [linked]=f.linkedDuplicateSelected()
  const expected=clone(meshDataOf(linked,f.store.project.meshes))
  assert.equal(f.copySelected(),true)
+ linked.parentId=null
  f.removeObject('a')
+ assert.ok(f.getObject(linked.id))
+ f.select()
  const [independent]=f.pasteSelected()
  assert.equal(independent.props.meshRef,undefined)
  assert.deepEqual(clone(independent.props.mesh),expected)

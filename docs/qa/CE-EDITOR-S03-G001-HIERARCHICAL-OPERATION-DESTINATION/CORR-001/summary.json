@@ -1,0 +1,476 @@
+{
+  "gate": "CE-EDITOR-S03-G001-HIERARCHICAL-OPERATION-DESTINATION",
+  "correction": "CORR-001",
+  "scope": "Solo infraestructura QA",
+  "status": "PASS dirigido; confirmación local pendiente",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "before_local": {
+    "source_sha256": "9afbc4f0e6ba442f218b5ca7cc5f5bf77743516927c61c7d3b901c72dbe82cbc",
+    "pass_": 121,
+    "fail": 9,
+    "electron_checks": 51,
+    "build": "PASS con advertencias",
+    "archive_sha256": "e00a95e2b64f0893ea77225b6f2a296c37d2d53415aede58af0ad3860f6faa87"
+  },
+  "after": [
+    {
+      "group": "editor-s03-integrity",
+      "status": "PASS",
+      "passed": 76,
+      "failed": 0,
+      "duration_ms": 414.211723,
+      "cases": [
+        {
+          "name": "LI-01 recurso único para primer Alt+D y dos objetos vinculados",
+          "status": "PASS",
+          "duration_ms": 11.112895
+        },
+        {
+          "name": "LI-02 Alt+D repetido reutiliza el recurso, no crea geometrías duplicadas",
+          "status": "PASS",
+          "duration_ms": 6.951333
+        },
+        {
+          "name": "LI-03 cada instancia mantiene posición, rotación, escala y material propios",
+          "status": "PASS",
+          "duration_ms": 5.606763
+        },
+        {
+          "name": "LI-04 escribir geometría desde una instancia actualiza a los demás consumidores",
+          "status": "PASS",
+          "duration_ms": 6.713603
+        },
+        {
+          "name": "LI-05 caché PolyMesh invalida geometría al reemplazar recurso compartido",
+          "status": "PASS",
+          "duration_ms": 7.683701
+        },
+        {
+          "name": "LI-06 Ctrl+D sobre linked crea PolyMesh independiente y mantiene el original",
+          "status": "PASS",
+          "duration_ms": 3.620411
+        },
+        {
+          "name": "LI-07 Ctrl+C extrae una instantánea independiente de una malla vinculada",
+          "status": "PASS",
+          "duration_ms": 5.745657
+        },
+        {
+          "name": "LI-08 Hacer independiente conserva geometría y elimina solo una referencia",
+          "status": "PASS",
+          "duration_ms": 4.402114
+        },
+        {
+          "name": "LI-09 eliminar el origen no destruye el recurso de sus instancias",
+          "status": "PASS",
+          "duration_ms": 5.691177
+        },
+        {
+          "name": "LI-10 las mallas originales sin vincular siguen funcionando sin campo meshes",
+          "status": "PASS",
+          "duration_ms": 0.664812
+        },
+        {
+          "name": "LI-11 rechaza vínculo a recurso inexistente y evita cambios destructivos",
+          "status": "PASS",
+          "duration_ms": 3.629541
+        },
+        {
+          "name": "LI-12 no se ejecuta Alt+D en Play/Edit/bloqueo ni sin selección",
+          "status": "PASS",
+          "duration_ms": 4.912358
+        },
+        {
+          "name": "LI-13 crea la geometría vinculada a partir de una primitiva mediante conversión real",
+          "status": "PASS",
+          "duration_ms": 4.233434
+        },
+        {
+          "name": "LI-14 Ctrl+D después de convertir una primitiva sigue siendo independiente",
+          "status": "PASS",
+          "duration_ms": 4.523529
+        },
+        {
+          "name": "LI-15 grupo vinculado replica hijos sin compartir las transformaciones",
+          "status": "PASS",
+          "duration_ms": 3.281076
+        },
+        {
+          "name": "LI-16 undo/redo restaura juntos objetos, geometría y referencias",
+          "status": "PASS",
+          "duration_ms": 12.415092
+        },
+        {
+          "name": "LI-17 guardar y reabrir conserva vínculo entre escenas mediante datos globales",
+          "status": "PASS",
+          "duration_ms": 4.030486
+        },
+        {
+          "name": "LI-18 reusar el recurso no duplica los vértices serializados en cada objeto",
+          "status": "PASS",
+          "duration_ms": 3.566111
+        },
+        {
+          "name": "LI-19 una sola entrada de Undo por cada Alt+D, Ctrl+D o hacer independiente",
+          "status": "PASS",
+          "duration_ms": 5.183568
+        },
+        {
+          "name": "LI-20 la geometría del recurso conserva UV, color y pesos sin alterar al clonar",
+          "status": "PASS",
+          "duration_ms": 5.552269
+        },
+        {
+          "name": "LI-21 el atajo Alt+D se encuentra fuera del modo Edit Mesh, sin pisar Shift+D",
+          "status": "PASS",
+          "duration_ms": 0.836607
+        },
+        {
+          "name": "LI-22 menús y botones incluyen operación vinculada e independiente",
+          "status": "PASS",
+          "duration_ms": 2.777839
+        },
+        {
+          "name": "LI-23 renderizado conoce la fuente compartida y sus revisiones",
+          "status": "PASS",
+          "duration_ms": 0.474326
+        },
+        {
+          "name": "LI-24 runtime exportado incluye registro compartido en su manifest",
+          "status": "PASS",
+          "duration_ms": 0.269686
+        },
+        {
+          "name": "LI-25 .levelpackage extrae geometría independiente para importar entre proyectos",
+          "status": "PASS",
+          "duration_ms": 6.222826
+        },
+        {
+          "name": "LI-26 .levelpackage rechaza referencias faltantes sin inventar datos",
+          "status": "PASS",
+          "duration_ms": 1.625173
+        },
+        {
+          "name": "LI-27 no puede convertir con error de geometría antigua a vínculo inconsistente",
+          "status": "PASS",
+          "duration_ms": 4.493326
+        },
+        {
+          "name": "LI-28 la duplicación vinculada no toca recursos externos ni materiales",
+          "status": "PASS",
+          "duration_ms": 3.249858
+        },
+        {
+          "name": "LI-29 fallo de conversión restaura geometría, objetos e historial sin residuos",
+          "status": "PASS",
+          "duration_ms": 4.167035
+        },
+        {
+          "name": "WF-01 · cubo → Loop Cut → edición numérica exacta → guardar y cargar",
+          "status": "PASS",
+          "duration_ms": 34.312788
+        },
+        {
+          "name": "WF-02 · Loop Cut + Alt+D + edición numérica propaga malla pero no transforms",
+          "status": "PASS",
+          "duration_ms": 21.24073
+        },
+        {
+          "name": "WF-03 · Alt+D → Ctrl+D: la copia no hereda el enlace y admite nueva operación de corte",
+          "status": "PASS",
+          "duration_ms": 12.431902
+        },
+        {
+          "name": "WF-04 · Alt+D → Ctrl+C/V: pegar crea malla independiente con geometría original",
+          "status": "PASS",
+          "duration_ms": 7.352852
+        },
+        {
+          "name": "WF-05 · Alt+D → romper vínculo → cambiar malla: instancia permanece independiente",
+          "status": "PASS",
+          "duration_ms": 8.546576
+        },
+        {
+          "name": "WF-06 · cambios encadenados mantienen Undo/Redo de malla y referencias",
+          "status": "PASS",
+          "duration_ms": 12.092024
+        },
+        {
+          "name": "WF-07 · exportación de escena materializa geometría para proyectos sin registro",
+          "status": "PASS",
+          "duration_ms": 14.781275
+        },
+        {
+          "name": "WF-08 · varias escenas consumen un recurso y sobreviven a eliminar origen",
+          "status": "PASS",
+          "duration_ms": 14.142065
+        },
+        {
+          "name": "WF-09 · render/collider usan datos finitos tras cortes y transformación",
+          "status": "PASS",
+          "duration_ms": 14.604094
+        },
+        {
+          "name": "WF-10 · Edit Mode, clipboard y Alt+D conservan atajos separados",
+          "status": "PASS",
+          "duration_ms": 1.905497
+        },
+        {
+          "name": "WF-11 · referencias compartidas entre escenas y materiales no alteran transforms independientes",
+          "status": "PASS",
+          "duration_ms": 17.782374
+        },
+        {
+          "name": "WF-12 · transformar cara posterior al corte conserva topología y mapeado UV",
+          "status": "PASS",
+          "duration_ms": 13.886255
+        },
+        {
+          "name": "WF-13 · colores y pesos continúan válidos al cortar y mover geometría vinculada",
+          "status": "PASS",
+          "duration_ms": 6.76548
+        },
+        {
+          "name": "WF-14 · portapapeles de instancia es una instantánea incluso si se elimina el origen",
+          "status": "PASS",
+          "duration_ms": 8.497782
+        },
+        {
+          "name": "WF-15 · Undo/Redo de desvinculación mantiene valores geométricos del recurso",
+          "status": "PASS",
+          "duration_ms": 11.563893
+        },
+        {
+          "name": "WF-16 · datos heredados sin meshes mantienen Edit Mesh y Loop Cut",
+          "status": "PASS",
+          "duration_ms": 0.746604
+        },
+        {
+          "name": "FINAL-01 · remapeo de ambos extremos y nueva identidad",
+          "status": "PASS",
+          "duration_ms": 2.711654
+        },
+        {
+          "name": "FINAL-02 · copia solo conexiones completamente internas",
+          "status": "PASS",
+          "duration_ms": 0.281589
+        },
+        {
+          "name": "FINAL-03 · conexiones múltiples conservan sus argumentos editoriales",
+          "status": "PASS",
+          "duration_ms": 0.500346
+        },
+        {
+          "name": "FINAL-04 · ID duplicado no se acepta antes de copiar",
+          "status": "PASS",
+          "duration_ms": 0.563847
+        },
+        {
+          "name": "FINAL-05 · duplicación comparte un único mapa para múltiples raíces",
+          "status": "PASS",
+          "duration_ms": 16.635965
+        },
+        {
+          "name": "FINAL-06 · Alt+D remapea conexiones sin alterar política de malla",
+          "status": "PASS",
+          "duration_ms": 10.456877
+        },
+        {
+          "name": "FINAL-07 · portapapeles captura solo conexiones de la selección",
+          "status": "PASS",
+          "duration_ms": 8.388434
+        },
+        {
+          "name": "FINAL-08 · cada pegado crea IDs distintos para los nodos y enlaces",
+          "status": "PASS",
+          "duration_ms": 8.591969
+        },
+        {
+          "name": "FINAL-09 · eliminar nodos retira conexiones recuperables por historial",
+          "status": "PASS",
+          "duration_ms": 1.224215
+        },
+        {
+          "name": "FINAL-10 · recurso Prefab incluye sus conexiones internas",
+          "status": "PASS",
+          "duration_ms": 1.18069
+        },
+        {
+          "name": "FINAL-11 · materialización de Prefab remapea ambos extremos por instancia",
+          "status": "PASS",
+          "duration_ms": 1.3604
+        },
+        {
+          "name": "FINAL-12 · refresco de Prefab no redirige enlaces externos sin equivalencia",
+          "status": "PASS",
+          "duration_ms": 0.538272
+        },
+        {
+          "name": "FINAL-13 · Apply, Revert y Unpack respetan autoría de escena",
+          "status": "PASS",
+          "duration_ms": 0.492127
+        },
+        {
+          "name": "FINAL-14 · .lfproj serializa y lee conexiones de Prefabs",
+          "status": "PASS",
+          "duration_ms": 0.34559
+        },
+        {
+          "name": "FINAL-15 · .levelpackage conserva conexiones y remapea IDs al importar",
+          "status": "PASS",
+          "duration_ms": 0.377505
+        },
+        {
+          "name": "FINAL-16 · export Godot bloqueado de modo preventivo para todas las escenas",
+          "status": "PASS",
+          "duration_ms": 0.865757
+        },
+        {
+          "name": "FINAL-17 · Player conserva la serialización de conexiones y Jolt",
+          "status": "PASS",
+          "duration_ms": 1.240896
+        },
+        {
+          "name": "FINAL-18 · no hay despachador adicional por fotograma en los cambios",
+          "status": "PASS",
+          "duration_ms": 0.490932
+        },
+        {
+          "name": "FINAL-19 · importación real de .levelpackage remapea nodos, padre y conexiones",
+          "status": "PASS",
+          "duration_ms": 5.820146
+        },
+        {
+          "name": "FINAL-20 · importación real rechaza conexión con receptor externo sin perderla",
+          "status": "PASS",
+          "duration_ms": 2.867948
+        },
+        {
+          "name": "eliminar la fuente de un TriMesh activo se bloquea sin alterar datos, selección ni historial",
+          "status": "PASS",
+          "duration_ms": 10.92132
+        },
+        {
+          "name": "eliminar el cuerpo físico completo elimina colisión y fuente conjuntamente",
+          "status": "PASS",
+          "duration_ms": 4.357279
+        },
+        {
+          "name": "selección múltiple de malla y colisión se elimina atómicamente",
+          "status": "PASS",
+          "duration_ms": 6.52513
+        },
+        {
+          "name": "selección múltiple con malla referenciada externa se bloquea completa",
+          "status": "PASS",
+          "duration_ms": 5.454262
+        },
+        {
+          "name": "eliminar únicamente la colisión permite preservar la malla",
+          "status": "PASS",
+          "duration_ms": 3.856299
+        },
+        {
+          "name": "duplicar un StaticBody3D redirige sourceId al nuevo mesh y conserva el original",
+          "status": "PASS",
+          "duration_ms": 11.684648
+        },
+        {
+          "name": "reparentado de fuente TriMesh fuera de su cuerpo se rechaza antes de mutar",
+          "status": "PASS",
+          "duration_ms": 1.753568
+        },
+        {
+          "name": "Ctrl+Z y Ctrl+Y conservan los IDs y restauran la relación sourceId",
+          "status": "PASS",
+          "duration_ms": 10.49528
+        },
+        {
+          "name": "Undo/Redo rechaza snapshot físico inválido sin reemplazar objetos ni mover índice",
+          "status": "PASS",
+          "duration_ms": 11.663398
+        },
+        {
+          "name": "serializar escena restaurada mantiene fuente y jerarquía de TriMesh",
+          "status": "PASS",
+          "duration_ms": 0.732876
+        },
+        {
+          "name": "el remapeo por ID solo altera referencias de TriMesh incluidas en la copia",
+          "status": "PASS",
+          "duration_ms": 0.448334
+        }
+      ]
+    },
+    {
+      "group": "history-scene-graph-synchronization",
+      "status": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "duration_ms": 135.368274,
+      "cases": [
+        {
+          "name": "Redo de primitiva a malla actualiza materiales sobre la representación reconstruida",
+          "status": "PASS",
+          "duration_ms": 12.651604
+        },
+        {
+          "name": "Undo de malla a primitiva conserva correspondencia antes del refresco",
+          "status": "PASS",
+          "duration_ms": 4.461783
+        },
+        {
+          "name": "Deshacer y rehacer cambios del render sin cambiar el tipo no reconstruye el objeto",
+          "status": "PASS",
+          "duration_ms": 5.033978
+        },
+        {
+          "name": "Cambio editorial de render fuera del historial continúa siendo inmediato",
+          "status": "PASS",
+          "duration_ms": 3.972796
+        },
+        {
+          "name": "Una sincronización fallida descarta observadores intermedios y la restauración anterior los reactiva",
+          "status": "PASS",
+          "duration_ms": 5.778179
+        },
+        {
+          "name": "Los cambios de render intermedios se consolidan antes de publicar el estado final",
+          "status": "PASS",
+          "duration_ms": 4.07572
+        },
+        {
+          "name": "Si también falla la recuperación del historial se conservan ambas excepciones",
+          "status": "PASS",
+          "duration_ms": 4.903631
+        },
+        {
+          "name": "PlayWorld activo impide modificar el historial y al cerrar restablece la autoridad editorial",
+          "status": "PASS",
+          "duration_ms": 5.305049
+        }
+      ]
+    }
+  ],
+  "source_changes": [
+    {
+      "path": "scripts/test-node-signals-editor-s06-g004.mjs",
+      "before_sha256": "9d6b9aa25fa85b33cf24de24896d58d3d064760e492cbf835445a89b4ca2c777",
+      "after_sha256": "d2c933c9791c7b17aa200c3b7f63f0644ee4f1a3df06a371ffb77fbb2265053b"
+    },
+    {
+      "path": "scripts/test-history-scene-graph-synchronization.mjs",
+      "before_sha256": "6af0521b6e4e2495d84b8102fac579de2860a2294a808cf67984b1577c266d4c",
+      "after_sha256": "d38107375e739249866df53f43e1b48dc43758f6068c2e7ab7aa4e05afdfaf0a"
+    }
+  ],
+  "production_changes": 0,
+  "full_profile_reexecuted": false,
+  "notes": [
+    "Las fuentes suministradas y CHANGE anterior constituyen el baseline parcial.",
+    "engine/shared/timeline/physics.js recuperado sin modificaciones de ZIP anterior, blob Git LF verificado aeaf044e4cbf5f5645addae96864b89580f00e47; no forma parte de la entrega.",
+    "No se reejecuta Electron/build; evidencia previa conservada.",
+    "No se atribuyen los warnings de build/CSP a S03 sin comparación de baseline."
+  ]
+}
