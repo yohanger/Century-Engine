@@ -1,0 +1,126 @@
+{
+  "counts": {
+    "tests": 11,
+    "failed": 0,
+    "passed": 11,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 11,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 252.8328,
+  "cases": [
+    {
+      "name": "eliminar la fuente de un TriMesh activo se bloquea sin alterar datos, selección ni historial",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 30.493,
+      "error": null
+    },
+    {
+      "name": "eliminar el cuerpo físico completo elimina colisión y fuente conjuntamente",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 37,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 17.3687,
+      "error": null
+    },
+    {
+      "name": "selección múltiple de malla y colisión se elimina atómicamente",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 44,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 16.6724,
+      "error": null
+    },
+    {
+      "name": "selección múltiple con malla referenciada externa se bloquea completa",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 51,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 16.2351,
+      "error": null
+    },
+    {
+      "name": "eliminar únicamente la colisión permite preservar la malla",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 59,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 16.2828,
+      "error": null
+    },
+    {
+      "name": "duplicar un StaticBody3D redirige sourceId al nuevo mesh y conserva el original",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 65,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 24.3199,
+      "error": null
+    },
+    {
+      "name": "reparentado de fuente TriMesh fuera de su cuerpo se rechaza antes de mutar",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 79,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.1019,
+      "error": null
+    },
+    {
+      "name": "Ctrl+Z y Ctrl+Y conservan los IDs y restauran la relación sourceId",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 85,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 23.1923,
+      "error": null
+    },
+    {
+      "name": "Undo/Redo rechaza snapshot físico inválido sin reemplazar objetos ni mover índice",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 96,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 20.6879,
+      "error": null
+    },
+    {
+      "name": "serializar escena restaurada mantiene fuente y jerarquía de TriMesh",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 108,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.1177,
+      "error": null
+    },
+    {
+      "name": "el remapeo por ID solo altera referencias de TriMesh incluidas en la copia",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-trimesh-reference-integrity.mjs",
+      "line": 115,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.7337,
+      "error": null
+    }
+  ]
+}

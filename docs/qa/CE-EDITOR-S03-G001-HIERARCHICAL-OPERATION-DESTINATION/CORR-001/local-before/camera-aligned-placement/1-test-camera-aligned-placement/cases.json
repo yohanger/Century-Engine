@@ -1,0 +1,186 @@
+{
+  "counts": {
+    "tests": 17,
+    "failed": 0,
+    "passed": 17,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 17,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 238.2405,
+  "cases": [
+    {
+      "name": "Dirección lateral +X",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 17.7087,
+      "error": null
+    },
+    {
+      "name": "Dirección lateral -X",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.5579,
+      "error": null
+    },
+    {
+      "name": "Dirección lateral +Z",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.3288,
+      "error": null
+    },
+    {
+      "name": "Dirección lateral -Z",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.3787,
+      "error": null
+    },
+    {
+      "name": "Dirección lateral diagonal",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 16,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.513,
+      "error": null
+    },
+    {
+      "name": "Eje derecho vertical: respaldo horizontal del eje de cámara",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 18,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.7413,
+      "error": null
+    },
+    {
+      "name": "Cámara sin orientación válida rechaza la operación",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 19,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.3907,
+      "error": null
+    },
+    {
+      "name": "Sin geometría usa 2 m desde el nodo, conservando la altura de referencia",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 20,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.7867,
+      "error": null
+    },
+    {
+      "name": "El tamaño pequeño no recibe la distancia universal de dos metros",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 21,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.5072,
+      "error": null
+    },
+    {
+      "name": "Árbol de gran tamaño conserva la separación de 0.10 m",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 22,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.8943,
+      "error": null
+    },
+    {
+      "name": "Pegado se ancla a los límites del destino, no a la cámara",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 3.728,
+      "error": null
+    },
+    {
+      "name": "Mover la cámara sin rotarla no altera la colocación",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 24,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.4964,
+      "error": null
+    },
+    {
+      "name": "Proyección diagonal conserva 0.10 m de separación",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 25,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.8892,
+      "error": null
+    },
+    {
+      "name": "Duplicación consecutiva respeta destino activo y no multiplica el subárbol",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 26,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 50.7883,
+      "error": null
+    },
+    {
+      "name": "Raíces múltiples y padre-hijo: una captura, un desplazamiento y una confirmación",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 19.6549,
+      "error": null
+    },
+    {
+      "name": "Padre singular rechaza antes de publicar",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 28,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 14.8208,
+      "error": null
+    },
+    {
+      "name": "Alt+D conserva geometría compartida y padre activo",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-camera-aligned-placement.mjs",
+      "line": 29,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 17.9214,
+      "error": null
+    }
+  ]
+}

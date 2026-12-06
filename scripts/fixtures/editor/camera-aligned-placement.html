@@ -7,22 +7,42 @@ try {
  const THREE=await import('three'),{nextTick}=await import('vue'),{Editor}=await import('/apps/authoring/editor.js'),{registerTools}=await import('/apps/authoring/tools.js'),{EditSession}=await import('/apps/authoring/mesh/session.js');registerTools({mesh:{EditSession}})
  S=await import('/apps/authoring/store.js');const {store}=S,{splitProject}=await import('/apps/authoring/project.js'),{makeObject}=await import('/engine/runtime/nodes/index.js'),{Terrain}=await import('/engine/runtime/geometry/terrain.js'),db=await import('/apps/authoring/db.js')
  const frame=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
- const p=S.createProjectData('Colocación QA','empty-project',{renderer:'compat'});p.id='qa-camera-placement';p.objects=[makeObject('node3d','node3d',{id:'parent',name:'Padre',position:[5,0,5],rotation:[0,90,0],scale:[2,3,4]}),makeObject('primitive','box',{id:'child',name:'Caja',parentId:'parent',position:[1,0,0],rotation:[0,12.345678,0]}),makeObject('primitive','box',{id:'other',name:'Otro',position:[-5,0,5]}),makeObject('primitive','box',{id:'wall',name:'Superficie',position:[30,2,-1.5],scale:[2,2,1]})]
+ const p=S.createProjectData('Colocación QA','empty-project',{renderer:'compat'});p.id='qa-camera-placement'
+ const node=(type,kind,id,opts={})=>makeObject(type,kind,{id,name:id,...opts})
+ p.objects=[node('node3d','node3d','parent',{position:[5,4,5],rotation:[0,90,0],scale:[2,3,4]}),node('primitive','box','child',{parentId:'parent',position:[1,0,0],rotation:[0,20,0]}),node('primitive','box','small',{position:[-5,2,5],scale:[.5,.5,.5]}),node('primitive','box','large',{position:[30,7,-1.5],scale:[8,4,6]}),node('node3d','node3d','empty',{position:[1,3,9]}),node('node3d','node3d','locked',{position:[2,0,0],locked:true}),node('primitive','box','other',{position:[-15,2,-8]}),node('node3d','node3d','shear',{rotation:[0,30,0],scale:[2,1,4]})]
  const terrain=new Terrain(32,8,p.terrain.layers);terrain.enabled=false;const serialized=terrain.serialize();terrain.dispose();const {meta,scene}=splitProject(p,serialized);await db.saveScene(p.id,p.activeSceneId,scene);await db.saveProject(meta);await db.confirmProject(p.id)
  editor=new Editor(document.querySelector('#viewport'));S.setEditor(editor);store.ready=true;check('Proyecto real',await S.openProject(p.id));await frame();S.cancelPendingAutosave()
  const vp=editor.vp, camera=vp.camera
  const pose=(xyz,dir)=>{camera.position.fromArray(xyz);vp.controls.target.copy(camera.position).add(new THREE.Vector3(...dir));camera.lookAt(vp.controls.target);camera.updateMatrixWorld(true)}
  const pos=id=>new THREE.Vector3().setFromMatrixPosition(S.worldMatrix(id)).toArray()
- const delta=(a,b)=>a.map((v,i)=>v-b[i]);const original=S.getObject('child');const rotation=[...original.rotation],scale=[...original.scale]
- for(const [dir,expected] of [[[1,.25,.1],[2,0,0]],[[-1,0,.2],[-2,0,0]],[[.1,0,1],[0,0,2]],[[.1,0,-1],[0,0,-2]]]){
-  pose([0,8,20],dir);S.selectObject('child');const before=pos('child');check('Duplicación '+expected,S.duplicateSelected());const id=store.selectedId;check('Traslación mundial '+expected,equal(delta(pos(id),before),expected));const copy=S.getObject(id);check('Transform local íntegro '+expected,equal(copy.rotation,rotation)&&equal(copy.scale,scale)&&copy.parentId==='parent')
+ const delta=(a,b)=>a.map((v,i)=>v-b[i]), dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0)
+ const interval=(bounds,d)=>[dot(bounds.min.map((v,i)=>d[i]>=0?v:bounds.max[i]),d),dot(bounds.max.map((v,i)=>d[i]>=0?v:bounds.min[i]),d)]
+ const bounds=ids=>editor.operationBounds(ids), snapshot=id=>JSON.stringify(S.getObject(id))
+ const gap=(old,ids,d)=>{const next=bounds(ids);return old&&next?interval(next,d)[0]-interval(old,d)[1]:NaN}
+ const near=(a,b,tol=.002)=>Math.abs(a-b)<=tol
+ for(const [dir,expected] of [[[0,-.2,-1],[1,0,0]],[[1,-.25,0],[0,0,1]],[[0,0,1],[-1,0,0]],[[-1,0,0],[0,0,-1]]]){
+  pose([0,8,20],dir);const d=editor.lateralDirection();check('Dirección derecha '+expected,equal(d,expected))
+  S.selectObject('child');const before=pos('child'),old=bounds(['child']),original=snapshot('child'),count=store.project.objects.length
+  check('Duplica bajo padre transformado '+expected,S.duplicateSelected());const id=store.selectedId;await frame()
+  check('Destino es el original '+expected,S.getObject(id).parentId==='child')
+  check('Posición lateral y altura mundial '+expected,near(delta(pos(id),before)[1],0)&&dot(delta(pos(id),before),d)>0)
+  check('Separación geométrica '+expected,near(gap(old,[id],d),.10))
+  check('Fuente intacta '+expected,snapshot('child')===original)
+  S.undo();await frame();check('Undo elimina copia '+expected,store.project.objects.length===count)
  }
- pose([0,8,20],[1,0,0]);S.selectObject('child');S.selectObject('other',{additive:true});const prev=['child','other'].map(pos);check('Duplicación de varias raíces',S.duplicateSelected());check('Desplazamiento común',store.selectedIds.every((id,i)=>equal(delta(pos(id),prev[i]),[2,0,0])))
- const count=store.project.objects.length;S.undo();check('Undo retira la duplicación',store.project.objects.length===count-2);S.redo();check('Redo restaura la duplicación',store.project.objects.length===count)
- pose([0,8,20],[1,0,0]);S.selectObject('other');const old=pos('other');const linked=S.linkedDuplicateSelected();check('Alt+D comparte recurso real',!!linked?.length&&linked[0].props.meshRef===S.getObject('other').props.meshRef);check('Alt+D conserva distancia mundial',equal(delta(pos(linked[0].id),old),[2,0,0]))
- S.selectObject('child');check('Copia instantánea',S.copySelected());pose([30,2,0],[0,0,-1]);await frame();pose([30,2,0],[0,0,-1]);const hit=editor.clipboardPlacePoint();check('Pegado sobre cara visible a 1 m',equal(hit,[30,2,-1]));const first=S.pasteSelected(hit);check('Centro pegado en superficie',!!first?.length&&equal(pos(first[0].id),hit));check('Conserva rotación y escala',equal(first[0].rotation,rotation)&&equal(first[0].scale,scale))
- pose([60,5,20],[1,.7,.1]);const free=editor.clipboardPlacePoint();check('Traslado a otra zona: fallback cardinal',equal(free,[62,5,20]));const pasted=S.pasteSelected(free);check('Pegar en nueva zona',!!pasted?.length&&equal(pos(pasted[0].id),free))
- pose([65,9,25],[-3,-4,-5]);vp.requestRender();await frame();await frame()
+ pose([0,8,20],[0,0,-1]);S.selectObject('small');check('Copia instantánea',S.copySelected());const smallCenter=pos('small'),smallBounds=bounds(['small'])
+ S.selectObject('large');const anchor=pos('large'),largeBounds=bounds(['large']);let pasted=S.pasteSelected();check('Pegar en nodo activo',pasted?.length===1&&pasted[0].parentId==='large');await frame()
+ check('Separación real entre tamaños distintos',near(gap(largeBounds,[pasted[0].id],[1,0,0]),.10));check('Altura de referencia',near(pos(pasted[0].id)[1],anchor[1]));const placed=pos(pasted[0].id)
+ S.undo();await frame();pose([200,100,500],[0,0,-1]);S.selectObject('large');pasted=S.pasteSelected();check('Traslación de cámara no cambia colocación',pasted?.length===1&&equal(pos(pasted[0].id),placed,.002));S.undo();await frame()
+ S.selectObject(null);pasted=S.pasteSelected();check('Sin selección pega en raíz',pasted?.length===1&&pasted[0].parentId==null);await frame();check('Raíz conserva referencia copiada',near(pos(pasted[0].id)[1],smallCenter[1])&&near(gap(smallBounds,[pasted[0].id],[1,0,0]),.10))
+ S.selectObject('locked');let count=store.project.objects.length;check('Destino bloqueado rechazado',S.pasteSelected()===false&&store.project.objects.length===count)
+ S.selectObject('shear');check('Base no representable rechazada',S.pasteSelected()===false&&store.project.objects.length===count)
+ S.selectObject('empty');check('Captura nodo sin geometría',S.copySelected());const empty=pos('empty');S.selectObject(null);pasted=S.pasteSelected();check('Respaldo de dos metros',pasted?.length===1&&equal(delta(pos(pasted[0].id),empty),[2,0,0],.002))
+ S.selectObject('parent');const originalCount=store.project.objects.length,old=bounds(['parent']);check('Duplicación de árbol',S.duplicateSelected());const copiedRoot=store.selectedId;await frame();check('Jerarquía congelada',store.project.objects.length===originalCount+2&&S.getObject(copiedRoot).parentId==='parent'&&store.project.objects.some(o=>o.parentId===copiedRoot));check('Separación conjunta de árbol',near(gap(old,[copiedRoot],[1,0,0]),.10))
+ S.undo();await frame();check('Undo de árbol',store.project.objects.length===originalCount);S.redo();await frame();check('Redo de árbol',store.project.objects.length===originalCount+2&&S.getObject(copiedRoot).parentId==='parent')
+ S.selectObject('other');const linked=S.linkedDuplicateSelected();check('Alt+D comparte recurso real',linked?.length===1&&linked[0].props.meshRef===S.getObject('other').props.meshRef&&linked[0].parentId==='other');S.selectObject(linked[0].id);check('Ctrl+D independiente de recurso',S.duplicateSelected()&&!S.getObject(store.selectedId).props.meshRef)
+ S.selectObject('small');S.selectObject('other',{additive:true});count=store.project.objects.length;const roots=[...store.selectedIds],prior=bounds(roots);check('Duplicación multiselección',S.duplicateSelected());await frame();check('Raíces en destino activo',store.selectedIds.length===2&&store.selectedIds.every(id=>S.getObject(id).parentId==='other'));check('Separación conjunta multiselección',near(gap(prior,store.selectedIds,[1,0,0]),.10));check('Conjunto no recursivo',store.project.objects.length>count)
+ vp.requestRender();await frame()
  out.dataset.pass='true';out.textContent=JSON.stringify({pass:true,checks,gl:'Editor real / Three.js / WebGL'},null,2)
-}catch(e){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(e.stack||e)},null,2)}finally{S?.cancelPendingAutosave?.()}
+}catch(e){out.dataset.pass='false';out.textContent=JSON.stringify({pass:false,checks,error:String(e.stack||e)},null,2)}finally{S?.cancelPendingAutosave?.();editor?.dispose();S?.setEditor(null)}
 </script></body></html>

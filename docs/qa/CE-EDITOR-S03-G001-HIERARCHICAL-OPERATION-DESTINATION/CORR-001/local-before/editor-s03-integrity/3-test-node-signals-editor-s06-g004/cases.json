@@ -1,0 +1,216 @@
+{
+  "counts": {
+    "tests": 20,
+    "failed": 2,
+    "passed": 18,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 20,
+    "suites": 0
+  },
+  "success": false,
+  "durationMs": 184.4022,
+  "cases": [
+    {
+      "name": "FINAL-01 · remapeo de ambos extremos y nueva identidad",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 23,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 6.6161,
+      "error": null
+    },
+    {
+      "name": "FINAL-02 · copia solo conexiones completamente internas",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 27,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.7337,
+      "error": null
+    },
+    {
+      "name": "FINAL-03 · conexiones múltiples conservan sus argumentos editoriales",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 31,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.6151,
+      "error": null
+    },
+    {
+      "name": "FINAL-04 · ID duplicado no se acepta antes de copiar",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 36,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 1.1702,
+      "error": null
+    },
+    {
+      "name": "FINAL-05 · duplicación comparte un único mapa para múltiples raíces",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 39,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 31.0452,
+      "error": null
+    },
+    {
+      "name": "FINAL-06 · Alt+D remapea conexiones sin alterar política de malla",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 45,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 18.7095,
+      "error": null
+    },
+    {
+      "name": "FINAL-07 · portapapeles captura solo conexiones de la selección",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 52,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 14.0235,
+      "error": null
+    },
+    {
+      "name": "FINAL-08 · cada pegado crea IDs distintos para los nodos y enlaces",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 58,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 14.804,
+      "error": null
+    },
+    {
+      "name": "FINAL-09 · eliminar nodos retira conexiones recuperables por historial",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 64,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.2208,
+      "error": null
+    },
+    {
+      "name": "FINAL-10 · recurso Prefab incluye sus conexiones internas",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 68,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.457,
+      "error": null
+    },
+    {
+      "name": "FINAL-11 · materialización de Prefab remapea ambos extremos por instancia",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 72,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 2.0449,
+      "error": null
+    },
+    {
+      "name": "FINAL-12 · refresco de Prefab no redirige enlaces externos sin equivalencia",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 79,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.3654,
+      "error": null
+    },
+    {
+      "name": "FINAL-13 · Apply, Revert y Unpack respetan autoría de escena",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 83,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.3937,
+      "error": null
+    },
+    {
+      "name": "FINAL-14 · .lfproj serializa y lee conexiones de Prefabs",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 88,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.3991,
+      "error": null
+    },
+    {
+      "name": "FINAL-15 · .levelpackage conserva conexiones y remapea IDs al importar",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 93,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.433,
+      "error": null
+    },
+    {
+      "name": "FINAL-16 · export Godot bloqueado de modo preventivo para todas las escenas",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 99,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 4.023,
+      "error": null
+    },
+    {
+      "name": "FINAL-17 · Player conserva la serialización de conexiones y Jolt",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 104,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.3694,
+      "error": null
+    },
+    {
+      "name": "FINAL-18 · no hay despachador adicional por fotograma en los cambios",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 108,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.7843,
+      "error": null
+    },
+    {
+      "name": "FINAL-19 · importación real de .levelpackage remapea nodos, padre y conexiones",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 125,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 8.6969,
+      "error": "[Error [ERR_TEST_FAILURE]: TIMELINE_REF_FIELDS is not defined] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: ReferenceError: TIMELINE_REF_FIELDS is not defined\n      at evalmachine.<anonymous>:179:24\n      at Array.map (<anonymous>)\n      at replace (evalmachine.<anonymous>:176:93)\n      at planLevelPackageImport (evalmachine.<anonymous>:225:53)\n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-node-signals-editor-s06-g004.mjs:126:29)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n}"
+    },
+    {
+      "name": "FINAL-20 · importación real rechaza conexión con receptor externo sin perderla",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-node-signals-editor-s06-g004.mjs",
+      "line": 134,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 5.5239,
+      "error": "[Error [ERR_TEST_FAILURE]: The input did not match the regular expression /importación bloqueada para evitar pérdida de datos/. Input:\n\n'ReferenceError: TIMELINE_REF_FIELDS is not defined'\n] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: AssertionError [ERR_ASSERTION]: The input did not match the regular expression /importación bloqueada para evitar pérdida de datos/. Input:\n  \n  'ReferenceError: TIMELINE_REF_FIELDS is not defined'\n  \n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-node-signals-editor-s06-g004.mjs:136:9)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: ReferenceError: TIMELINE_REF_FIELDS is not defined\n        at evalmachine.<anonymous>:179:24\n        at Array.map (<anonymous>)\n        at replace (evalmachine.<anonymous>:176:93)\n        at planLevelPackageImport (evalmachine.<anonymous>:225:53)\n        at file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-node-signals-editor-s06-g004.mjs:136:34\n        at getActual (node:assert:580:5)\n        at strict.throws (node:assert:728:24)\n        at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-node-signals-editor-s06-g004.mjs:136:9)\n        at Test.runInAsyncScope (node:async_hooks:226:14)\n        at Test.run (node:internal/test_runner/test:1402:25),\n    expected: /importación bloqueada para evitar pérdida de datos/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n}"
+    }
+  ]
+}

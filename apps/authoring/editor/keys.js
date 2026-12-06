@@ -108,7 +108,7 @@ export const keysMethods = {
       if (mod && k === 'o') { e.preventDefault(); openLfprojDialog(); return }
       if (mod && k === 'b') { e.preventDefault(); store.modal = 'export'; return }
       if (mod && k === 'c' && !e.shiftKey) { e.preventDefault(); copySelected(); return }
-      if (mod && k === 'v' && !e.shiftKey) { e.preventDefault(); pasteSelected(this.clipboardPlacePoint()); return }
+      if (mod && k === 'v' && !e.shiftKey) { e.preventDefault(); pasteSelected(); return }
       if (mod && k === 'd') { e.preventDefault(); duplicateSelected(); return }
       if (!mod && e.altKey && k === 'd') { e.preventDefault(); linkedDuplicateSelected(); return }
       if (mod && k === 'g') { e.preventDefault(); e.shiftKey ? ungroup(store.selectedId) : groupSelected(); return }

@@ -1,0 +1,15 @@
+{
+  "gate": "CE-EDITOR-S03-G001-HIERARCHICAL-OPERATION-DESTINATION",
+  "files": [
+    {
+      "path": "scripts/test-node-signals-editor-s06-g004.mjs",
+      "before_sha256": "9d6b9aa25fa85b33cf24de24896d58d3d064760e492cbf835445a89b4ca2c777",
+      "after_sha256": "d2c933c9791c7b17aa200c3b7f63f0644ee4f1a3df06a371ffb77fbb2265053b"
+    },
+    {
+      "path": "scripts/test-history-scene-graph-synchronization.mjs",
+      "before_sha256": "6af0521b6e4e2495d84b8102fac579de2860a2294a808cf67984b1577c266d4c",
+      "after_sha256": "d38107375e739249866df53f43e1b48dc43758f6068c2e7ab7aa4e05afdfaf0a"
+    }
+  ]
+}

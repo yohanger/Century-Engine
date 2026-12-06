@@ -96,45 +96,61 @@ export const placementMethods = {
     return this._surfaceHit()
   },
 
-  /** Desplazamiento mundial cardinal; la inclinación vertical no modifica la altura. */
-  duplicateWorldOffset() {
-    const cam = this.vp.camera
-    if (!cam) return null
-    const forward = cam.getWorldDirection(new THREE.Vector3())
-    let { x, z } = forward
-    if (![x, z].every(Number.isFinite)) return null
-    if (Math.hypot(x, z) < 1e-6) {
-      const right = cam.matrixWorld.elements
-      x = right[2]; z = -right[0]
-      if (Math.hypot(x, z) < 1e-6) { x = 0; z = -1 }
-    }
-    if (![x, z].every(Number.isFinite)) return null
-    const distance = 2
-    return Math.abs(x) + 1e-12 >= Math.abs(z)
-      ? [x < 0 ? -distance : distance, 0, 0]
-      : [0, 0, z < 0 ? -distance : distance]
+  /** Dirección derecha de la vista, sin componente vertical ni dependencia de su posición. */
+  lateralDirection() {
+    const camera = this.vp.camera
+    if (!camera) throw new Error('No hay cámara editorial para determinar el lado de colocación')
+    camera.updateWorldMatrix(true, false)
+    const m = camera.matrixWorld.elements
+    let x = m[0], z = m[2]
+    if (Math.hypot(x, z) < 1e-6) { x = m[10]; z = -m[8] }
+    const length = Math.hypot(x, z)
+    if (!Number.isFinite(length) || length < 1e-6) throw new Error('Dirección lateral de cámara inválida')
+    return [x / length, 0, z / length]
   },
 
-  /** Pega en la superficie próxima del centro de la vista o a dos metros horizontales. */
-  clipboardPlacePoint() {
-    const cam = this.vp.camera
-    const offset = this.duplicateWorldOffset()
-    if (!cam || !offset) return null
-    const origin = cam.getWorldPosition(new THREE.Vector3())
-    if (![origin.x, origin.y, origin.z].every(Number.isFinite)) return null
-    const raycaster = this.raycaster
-    const previousRay = raycaster.ray.clone(), previousCamera = raycaster.camera
-    try {
-      raycaster.setFromCamera(new THREE.Vector2(0, 0), cam)
-      const hit = this._surfaceHit()
-      const point = hit?.point
-      if (point && !hit.free && [point.x, point.y, point.z].every(Number.isFinite) &&
-          point.distanceTo(raycaster.ray.origin) <= Math.hypot(...offset)) return point.toArray()
-    } finally {
-      raycaster.ray.copy(previousRay)
-      raycaster.camera = previousCamera
+  /** Límites mundiales de la geometría materializada; excluye representación editorial. */
+  operationBounds(roots) {
+    const bounds = new THREE.Box3(), part = new THREE.Box3()
+    for (const id of roots) {
+      const root = this.nodes.get(id)
+      if (!root) continue
+      root.updateWorldMatrix(true, true)
+      const stack = [root], excluded = new Set()
+      while (stack.length) {
+        const node = stack.pop(), data = node.userData || {}
+        if (excluded.has(node) || data.helper || data.pickProxy || data.editorSelectionHighlight) continue
+        for (const gizmo of data.editorGizmos || []) excluded.add(gizmo)
+        if (data.editorOnlyVisual) excluded.add(data.editorOnlyVisual)
+        if (node.isMesh && node.geometry) {
+          const source = node.isInstancedMesh || node.isSkinnedMesh ? node : node.geometry
+          if (!source.boundingBox || node.isSkinnedMesh || node.isInstancedMesh) source.computeBoundingBox?.()
+          if (source.boundingBox && !source.boundingBox.isEmpty()) {
+            part.copy(source.boundingBox).applyMatrix4(node.matrixWorld)
+            if ([...part.min.toArray(), ...part.max.toArray()].every(Number.isFinite)) bounds.union(part)
+          }
+        }
+        for (const child of node.children) stack.push(child)
+      }
     }
-    return origin.add(new THREE.Vector3(...offset)).toArray()
+    return bounds.isEmpty() ? null : { min: bounds.min.toArray(), max: bounds.max.toArray() }
+  },
+
+  /** Desplazamiento común: ancla las raíces a la referencia y separa los intervalos proyectados. */
+  lateralPlacement(sourceCenter, sourceBounds, referenceCenter, referenceBounds) {
+    const direction = this.lateralDirection()
+    const delta = referenceCenter.map((v, i) => v - sourceCenter[i])
+    const dot = point => point.reduce((sum, v, i) => sum + v * direction[i], 0)
+    const valid = b => b && [b.min, b.max].every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite)) && b.min.every((v, i) => v <= b.max[i])
+    let distance = 2
+    if (valid(sourceBounds) && valid(referenceBounds)) {
+      const min = dot(sourceBounds.min.map((v, i) => direction[i] >= 0 ? v : sourceBounds.max[i]))
+      const max = dot(referenceBounds.max.map((v, i) => direction[i] >= 0 ? v : referenceBounds.min[i]))
+      distance = max - min - dot(delta) + 0.10
+    }
+    const result = delta.map((v, i) => v + direction[i] * distance)
+    if (!result.every(Number.isFinite)) throw new Error('Colocación lateral inválida')
+    return result
   },
 
   /** Crea en el origen local del padre o coloca explícitamente en el punto mundial señalado. */

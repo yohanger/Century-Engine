@@ -1,0 +1,741 @@
+{
+  "ok": true,
+  "data": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "Proyecto real",
+        "passed": true
+      },
+      {
+        "name": "Dirección derecha 1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Duplica bajo padre transformado 1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Destino es el original 1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Posición lateral y altura mundial 1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Separación geométrica 1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Fuente intacta 1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Undo elimina copia 1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Dirección derecha 0,0,1",
+        "passed": true
+      },
+      {
+        "name": "Duplica bajo padre transformado 0,0,1",
+        "passed": true
+      },
+      {
+        "name": "Destino es el original 0,0,1",
+        "passed": true
+      },
+      {
+        "name": "Posición lateral y altura mundial 0,0,1",
+        "passed": true
+      },
+      {
+        "name": "Separación geométrica 0,0,1",
+        "passed": true
+      },
+      {
+        "name": "Fuente intacta 0,0,1",
+        "passed": true
+      },
+      {
+        "name": "Undo elimina copia 0,0,1",
+        "passed": true
+      },
+      {
+        "name": "Dirección derecha -1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Duplica bajo padre transformado -1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Destino es el original -1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Posición lateral y altura mundial -1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Separación geométrica -1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Fuente intacta -1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Undo elimina copia -1,0,0",
+        "passed": true
+      },
+      {
+        "name": "Dirección derecha 0,0,-1",
+        "passed": true
+      },
+      {
+        "name": "Duplica bajo padre transformado 0,0,-1",
+        "passed": true
+      },
+      {
+        "name": "Destino es el original 0,0,-1",
+        "passed": true
+      },
+      {
+        "name": "Posición lateral y altura mundial 0,0,-1",
+        "passed": true
+      },
+      {
+        "name": "Separación geométrica 0,0,-1",
+        "passed": true
+      },
+      {
+        "name": "Fuente intacta 0,0,-1",
+        "passed": true
+      },
+      {
+        "name": "Undo elimina copia 0,0,-1",
+        "passed": true
+      },
+      {
+        "name": "Copia instantánea",
+        "passed": true
+      },
+      {
+        "name": "Pegar en nodo activo",
+        "passed": true
+      },
+      {
+        "name": "Separación real entre tamaños distintos",
+        "passed": true
+      },
+      {
+        "name": "Altura de referencia",
+        "passed": true
+      },
+      {
+        "name": "Traslación de cámara no cambia colocación",
+        "passed": true
+      },
+      {
+        "name": "Sin selección pega en raíz",
+        "passed": true
+      },
+      {
+        "name": "Raíz conserva referencia copiada",
+        "passed": true
+      },
+      {
+        "name": "Destino bloqueado rechazado",
+        "passed": true
+      },
+      {
+        "name": "Base no representable rechazada",
+        "passed": true
+      },
+      {
+        "name": "Captura nodo sin geometría",
+        "passed": true
+      },
+      {
+        "name": "Respaldo de dos metros",
+        "passed": true
+      },
+      {
+        "name": "Duplicación de árbol",
+        "passed": true
+      },
+      {
+        "name": "Jerarquía congelada",
+        "passed": true
+      },
+      {
+        "name": "Separación conjunta de árbol",
+        "passed": true
+      },
+      {
+        "name": "Undo de árbol",
+        "passed": true
+      },
+      {
+        "name": "Redo de árbol",
+        "passed": true
+      },
+      {
+        "name": "Alt+D comparte recurso real",
+        "passed": true
+      },
+      {
+        "name": "Ctrl+D independiente de recurso",
+        "passed": true
+      },
+      {
+        "name": "Duplicación multiselección",
+        "passed": true
+      },
+      {
+        "name": "Raíces en destino activo",
+        "passed": true
+      },
+      {
+        "name": "Separación conjunta multiselección",
+        "passed": true
+      },
+      {
+        "name": "Conjunto no recursivo",
+        "passed": true
+      }
+    ],
+    "gl": "Editor real / Three.js / WebGL"
+  },
+  "status": "PASS",
+  "diagnostics": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "\r\nLF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"load\",\"waiting\":\"fixture navigation\"}\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"waiting\":\"fixture-result\"}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":null,\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"1\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"3\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"7\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"10\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"14\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"17\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"21\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"24\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"28\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"31\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"33\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"34\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"35\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"41\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"43\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"44\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"48\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"51\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+    "stderr": "[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+  },
+  "stage": "complete",
+  "stages": [
+    {
+      "phase": "startup",
+      "atMs": 0
+    },
+    {
+      "phase": "prepare",
+      "atMs": 851
+    },
+    {
+      "phase": "execute",
+      "atMs": 26470
+    },
+    {
+      "phase": "validate",
+      "atMs": 74257
+    }
+  ],
+  "progress": {
+    "stage": "validate",
+    "waiting": "validating fixture result"
+  },
+  "fixture": "scripts/fixtures/editor/camera-aligned-placement.html",
+  "budgets": {
+    "server": null,
+    "startup": null,
+    "prepare": null,
+    "execute": null,
+    "validate": null,
+    "cleanup": 10000
+  },
+  "sourceDifferences": [],
+  "readiness": {
+    "url": "http://127.0.0.1:44352/__century_qa_ready",
+    "attempts": 39,
+    "elapsedMs": 4618,
+    "last": {
+      "status": 200,
+      "statusText": "OK",
+      "identity": "a418aa33-1a4c-40b6-84f2-afe7fcc41a48"
+    },
+    "history": [
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "error": {
+          "name": "TypeError",
+          "message": "fetch failed",
+          "stack": "TypeError: fetch failed",
+          "cause": {
+            "name": "Error",
+            "message": "connect ECONNREFUSED 127.0.0.1:44352",
+            "code": "ECONNREFUSED",
+            "stack": "Error: connect ECONNREFUSED 127.0.0.1:44352\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)"
+          }
+        },
+        "response": null
+      },
+      {
+        "status": 200,
+        "statusText": "OK",
+        "identity": "a418aa33-1a4c-40b6-84f2-afe7fcc41a48"
+      }
+    ],
+    "process": {
+      "closed": false,
+      "code": null,
+      "signal": null,
+      "spawnError": null
+    }
+  },
+  "phases": {
+    "run": {
+      "ok": true,
+      "data": {
+        "pass": true,
+        "checks": [
+          {
+            "name": "Proyecto real",
+            "passed": true
+          },
+          {
+            "name": "Dirección derecha 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Duplica bajo padre transformado 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Destino es el original 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Posición lateral y altura mundial 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Separación geométrica 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Fuente intacta 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Undo elimina copia 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Dirección derecha 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "Duplica bajo padre transformado 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "Destino es el original 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "Posición lateral y altura mundial 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "Separación geométrica 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "Fuente intacta 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "Undo elimina copia 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "Dirección derecha -1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Duplica bajo padre transformado -1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Destino es el original -1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Posición lateral y altura mundial -1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Separación geométrica -1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Fuente intacta -1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Undo elimina copia -1,0,0",
+            "passed": true
+          },
+          {
+            "name": "Dirección derecha 0,0,-1",
+            "passed": true
+          },
+          {
+            "name": "Duplica bajo padre transformado 0,0,-1",
+            "passed": true
+          },
+          {
+            "name": "Destino es el original 0,0,-1",
+            "passed": true
+          },
+          {
+            "name": "Posición lateral y altura mundial 0,0,-1",
+            "passed": true
+          },
+          {
+            "name": "Separación geométrica 0,0,-1",
+            "passed": true
+          },
+          {
+            "name": "Fuente intacta 0,0,-1",
+            "passed": true
+          },
+          {
+            "name": "Undo elimina copia 0,0,-1",
+            "passed": true
+          },
+          {
+            "name": "Copia instantánea",
+            "passed": true
+          },
+          {
+            "name": "Pegar en nodo activo",
+            "passed": true
+          },
+          {
+            "name": "Separación real entre tamaños distintos",
+            "passed": true
+          },
+          {
+            "name": "Altura de referencia",
+            "passed": true
+          },
+          {
+            "name": "Traslación de cámara no cambia colocación",
+            "passed": true
+          },
+          {
+            "name": "Sin selección pega en raíz",
+            "passed": true
+          },
+          {
+            "name": "Raíz conserva referencia copiada",
+            "passed": true
+          },
+          {
+            "name": "Destino bloqueado rechazado",
+            "passed": true
+          },
+          {
+            "name": "Base no representable rechazada",
+            "passed": true
+          },
+          {
+            "name": "Captura nodo sin geometría",
+            "passed": true
+          },
+          {
+            "name": "Respaldo de dos metros",
+            "passed": true
+          },
+          {
+            "name": "Duplicación de árbol",
+            "passed": true
+          },
+          {
+            "name": "Jerarquía congelada",
+            "passed": true
+          },
+          {
+            "name": "Separación conjunta de árbol",
+            "passed": true
+          },
+          {
+            "name": "Undo de árbol",
+            "passed": true
+          },
+          {
+            "name": "Redo de árbol",
+            "passed": true
+          },
+          {
+            "name": "Alt+D comparte recurso real",
+            "passed": true
+          },
+          {
+            "name": "Ctrl+D independiente de recurso",
+            "passed": true
+          },
+          {
+            "name": "Duplicación multiselección",
+            "passed": true
+          },
+          {
+            "name": "Raíces en destino activo",
+            "passed": true
+          },
+          {
+            "name": "Separación conjunta multiselección",
+            "passed": true
+          },
+          {
+            "name": "Conjunto no recursivo",
+            "passed": true
+          }
+        ],
+        "gl": "Editor real / Three.js / WebGL"
+      },
+      "status": "PASS",
+      "diagnostics": {
+        "exitCode": 0,
+        "signal": null,
+        "stdout": "\r\nLF_WEBGL_QA_STAGE:startup\nLF_WEBGL_QA_STAGE:prepare\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"load\",\"waiting\":\"fixture navigation\"}\nLF_WEBGL_QA_STAGE:execute\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"waiting\":\"fixture-result\"}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":null,\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"1\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"3\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"7\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"10\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"14\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"17\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"21\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"24\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"28\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"31\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"33\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"34\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"35\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"41\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"43\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"44\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"48\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"fixture-result\",\"fixture\":{\"stage\":null,\"checks\":\"51\",\"text\":\"Cargando…\",\"readyState\":\"complete\",\"codeMirror\":false}}\nLF_WEBGL_QA_STAGE:validate\nLF_WEBGL_QA_PROGRESS:{\"stage\":\"validate\",\"waiting\":\"validating fixture result\"}\n",
+        "stderr": "[WebGL] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security\n  Policy set or a policy with \"unsafe-eval\" enabled. This exposes users of\n  this app to unnecessary security risks.\n\nFor more information and help, consult\nhttps://electronjs.org/docs/tutorial/security.\nThis warning will not show up\nonce the app is packaged. (node:electron/js2c/sandbox_bundle:2)\n"
+      },
+      "stage": "validate",
+      "stages": [
+        {
+          "phase": "startup",
+          "atMs": 0
+        },
+        {
+          "phase": "prepare",
+          "atMs": 851
+        },
+        {
+          "phase": "execute",
+          "atMs": 26470
+        },
+        {
+          "phase": "validate",
+          "atMs": 74257
+        }
+      ],
+      "progress": {
+        "stage": "validate",
+        "waiting": "validating fixture result"
+      }
+    }
+  },
+  "elapsedMs": 79898,
+  "vite": "\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m4404\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://127.0.0.1:\u001b[1m44352\u001b[22m/\u001b[39m\n",
+  "error": null,
+  "cleanupError": null,
+  "server": {
+    "closed": true,
+    "code": null,
+    "signal": "SIGTERM",
+    "spawnError": null
+  }
+}

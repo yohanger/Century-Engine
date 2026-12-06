@@ -1,0 +1,86 @@
+{
+  "counts": {
+    "tests": 7,
+    "failed": 7,
+    "passed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 7,
+    "suites": 0
+  },
+  "success": false,
+  "durationMs": 311.2041,
+  "cases": [
+    {
+      "name": "Redo de primitiva a malla actualiza materiales sobre la representación reconstruida",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-history-scene-graph-synchronization.mjs",
+      "line": 72,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 41.1223,
+      "error": "[Error [ERR_TEST_FAILURE]: activePlayWorld is not defined] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: ReferenceError: activePlayWorld is not defined\n      at Object.resetHistory (apps/authoring/state/history.js:43:3)\n      at setup (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:67:11)\n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:73:47)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)\n}"
+    },
+    {
+      "name": "Undo de malla a primitiva conserva correspondencia antes del refresco",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-history-scene-graph-synchronization.mjs",
+      "line": 81,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 22.2968,
+      "error": "[Error [ERR_TEST_FAILURE]: activePlayWorld is not defined] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: ReferenceError: activePlayWorld is not defined\n      at Object.resetHistory (apps/authoring/state/history.js:43:3)\n      at setup (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:67:11)\n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:82:47)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)\n}"
+    },
+    {
+      "name": "Deshacer y rehacer cambios del render sin cambiar el tipo no reconstruye el objeto",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-history-scene-graph-synchronization.mjs",
+      "line": 87,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 21.0646,
+      "error": "[Error [ERR_TEST_FAILURE]: activePlayWorld is not defined] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: ReferenceError: activePlayWorld is not defined\n      at Object.resetHistory (apps/authoring/state/history.js:43:3)\n      at setup (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:67:11)\n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:88:39)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n}"
+    },
+    {
+      "name": "Cambio editorial de render fuera del historial continúa siendo inmediato",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-history-scene-graph-synchronization.mjs",
+      "line": 95,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 26.7431,
+      "error": "[Error [ERR_TEST_FAILURE]: activePlayWorld is not defined] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: ReferenceError: activePlayWorld is not defined\n      at Object.resetHistory (apps/authoring/state/history.js:43:3)\n      at setup (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:67:11)\n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:96:24)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n}"
+    },
+    {
+      "name": "Una sincronización fallida descarta observadores intermedios y la restauración anterior los reactiva",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-history-scene-graph-synchronization.mjs",
+      "line": 99,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 22.0968,
+      "error": "[Error [ERR_TEST_FAILURE]: activePlayWorld is not defined] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: ReferenceError: activePlayWorld is not defined\n      at Object.resetHistory (apps/authoring/state/history.js:43:3)\n      at setup (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:67:11)\n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:100:47)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n}"
+    },
+    {
+      "name": "Los cambios de render intermedios se consolidan antes de publicar el estado final",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-history-scene-graph-synchronization.mjs",
+      "line": 110,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 31.6348,
+      "error": "[Error [ERR_TEST_FAILURE]: activePlayWorld is not defined] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: ReferenceError: activePlayWorld is not defined\n      at Object.resetHistory (apps/authoring/state/history.js:43:3)\n      at setup (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:67:11)\n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:111:31)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n}"
+    },
+    {
+      "name": "Si también falla la recuperación del historial se conservan ambas excepciones",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-history-scene-graph-synchronization.mjs",
+      "line": 120,
+      "status": "FAIL",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 58.4848,
+      "error": "[Error [ERR_TEST_FAILURE]: activePlayWorld is not defined] {\n  code: 'ERR_TEST_FAILURE',\n  failureType: 'testCodeFailure',\n  cause: ReferenceError: activePlayWorld is not defined\n      at Object.resetHistory (apps/authoring/state/history.js:43:3)\n      at setup (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:67:11)\n      at TestContext.<anonymous> (file:///C:/Users/Ariel%20GameDev/Desktop/CENTURY/Century-Engine/scripts/test-history-scene-graph-synchronization.mjs:121:32)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n}"
+    }
+  ]
+}

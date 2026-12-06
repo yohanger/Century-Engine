@@ -1,0 +1,176 @@
+{
+  "counts": {
+    "tests": 16,
+    "failed": 0,
+    "passed": 16,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 16,
+    "suites": 0
+  },
+  "success": true,
+  "durationMs": 615.954,
+  "cases": [
+    {
+      "name": "WF-01 · cubo → Loop Cut → edición numérica exacta → guardar y cargar",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 61,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 55.9083,
+      "error": null
+    },
+    {
+      "name": "WF-02 · Loop Cut + Alt+D + edición numérica propaga malla pero no transforms",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 79,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 33.7777,
+      "error": null
+    },
+    {
+      "name": "WF-03 · Alt+D → Ctrl+D: la copia no hereda el enlace y admite nueva operación de corte",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 97,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 26.5177,
+      "error": null
+    },
+    {
+      "name": "WF-04 · Alt+D → Ctrl+C/V: pegar crea malla independiente con geometría original",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 115,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 24.6651,
+      "error": null
+    },
+    {
+      "name": "WF-05 · Alt+D → romper vínculo → cambiar malla: instancia permanece independiente",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 126,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 33.0599,
+      "error": null
+    },
+    {
+      "name": "WF-06 · cambios encadenados mantienen Undo/Redo de malla y referencias",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 137,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 47.9928,
+      "error": null
+    },
+    {
+      "name": "WF-07 · exportación de escena materializa geometría para proyectos sin registro",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 157,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 71.9112,
+      "error": null
+    },
+    {
+      "name": "WF-08 · varias escenas consumen un recurso y sobreviven a eliminar origen",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 169,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 58.162,
+      "error": null
+    },
+    {
+      "name": "WF-09 · render/collider usan datos finitos tras cortes y transformación",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 180,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 65.9471,
+      "error": null
+    },
+    {
+      "name": "WF-10 · Edit Mode, clipboard y Alt+D conservan atajos separados",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 189,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 8.8834,
+      "error": null
+    },
+    {
+      "name": "WF-11 · referencias compartidas entre escenas y materiales no alteran transforms independientes",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 197,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 27.1176,
+      "error": null
+    },
+    {
+      "name": "WF-12 · transformar cara posterior al corte conserva topología y mapeado UV",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 212,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 27.8853,
+      "error": null
+    },
+    {
+      "name": "WF-13 · colores y pesos continúan válidos al cortar y mover geometría vinculada",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 224,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 19.8613,
+      "error": null
+    },
+    {
+      "name": "WF-14 · portapapeles de instancia es una instantánea incluso si se elimina el origen",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 242,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 23.9984,
+      "error": null
+    },
+    {
+      "name": "WF-15 · Undo/Redo de desvinculación mantiene valores geométricos del recurso",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 256,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 34.3285,
+      "error": null
+    },
+    {
+      "name": "WF-16 · datos heredados sin meshes mantienen Edit Mesh y Loop Cut",
+      "file": "C:\\Users\\Ariel GameDev\\Desktop\\CENTURY\\Century-Engine\\scripts\\test-mesh-workflow-integration-qa-g001.mjs",
+      "line": 271,
+      "status": "PASS",
+      "skipped": false,
+      "todo": false,
+      "durationMs": 0.9823,
+      "error": null
+    }
+  ]
+}
