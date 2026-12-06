@@ -1,7 +1,0 @@
-src/engine/runtime/render/cluster-mesh.js
-src/engine/runtime/render/lod-indexed.js
-src/engine/runtime/render/lod.js
-src/engine/runtime/render/lod.worker.js
-src/engine/runtime/render/lodgeo.js
-src/engine/runtime/render/lodmgr.js
-src/engine/runtime/render/mesh-clusters.js

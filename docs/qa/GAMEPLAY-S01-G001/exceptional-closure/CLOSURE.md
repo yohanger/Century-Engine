@@ -1,9 +1,0 @@
-# Gameplay S01-G001 — Cierre excepcional
-
-Fecha: 01/12/2026. Autoridad CE-GAMEPLAY-CA-004, ratificación expresa recibida.
-
-Entrada: CENTURY_ENGINE_GAMEPLAY_S01_G001_CONSUMERS_PARTIAL_SOURCE_BASELINE(2).zip. 5883 archivos, SHA-256 `8b85192b3b35aff0d31a94cd25c99778c4fd5c870d8d0ea74815369a4abc6620`. Archivo ZIP íntegro, sin entradas duplicadas. Huella QA recalculada mediante qaSourceInventory: 1750 archivos, `4ad965afb370efbc21d5b90218471353c62a72db892b3b36c06b3d1fc665b6d8`, idéntica al summary Windows. Los 64 casos del fixture original se verificaron individualmente PASS, sin diferencias de fuentes ni limpieza sin confirmar. El registro previo de 53 PASS/5 FAIL/6 BLOCKED queda histórico. 44+13+14 Node PASS corresponden a esta huella (input-transform-summary.json); 62 física y 5 Jolt a la huella 16fd008…69af; build satisfactorio anterior a b692c0f…15a373. No se acredita build final ni ejecutable distribuible por este QA.
-
-El Ledger operativo incluido en el ZIP de entrada está desactualizado respecto al avance posterior al corte CONSUMERS_PARTIAL. Se conserva intacto como histórico y se reconcilia el nuevo Ledger con los informes originales y la matriz vigente dentro del ZIP. El nuevo Ledger sustituye su uso operativo, no borra el historial. Los estados previos de documentos QA siguen siendo históricos. No se modifica fuente, test, script ni configuración durante este cierre. Se conservan los test-results originales como evidencia (no son builds ni dependencias instaladas).
-
-Cierre excepcional efectivo por CA-004. La matriz actualiza exclusivamente resultados comprobados, no equipara 64 PASS con cobertura de R01–R194. El fichero de requisitos histórico sigue vigente. Riesgos: CSP, 22 vulnerabilidades npm de la instalación anterior. Obligaciones originales conservadas, sin traslado.

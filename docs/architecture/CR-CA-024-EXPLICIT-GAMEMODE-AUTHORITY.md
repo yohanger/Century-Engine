@@ -1,3 +1,0 @@
-# CR-CA-024 — Explicit GameMode Authority
-
-Ratificado expresamente el 29/11/2026. Sustituye las disposiciones incompatibles de CR-CA-023 y CORR-001: sin GameMode predeterminado global, sin herencia de tipo ni reglas de jugador, sin fallback. World Settings asigna directamente un recurso GameManager por escena; se permite compartir un recurso. Una escena sin asignación es editable, pero no inicia gameplay. Se conservan las identidades, contratos independientes e historial. S02 abierto hasta acreditar corrección; S03–S05 bloqueados. UE4.1 se consulta como referencia de separación, no se adopta su fallback global (World.cpp, UWorld::SetGameMode). No modificar Radiance.

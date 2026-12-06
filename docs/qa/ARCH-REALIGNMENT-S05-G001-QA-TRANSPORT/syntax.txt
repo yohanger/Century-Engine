@@ -1,9 +1,0 @@
-PASS scripts/qa-http-ready.mjs
-PASS scripts/qa-electron-webgl-runner.mjs
-PASS scripts/qa-electron-webgl.cjs
-PASS scripts/test-qa-http-transport.mjs
-PASS scripts/test-toolbar-build-popup-electron.mjs
-PASS scripts/test-node-inspector-professional-ux-electron.mjs
-PASS scripts/test-radiance-integration-electron.mjs
-PASS vite.config.js
-PASS scripts/qa-suites.json

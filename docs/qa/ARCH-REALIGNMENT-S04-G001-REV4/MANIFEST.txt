@@ -1,5 +1,0 @@
-
-> @century/radiance@0.0.8-s07.2 verify:manifest
-> node tools/VerifyManifest.mjs
-
-PASS: 523 manifest entries match size and SHA-256
