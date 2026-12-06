@@ -32,8 +32,16 @@ export function descendantsOf(id) {
   const out = []
   const kids = new Map() // un solo recorrido para agrupar por padre, en vez de uno por nodo
   for (const c of store.project.objects) { if (c.parentId) { const a = kids.get(c.parentId); if (a) a.push(c); else kids.set(c.parentId, [c]) } }
-  const walk = (pid) => { for (const c of kids.get(pid) || []) { out.push(c); walk(c.id) } }
-  walk(id)
+  const pending = [...(kids.get(id) || [])].reverse()
+  const visited = new Set([id])
+  while (pending.length) {
+    const c = pending.pop()
+    if (visited.has(c.id)) continue
+    visited.add(c.id)
+    out.push(c)
+    const children = kids.get(c.id) || []
+    for (let i = children.length - 1; i >= 0; i--) pending.push(children[i])
+  }
   return out
 }
 

@@ -6,7 +6,7 @@ import {
   getObject, switchScene, descendantsOf, selectPiece, removeTerrain, terrainOn, setPieceVisible, renamePiece, selectScene, activeScene, openScriptEditor, toast,
 } from '../../../authoring/store.js'
 import { kindIcon } from '../../../../engine/runtime/nodes/index.js'
-import { nodeMenu, openAddMenu, terrainMenu, openSceneInstancePicker, canParentSceneInstance } from '../../../authoring/commands.js'
+import { nodeMenu, hierarchyExpansionMenu, openAddMenu, terrainMenu, openSceneInstancePicker, canParentSceneInstance } from '../../../authoring/commands.js'
 import Icon from './Icon.vue'
 import { hasAssetEntry, nodeScriptFromDrop } from '../../../authoring/editor/script-drop.js'
 import { resolveAssetDrop } from '../../../authoring/editor/asset-drop.js'
@@ -54,24 +54,46 @@ const rows = computed(() => {
   const matches = (o) => o.name.toLowerCase().includes(f)
   const matchCache = new Map()
   const subtreeHas = (o) => {
-    if (matchCache.has(o.id)) return matchCache.get(o.id)
-    const match = matches(o) || (childMap.value.get(o.id) || []).some(subtreeHas)
-    matchCache.set(o.id, match)
-    return match
-  }
-  const walk = (pid, depth) => {
-    for (const o of childMap.value.get(pid) || []) {
-      if (f && !subtreeHas(o)) continue
-      const kids = childMap.value.get(o.id) || []
-      out.push({ o, depth, hasKids: kids.length > 0 })
-      if (kids.length && (f || treeNodeOpen(o))) walk(o.id, depth + 1)
+    const pending = [{ node: o, visited: false }]
+    while (pending.length) {
+      const { node, visited } = pending.pop()
+      if (matchCache.has(node.id)) continue
+      const children = childMap.value.get(node.id) || []
+      if (matches(node)) matchCache.set(node.id, true)
+      else if (visited) matchCache.set(node.id, children.some(child => matchCache.get(child.id)))
+      else {
+        pending.push({ node, visited: true })
+        for (const child of children) if (!matchCache.has(child.id)) pending.push({ node: child, visited: false })
+      }
     }
+    return matchCache.get(o.id)
   }
-  walk(null, 0)
+  const pending = []
+  const pushChildren = (id, depth) => {
+    const children = childMap.value.get(id) || []
+    for (let i = children.length - 1; i >= 0; i--) pending.push({ o: children[i], depth })
+  }
+  pushChildren(null, 0)
+  while (pending.length) {
+    const { o, depth } = pending.pop()
+    if (f && !subtreeHas(o)) continue
+    const kids = childMap.value.get(o.id) || []
+    out.push({ o, depth, hasKids: kids.length > 0 })
+    if (kids.length && (f || treeNodeOpen(o))) pushChildren(o.id, depth + 1)
+  }
   return out
 })
 
-const descCount = (id) => (childMap.value.get(id) || []).reduce((n, c) => n + 1 + descCount(c.id), 0)
+const descCount = (id) => {
+  let count = 0
+  const pending = [id]
+  while (pending.length) {
+    const children = childMap.value.get(pending.pop()) || []
+    count += children.length
+    for (const child of children) pending.push(child.id)
+  }
+  return count
+}
 const total = computed(() => store.project.objects.length)
 
 // ---------- virtualización: solo se montan las filas visibles (alto fijo) ----------
@@ -172,18 +194,20 @@ function openInstancePicker(parentId = null) { return openSceneInstancePicker(pa
 
 async function openLinkedSource(o) { if (o.sceneInstanceOwner) await openInstanceSource(o) }
 function onContext(e, row) {
+  const expansion = hierarchyExpansionMenu(row.o.id, () => { filter.value = '' })
   if (row.o.sceneInstanceOwner) {
     selectObject(row.o.sceneInstanceOwner)
     store.menu = { x: e.clientX, y: e.clientY, items: [{
       label: 'Abrir escena fuente', icon: 'scene',
       disabled: store.play.on || !store.project.scenes.some(s => s.id === row.o.sceneSourceSceneId),
       run: () => void openLinkedSource(row.o),
-    }] }
+    }, { sep: true }, ...expansion] }
     return
   }
   if (row.o.type === 'terrain') {
     selectPiece(row.o.id)
-    store.menu = { x: e.clientX, y: e.clientY, items: terrainMenu(), rebuild: terrainMenu }
+    const items = () => [...terrainMenu(), { sep: true }, ...expansion]
+    store.menu = { x: e.clientX, y: e.clientY, items: items(), rebuild: items }
     return
   }
   if (!store.selectedIds.includes(row.o.id)) selectObject(row.o.id)
@@ -191,7 +215,7 @@ function onContext(e, row) {
     { label: 'Instanciar escena hija…', icon: 'scene',
       disabled: !canParentInstance(row.o) || store.play.on || store.locked,
       run: () => openInstancePicker(row.o.id) },
-    { sep: true }, ...nodeMenu(row.o.id),
+    { sep: true }, ...expansion, { sep: true }, ...nodeMenu(row.o.id),
   ] }
 }
 

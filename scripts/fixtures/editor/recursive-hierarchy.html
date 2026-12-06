@@ -1,0 +1,75 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Expansión y colapso jerárquico</title>
+<style>body{margin:0;background:#181818;color:#eee}#workspace{display:flex;height:680px}#tree{width:320px;min-height:0}#viewport{position:relative;flex:1;min-width:400px}pre{white-space:pre-wrap}</style></head>
+<body><div id="workspace"><div id="tree"></div><div id="viewport" tabindex="0"></div></div><pre id="recursive-hierarchy-result">Cargando…</pre>
+<script type="module">
+// @author: ArielByx
+// Fecha: 06/12/2026
+// Descripcion del archivo: Verifica pliegues de la Jerarquía, menú contextual y persistencia editorial real.
+const out=document.querySelector('#recursive-hierarchy-result'),checks=[]
+let S,editor,app
+const check=(name,pass)=>{checks.push({name,pass:!!pass});out.dataset.checks=String(checks.length);if(!pass)throw Error(name)}
+const finish=(pass,error)=>{out.dataset.pass=String(pass);out.textContent=JSON.stringify({pass,checks,gl:'Editor real / Vue / Three.js / menú contextual / Workspace',...(error?{error:String(error.stack||error)}:{})},null,2)}
+try {
+ await import('/apps/shared/ui/styles.css')
+ const {createApp,h,nextTick}=await import('vue'),{Editor}=await import('/apps/authoring/editor.js')
+ const {default:SceneTree}=await import('/apps/editor/ui/components/SceneTree.vue'),{default:ContextMenu}=await import('/apps/editor/ui/components/ContextMenu.vue')
+ const commands=await import('/apps/authoring/commands.js'),{registerTools}=await import('/apps/authoring/tools.js'),{EditSession}=await import('/apps/authoring/mesh/session.js')
+ registerTools({mesh:{EditSession},commands})
+ S=await import('/apps/authoring/store.js');const {store}=S,{splitProject}=await import('/apps/authoring/project.js'),{makeObject}=await import('/engine/runtime/nodes/index.js'),{makeSceneInstance}=await import('/engine/runtime/scene/instances.js'),{Terrain}=await import('/engine/runtime/geometry/terrain.js'),db=await import('/apps/authoring/db.js')
+ const {workspaceKey}=await import('/apps/authoring/state/editor-workspace.js')
+ const phase=new URLSearchParams(location.search).get('phase'),pid='qa-recursive-hierarchy',a='qa-tree-a',b='qa-tree-b'
+ const frame=async()=>{await nextTick();await new Promise(r=>requestAnimationFrame(r));await nextTick()}
+ const node=(id,parentId=null,extra={})=>makeObject('node3d','node3d',{id,name:id,parentId,...extra})
+ if(phase==='write'){
+   const p=S.createProjectData('QA árbol','empty-project',{renderer:'compat'});p.id=pid;p.scenes=[{...p.scenes[0],id:a,name:'Scene A'},{...p.scenes[0],id:b,name:'Scene B'}]
+   const terrain=new Terrain(32,8,p.terrain.layers);terrain.enabled=false;const serialized=terrain.serialize();terrain.dispose()
+   p.activeSceneId=b;p.objects=[node('source'),node('sourceBranch','source'),node('sourceLeaf','sourceBranch')];const source=splitProject(p,serialized);await db.saveScene(pid,b,source.scene)
+   p.activeSceneId=a;p.objects=[node('root',null,{open:false}),node('branch','root'),node('deep','branch'),node('leaf','deep'),node('sibling','root'),node('siblingLeaf','sibling'),node('other',null,{open:false,locked:true}),node('otherLeaf','other'),makeSceneInstance(p.scenes[1],{id:'instance',open:true})]
+   const data=splitProject(p,serialized);await db.saveScene(pid,a,data.scene);await db.saveProject(data.meta);await db.confirmProject(pid)
+ }
+ editor=new Editor(document.querySelector('#viewport'));S.setEditor(editor);store.ready=true
+ check('Proyecto real',await S.openProject(pid));await frame();S.cancelPendingAutosave()
+ app=createApp({render:()=>h('div',{style:'height:100%'},[h(SceneTree),store.menu?h(ContextMenu):null])});app.mount('#tree');await frame()
+ const row=id=>Array.from(document.querySelectorAll('#tree [role="treeitem"]')).find(el=>el.dataset.id===id)
+ const expanded=id=>row(id)?.getAttribute('aria-expanded')==='true'
+ const open=id=>S.treeNodeOpen(S.getObject(id))
+ const item=label=>Array.from(document.querySelectorAll('[role="menuitem"]')).find(el=>el.querySelector('.lbl')?.textContent.trim()===label)
+ const context=async id=>{const el=row(id);if(!el)throw Error('Fila no visible: '+id);el.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,button:2,clientX:45,clientY:110}));await frame()}
+ const act=async(id,label)=>{await context(id);const el=item(label);if(!el||el.getAttribute('aria-disabled')==='true')throw Error('Opción no disponible: '+label);el.click();await frame();check('Menú ejecutado: '+label+' / '+id,!store.menu)}
+ const filter=async value=>{const input=document.querySelector('#tree [aria-label="Buscar nodos en la escena"]');input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));await frame()}
+ if(phase==='write'){
+   check('Abre escena A',store.project.activeSceneId===a)
+   const before=JSON.stringify(store.project.objects),rev=store.pendingRevision,undo=store.canUndo,dirty=store.unsavedChanges
+   S.selectObject('root');S.selectObject('other',{additive:true});await frame()
+   await act('root','Expandir árbol');check('Expansión real de todos los niveles',['root','branch','deep','sibling'].every(expanded)&&!!row('leaf')&&!!row('siblingLeaf'))
+   check('Destino independiente de multiselección',store.selectedIds.includes('root')&&store.selectedIds.includes('other')&&!open('other'))
+   await act('root','Colapsar árbol');check('Colapso interior y exterior',['root','branch','deep','sibling'].every(id=>!open(id))&&!row('leaf')&&!row('branch'))
+   row('root').querySelector('.chev').click();await frame();check('Control individual no restaura pliegues internos',expanded('root')&&!!row('branch')&&!row('deep')&&!expanded('branch'))
+   await filter('leaf');check('Filtro activo revela coincidencias',!!row('leaf'));await act('root','Colapsar árbol');check('Filtro se limpia y muestra colapso',document.querySelector('#tree [aria-label="Buscar nodos en la escena"]').value===''&&!row('branch'))
+   await act('other','Expandir árbol');check('Nodo bloqueado permite plegado visual',expanded('other')&&S.getObject('other').locked&&!!row('otherLeaf'))
+   await context('otherLeaf');check('Hoja muestra ambas acciones deshabilitadas',['Expandir árbol','Colapsar árbol'].every(label=>item(label)?.getAttribute('aria-disabled')==='true'));store.menu=null;await frame()
+   await act('instance','Expandir árbol');const linked=store.project.objects.find(o=>o.sceneInstanceOwner==='instance'&&o.name==='sourceBranch');check('Instancia real materializada',!!linked&&!!row(linked.id))
+   await act(linked.id,'Colapsar árbol');check('Plegado de miembro vinculado conserva selección atómica',store.selectedId==='instance'&&store.selectedIds.length===1&&!open(linked.id)&&S.getObject(linked.id).sceneInstanceOwner==='instance')
+   S.selectObject('leaf');await frame();check('Selección posterior revela ancestros',!!row('leaf')&&expanded('root')&&expanded('branch')&&expanded('deep'))
+   check('S04 asciende tras expansión',editor.navigateHierarchy('up')&&store.selectedId==='deep');await frame();check('S04 regresa al hijo exacto',editor.navigateHierarchy('down')&&store.selectedId==='leaf');await frame()
+   S.selectObject('root');await frame();await act('root','Colapsar árbol');const previous=store.treeState.open;await act('root','Colapsar árbol');check('Operación idempotente conserva identidad del mapa',store.treeState.open===previous)
+   check('No modifica autoría, historial ni guardado',JSON.stringify(store.project.objects)===before&&store.pendingRevision===rev&&store.canUndo===undo&&store.unsavedChanges===dirty)
+   await context('root');const stale=store.menu.items.find(i=>i.label==='Expandir árbol');store.menu=null
+   check('Cambia de escena',await S.switchScene(b));await frame();const sceneMap=store.treeState.open;check('Menú antiguo no actúa en otra escena',stale.run()===false&&store.treeState.open===sceneMap)
+   await act('source','Colapsar árbol');check('Escena B conserva su pliegue',!open('source')&&!open('sourceBranch'))
+   check('Vuelve a A',await S.switchScene(a));await frame();check('Escena A recupera pliegues independientes',!open('root')&&!open('branch')&&open('other')&&expanded('other'))
+   check('Cierre autorizado',await S.requestClose()==='close')
+   const saved=JSON.parse(localStorage.getItem(workspaceKey(pid)));check('Workspace persiste mapas por escena',saved.scenes[a].tree.open.root===false&&saved.scenes[a].tree.open.other===true&&saved.scenes[b].tree.open.sourceBranch===false)
+ }else if(phase==='read'){
+   check('Reapertura recupera escena activa',store.project.activeSceneId===a)
+   check('Raíz colapsada tras reapertura',!open('root')&&!row('branch'))
+   check('Descendientes siguen plegados',['branch','deep','sibling'].every(id=>!open(id)))
+   check('Árbol independiente abierto',open('other')&&expanded('other')&&!!row('otherLeaf'))
+   row('root').querySelector('.chev').click();await frame();check('Control individual después de reabrir',expanded('root')&&!expanded('branch')&&!row('deep'))
+   check('No ensucia proyecto al reabrir',!store.unsavedChanges)
+   check('Escena B accesible',await S.switchScene(b));await frame();check('Escena B recupera todos los pliegues',!open('source')&&!open('sourceBranch')&&!row('sourceBranch'))
+   check('Vuelve a A tras reapertura',await S.switchScene(a));await frame();check('A conserva su nuevo estado visual',open('root')&&!open('branch')&&open('other'))
+ }else throw Error('Fase inválida')
+ finish(true)
+}catch(error){finish(false,error)}finally{try{app?.unmount();S?.cancelPendingAutosave?.();editor?.dispose();S?.setEditor(null)}catch(error){finish(false,error)}}
+</script></body></html>
