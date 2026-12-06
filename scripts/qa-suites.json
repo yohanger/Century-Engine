@@ -1,6 +1,24 @@
 {
   "description": "Catálogo de pruebas por área; conserva los grupos históricos y verifica el comportamiento vigente mediante smoke.",
   "groups": {
+<<<<<<< Updated upstream
+=======
+    "editor-s05-tree": {
+      "files": ["scripts/test-recursive-hierarchy.mjs"]
+    },
+    "editor-s05-tree-electron": {
+      "files": ["scripts/test-recursive-hierarchy-electron.mjs"]
+    },
+    "editor-s04-navigation": {
+      "files": ["scripts/test-hierarchical-navigation.mjs"]
+    },
+    "editor-s04-focus-regression": {
+      "files": ["scripts/test-editor-escape-property-focus.mjs"]
+    },
+    "editor-s04-navigation-electron": {
+      "files": ["scripts/test-hierarchical-navigation-electron.mjs"]
+    },
+>>>>>>> Stashed changes
     "editor-s03-integrity": {
       "files": ["scripts/test-mesh-linked-instance-g001.mjs", "scripts/test-trimesh-reference-integrity.mjs", "scripts/test-node-signals-editor-s06-g004.mjs", "scripts/test-mesh-workflow-integration-qa-g001.mjs"]
     },
@@ -1281,6 +1299,34 @@
     }
   },
   "profiles": {
+<<<<<<< Updated upstream
+=======
+    "editor-s05": {
+      "name": "editor-s05",
+      "tasks": [
+        {"id":"editor-s05-tree","objective":"Expansión y colapso colectivos, destino y escala lógica","group":"editor-s05-tree"},
+        {"id":"editor-workspace-session","objective":"Regresión de persistencia del espacio de trabajo","group":"editor-workspace-session"},
+        {"id":"move-to-collection-group","objective":"Regresión de parentesco y consultas de árbol","group":"move-to-collection-group"},
+        {"id":"editor-s04-navigation","objective":"Regresión de navegación jerárquica bidireccional","group":"editor-s04-navigation"},
+        {"id":"camera-aligned-placement","objective":"Regresión de colocación y clonación S03","group":"camera-aligned-placement"},
+        {"id":"editor-s05-tree-electron","objective":"Jerarquía, menú real, cambio de escena y reapertura","group":"editor-s05-tree-electron","backend":"swiftshader","requires":["editor-s05-tree","editor-workspace-session","move-to-collection-group","editor-s04-navigation","camera-aligned-placement"]},
+        {"id":"host-build","objective":"Compilación Editor y Runtime","action":"host-build","requires":["editor-s05-tree-electron"]}
+      ]
+    },
+    "editor-s04": {
+      "name": "editor-s04",
+      "tasks": [
+        {"id":"editor-s04-navigation","objective":"Recorrido reversible, límites y contexto de selección","group":"editor-s04-navigation"},
+        {"id":"hierarchical-viewport-selection","objective":"Regresión de selección jerárquica por puntero","group":"hierarchical-viewport-selection"},
+        {"id":"editor-s04-focus-regression","objective":"Prioridades de Escape y foco editable","group":"editor-s04-focus-regression"},
+        {"id":"selection-independent-fly-navigation","objective":"Regresión de vuelo y captura de puntero","group":"selection-independent-fly-navigation"},
+        {"id":"history-scene-graph-synchronization","objective":"Regresión de Undo/Redo y sincronización editorial","group":"history-scene-graph-synchronization"},
+        {"id":"camera-aligned-placement","objective":"Regresión de los comandos y portapapeles aprobados en S03","group":"camera-aligned-placement"},
+        {"id":"editor-s04-navigation-electron","objective":"Teclado nativo, Jerarquía, Inspector y gizmos reales","group":"editor-s04-navigation-electron","backend":"swiftshader","requires":["editor-s04-navigation","hierarchical-viewport-selection","editor-s04-focus-regression","selection-independent-fly-navigation","history-scene-graph-synchronization","camera-aligned-placement"]},
+        {"id":"host-build","objective":"Compilación Editor y Runtime","action":"host-build","requires":["editor-s04-navigation-electron"]}
+      ]
+    },
+>>>>>>> Stashed changes
     "editor-s03": {
       "name": "editor-s03",
       "tasks": [

@@ -3,7 +3,7 @@
 import {
   store, selectProjectResource, editorSettings, undo, redo, saveNow, toast, selectObject, removeSelected, addTerrain, addTerrainPiece, terrainOn, removeTerrain, selectTerrain, setPieceVisible, duplicateSelected, linkedDuplicateSelected, makeMeshIndependent, copySelected, pasteSelected, canPasteSelected, groupSelected, ungroup,
   startPlace, placeModel, addObject, getObject, importFiles, saveLfproj, saveAll, lockEditor, openLfprojDialog, addScene, updateSettings, selectionRoots,
-  parentSelectionToActive, unparentSelection, collectionGroupTargets, moveToCollectionGroup, pathOf, joinSelectedMeshes, addTargetParent, switchScene,
+  parentSelectionToActive, unparentSelection, collectionGroupTargets, moveToCollectionGroup, pathOf, joinSelectedMeshes, addTargetParent, switchScene, childrenOf, descendantsOf, setTreeNodeOpen,
   openEventEditor, openScriptEditor, insertNodeRefInVSCode, createScript, createShader, createShaderGraph, openDatabase, openTagLayers, openInVSCode, openGameSettings, openEngineSettings, openExportGame, createUi, openUiSlots, openThemeEditor, openTimelineEditor, openUiGallery, openCaptureImport, openLocalization, openDocs,
 } from './store.js'
 import { allDefs, getDef } from '../../engine/runtime/nodes/index.js'
@@ -381,6 +381,27 @@ export function addMenuItems() {
     for (const m of models) out.push({ id: `add.model.${m.id}`, label: m.name, icon: 'model', run: () => placeModel(m.id) })
   }
   return out
+}
+
+/** El destino visual pertenece al contexto que abrió el menú, no a la selección múltiple. */
+export function hierarchyExpansionMenu(id, onApplied) {
+  const project = store.project, sceneId = project?.activeSceneId, tree = store.treeState
+  const root = project ? getObject(id) : null
+  const disabled = !root || !childrenOf(id).length
+  const apply = open => {
+    if (!root || store.project !== project || project.activeSceneId !== sceneId ||
+        store.treeState !== tree || getObject(id) !== root) return false
+    const descendants = descendantsOf(id)
+    if (!descendants.length) return false
+    const branches = new Set(descendants.map(node => node.parentId))
+    setTreeNodeOpen([root, ...descendants].filter(node => branches.has(node.id)), open)
+    onApplied?.()
+    return true
+  }
+  return [
+    { label: 'Expandir árbol', icon: 'chevron-down', disabled, run: () => apply(true) },
+    { label: 'Colapsar árbol', icon: 'chevron-right', disabled, run: () => apply(false) },
+  ]
 }
 
 function moveToGroupMenu() {
