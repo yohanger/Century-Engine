@@ -273,7 +273,7 @@ function onKey(e) {
     e.preventDefault()
     e.stopPropagation()
     removeTerrain()
-  } else if (e.key === 'Escape' && filter.value) {
+  } else if (e.key === 'Escape' && !e.shiftKey && filter.value) {
     e.preventDefault()
     filter.value = ''
   }

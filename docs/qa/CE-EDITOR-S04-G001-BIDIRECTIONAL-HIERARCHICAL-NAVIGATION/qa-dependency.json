@@ -1,0 +1,7 @@
+{
+  "path": "engine/project/schema/prefab.js",
+  "origin": "fuente recuperada durante S03 CORR-001, revalidada en commit 195f13cafb26ea4dfdbb24639c8bf1452787e7b7",
+  "git_blob": "593fc257f46670a377e591e162332c05ed530de4",
+  "sha256": "5c4d61b8d0d2fd53b34706c51c0ce4d3f75f3dd22b59ed0ce0001bc5cadaaf58",
+  "scope": "dependencia no modificada; no incluida como cambio"
+}

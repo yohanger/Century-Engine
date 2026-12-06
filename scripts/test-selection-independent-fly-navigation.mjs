@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { ContinuousGrab } from '../apps/authoring/editor/continuous-grab.js'
 import { acquirePointer } from '../engine/runtime/input/pointer-capture.js'
-const read=p=>readFileSync(new URL('../src/'+p,import.meta.url),'utf8').replace(/^import .*$/gm,'').replace(/export const /g,'const ')
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8').replace(/^import .*$/gm,'').replace(/export const /g,'const ')
 class Vec {
  constructor(x=0,y=0,z=0){this.x=x;this.y=y;this.z=z}
  copy(v){Object.assign(this,v);return this} add(v){this.x+=v.x;this.y+=v.y;this.z+=v.z;return this}
@@ -28,7 +28,7 @@ function fixture({selected=true,asyncLock=false,asyncRelease=false}={}){
  dom.requestPointerLock=()=>{pending=true;if(!asyncLock){grant();return}return new Promise((resolve,reject)=>{resolveLock=resolve;rejectLock=reject})}
  const deny=()=>{pending=false;rejectLock(new Error('denied'));doc.emit('pointerlockerror')}
  const nav=runInNewContext(read('engine/runtime/viewport/viewport-nav.js')+'\nnavMethods',{THREE:{Vector3:Vec},clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),acquirePointer,queueMicrotask,window:win})
- const gizmos=runInNewContext(read('core/editor/gizmo.js')+'\ngizmoMethods',{queueMicrotask})
+ const gizmos=runInNewContext(read('apps/authoring/editor/gizmo.js')+'\ngizmoMethods',{queueMicrotask})
  const controls={enabled:true,target:new Vec(),update(){},rotateSpeed:1,panSpeed:1}
  const vp=Object.assign({dom,controls,camera:{position:new Vec(0,0,10),quaternion:{}},playing:false,_space:false,_flying:false,_keys:new Set(),_flySpeed:14,requestRender(){}},nav);Object.defineProperty(vp,'isFlying',{get:()=>vp._flying});vp._flyRotate=()=>{}
  const grab=new ContinuousGrab(dom);vp.setEditNavigation(()=>true,grab)
