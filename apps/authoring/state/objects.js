@@ -50,6 +50,7 @@ export function addObject(partial, { select = true, label, parentId = null } = {
   }
   const obj = makeObject(partial.type, partial.kind, partial)
   obj.id = uid()
+  if (parentId && getDef(obj.type)?.base !== 'Node' && !Object.hasOwn(partial, 'position')) obj.position = [0, 0, 0]
   if (["position", "rotation", "scale"].some(key => obj[key] != null && !finiteTuple(obj[key], 3))) { toast("Transformación inválida del nodo nuevo", "error"); return null }
   if (obj.type === 'sprite2d' || obj.type === 'sprite3d') parentId = prepareSprite(obj, parentId)
   obj.parentId = parentId

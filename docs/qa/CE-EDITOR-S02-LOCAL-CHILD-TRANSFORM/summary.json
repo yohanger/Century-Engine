@@ -1,0 +1,62 @@
+{
+  "sprint": "S02 — Transformación inicial respecto al padre",
+  "gate": "CE-EDITOR-S02-G001-HIERARCHY-AND-EDITOR-WORKFLOW-INTEGRITY",
+  "scope": "Disposiciones 26–36; alcance reducido a S02 por el usuario. S03–S14 excluidos.",
+  "baselineCommit": "263929b5ae8a33e802466132fced371ad735ab85",
+  "status": "IMPLEMENTACION_CANDIDATA",
+  "checks": [
+    {
+      "name": "Integridad ZIP y fuentes relacionadas",
+      "status": "PASS",
+      "detail": "2032 archivos; 15 archivos relacionados coinciden con los blobs GitHub tras normalizar CRLF."
+    },
+    {
+      "name": "Contexto de tres modificaciones editoriales",
+      "status": "PASS",
+      "detail": "Las sustituciones coinciden exactamente una vez en los blobs del commit de referencia. Aplicación completa en checkout local no ejecutada."
+    },
+    {
+      "name": "Aplicación parcial de parche: registro QA, fixture, runner y documento",
+      "status": "PASS",
+      "detail": "git apply --check y aplicación en copia de los archivos disponibles."
+    },
+    {
+      "name": "Sintaxis del fixture y runner",
+      "status": "PASS"
+    },
+    {
+      "name": "Registro de perfil --list y --only ... --list",
+      "status": "PASS"
+    },
+    {
+      "name": "Electron funcional",
+      "status": "ENVIRONMENT",
+      "functionalCasesExecuted": 0,
+      "durationMs": 64.956759,
+      "detail": "Falta Vite; el fixture no llegó a ejecutarse. Consulte qa-environment.log."
+    },
+    {
+      "name": "Build Editor y Runtime",
+      "status": "BLOCKED",
+      "detail": "Pendiente del entorno completo y de QA funcional."
+    },
+    {
+      "name": "Materialización íntegra de entrega",
+      "status": "PASS",
+      "detail": "Los cuatro archivos modificados coinciden por SHA-256 con el baseline anterior; git apply --check y aplicación completos sobre estas fuentes. Los siete SHA-256 posteriores coinciden exactamente con el inventario previo. Sintaxis de tres archivos productivos y runner PASS."
+    },
+    {
+      "name": "Entrega con rutas originales",
+      "status": "PASS",
+      "detail": "No se añadieron cambios funcionales al parche anterior. Ledger original preservado. QA funcional no reejecutada."
+    }
+  ],
+  "notVerified": [
+    "Aplicación integral en checkout local del usuario",
+    "Comportamiento funcional en Electron",
+    "Build Editor y Runtime"
+  ],
+  "remoteWrites": false,
+  "approved": false,
+  "closed": false
+}

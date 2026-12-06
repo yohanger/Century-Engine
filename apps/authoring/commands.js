@@ -330,7 +330,9 @@ function shiftAItems(spot) {
   const target = parentId ? getObject(parentId) : null
   const make = (spec, label) => () => spec.type === 'terrain' ? (terrainOn() ? addTerrainPiece() : addTerrain()) : spec.type === 'collisionshape3d' ? addShapeToBody(spec.kind) : getDef(spec.type)?.base === 'Node'
     ? addObject(spec, { parentId, label })
-    : store.editor.addAt(spot, spec, { parentId, label })
+    : parentId
+      ? store.editor.addAt(null, spec, { parentId, label, localOrigin: true })
+      : store.editor.addAt(spot, spec, { parentId, label })
   const out = [{ heading: target ? `Añadir dentro de «${target.name}»` : 'Añadir en la raíz de la escena' }]
   // Shift+A conserva el filtrado de variantes redundantes del registro.
   const items = shiftANodeCatalog(allDefs()).map(item => ({ ...item,
