@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import { validateNodeParent, validateNodeTree } from '../engine/runtime/nodes/hierarchy.js'
 import { normalizeAddSearch } from '../apps/editor/ui/components/add-menu-model.js'
 
-const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 const tree = read('apps/authoring/state/tree.js').replace(/^import .*\n/gm, '').replace(/^export /gm, '')
 const commands = read('apps/authoring/commands.js')
 const menu = read('apps/editor/ui/components/MenuList.vue')
@@ -15,7 +15,7 @@ function setup() {
   const objects = [node('source','group',null,5),node('a','primitive','source',2),node('child','group','a',3),node('b','model',null,9),node('target','node3d',null,20),node('nested','group','target',4),node('logical','node'),node('locked','group',null,0,{locked:true}),node('lockedChild','group','locked'),node('light','light'),node('linked','sceneInstance'),node('linkedGroup','group','linked',0,{sceneInstanceOwner:'linked'}),node('terrain','terrain')]
   const commits=[],sync=[],toasts=[]
   const store={treeState:{open:{}},project:{id:'project',activeSceneId:'scene',objects},selectedIds:['a','b'],editor:{syncObject:id=>sync.push(id)},play:{on:false},gameView:{on:false},edit:{on:false}}
-  const context=vm.createContext({store,setTreeNodeOpen:(node,open)=>setWorkspaceTreeOpen(store,node,open),toRaw:v=>v,validateNodeParent,validateNodeTree,shouldAlignMeshSubtractToParent:(o,_,p)=>o.type==='meshSubtract'&&p==='target',toast:(...v)=>toasts.push(v),commit:l=>commits.push(l),getDef:type=>({icon:type}),worldMatrixOf(get,id){let x=0;for(let o=get(id);o;o=get(o.parentId))x+=o.position?.[0]||0;const elements=Array(16).fill(0);elements[12]=x;return {elements}}})
+  const context=vm.createContext({store,setTreeNodeOpen:(node,open)=>setWorkspaceTreeOpen(store,node,open),toRaw:v=>v,validateNodeParent,validateNodeTree,shouldAlignMeshSubtractToParent:(o,_,p)=>o.type==='meshSubtract'&&p==='target',toast:(...v)=>toasts.push(v),commit:l=>commits.push(l),getDef:type=>({icon:type,base:type==='node'?'Node':'Node3D'}),worldMatrixOf(get,id){let x=0;for(let o=get(id);o;o=get(o.parentId))x+=o.position?.[0]||0;const elements=Array(16).fill(0);elements[12]=x;return {elements}}})
   // El cálculo espacial real se prueba en Electron; aquí se inyecta solo la compensación de traslación.
   vm.runInContext(tree+`\nsetLocalFromWorld=(obj,parentId,world)=>{if(getObject(parentId)?.rejectTransform)throw Error('Transform incompatible');obj.position=[world.elements[12]-worldMatrix(parentId).elements[12],0,0]};\n${commands.slice(commands.indexOf('function moveToGroupMenu()'),commands.indexOf('/** Menú contextual de un nodo del árbol. */'))}\nglobalThis.api={collectionGroupTargets,moveToCollectionGroup,selectionRoots,reparent,moveToGroupMenu,worldMatrix}`,context)
   const get=id=>objects.find(o=>o.id===id)

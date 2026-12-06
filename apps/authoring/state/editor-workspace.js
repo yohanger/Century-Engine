@@ -29,7 +29,18 @@ export function encodeCameraView(s) {
   if (!positive(distance)) return null
   return {isOrtho:s.isOrtho,currentView:['top','bottom','front','back','right','left'].includes(s.currentView)?s.currentView:null,target:vector(s.target),persp,ortho,orthoH:s.orthoH,minPolarAngle:s.minPolarAngle,maxPolarAngle:s.maxPolarAngle}
 }
-export function setWorkspaceTreeOpen(state, node, open) { if (node) state.treeState.open = { ...state.treeState.open, [node.id]: !!open } }
+export function setWorkspaceTreeOpen(state, node, open) {
+  const current = state.treeState.open, value = !!open
+  let next = null
+  for (const item of Array.isArray(node) ? node : [node]) {
+    if (!item || (own(current, item.id) && current[item.id] === value)) continue
+    next ??= { ...current }
+    Object.defineProperty(next, item.id, { value, enumerable: true, writable: true, configurable: true })
+  }
+  if (!next) return false
+  state.treeState.open = next
+  return true
+}
 export const mergeEditorSettings = state => ({ ...state.project?.settings, ...state.editorSnap })
 export const SNAP_KEYS = ['snap','moveSnapOn','rotateSnapOn','scaleSnapOn','gridSize','rotSnap','scaleSnap']
 export function normalizeEditorSnap(raw) {
