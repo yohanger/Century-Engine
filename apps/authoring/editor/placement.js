@@ -137,9 +137,10 @@ export const placementMethods = {
     return origin.add(new THREE.Vector3(...offset)).toArray()
   },
 
-  /** Crea un nodo en `spot` (resultado de pickPlacePoint) dentro de `parentId` (null = raíz). */
-  addAt(spot, spec, { parentId = null, label } = {}) {
-    if (!spot) return null
+  /** Crea en el origen local del padre o coloca explícitamente en el punto mundial señalado. */
+  addAt(spot, spec, { parentId = null, label, localOrigin = false } = {}) {
+    const atParentOrigin = localOrigin && parentId != null
+    if (!atParentOrigin && !spot) return null
     const t = makeObject(spec.type, spec.kind, { id: '__new__', modelId: spec.modelId })
     if (spec.props) Object.assign(t.props, spec.props)
     if (spec.name) t.name = spec.name
@@ -147,11 +148,16 @@ export const placementMethods = {
       const m = store.project.models.find((x) => x.id === spec.modelId)
       t.name = m ? baseName(m.name) : 'Modelo'
     }
-    const world = this._placement(spot, t)
-    if (parentId) {
-      const p = new THREE.Vector3(...world).applyMatrix4(worldMatrix(parentId).invert())
-      t.position = p.toArray().map((v) => +v.toFixed(4))
-    } else t.position = world
+    if (atParentOrigin) {
+      // Sin posición explícita, addObject inicializa el hijo en el espacio local.
+      delete t.position
+    } else {
+      const world = this._placement(spot, t)
+      if (parentId) {
+        const p = new THREE.Vector3(...world).applyMatrix4(worldMatrix(parentId).invert())
+        t.position = p.toArray().map((v) => +v.toFixed(4))
+      } else t.position = world
+    }
     delete t.id
     store.tool = 'select'
     const node = addObject({ ...t, name: t.name || undefined }, { select: true, parentId, label })
