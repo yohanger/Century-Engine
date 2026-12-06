@@ -1,6 +1,7 @@
 <script setup>
 import AppWindow from './AppWindow.vue'
 import { store } from '../../../authoring/store.js'
+import { command } from '../../../authoring/commands.js'
 
 const groups = [
   ['Navegar', [
@@ -16,6 +17,7 @@ const groups = [
   ]],
   ['Nodos y proyecto', [
     ['Añadir nodo', 'Shift A'], ['Instanciar escena existente', 'Ctrl Shift A'], ['Emparentar al activo · sacar del padre', 'Ctrl P · Alt P'], ['Unir mallas', 'Ctrl J'],
+    ...['edit.hierarchyUp', 'edit.hierarchyDown'].map(id => { const c = command(id); return [c.label, c.keys] }),
     ['Duplicar', 'Ctrl D'], ['Agrupar · Desagrupar', 'Ctrl G · Ctrl Shift G'], ['Renombrar · Eliminar', 'F2 · Supr'],
     ['Guardar en el navegador', 'Ctrl S'], ['Guardar / abrir proyecto .lfproj', 'Ctrl Shift S · Ctrl O'], /* ['Exportar a Godot', 'Ctrl B'] (obsoleto) */
   ]],
